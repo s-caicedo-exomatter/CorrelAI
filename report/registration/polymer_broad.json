@@ -1,0 +1,535 @@
+{
+  "convention": "T maps moving pixel (col,row,1) to reference pixel (col,row,1); pixel centres at integer coordinates; row 0 = top.",
+  "config": {
+    "search_radius_um": 8.0,
+    "min_overlap": 0.25,
+    "max_candidates": 6,
+    "kinds": [
+      "intensity",
+      "gradient"
+    ],
+    "refine": true,
+    "max_rotation_deg": 3.0,
+    "max_scale_dev": 0.1,
+    "max_shear": 0.05,
+    "consensus_tol_um": 0.5,
+    "feature_scales_um": [
+      null,
+      1.0
+    ],
+    "weak_psr": 6.0,
+    "fallback_psr": 5.0,
+    "coarse_max_px": 600,
+    "extra": {}
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "skimage": "0.26.0",
+    "SimpleITK": "2.5.8"
+  },
+  "shared_frame_check": [
+    {
+      "key": "bsd_composition_broad",
+      "shift_rc_px": [
+        -0.800000011920929,
+        2.5999999046325684
+      ],
+      "ncc_gradient": 0.4375799298286438
+    },
+    {
+      "key": "bsd_height_broad",
+      "shift_rc_px": [
+        -6.5,
+        13.699999809265137
+      ],
+      "ncc_gradient": 0.08714158087968826
+    },
+    {
+      "key": "bsd_ne_broad",
+      "shift_rc_px": [
+        0.10000000149011612,
+        2.0999999046325684
+      ],
+      "ncc_gradient": 0.46293124556541443
+    },
+    {
+      "key": "bsd_nw_broad",
+      "shift_rc_px": [
+        -2.5999999046325684,
+        4.0
+      ],
+      "ncc_gradient": 0.29303938150405884
+    },
+    {
+      "key": "bsd_se_broad",
+      "shift_rc_px": [
+        0.10000000149011612,
+        3.9000000953674316
+      ],
+      "ncc_gradient": 0.355817049741745
+    },
+    {
+      "key": "bsd_sw_broad",
+      "shift_rc_px": [
+        -1.5,
+        1.5
+      ],
+      "ncc_gradient": 0.40397393703460693
+    }
+  ],
+  "field_notes": [],
+  "pairs": [
+    {
+      "sample": "polymer",
+      "field": "broad",
+      "group": "FIRE",
+      "moving_keys": [
+        "afm_topography_retrace",
+        "afm_topography_trace",
+        "fire_adhesion_retrace",
+        "fire_adhesion_trace",
+        "fire_stiffness_retrace",
+        "fire_stiffness_trace"
+      ],
+      "reference_key": "sem_se_broad",
+      "T_metadata": [
+        [
+          1.291204381311553,
+          0.0,
+          301.45761058896096
+        ],
+        [
+          0.0,
+          1.2924724600009765,
+          260.2119888316786
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_final": [
+        [
+          1.2860588779029287,
+          0.014380720931283742,
+          364.4131848124949
+        ],
+        [
+          -0.01358970857839934,
+          1.314403488647262,
+          234.9152880433978
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "translation (masked NCC) + affine (Mattes MI)",
+      "status": "registered",
+      "proxies": {
+        "working_pitch_um": 0.04402083969116211,
+        "coarse_factor": 2,
+        "best": {
+          "ref": "sem_se_broad",
+          "mov": "fire_stiffness_retrace",
+          "kind": "gradient",
+          "scale_um": 0.08804167938232423,
+          "polarity": 1,
+          "ncc": 0.20559636656446842,
+          "psr": 11.101348551768503
+        },
+        "consensus_top5": 1.0,
+        "candidates": [
+          {
+            "ref": "sem_se_broad",
+            "mov": "fire_stiffness_retrace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 11.101348551768503,
+            "ncc": 0.20559636656446842,
+            "polarity": 1,
+            "offset_rc_px": [
+              184.7113982236724,
+              284.26518607449077
+            ]
+          },
+          {
+            "ref": "sem_se_broad",
+            "mov": "fire_stiffness_trace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 10.634270498516566,
+            "ncc": 0.2089917814091261,
+            "polarity": 1,
+            "offset_rc_px": [
+              185.20440036069272,
+              282.28494018083063
+            ]
+          },
+          {
+            "ref": "sem_se_broad",
+            "mov": "afm_topography_retrace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 9.909593492808568,
+            "ncc": 0.3578391321151377,
+            "polarity": 1,
+            "offset_rc_px": [
+              183.63619975552615,
+              283.632092594597
+            ]
+          },
+          {
+            "ref": "sem_se_broad",
+            "mov": "fire_adhesion_trace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 9.715780407237904,
+            "ncc": 0.21442145427960244,
+            "polarity": 1,
+            "offset_rc_px": [
+              184.11263966393528,
+              282.8307143440005
+            ]
+          },
+          {
+            "ref": "sem_se_broad",
+            "mov": "afm_topography_trace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 9.56675545875183,
+            "ncc": 0.34774378036691483,
+            "polarity": 1,
+            "offset_rc_px": [
+              183.4608915410904,
+              282.7222180125515
+            ]
+          },
+          {
+            "ref": "bsd_composition_broad",
+            "mov": "fire_stiffness_retrace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 9.119169142682386,
+            "ncc": 0.1775328894583656,
+            "polarity": 1,
+            "offset_rc_px": [
+              185.52473841310677,
+              283.55324352739297
+            ]
+          },
+          {
+            "ref": "bsd_composition_broad",
+            "mov": "fire_stiffness_trace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 8.848980886920488,
+            "ncc": 0.16883754940323395,
+            "polarity": 1,
+            "offset_rc_px": [
+              185.7396638878929,
+              281.70551654725944
+            ]
+          },
+          {
+            "ref": "sem_se_broad",
+            "mov": "fire_adhesion_retrace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 8.754014572668025,
+            "ncc": 0.18619877999204865,
+            "polarity": 1,
+            "offset_rc_px": [
+              184.04276577524706,
+              283.4015912852964
+            ]
+          },
+          {
+            "ref": "bsd_composition_broad",
+            "mov": "afm_topography_retrace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 8.143018842152042,
+            "ncc": 0.5782984241417286,
+            "polarity": 1,
+            "offset_rc_px": [
+              184.20666455479864,
+              282.2997420452077
+            ]
+          },
+          {
+            "ref": "bsd_composition_broad",
+            "mov": "afm_topography_trace",
+            "kind": "gradient",
+            "scale_um": 0.08804167938232423,
+            "psr": 7.838945514974353,
+            "ncc": 0.575339104005332,
+            "polarity": 1,
+            "offset_rc_px": [
+              184.49649676454044,
+              281.644627201507
+            ]
+          }
+        ],
+        "search_radius_um": 8.0,
+        "refinement": {
+          "kind": "affine",
+          "mattes_mi_init": -0.022529673038453837,
+          "mattes_mi_final": -0.02497824622137258,
+          "accepted": true,
+          "decomposition": {
+            "tx": 281.8377887099355,
+            "ty": 181.64336371241725,
+            "rotation_deg": -0.6054186016613139,
+            "scale_x": 0.996070564303881,
+            "scale_y": 1.0170290694099589,
+            "shear": 0.0003802549719380135
+          },
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 9 iterations. Gradient magnitude (7.07946e-05) is less than gradient magnitude tolerance (0.0001)."
+        }
+      },
+      "metrics": {
+        "before_metadata": {
+          "ncc_intensity": 0.01925111748278141,
+          "ncc_gradient": -0.0036763385869562626,
+          "nmi_intensity": 1.0038771881822812,
+          "overlap_fraction_of_moving": 0.996004
+        },
+        "after": {
+          "ncc_intensity": 0.22717736661434174,
+          "ncc_gradient": 0.22406411170959473,
+          "nmi_intensity": 1.0134720803440722,
+          "overlap_fraction_of_moving": 0.992492
+        },
+        "correction_vs_metadata_um_xy": [
+          2.144229239946165,
+          -0.8615905132054894
+        ],
+        "final_decomposition_ref_px": {
+          "tx": 364.4131848124949,
+          "ty": 234.9152880433978,
+          "rotation_deg": -0.605418601661314,
+          "scale_x": 1.286130676724642,
+          "scale_y": 1.3144820632327932,
+          "shear": 0.000491469079008327
+        }
+      },
+      "drift": {
+        "n_tiles": 16,
+        "n_reliable": 6,
+        "median_residual_px": 8.878638018144741,
+        "max_residual_px": 16.01124604859379,
+        "median_residual_um": 0.39084510087260693,
+        "max_residual_um": 0.7048284955609001,
+        "mean_shift_rc_px": [
+          2.400000030795733,
+          1.6666666865348816
+        ],
+        "linear_drift_across_overlap_px_rc": [
+          15.62769909691917,
+          17.15640388665075
+        ],
+        "linear_drift_across_overlap_um": 1.0215938312480977,
+        "fit_rms_px": 6.9328710026181675,
+        "tiles": [
+          {
+            "center_rc": [
+              241.0,
+              343.5
+            ],
+            "shift_rc": [
+              -7.5,
+              -39.900001525878906
+            ],
+            "ncc": 0.0050335293635725975,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              241.0,
+              466.5
+            ],
+            "shift_rc": [
+              -53.20000076293945,
+              16.5
+            ],
+            "ncc": 0.0021864487789571285,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              241.0,
+              589.5
+            ],
+            "shift_rc": [
+              -43.400001525878906,
+              -56.29999923706055
+            ],
+            "ncc": 0.006975437048822641,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              241.0,
+              712.5
+            ],
+            "shift_rc": [
+              -21.799999237060547,
+              8.199999809265137
+            ],
+            "ncc": -0.048343658447265625,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              369.0,
+              343.5
+            ],
+            "shift_rc": [
+              7.699999809265137,
+              2.5999999046325684
+            ],
+            "ncc": 0.21762433648109436,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              369.0,
+              466.5
+            ],
+            "shift_rc": [
+              -23.700000762939453,
+              43.599998474121094
+            ],
+            "ncc": 0.07595548033714294,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              369.0,
+              589.5
+            ],
+            "shift_rc": [
+              -7.099999904632568,
+              -38.900001525878906
+            ],
+            "ncc": 0.017784902825951576,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              369.0,
+              712.5
+            ],
+            "shift_rc": [
+              0.10000000149011612,
+              8.5
+            ],
+            "ncc": -0.01139858178794384,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              497.0,
+              343.5
+            ],
+            "shift_rc": [
+              16.0,
+              0.6000000238418579
+            ],
+            "ncc": 0.42474058270454407,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              497.0,
+              466.5
+            ],
+            "shift_rc": [
+              0.4000000059604645,
+              -2.5
+            ],
+            "ncc": 0.5778558850288391,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              497.0,
+              589.5
+            ],
+            "shift_rc": [
+              46.599998474121094,
+              32.099998474121094
+            ],
+            "ncc": 0.013049555942416191,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              497.0,
+              712.5
+            ],
+            "shift_rc": [
+              -50.79999923706055,
+              28.600000381469727
+            ],
+            "ncc": 0.026158513501286507,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              625.5,
+              343.5
+            ],
+            "shift_rc": [
+              -41.20000076293945,
+              57.400001525878906
+            ],
+            "ncc": 0.009244062006473541,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              625.5,
+              466.5
+            ],
+            "shift_rc": [
+              -0.800000011920929,
+              -0.30000001192092896
+            ],
+            "ncc": 0.4596157968044281,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              625.5,
+              589.5
+            ],
+            "shift_rc": [
+              -11.399999618530273,
+              0.30000001192092896
+            ],
+            "ncc": 0.3200896382331848,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              625.5,
+              712.5
+            ],
+            "shift_rc": [
+              2.5,
+              9.300000190734863
+            ],
+            "ncc": 0.35030731558799744,
+            "reliable": true
+          }
+        ]
+      },
+      "warnings": []
+    }
+  ]
+}

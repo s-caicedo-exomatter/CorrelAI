@@ -1,0 +1,836 @@
+{
+  "convention": "T maps moving pixel (col,row,1) to reference pixel (col,row,1); pixel centres at integer coordinates; row 0 = top.",
+  "config": {
+    "search_radius_um": 15.0,
+    "min_overlap": 0.25,
+    "max_candidates": 6,
+    "kinds": [
+      "intensity",
+      "gradient"
+    ],
+    "refine": true,
+    "max_rotation_deg": 3.0,
+    "max_scale_dev": 0.1,
+    "max_shear": 0.05,
+    "consensus_tol_um": 0.5,
+    "feature_scales_um": [
+      null,
+      1.0
+    ],
+    "weak_psr": 6.0,
+    "fallback_psr": 5.0,
+    "coarse_max_px": 600,
+    "extra": {}
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "skimage": "0.26.0",
+    "SimpleITK": "2.5.8"
+  },
+  "shared_frame_check": [
+    {
+      "key": "bsd_NE",
+      "shift_rc_px": [
+        -0.4000000059604645,
+        0.0
+      ],
+      "ncc_gradient": 0.8376590609550476
+    },
+    {
+      "key": "bsd_NW",
+      "shift_rc_px": [
+        1.2999999523162842,
+        -1.7000000476837158
+      ],
+      "ncc_gradient": 0.6839007139205933
+    },
+    {
+      "key": "bsd_SE",
+      "shift_rc_px": [
+        -0.6000000238418579,
+        -1.7000000476837158
+      ],
+      "ncc_gradient": 0.7074766159057617
+    },
+    {
+      "key": "bsd_SW",
+      "shift_rc_px": [
+        1.2000000476837158,
+        -0.10000000149011612
+      ],
+      "ncc_gradient": 0.782096266746521
+    },
+    {
+      "key": "composition_processed",
+      "shift_rc_px": [
+        0.4000000059604645,
+        -0.8999999761581421
+      ],
+      "ncc_gradient": 0.775521457195282
+    },
+    {
+      "key": "height_shape_from_shading_processed",
+      "shift_rc_px": [
+        0.800000011920929,
+        -0.699999988079071
+      ],
+      "ncc_gradient": 0.6200612783432007
+    }
+  ],
+  "field_notes": [
+    "skipped composition_raw.tif (known issue: all-NaN export)",
+    "skipped height_shape_from_shading_raw.tif (known issue: all-NaN export)"
+  ],
+  "pairs": [
+    {
+      "sample": "brass",
+      "field": "main",
+      "group": "AFM",
+      "moving_keys": [
+        "afm_height_retrace_acquired",
+        "afm_height_retrace_processed",
+        "afm_height_trace_acquired",
+        "afm_height_trace_processed"
+      ],
+      "reference_key": "sem_secondary_electron",
+      "T_metadata": [
+        [
+          1.723275121734615,
+          0.0,
+          -425.4063574939173
+        ],
+        [
+          0.0,
+          1.7281527191435229,
+          346.07203548461075
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_final": [
+        [
+          1.746798253991744,
+          -0.029455628710297492,
+          -55.88922009604268
+        ],
+        [
+          -0.002350665005472056,
+          1.7559912275515015,
+          116.45700684688437
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "translation (masked NCC) + affine (Mattes MI)",
+      "status": "registered",
+      "proxies": {
+        "working_pitch_um": 0.04816159057617188,
+        "coarse_factor": 1,
+        "best": {
+          "ref": "sem_secondary_electron",
+          "mov": "afm_height_trace_processed",
+          "kind": "intensity",
+          "scale_um": 0.09632318115234376,
+          "polarity": 1,
+          "ncc": 0.6176661343052045,
+          "psr": 9.79906982033789
+        },
+        "consensus_top5": 0.8,
+        "candidates": [
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "afm_height_trace_processed",
+            "kind": "intensity",
+            "scale_um": 0.09632318115234376,
+            "psr": 9.79906982033789,
+            "ncc": 0.6176661343052045,
+            "polarity": 1,
+            "offset_rc_px": [
+              71.83431315620498,
+              -35.12133439319604
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "afm_height_retrace_processed",
+            "kind": "intensity",
+            "scale_um": 0.09632318115234376,
+            "psr": 9.618106212844644,
+            "ncc": 0.6178429592165597,
+            "polarity": 1,
+            "offset_rc_px": [
+              71.0960015309854,
+              -32.19814746662837
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "afm_height_trace_acquired",
+            "kind": "intensity",
+            "scale_um": 0.09632318115234376,
+            "psr": 8.357285705829948,
+            "ncc": 0.5196698088161709,
+            "polarity": 1,
+            "offset_rc_px": [
+              73.09708544424905,
+              -35.73195454250225
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "afm_height_retrace_acquired",
+            "kind": "intensity",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.81975468283492,
+            "ncc": 0.47900544846502546,
+            "polarity": 1,
+            "offset_rc_px": [
+              72.26246314803996,
+              -32.84872695818598
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "afm_height_retrace_processed",
+            "kind": "gradient",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.459929468072109,
+            "ncc": 0.6389789214991938,
+            "polarity": 1,
+            "offset_rc_px": [
+              70.85804411164463,
+              -23.796592787188843
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "afm_height_retrace_acquired",
+            "kind": "gradient",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.360927636857005,
+            "ncc": 0.6151736815489488,
+            "polarity": 1,
+            "offset_rc_px": [
+              70.75924837032528,
+              -23.916751796735923
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "afm_height_trace_processed",
+            "kind": "gradient",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.319978889604775,
+            "ncc": 0.6178232157555495,
+            "polarity": 1,
+            "offset_rc_px": [
+              70.19434091853645,
+              -25.972098734864403
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "afm_height_trace_acquired",
+            "kind": "gradient",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.19885774733697,
+            "ncc": 0.5898632180199087,
+            "polarity": 1,
+            "offset_rc_px": [
+              71.97481231721554,
+              -27.8536431999525
+            ]
+          },
+          {
+            "ref": "height_shape_from_shading_processed",
+            "mov": "afm_height_trace_processed",
+            "kind": "intensity",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.191716295355593,
+            "ncc": 0.9046372927508128,
+            "polarity": 1,
+            "offset_rc_px": [
+              68.0654897443975,
+              -21.20608986024928
+            ]
+          },
+          {
+            "ref": "height_shape_from_shading_processed",
+            "mov": "afm_height_retrace_processed",
+            "kind": "intensity",
+            "scale_um": 0.09632318115234376,
+            "psr": 7.188014817448713,
+            "ncc": 0.9139806886968553,
+            "polarity": 1,
+            "offset_rc_px": [
+              68.00648794218137,
+              -19.90364383846429
+            ]
+          }
+        ],
+        "search_radius_um": 15.0,
+        "refinement": {
+          "kind": "affine",
+          "mattes_mi_init": -0.14870541908730503,
+          "mattes_mi_final": -0.16578342128355938,
+          "accepted": true,
+          "decomposition": {
+            "tx": -32.549683684542444,
+            "ty": 67.17746983505053,
+            "rotation_deg": -0.07710283786660294,
+            "scale_x": 1.0136511655067226,
+            "scale_y": 1.0160849673494887,
+            "shear": -0.018411935201185857
+          },
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 10 iterations. Gradient magnitude (1.41029e-05) is less than gradient magnitude tolerance (0.0001)."
+        }
+      },
+      "metrics": {
+        "before_metadata": {
+          "ncc_intensity": 0.010711848735809326,
+          "ncc_gradient": -0.08330423384904861,
+          "nmi_intensity": 1.0052182696533143,
+          "overlap_fraction_of_moving": 0.3817875751503006
+        },
+        "after": {
+          "ncc_intensity": 0.6347354650497437,
+          "ncc_gradient": 0.5441045165061951,
+          "nmi_intensity": 1.0482226661102112,
+          "overlap_fraction_of_moving": 0.9520921843687374
+        },
+        "correction_vs_metadata_um_xy": [
+          10.298009478615697,
+          -6.399101697948803
+        ],
+        "final_decomposition_ref_px": {
+          "tx": -55.88922009604268,
+          "ty": 116.45700684688437,
+          "rotation_deg": -0.07710283786660294,
+          "scale_x": 1.7467998356350316,
+          "scale_y": 1.7559499992058762,
+          "shear": -0.03181863588262369
+        }
+      },
+      "drift": {
+        "n_tiles": 16,
+        "n_reliable": 16,
+        "median_residual_px": 1.8026390457367683,
+        "max_residual_px": 4.6647615649423795,
+        "median_residual_um": 0.0868179636773954,
+        "max_residual_um": 0.22466233662621768,
+        "mean_shift_rc_px": [
+          0.03750001406297088,
+          0.8312499937601388
+        ],
+        "linear_drift_across_overlap_px_rc": [
+          1.6200314925975925,
+          2.8834742876059036
+        ],
+        "linear_drift_across_overlap_um": 0.15928987215753246,
+        "fit_rms_px": 1.976033870534316,
+        "tiles": [
+          {
+            "center_rc": [
+              130.5,
+              59.0
+            ],
+            "shift_rc": [
+              2.4000000953674316,
+              4.0
+            ],
+            "ncc": 0.18187902867794037,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              130.5,
+              177.0
+            ],
+            "shift_rc": [
+              0.30000001192092896,
+              -0.20000000298023224
+            ],
+            "ncc": 0.778053343296051,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              130.5,
+              295.0
+            ],
+            "shift_rc": [
+              2.9000000953674316,
+              0.10000000149011612
+            ],
+            "ncc": 0.7474715709686279,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              130.5,
+              413.5
+            ],
+            "shift_rc": [
+              1.899999976158142,
+              3.299999952316284
+            ],
+            "ncc": 0.2114916890859604,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              257.5,
+              59.0
+            ],
+            "shift_rc": [
+              -0.800000011920929,
+              0.5
+            ],
+            "ncc": 0.3378424644470215,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              257.5,
+              177.0
+            ],
+            "shift_rc": [
+              0.0,
+              -0.30000001192092896
+            ],
+            "ncc": 0.6832457780838013,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              257.5,
+              295.0
+            ],
+            "shift_rc": [
+              -1.2000000476837158,
+              0.0
+            ],
+            "ncc": 0.44607681035995483,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              257.5,
+              413.5
+            ],
+            "shift_rc": [
+              -1.0,
+              2.799999952316284
+            ],
+            "ncc": 0.26118409633636475,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              384.5,
+              59.0
+            ],
+            "shift_rc": [
+              -1.7999999523162842,
+              0.30000001192092896
+            ],
+            "ncc": 0.43524280190467834,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              384.5,
+              177.0
+            ],
+            "shift_rc": [
+              -1.399999976158142,
+              -1.100000023841858
+            ],
+            "ncc": 0.3611380457878113,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              384.5,
+              295.0
+            ],
+            "shift_rc": [
+              -1.600000023841858,
+              -0.8999999761581421
+            ],
+            "ncc": 0.30748534202575684,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              384.5,
+              413.5
+            ],
+            "shift_rc": [
+              -1.5,
+              3.5
+            ],
+            "ncc": 0.2809314429759979,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              511.5,
+              59.0
+            ],
+            "shift_rc": [
+              0.5,
+              0.6000000238418579
+            ],
+            "ncc": 0.5674368739128113,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              511.5,
+              177.0
+            ],
+            "shift_rc": [
+              -0.10000000149011612,
+              -0.8999999761581421
+            ],
+            "ncc": 0.50070720911026,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              511.5,
+              295.0
+            ],
+            "shift_rc": [
+              0.800000011920929,
+              -0.20000000298023224
+            ],
+            "ncc": 0.6155744791030884,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              511.5,
+              413.5
+            ],
+            "shift_rc": [
+              1.2000000476837158,
+              1.7999999523162842
+            ],
+            "ncc": 0.40541699528694153,
+            "reliable": true
+          }
+        ]
+      },
+      "warnings": []
+    },
+    {
+      "sample": "brass",
+      "field": "main",
+      "group": "EDS",
+      "moving_keys": [
+        "eds_Cu_element_map",
+        "eds_Zn_element_map"
+      ],
+      "reference_key": "sem_secondary_electron",
+      "T_metadata": [
+        [
+          15.947726517880069,
+          0.0,
+          -289.11320446922764
+        ],
+        [
+          0.0,
+          15.947726517880069,
+          -106.11422241479704
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "T_final": [
+        [
+          15.947726517880067,
+          0.0,
+          -131.1722983084678
+        ],
+        [
+          0.0,
+          15.947726517880067,
+          -21.406289358247584
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "method": "translation (masked NCC)",
+      "status": "registered",
+      "proxies": {
+        "working_pitch_um": 0.4444444444444444,
+        "coarse_factor": 1,
+        "best": {
+          "ref": "composition_processed",
+          "mov": "eds_cube:total_counts",
+          "kind": "gradient",
+          "scale_um": 0.8888888888888888,
+          "polarity": 1,
+          "ncc": 0.8770120984183194,
+          "psr": 5.81021681588951
+        },
+        "consensus_top5": 0.6,
+        "candidates": [
+          {
+            "ref": "composition_processed",
+            "mov": "eds_cube:total_counts",
+            "kind": "gradient",
+            "scale_um": 0.8888888888888888,
+            "psr": 5.81021681588951,
+            "ncc": 0.8770120984183194,
+            "polarity": 1,
+            "offset_rc_px": [
+              -1.810926001571957,
+              -8.693788510353642
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "eds_cube:total_counts",
+            "kind": "gradient",
+            "scale_um": 1.0,
+            "psr": 5.541305302655607,
+            "ncc": 0.8918540418145149,
+            "polarity": 1,
+            "offset_rc_px": [
+              -1.7930682455769897,
+              -8.65907938587408
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "eds_cube:total_counts",
+            "kind": "gradient",
+            "scale_um": 0.8888888888888888,
+            "psr": 5.158092735587752,
+            "ncc": 0.8425752884781635,
+            "polarity": 1,
+            "offset_rc_px": [
+              -2.8898107344608803,
+              -9.768826854260453
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "eds_cube:total_counts",
+            "kind": "intensity",
+            "scale_um": 0.8888888888888888,
+            "psr": 5.008328038424425,
+            "ncc": 0.6754324428976684,
+            "polarity": 1,
+            "offset_rc_px": [
+              -2.378370718820534,
+              -9.121641057229226
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "eds_cube:total_counts",
+            "kind": "gradient",
+            "scale_um": 1.0,
+            "psr": 4.931659318859748,
+            "ncc": 0.8511708399897969,
+            "polarity": 1,
+            "offset_rc_px": [
+              -2.865962197673909,
+              -9.817386387367804
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "eds_cube:total_counts",
+            "kind": "intensity",
+            "scale_um": 1.0,
+            "psr": 4.825042945501566,
+            "ncc": 0.6900928582365652,
+            "polarity": 1,
+            "offset_rc_px": [
+              -2.342530242229472,
+              -9.082197086522697
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "eds_cube:total_counts",
+            "kind": "intensity",
+            "scale_um": 0.8888888888888888,
+            "psr": 4.394048403885989,
+            "ncc": 0.6712751088637193,
+            "polarity": 1,
+            "offset_rc_px": [
+              -1.7757391328528058,
+              -11.52608599068678
+            ]
+          },
+          {
+            "ref": "sem_secondary_electron",
+            "mov": "eds_cube:total_counts",
+            "kind": "intensity",
+            "scale_um": 1.0,
+            "psr": 4.122831694725669,
+            "ncc": 0.6716327542793679,
+            "polarity": 1,
+            "offset_rc_px": [
+              -1.783742393245987,
+              -11.670185055926567
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "eds_Cu_element_map",
+            "kind": "gradient",
+            "scale_um": 0.8888888888888888,
+            "psr": 3.5440831353762947,
+            "ncc": 0.556051815161414,
+            "polarity": 1,
+            "offset_rc_px": [
+              -2.32974181068802,
+              -8.946809018713878
+            ]
+          },
+          {
+            "ref": "composition_processed",
+            "mov": "eds_Cu_element_map",
+            "kind": "gradient",
+            "scale_um": 1.0,
+            "psr": 3.461452618959916,
+            "ncc": 0.569710635589108,
+            "polarity": 1,
+            "offset_rc_px": [
+              -3.1194042395781025,
+              -8.449784085708131
+            ]
+          }
+        ],
+        "search_radius_um": 15.0,
+        "refinement": {
+          "kind": "similarity",
+          "mattes_mi_init": -0.2682239065714165,
+          "mattes_mi_final": -0.3367087176461697,
+          "accepted": false,
+          "decomposition": {
+            "tx": -17.158053303335628,
+            "ty": -6.05208778035179,
+            "rotation_deg": 0.09565266798431467,
+            "scale_x": 1.2431824871280044,
+            "scale_y": 1.2431824871280042,
+            "shear": -3.48847312027448e-19
+          },
+          "stop": "RegularStepGradientDescentOptimizerv4: Gradient magnitude tolerance met after 150 iterations. Gradient magnitude (9.19731e-05) is less than gradient magnitude tolerance (0.0001)."
+        }
+      },
+      "metrics": {
+        "before_metadata": {
+          "ncc_intensity": -0.032542429864406586,
+          "ncc_gradient": -0.018606016412377357,
+          "nmi_intensity": 1.026933587816006,
+          "overlap_fraction_of_moving": 0.4822222222222222
+        },
+        "after": {
+          "ncc_intensity": 0.6662768125534058,
+          "ncc_gradient": 0.8842440843582153,
+          "nmi_intensity": 1.0769471367857881,
+          "overlap_fraction_of_moving": 0.4822222222222222
+        },
+        "correction_vs_metadata_um_xy": [
+          4.40162791950123,
+          2.3607108013261726
+        ],
+        "final_decomposition_ref_px": {
+          "tx": -131.1722983084678,
+          "ty": -21.406289358247584,
+          "rotation_deg": 0.0,
+          "scale_x": 15.947726517880067,
+          "scale_y": 15.94772651788007,
+          "shear": 0.0
+        }
+      },
+      "drift": {
+        "n_tiles": 4,
+        "n_reliable": 2,
+        "median_residual_px": 1.0,
+        "max_residual_px": 1.399999976158142,
+        "median_residual_um": 0.4444444444444444,
+        "max_residual_um": 0.6222222116258409,
+        "mean_shift_rc_px": [
+          -1.0,
+          0.0
+        ],
+        "tiles": [
+          {
+            "center_rc": [
+              15.5,
+              15.5
+            ],
+            "shift_rc": [
+              -0.6000000238418579,
+              0.0
+            ],
+            "ncc": 0.8197588920593262,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              15.5,
+              47.0
+            ],
+            "shift_rc": [
+              -1.399999976158142,
+              0.0
+            ],
+            "ncc": 0.5237863659858704,
+            "reliable": true
+          },
+          {
+            "center_rc": [
+              47.0,
+              15.5
+            ],
+            "shift_rc": [
+              13.600000381469727,
+              -5.900000095367432
+            ],
+            "ncc": -0.12699320912361145,
+            "reliable": false
+          },
+          {
+            "center_rc": [
+              47.0,
+              47.0
+            ],
+            "shift_rc": [
+              9.600000381469727,
+              -10.699999809265137
+            ],
+            "ncc": -0.15765562653541565,
+            "reliable": false
+          }
+        ]
+      },
+      "warnings": [
+        "MI refinement rejected (improved=True, physical=False); kept translation",
+        "chained references tried; did not improve"
+      ]
+    }
+  ]
+}
