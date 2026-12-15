@@ -1,0 +1,1211 @@
+{
+  "sample": "wire",
+  "field": "wire10",
+  "height_source": "afm_topography_retrace_20um_500px (AFM itself)",
+  "grid": {
+    "name": "wire-wire10",
+    "pitch_um": [
+      0.04,
+      0.04
+    ],
+    "registration_status": "registered"
+  },
+  "stats": {
+    "relief_noise_sigma_nm": 74.07452911138535,
+    "threshold_nm": 222.22358733415604,
+    "scale_um": 3.0,
+    "n_features": 14,
+    "counts": {
+      "pit": 12,
+      "protrusion": 1,
+      "groove": 1,
+      "ridge": 0
+    },
+    "median_roughness_nm": 42.211456298828125,
+    "height_vs_evidence_correlation": {
+      "eds_Cu": -0.661,
+      "eds_Nb": 0.625,
+      "eds_Sn": 0.309
+    }
+  },
+  "measurement_plan": [
+    {
+      "action": "high-resolution AFM",
+      "scan_box_um": [
+        -4.586060876985562,
+        -23.865060298920813,
+        2.2189072543618025,
+        2.2189072543618025
+      ],
+      "suggested_pixel_um": 0.0122,
+      "priority": 116.97700603566307,
+      "members": [
+        "wire-wire10-T004",
+        "wire-wire10-T010"
+      ],
+      "why": "feature 353 nm wide < 10 AFM pixels (40 nm)",
+      "pixels": 182,
+      "est_time_min": 6.1,
+      "step": 1
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 67.95417763817714,
+      "scan_box_um": [
+        6.9453370481067545,
+        -19.098700960859347,
+        1.6800000000000002,
+        1.6800000000000002
+      ],
+      "suggested_pixel_um": 0.0161,
+      "why": "feature 321 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T005"
+      ],
+      "pixels": 105,
+      "est_time_min": 3.5,
+      "step": 2
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 60.536517808202326,
+      "scan_box_um": [
+        -8.711863399821578,
+        -21.233352696581633,
+        1.56,
+        1.56
+      ],
+      "suggested_pixel_um": 0.0153,
+      "why": "feature 307 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T006"
+      ],
+      "pixels": 102,
+      "est_time_min": 3.4,
+      "step": 3
+    },
+    {
+      "action": "high-resolution AFM",
+      "scan_box_um": [
+        -8.222038838418069,
+        -22.257282521143036,
+        1.2266666666666666,
+        1.2266666666666666
+      ],
+      "suggested_pixel_um": 0.0071,
+      "priority": 50.12491793739251,
+      "members": [
+        "wire-wire10-T013",
+        "wire-wire10-T014"
+      ],
+      "why": "feature 162 nm wide < 10 AFM pixels (40 nm)",
+      "pixels": 173,
+      "est_time_min": 5.8,
+      "step": 4
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 45.13693719498478,
+      "scan_box_um": [
+        5.445247983287356,
+        -16.18177864517404,
+        1.0,
+        1.0
+      ],
+      "suggested_pixel_um": 0.0129,
+      "why": "feature 258 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T007"
+      ],
+      "pixels": 78,
+      "est_time_min": 2.6,
+      "step": 5
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 44.29082739575484,
+      "scan_box_um": [
+        -8.803978232357464,
+        -26.17170676356728,
+        1.6800000000000002,
+        1.6800000000000002
+      ],
+      "suggested_pixel_um": 0.0089,
+      "why": "feature 177 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T008"
+      ],
+      "pixels": 189,
+      "est_time_min": 6.3,
+      "step": 6
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 41.74393491996641,
+      "scan_box_um": [
+        1.2512944949152636,
+        -28.646786067242328,
+        1.2000000000000002,
+        1.2000000000000002
+      ],
+      "suggested_pixel_um": 0.0102,
+      "why": "feature 205 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T009"
+      ],
+      "pixels": 118,
+      "est_time_min": 3.9,
+      "step": 7
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 32.156015974800475,
+      "scan_box_um": [
+        4.9335167171374845,
+        -14.557282521143037,
+        1.0,
+        1.0
+      ],
+      "suggested_pixel_um": 0.0095,
+      "why": "feature 190 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T011"
+      ],
+      "pixels": 106,
+      "est_time_min": 3.5,
+      "step": 8
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 27.147671370464025,
+      "scan_box_um": [
+        4.531294494915263,
+        -15.55061585447637,
+        1.0,
+        1.0
+      ],
+      "suggested_pixel_um": 0.0074,
+      "why": "feature 148 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T012"
+      ],
+      "pixels": 136,
+      "est_time_min": 4.5,
+      "step": 9
+    }
+  ],
+  "queries": {},
+  "features": [
+    {
+      "id": "wire-wire10-T001",
+      "kind": "groove",
+      "source": "topography",
+      "centroid_px": [
+        101.80539699014011,
+        138.92112091333678
+      ],
+      "centroid_um": [
+        -4.991860668551266,
+        -25.638399974870765
+      ],
+      "bbox_px": [
+        46,
+        106,
+        155,
+        184
+      ],
+      "area_um2": 3.0832,
+      "properties": {
+        "mean_relief_nm": -338.4700622558594,
+        "extreme_relief_nm": -544.571044921875,
+        "volume_um3": -1.043570876121521,
+        "length_um": 5.348275187312601,
+        "width_um": 1.3106605694666493,
+        "eq_diameter_um": 1.981325860207617,
+        "orientation_deg": 34.64577362404955,
+        "rq_inside_nm": 85.4737319946289,
+        "rq_surroundings_nm": 117.47272491455078,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -338.4700622558594,
+          "detection_snr": 4.569317817687988,
+          "verdict": "groove"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.1389588862657547,
+          "level_zscore_in_field": 0.6846430897712708,
+          "level_percentile_in_field": 0.621346,
+          "verdict": "no local contrast, sits above 62% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.0875687450170517,
+          "level_zscore_in_field": -0.4362252950668335,
+          "level_percentile_in_field": 0.380002,
+          "verdict": "no local contrast, sits below 62% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.16054470837116241,
+          "level_zscore_in_field": -0.45937207341194153,
+          "level_percentile_in_field": 0.421906,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.7819663882255554,
+      "score": 464.73908205095023,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T002",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        187.07651715039577,
+        389.4854881266491
+      ],
+      "centroid_um": [
+        5.030714019981227,
+        -22.22755516846054
+      ],
+      "bbox_px": [
+        174,
+        378,
+        202,
+        404
+      ],
+      "area_um2": 0.6064,
+      "properties": {
+        "mean_relief_nm": -252.5294952392578,
+        "extreme_relief_nm": -300.25616455078125,
+        "volume_um3": -0.15313389897346497,
+        "length_um": 1.4122221138551678,
+        "width_um": 0.69424020868444,
+        "eq_diameter_um": 0.8786879195296831,
+        "orientation_deg": -42.79188604936969,
+        "rq_inside_nm": 19.94483757019043,
+        "rq_surroundings_nm": 87.75943756103516,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -252.5294952392578,
+          "detection_snr": 3.4091272354125977,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.40614694356918335,
+          "level_zscore_in_field": 1.1763001680374146,
+          "level_percentile_in_field": 0.8898539999999999,
+          "verdict": "no local contrast, sits above 89% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.3672572374343872,
+          "level_zscore_in_field": -0.7720733880996704,
+          "level_percentile_in_field": 0.05715,
+          "verdict": "no local contrast, sits below 94% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.23978830873966217,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.6790198087692261,
+      "score": 133.52855551970947,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T003",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        323.1329479768786,
+        450.3179190751445
+      ],
+      "centroid_um": [
+        7.464011257921044,
+        -16.785297935401225
+      ],
+      "bbox_px": [
+        314,
+        439,
+        331,
+        459
+      ],
+      "area_um2": 0.2768,
+      "properties": {
+        "mean_relief_nm": -273.6485290527344,
+        "extreme_relief_nm": -366.3955383300781,
+        "volume_um3": -0.07574591040611267,
+        "length_um": 0.844834463679384,
+        "width_um": 0.541849531653427,
+        "eq_diameter_um": 0.5936604298609544,
+        "orientation_deg": -61.94988659912602,
+        "rq_inside_nm": 44.156681060791016,
+        "rq_surroundings_nm": 64.90049743652344,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -273.6485290527344,
+          "detection_snr": 3.69423246383667,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.2649233639240265,
+          "level_zscore_in_field": 1.1815651655197144,
+          "level_percentile_in_field": 0.9155859999999999,
+          "verdict": "no local contrast, sits above 92% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.16795124113559723,
+          "level_zscore_in_field": -0.7720733880996704,
+          "level_percentile_in_field": 0.05715,
+          "verdict": "no local contrast, sits below 94% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.25961318612098694,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.7081195116043091,
+      "score": 101.94894174573008,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T004",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        174.61157024793388,
+        176.06611570247935
+      ],
+      "centroid_um": [
+        -3.506060876985562,
+        -22.726153044559013
+      ],
+      "bbox_px": [
+        166,
+        172,
+        184,
+        181
+      ],
+      "area_um2": 0.19360000000000002,
+      "properties": {
+        "mean_relief_nm": -259.244873046875,
+        "extreme_relief_nm": -301.0009765625,
+        "volume_um3": -0.050189804285764694,
+        "length_um": 0.7185260385985018,
+        "width_um": 0.35270455621573005,
+        "eq_diameter_um": 0.49648683352202555,
+        "orientation_deg": 5.575499966093534,
+        "rq_inside_nm": 19.75676918029785,
+        "rq_surroundings_nm": 92.90412902832031,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -259.244873046875,
+          "detection_snr": 3.499783992767334,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": -0.09572622179985046,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.116334,
+          "verdict": "no local contrast, sits below 88% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": 0.16038404405117035,
+          "level_zscore_in_field": 0.6933309435844421,
+          "level_percentile_in_field": 0.7926059999999999,
+          "verdict": "no local contrast, sits above 79% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.11731250584125519,
+          "level_zscore_in_field": 2.830122232437134,
+          "level_percentile_in_field": 0.726162,
+          "verdict": "no local contrast, sits above 73% of the field"
+        }
+      },
+      "confidence": 0.6885743141174316,
+      "score": 78.54411868455354,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 78.54411868455354,
+          "scan_box_um": [
+            -4.586060876985562,
+            -23.80615304455901,
+            2.16,
+            2.16
+          ],
+          "suggested_pixel_um": 0.0176,
+          "why": "feature 353 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T005",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        286.29787234042556,
+        458.3510638297872
+      ],
+      "centroid_um": [
+        7.785337048106754,
+        -18.258700960859347
+      ],
+      "bbox_px": [
+        280,
+        454,
+        294,
+        464
+      ],
+      "area_um2": 0.1504,
+      "properties": {
+        "mean_relief_nm": -256.11553955078125,
+        "extreme_relief_nm": -304.173095703125,
+        "volume_um3": -0.03851977363228798,
+        "length_um": 0.6107978830203944,
+        "width_um": 0.3213559257631796,
+        "eq_diameter_um": 0.4376016767885704,
+        "orientation_deg": -26.71542111538824,
+        "rq_inside_nm": 22.089441299438477,
+        "rq_surroundings_nm": 68.43590545654297,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -256.11553955078125,
+          "detection_snr": 3.457538366317749,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": -0.03908918425440788,
+          "level_zscore_in_field": 1.1755884885787964,
+          "level_percentile_in_field": 0.8874179999999999,
+          "verdict": "no local contrast, sits above 89% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": 0.04065511003136635,
+          "level_zscore_in_field": -0.7720733880996704,
+          "level_percentile_in_field": 0.05715,
+          "verdict": "no local contrast, sits below 94% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.07299136370420456,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.6841578483581543,
+      "score": 67.95417763817714,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 67.95417763817714,
+          "scan_box_um": [
+            6.9453370481067545,
+            -19.098700960859347,
+            1.6800000000000002,
+            1.6800000000000002
+          ],
+          "suggested_pixel_um": 0.0161,
+          "why": "feature 321 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T006",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        231.43157894736842,
+        65.42105263157895
+      ],
+      "centroid_um": [
+        -7.931863399821578,
+        -20.453352696581632
+      ],
+      "bbox_px": [
+        226,
+        60,
+        239,
+        73
+      ],
+      "area_um2": 0.152,
+      "properties": {
+        "mean_relief_nm": -236.8547821044922,
+        "extreme_relief_nm": -252.26124572753906,
+        "volume_um3": -0.03600192442536354,
+        "length_um": 0.731361124968339,
+        "width_um": 0.30689948305052567,
+        "eq_diameter_um": 0.43992318738587166,
+        "orientation_deg": -49.358473316585396,
+        "rq_inside_nm": 7.737744331359863,
+        "rq_surroundings_nm": 71.80770874023438,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -236.8547821044922,
+          "detection_snr": 3.1975197792053223,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.2630946636199951,
+          "level_zscore_in_field": 1.1769074201583862,
+          "level_percentile_in_field": 0.892242,
+          "verdict": "no local contrast, sits above 89% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.3031575679779053,
+          "level_zscore_in_field": -0.7705352306365967,
+          "level_percentile_in_field": 0.126174,
+          "verdict": "no local contrast, sits below 87% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.03974692523479462,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.6555615663528442,
+      "score": 60.536517808202326,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 60.536517808202326,
+          "scan_box_um": [
+            -8.711863399821578,
+            -21.233352696581633,
+            1.56,
+            1.56
+          ],
+          "suggested_pixel_um": 0.0153,
+          "why": "feature 307 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T007",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        350.72093023255815,
+        412.3488372093023
+      ],
+      "centroid_um": [
+        5.945247983287356,
+        -15.681778645174044
+      ],
+      "bbox_px": [
+        347,
+        410,
+        355,
+        416
+      ],
+      "area_um2": 0.0688,
+      "properties": {
+        "mean_relief_nm": -253.1141357421875,
+        "extreme_relief_nm": -282.7019348144531,
+        "volume_um3": -0.01741425134241581,
+        "length_um": 0.34060371483991697,
+        "width_um": 0.2577112132128039,
+        "eq_diameter_um": 0.2959710808132768,
+        "orientation_deg": 2.8839444489570703,
+        "rq_inside_nm": 20.404386520385742,
+        "rq_surroundings_nm": 86.5879898071289,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -253.1141357421875,
+          "detection_snr": 3.417019844055176,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.09727751463651657,
+          "level_zscore_in_field": 1.1416583061218262,
+          "level_percentile_in_field": 0.8122699999999999,
+          "verdict": "no local contrast, sits above 81% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.1465453803539276,
+          "level_zscore_in_field": -0.7720733880996704,
+          "level_percentile_in_field": 0.05715,
+          "verdict": "no local contrast, sits below 94% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.015134135261178017,
+          "level_zscore_in_field": -0.3681875169277191,
+          "level_percentile_in_field": 0.440802,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.6798630952835083,
+      "score": 45.13693719498478,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 45.13693719498478,
+          "scan_box_um": [
+            5.445247983287356,
+            -16.18177864517404,
+            1.0,
+            1.0
+          ],
+          "suggested_pixel_um": 0.0129,
+          "why": "feature 258 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T008",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        109.47272727272727,
+        64.61818181818182
+      ],
+      "centroid_um": [
+        -7.963978232357464,
+        -25.33170676356728
+      ],
+      "bbox_px": [
+        108,
+        58,
+        112,
+        72
+      ],
+      "area_um2": 0.08800000000000001,
+      "properties": {
+        "mean_relief_nm": 230.9938201904297,
+        "extreme_relief_nm": 240.01881408691406,
+        "volume_um3": 0.020327456295490265,
+        "length_um": 0.6352936407965077,
+        "width_um": 0.1773643769050676,
+        "eq_diameter_um": 0.3347313548753602,
+        "orientation_deg": 89.28851084257843,
+        "rq_inside_nm": 5.492795944213867,
+        "rq_surroundings_nm": 28.442283630371094,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": 230.9938201904297,
+          "detection_snr": 3.1183974742889404,
+          "verdict": "protrusion"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": -0.4140089452266693,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.116334,
+          "verdict": "no local contrast, sits below 88% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": 0.23610520362854004,
+          "level_zscore_in_field": 0.704277753829956,
+          "level_percentile_in_field": 0.799294,
+          "verdict": "no local contrast, sits above 80% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.07311995327472687,
+          "level_zscore_in_field": 3.277832508087158,
+          "level_percentile_in_field": 0.7497619999999999,
+          "verdict": "no local contrast, sits above 75% of the field"
+        }
+      },
+      "confidence": 0.646356463432312,
+      "score": 44.29082739575484,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 44.29082739575484,
+          "scan_box_um": [
+            -8.803978232357464,
+            -26.17170676356728,
+            1.6800000000000002,
+            1.6800000000000002
+          ],
+          "suggested_pixel_um": 0.0089,
+          "why": "feature 177 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T009",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        41.59574468085106,
+        310.0
+      ],
+      "centroid_um": [
+        1.8512944949152637,
+        -28.046786067242326
+      ],
+      "bbox_px": [
+        37,
+        307,
+        47,
+        314
+      ],
+      "area_um2": 0.0752,
+      "properties": {
+        "mean_relief_nm": -233.86758422851562,
+        "extreme_relief_nm": -248.20867919921875,
+        "volume_um3": -0.0175868421792984,
+        "length_um": 0.46936352635417666,
+        "width_um": 0.20460499457306403,
+        "eq_diameter_um": 0.30943111311580196,
+        "orientation_deg": 29.029258142040558,
+        "rq_inside_nm": 5.539180755615234,
+        "rq_surroundings_nm": 65.01141357421875,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -233.86758422851562,
+          "detection_snr": 3.1571929454803467,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.38408106565475464,
+          "level_zscore_in_field": 1.1276460886001587,
+          "level_percentile_in_field": 0.7931619999999999,
+          "verdict": "no local contrast, sits above 79% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.4477660655975342,
+          "level_zscore_in_field": -0.7555736303329468,
+          "level_percentile_in_field": 0.18211,
+          "verdict": "no local contrast, sits below 82% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": -0.07966616749763489,
+          "level_zscore_in_field": -0.5664980411529541,
+          "level_percentile_in_field": 0.396674,
+          "verdict": "no local contrast, sits below 60% of the field"
+        }
+      },
+      "confidence": 0.6509002447128296,
+      "score": 41.74393491996641,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 41.74393491996641,
+          "scan_box_um": [
+            1.2512944949152636,
+            -28.646786067242328,
+            1.2000000000000002,
+            1.2000000000000002
+          ],
+          "suggested_pixel_um": 0.0102,
+          "why": "feature 205 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T010",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        158.63888888888889,
+        169.69444444444446
+      ],
+      "centroid_um": [
+        -3.7609277273069583,
+        -23.365060298920813
+      ],
+      "bbox_px": [
+        156,
+        167,
+        162,
+        174
+      ],
+      "area_um2": 0.057600000000000005,
+      "properties": {
+        "mean_relief_nm": -241.59536743164062,
+        "extreme_relief_nm": -270.97259521484375,
+        "volume_um3": -0.013915893621742725,
+        "length_um": 0.3131958332847505,
+        "width_um": 0.24440853198466284,
+        "eq_diameter_um": 0.270811000102923,
+        "orientation_deg": 85.70543677246528,
+        "rq_inside_nm": 13.261086463928223,
+        "rq_surroundings_nm": 68.1264419555664,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -241.59536743164062,
+          "detection_snr": 3.2615175247192383,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": -0.42069321870803833,
+          "level_zscore_in_field": 0.08434396982192993,
+          "level_percentile_in_field": 0.514384,
+          "verdict": "no local contrast"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": 0.2267790585756302,
+          "level_zscore_in_field": 0.007607799954712391,
+          "level_percentile_in_field": 0.502008,
+          "verdict": "no local contrast"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.6510434746742249,
+          "level_zscore_in_field": 3.7340478897094727,
+          "level_percentile_in_field": 0.77288,
+          "verdict": "no local contrast, sits above 77% of the field"
+        }
+      },
+      "confidence": 0.6628315448760986,
+      "score": 38.432887351109535,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 38.432887351109535,
+          "scan_box_um": [
+            -4.260927727306958,
+            -23.865060298920813,
+            1.0,
+            1.0
+          ],
+          "suggested_pixel_um": 0.0122,
+          "why": "feature 244 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T011",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        391.3333333333333,
+        399.55555555555554
+      ],
+      "centroid_um": [
+        5.4335167171374845,
+        -14.057282521143037
+      ],
+      "bbox_px": [
+        389,
+        397,
+        395,
+        403
+      ],
+      "area_um2": 0.0432,
+      "properties": {
+        "mean_relief_nm": -236.30484008789062,
+        "extreme_relief_nm": -247.22801208496094,
+        "volume_um3": -0.010208368301391602,
+        "length_um": 0.2896334800332282,
+        "width_um": 0.1902924398812008,
+        "eq_diameter_um": 0.23452920571340155,
+        "orientation_deg": 41.9557359229024,
+        "rq_inside_nm": 6.421081066131592,
+        "rq_surroundings_nm": 74.3799057006836,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -236.30484008789062,
+          "detection_snr": 3.1900956630706787,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.1540420651435852,
+          "level_zscore_in_field": 1.1776282787322998,
+          "level_percentile_in_field": 0.8951779999999999,
+          "verdict": "no local contrast, sits above 90% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.23773208260536194,
+          "level_zscore_in_field": -0.7720733880996704,
+          "level_percentile_in_field": 0.05715,
+          "verdict": "no local contrast, sits below 94% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.012935047969222069,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.6547081470489502,
+      "score": 32.156015974800475,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 32.156015974800475,
+          "scan_box_um": [
+            4.9335167171374845,
+            -14.557282521143037,
+            1.0,
+            1.0
+          ],
+          "suggested_pixel_um": 0.0095,
+          "why": "feature 190 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T012",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        366.5,
+        389.5
+      ],
+      "centroid_um": [
+        5.031294494915263,
+        -15.05061585447637
+      ],
+      "bbox_px": [
+        364,
+        388,
+        370,
+        392
+      ],
+      "area_um2": 0.032,
+      "properties": {
+        "mean_relief_nm": -233.41139221191406,
+        "extreme_relief_nm": -240.21182250976562,
+        "volume_um3": -0.007469164207577705,
+        "length_um": 0.2701110882581461,
+        "width_um": 0.1475127113166862,
+        "eq_diameter_um": 0.20185060176161285,
+        "orientation_deg": 18.43494882292201,
+        "rq_inside_nm": 5.086337566375732,
+        "rq_surroundings_nm": 94.07010650634766,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -233.41139221191406,
+          "detection_snr": 3.151034355163574,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.24307116866111755,
+          "level_zscore_in_field": 1.1127204895019531,
+          "level_percentile_in_field": 0.776616,
+          "verdict": "no local contrast, sits above 78% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.41681522130966187,
+          "level_zscore_in_field": -0.747879683971405,
+          "level_percentile_in_field": 0.199232,
+          "verdict": "no local contrast, sits below 80% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.38945725560188293,
+          "level_zscore_in_field": -0.41044366359710693,
+          "level_percentile_in_field": 0.43238,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.6501829028129578,
+      "score": 27.147671370464025,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 27.147671370464025,
+          "scan_box_um": [
+            4.531294494915263,
+            -15.55061585447637,
+            1.0,
+            1.0
+          ],
+          "suggested_pixel_um": 0.0074,
+          "why": "feature 148 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T013",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        198.83333333333334,
+        70.66666666666667
+      ],
+      "centroid_um": [
+        -7.72203883841807,
+        -21.757282521143036
+      ],
+      "bbox_px": [
+        197,
+        69,
+        202,
+        73
+      ],
+      "area_um2": 0.028800000000000003,
+      "properties": {
+        "mean_relief_nm": -239.12490844726562,
+        "extreme_relief_nm": -251.14202880859375,
+        "volume_um3": -0.006886797025799751,
+        "length_um": 0.2264530993150126,
+        "width_um": 0.1619571082778899,
+        "eq_diameter_um": 0.19149229459268768,
+        "orientation_deg": 17.296144343754975,
+        "rq_inside_nm": 7.428316593170166,
+        "rq_surroundings_nm": 45.27873992919922,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -239.12490844726562,
+          "detection_snr": 3.228166341781616,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": -0.06510289013385773,
+          "level_zscore_in_field": 1.1780401468276978,
+          "level_percentile_in_field": 0.896876,
+          "verdict": "no local contrast, sits above 90% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.12446197122335434,
+          "level_zscore_in_field": -0.7702845931053162,
+          "level_percentile_in_field": 0.127696,
+          "verdict": "no local contrast, sits below 87% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.19013385474681854,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.6590622663497925,
+      "score": 26.74530211759306,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 26.74530211759306,
+          "scan_box_um": [
+            -8.222038838418069,
+            -22.257282521143036,
+            1.0,
+            1.0
+          ],
+          "suggested_pixel_um": 0.0081,
+          "why": "feature 162 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-T014",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        204.5,
+        72.5
+      ],
+      "centroid_um": [
+        -7.648705505084736,
+        -21.53061585447637
+      ],
+      "bbox_px": [
+        203,
+        71,
+        207,
+        75
+      ],
+      "area_um2": 0.0224,
+      "properties": {
+        "mean_relief_nm": -237.77210998535156,
+        "extreme_relief_nm": -244.49002075195312,
+        "volume_um3": -0.005326095037162304,
+        "length_um": 0.19123657749350298,
+        "width_um": 0.14182484166846693,
+        "eq_diameter_um": 0.1688803298257901,
+        "orientation_deg": 45.0,
+        "rq_inside_nm": 5.212550163269043,
+        "rq_surroundings_nm": 52.17012023925781,
+        "relief_scale": "absolute (AFM-calibrated)",
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "afm_height": {
+          "relief_nm": -237.77210998535156,
+          "detection_snr": 3.2099037170410156,
+          "verdict": "pit"
+        },
+        "eds_Cu": {
+          "zscore_vs_ring": 0.37852099537849426,
+          "level_zscore_in_field": 1.1819838285446167,
+          "level_percentile_in_field": 0.95955,
+          "verdict": "no local contrast, sits above 96% of the field"
+        },
+        "eds_Nb": {
+          "zscore_vs_ring": -0.5742055773735046,
+          "level_zscore_in_field": -0.7720733880996704,
+          "level_percentile_in_field": 0.05715,
+          "verdict": "no local contrast, sits below 94% of the field"
+        },
+        "eds_Sn": {
+          "zscore_vs_ring": 0.015666713938117027,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180092,
+          "verdict": "no local contrast, sits below 82% of the field"
+        }
+      },
+      "confidence": 0.6569804549217224,
+      "score": 23.379615819799447,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 23.379615819799447,
+          "scan_box_um": [
+            -8.148705505084736,
+            -22.03061585447637,
+            1.0,
+            1.0
+          ],
+          "suggested_pixel_um": 0.0071,
+          "why": "feature 142 nm wide < 10 AFM pixels (40 nm)"
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

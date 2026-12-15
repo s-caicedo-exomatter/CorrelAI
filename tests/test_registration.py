@@ -4,7 +4,7 @@ import cv2
 import pytest
 
 from corrai.loaders.channel import Channel, Field
-from corrai.registration.pipeline import RegConfig, register_field
+from corrai.registration.pipeline import RegConfig, landmark_transform, register_field
 from corrai.registration.quality import drift_summary, tile_residuals
 from corrai.registration.refine import refine_mi
 from corrai.registration.search import masked_ncc, search_translation
@@ -106,3 +106,22 @@ def test_unsupported_registration_falls_back_to_stage():
     r = register_field(fld, RegConfig(search_radius_um=3.0))[0][0]
     assert r.status == "nominal"
     assert np.allclose(r.T, r.T_metadata)
+
+
+def test_landmark_transform_maps_point_and_keeps_scale():
+    T_meta = np.array([[2.0, 0, 10.0], [0, 2.0, 20.0], [0, 0, 1]])
+    T = landmark_transform((5.0, 7.0), (100.0, 50.0), T_meta)
+    assert np.allclose(T @ [5.0, 7.0, 1.0], [100.0, 50.0, 1.0])
+    assert np.allclose(T[:2, :2], T_meta[:2, :2])
+
+
+def test_register_field_accepts_landmark_init():
+    fld = _field_with_offset((4.0, -3.0))  # stage error larger than the search radius
+    se, afm = fld["se"], fld["afm_height_trace_processed"]
+    # true AFM origin is (4, 3) µm: AFM px (0,0) centre -> SE px
+    true_ref_px = ((4.0 + 0.04) / 0.05 - 0.5, (3.0 + 0.04) / 0.05 - 0.5)
+    T0 = landmark_transform((0.0, 0.0), (true_ref_px[0] + 3, true_ref_px[1] - 2),
+                            metadata_transform(afm, se))  # landmark a few px off
+    r = register_field(fld, RegConfig(search_radius_um=1.0), init_T={"AFM": T0})[0][0]
+    assert r.status == "registered"
+    assert np.allclose(r.T @ [0, 0, 1], [true_ref_px[0], true_ref_px[1], 1], atol=1.0)
