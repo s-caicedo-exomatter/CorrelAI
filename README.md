@@ -124,7 +124,7 @@ Registration (`report/registration/summary.md`):
 | polymer fine EDS → SE | **nominal** | 4.5 | — | stage coords | — |
 | polymer broad AFM/FIRE → SE | registered (moderate) | 11.1 | 0.02 → 0.23 | (2.1, −0.9) | 0.39 µm, 6/16 tiles |
 | wire EDS 60 µm → SE | registered | 10.3 | 0.05 → 0.65 | (1.3, 0.3) | 0.07 µm |
-| wire AFM 20 µm → SE | registered (manual landmark + refinement) | 5.8 | 0.06 → 0.61 | (−4.8, −17.2) from stage | 0.06 µm, 10/10 tiles |
+| wire AFM 20 µm → SE | registered (manual landmark + refinement) | 5.8 | 0.06 → 0.61 | (−5.0, −18.9) at AFM centre, rot −2.65° | 0.06 µm, 10/10 tiles |
 
 BSD height vs AFM (`report/height/summary.md`; nm):
 
@@ -205,8 +205,9 @@ Challenge example, brass: *"Cu-rich regions with notable relief, where to measur
 
 * Wire AFM: **resolved with a manual landmark.** Sebastian located the AFM scratch (feature wire-wire10-T001)
   at (25, 24) µm in the 60 µm SE; `scripts/run_registration.py` (`LANDMARKS`) uses it as the initial guess, then
-  the usual NCC + MI refinement runs in a 2 µm window. The AFM sits (−4.8, −17.2) µm from its stage position (outside
-  every automatic search window). Scale is exactly the nominal 20 µm (rotation −2.6°), so the larger-looking
+  the usual NCC + MI refinement runs in a 2 µm window. The AFM centre sits (−5.03, −18.87) µm from its stage
+  position (≈19.5 µm, outside the default search windows), rotated −2.65°. Sebastian independently found
+  (−5.13, −18.90) µm and −2.53° with an automatic search over a wider window: the two agree within ≈0.1 µm / 0.1°. Scale is exactly the nominal 20 µm (rotation −2.6°), so the larger-looking
   filaments in AFM come from tip convolution, not a scan-size error. Independent check, not used by the
   registration: AFM height vs EDS Nb r = +0.62 and vs Cu r = −0.66 (raised Nb filaments, recessed Cu matrix),
   versus r ≈ 0 at the stage position. A 15 µm search finds a weak candidate at

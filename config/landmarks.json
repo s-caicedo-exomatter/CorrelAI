@@ -12,6 +12,6 @@
     ],
     "search_radius_um": 2.0,
     "source": "scratch (feature wire-wire10-T001), picked by eye in the 60 µm SE by S. Caicedo-Dávila, 15 Dec 2026",
-    "validation": "after refinement AFM height vs EDS Nb r = +0.62, vs Cu r = -0.66 (r ~ 0 at stage position)"
+    "validation": "after refinement: AFM centre (-5.03, -18.87) µm from stage, rotation -2.65°; AFM height vs EDS Nb r = +0.62, vs Cu r = -0.66 (r ~ 0 at stage position); independent wide automatic search by S. Caicedo-Dávila: (-5.13, -18.90) µm, -2.53°"
   }
 }

@@ -49,8 +49,9 @@ KNOWN_ISSUES: list[dict] = [
         "sample": "wire",
         "files": ["afm_*_20um_500px.tif", "afm_topography_retrace_60um_500px.tif"],
         "action": "note",
-        "issue": "Stage coordinates place the 20 µm AFM ≈(4.8, 17.2) µm away from its true position in the 60 µm "
-                 "SE. Registration uses a manual landmark (scratch at SE (25, 24) µm), see run_registration.LANDMARKS.",
+        "issue": "Stage coordinates place the 20 µm AFM ≈19.5 µm away from its true position in the 60 µm SE "
+                 "(centre shift (-5.0, -18.9) µm, rotation -2.65°). Registration uses a manual landmark (scratch at "
+                 "SE (25, 24) µm, config/landmarks.json); a wide automatic search (> 20 µm) finds the same position.",
         "evidence": "AFM height vs EDS Nb: r = -0.03 at the stage position, +0.62 after landmark registration.",
     },
     {
