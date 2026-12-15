@@ -221,7 +221,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-Data/FusionScope_Hackathon_Brass_Dataset_20261202/**
-Data/FusionScope_Hackathon_Polymer_Dataset_20261202/**
-Data/Wire_Dataset/**
 .DS_Store
