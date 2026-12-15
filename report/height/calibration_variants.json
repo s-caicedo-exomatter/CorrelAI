@@ -1,0 +1,116 @@
+{
+  "brass/main": {
+    "slope_smooth0.9px": {
+      "cv_rmse_nm": 27.9,
+      "cv_r": 0.676
+    },
+    "slope_smooth2.0px": {
+      "cv_rmse_nm": 27.6,
+      "cv_r": 0.669
+    },
+    "slope_smooth4.0px": {
+      "cv_rmse_nm": 27.5,
+      "cv_r": 0.664
+    },
+    "slope_smooth8.0px": {
+      "cv_rmse_nm": 27.7,
+      "cv_r": 0.657
+    },
+    "height_hpNoneum": {
+      "cv_rmse_nm": 31.6,
+      "cv_r": 0.55
+    },
+    "height_hp1.0um": {
+      "cv_rmse_nm": 28.6,
+      "cv_r": 0.622
+    },
+    "height_hp3.0um": {
+      "cv_rmse_nm": 31.6,
+      "cv_r": 0.547
+    },
+    "height_hp6.0um": {
+      "cv_rmse_nm": 32.1,
+      "cv_r": 0.526
+    },
+    "instrument_sfs_as_stored": {
+      "cv_rmse_nm": 26.5,
+      "cv_r": 0.903
+    }
+  },
+  "polymer/fine": {
+    "slope_smooth0.5px": {
+      "cv_rmse_nm": 11.8,
+      "cv_r": 0.404
+    },
+    "slope_smooth2.0px": {
+      "cv_rmse_nm": 12.0,
+      "cv_r": 0.572
+    },
+    "slope_smooth4.0px": {
+      "cv_rmse_nm": 12.0,
+      "cv_r": 0.58
+    },
+    "slope_smooth8.0px": {
+      "cv_rmse_nm": 11.6,
+      "cv_r": 0.583
+    },
+    "height_hpNoneum": {
+      "cv_rmse_nm": 11.8,
+      "cv_r": 0.401
+    },
+    "height_hp1.0um": {
+      "cv_rmse_nm": 12.1,
+      "cv_r": 0.583
+    },
+    "height_hp3.0um": {
+      "cv_rmse_nm": 11.7,
+      "cv_r": 0.559
+    },
+    "height_hp6.0um": {
+      "cv_rmse_nm": 11.8,
+      "cv_r": 0.514
+    },
+    "instrument_sfs_as_stored": {
+      "cv_rmse_nm": 9.0,
+      "cv_r": 0.562
+    }
+  },
+  "polymer/broad": {
+    "slope_smooth0.6px": {
+      "cv_rmse_nm": 39.0,
+      "cv_r": 0.427
+    },
+    "slope_smooth2.0px": {
+      "cv_rmse_nm": 33.9,
+      "cv_r": 0.565
+    },
+    "slope_smooth4.0px": {
+      "cv_rmse_nm": 33.2,
+      "cv_r": 0.596
+    },
+    "slope_smooth8.0px": {
+      "cv_rmse_nm": 33.9,
+      "cv_r": 0.584
+    },
+    "height_hpNoneum": {
+      "cv_rmse_nm": 33.4,
+      "cv_r": 0.719
+    },
+    "height_hp1.0um": {
+      "cv_rmse_nm": 33.1,
+      "cv_r": 0.566
+    },
+    "height_hp3.0um": {
+      "cv_rmse_nm": 38.9,
+      "cv_r": 0.595
+    },
+    "height_hp6.0um": {
+      "cv_rmse_nm": 37.2,
+      "cv_r": 0.701
+    },
+    "instrument_sfs_as_stored": {
+      "cv_rmse_nm": 48.0,
+      "cv_r": 0.925
+    }
+  }
+}

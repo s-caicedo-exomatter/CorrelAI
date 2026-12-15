@@ -1,0 +1,222 @@
+{
+  "afm_key": "afm_topography_trace_processed",
+  "afm_group_status": "registered",
+  "afm_pitch_um": 0.04402083969116211,
+  "bsd_pitch_um": 0.04,
+  "calibration": {
+    "G": [
+      [
+        -0.7230904759666534,
+        -0.1687096349077669
+      ],
+      [
+        -4.195917103492595,
+        -0.009299404865732093
+      ]
+    ],
+    "c": [
+      0.00011182243882038034,
+      0.0018594996657689024
+    ],
+    "G_std_boot": [
+      [
+        0.2770832193377188,
+        0.7199383306182242
+      ],
+      [
+        0.3337261751680656,
+        0.6227275573143977
+      ]
+    ],
+    "c_std_boot": [
+      0.001999724510324041,
+      0.0017308201875035965
+    ],
+    "n_pixels": 200000,
+    "r2_xy": [
+      0.02742612545223866,
+      0.40525014855144215
+    ],
+    "n_blocks": 90,
+    "block_px": 64
+  },
+  "alternative_calibration": {
+    "domain": "height",
+    "calibration": {
+      "G": [
+        [
+          0.18560135064246117,
+          -0.06858694122863582
+        ],
+        [
+          -1.19665710891037,
+          -0.6280098597292727
+        ]
+      ],
+      "c": [
+        0.0,
+        0.0
+      ],
+      "G_std_boot": [
+        [
+          0.3965571985623408,
+          0.5835033781368529
+        ],
+        [
+          0.5442597760156566,
+          0.5398924351173422
+        ]
+      ],
+      "c_std_boot": [
+        0.0,
+        0.0
+      ],
+      "n_pixels": 200000,
+      "r2_xy": [
+        0.08488354057447312,
+        0.08488354057447312
+      ],
+      "domain": "height",
+      "n_blocks": 90,
+      "block_px": 64,
+      "plane_coef": [
+        0.026596114273707033,
+        -0.015848721374812434,
+        -0.04370535304097607
+      ]
+    },
+    "vs_afm_in_sample": {
+      "rmse_um": 0.01135315466672182,
+      "mae_um": 0.006313332822173834,
+      "afm_rms_um": 0.011944607614735987,
+      "relative_rmse": 0.9504836854343801,
+      "pearson_r": 0.37755228278739195,
+      "fitted_gain": 1.0,
+      "rmse_highpass_um": 0.01117863692343235,
+      "afm_rms_highpass_um": 0.01174514294721258,
+      "n_pixels": 298391
+    },
+    "cv_rmse_um": 0.011816210493187814
+  },
+  "vs_afm_in_sample": {
+    "rmse_um": 0.010973222553730011,
+    "mae_um": 0.00719051156193018,
+    "afm_rms_um": 0.012481772817590029,
+    "relative_rmse": 0.8791397435359437,
+    "pearson_r": 0.48423621303625736,
+    "fitted_gain": 1.0,
+    "rmse_highpass_um": 0.010072837583720684,
+    "afm_rms_highpass_um": 0.01174709825153585,
+    "n_pixels": 298391
+  },
+  "vs_afm_gain_fitted": {
+    "rmse_um": 0.010899584740400314,
+    "mae_um": 0.006833672523498535,
+    "afm_rms_um": 0.012259866180315064,
+    "relative_rmse": 0.8890459797922694,
+    "pearson_r": 0.4578179323302171,
+    "fitted_gain": 0.7887811680868919,
+    "rmse_highpass_um": 0.010289596393704414,
+    "afm_rms_highpass_um": 0.011746109746016413,
+    "n_pixels": 298391
+  },
+  "cross_validation": {
+    "folds": [
+      {
+        "train": "left",
+        "G": [
+          [
+            0.06297697020362754,
+            0.1193892881270305
+          ],
+          [
+            -0.8239439936368667,
+            -0.5009834224679126
+          ]
+        ],
+        "rmse_um": 0.014742092229425907,
+        "mae_um": 0.008068940602242947,
+        "afm_rms_um": 0.015343465998327055,
+        "relative_rmse": 0.9608058720913046,
+        "pearson_r": 0.5087365787357189,
+        "fitted_gain": 1.0,
+        "rmse_highpass_um": 0.014584606513381004,
+        "afm_rms_highpass_um": 0.015178697553057474,
+        "n_pixels": 149810
+      },
+      {
+        "train": "right",
+        "G": [
+          [
+            -1.0869839903711895,
+            -0.5687332412163926
+          ],
+          [
+            -5.420764490243897,
+            0.24383150365501657
+          ]
+        ],
+        "rmse_um": 0.008400456048548222,
+        "mae_um": 0.0063291578553617,
+        "afm_rms_um": 0.010331768260645663,
+        "relative_rmse": 0.8130705060958512,
+        "pearson_r": 0.6517494171524361,
+        "fitted_gain": 1.0,
+        "rmse_highpass_um": 0.006879602558910847,
+        "afm_rms_highpass_um": 0.006631060044450654,
+        "n_pixels": 148581
+      }
+    ],
+    "rmse_um": 0.011997852831329656
+  },
+  "instrument_sfs_vs_afm": {
+    "rmse_um": 0.009251582436263561,
+    "mae_um": 0.006169741507619619,
+    "afm_rms_um": 0.012089734353853307,
+    "relative_rmse": 0.7652428221729161,
+    "pearson_r": 0.6446725402819407,
+    "fitted_gain": 1.0,
+    "rmse_highpass_um": 0.008720950223505497,
+    "afm_rms_highpass_um": 0.011746415839457318,
+    "n_pixels": 298391
+  },
+  "instrument_sfs_vs_afm_gain_fitted": {
+    "rmse_um": 0.009241362102329731,
+    "mae_um": 0.006093407515436411,
+    "afm_rms_um": 0.012068053588518968,
+    "relative_rmse": 0.7657707213963293,
+    "pearson_r": 0.6431137303534972,
+    "fitted_gain": 0.9450275183866375,
+    "rmse_highpass_um": 0.008758744224905968,
+    "afm_rms_highpass_um": 0.011746286228105801,
+    "n_pixels": 298391,
+    "cv_rmse_um_single_gain": 0.010247081845265318
+  },
+  "uncertainty": {
+    "noise_model_global_sigma": {
+      "NE": 0.003540837114919589,
+      "NW": 0.0036927866587196812,
+      "SE": 0.003594258683412814,
+      "SW": 0.003902220866192702
+    },
+    "median_slope_noise_sigma_Dx": 0.012376144528388977,
+    "median_slope_noise_sigma_Dy": 0.012374280951917171,
+    "rms_sigma_noise_um": 0.003129915101453662,
+    "rms_sigma_calib_um": 0.0038154860958456993,
+    "sigma_model_um": {
+      "edges": 0.036797744349417155,
+      "off_edges": 0.008411638425394087
+    },
+    "coverage_2sigma_noise_calib_only_cv": 0.7183862784065203,
+    "coverage_2sigma_with_model_term_cv": 0.9577500661883234,
+    "note": "coverage = fraction of held-out (CV) pixels with |error| <= 2\u03c3; the model term is estimated from the same CV residuals, so its coverage is calibrated by construction on average and informative mainly per class (edges vs off-edges).",
+    "mc_samples": 24,
+    "seed": 0
+  },
+  "composition_edges": {
+    "fraction_of_overlap": 0.043121273764959396,
+    "rmse_on_edges_um": 0.029674729332327843,
+    "rmse_off_edges_um": 0.009281948208808899
+  },
+  "notes": []
+}

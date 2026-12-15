@@ -1,0 +1,34 @@
+{
+  "convention": "T maps moving pixel (col,row,1) to reference pixel (col,row,1); pixel centres at integer coordinates; row 0 = top.",
+  "config": {
+    "search_radius_um": 15.0,
+    "min_overlap": 0.25,
+    "max_candidates": 6,
+    "kinds": [
+      "intensity",
+      "gradient"
+    ],
+    "refine": true,
+    "max_rotation_deg": 3.0,
+    "max_scale_dev": 0.1,
+    "max_shear": 0.05,
+    "consensus_tol_um": 0.5,
+    "feature_scales_um": [
+      null,
+      1.0
+    ],
+    "weak_psr": 6.0,
+    "fallback_psr": 5.0,
+    "coarse_max_px": 600,
+    "extra": {}
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "skimage": "0.26.0",
+    "SimpleITK": "2.5.8"
+  },
+  "shared_frame_check": [],
+  "field_notes": [],
+  "pairs": []
+}

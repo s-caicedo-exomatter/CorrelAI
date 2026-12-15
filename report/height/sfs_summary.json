@@ -1,0 +1,76 @@
+[
+  {
+    "sample": "brass",
+    "field": "main",
+    "gain": 0.62,
+    "gain_std": 0.067,
+    "gain_transferable": true,
+    "cv_half_gains": [
+      0.68,
+      0.6
+    ],
+    "afm_rms_nm": 40.3,
+    "raw_sfs_rmse_nm": 29.3,
+    "rescaled_rmse_cv_nm": 19.0,
+    "cv_r": [
+      0.87,
+      0.93
+    ],
+    "our_bsd_model_rmse_cv_nm": 27.6,
+    "sigma_model_edges_nm": 50.5,
+    "sigma_model_off_nm": 13.3,
+    "coverage_2sigma_cv": 0.96,
+    "notes": []
+  },
+  {
+    "sample": "polymer",
+    "field": "broad",
+    "gain": 0.509,
+    "gain_std": 0.321,
+    "gain_transferable": false,
+    "cv_half_gains": [
+      0.46,
+      1.11
+    ],
+    "afm_rms_nm": 56.7,
+    "raw_sfs_rmse_nm": 60.5,
+    "rescaled_rmse_cv_nm": 55.1,
+    "cv_r": [
+      0.86,
+      0.87
+    ],
+    "our_bsd_model_rmse_cv_nm": 33.2,
+    "sigma_model_edges_nm": 58.9,
+    "sigma_model_off_nm": 37.3,
+    "coverage_2sigma_cv": 0.945,
+    "notes": [
+      "AFM not processed in export: rows median-aligned before use",
+      "gain not transferable across the overlap (CV-half gains 0.46 vs 1.11): absolute scale unreliable"
+    ]
+  },
+  {
+    "sample": "polymer",
+    "field": "fine",
+    "gain": 1.063,
+    "gain_std": 0.337,
+    "gain_transferable": false,
+    "cv_half_gains": [
+      0.53,
+      1.2
+    ],
+    "afm_rms_nm": 12.1,
+    "raw_sfs_rmse_nm": 9.3,
+    "rescaled_rmse_cv_nm": 10.1,
+    "cv_r": [
+      0.71,
+      0.39
+    ],
+    "our_bsd_model_rmse_cv_nm": 12.0,
+    "sigma_model_edges_nm": 26.5,
+    "sigma_model_off_nm": 8.0,
+    "coverage_2sigma_cv": 0.947,
+    "notes": [
+      "gain not transferable across the overlap (CV-half gains 0.53 vs 1.20): absolute scale unreliable"
+    ]
+  }
+]
