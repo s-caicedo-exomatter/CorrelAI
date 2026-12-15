@@ -1,0 +1,88 @@
+{
+  "afm_key": "afm_height_trace_processed",
+  "afm_registration_status": "registered",
+  "sfs_key": "height_shape_from_shading_processed",
+  "model": "z_AFM = g * z_SfS + quadratic background",
+  "gain": 0.6201830719154182,
+  "gain_std": 0.06665325238181428,
+  "gain_std_block_bootstrap": 0.06665325238181428,
+  "gain_half_spread_cv": 0.04032498708218046,
+  "gain_transferable": true,
+  "background_coef": [
+    -0.3193168735329941,
+    0.010624008975473276,
+    -0.09394118134662743,
+    0.07092732430450405,
+    0.08423637107639242,
+    -0.0903461759873555
+  ],
+  "vs_afm_raw_sfs": {
+    "rmse_um": 0.0292758010327816,
+    "mae_um": 0.015573767013847828,
+    "afm_rms_um": 0.04228557463946041,
+    "relative_rmse": 0.6923354189317735,
+    "pearson_r": 0.8649828957918313,
+    "fitted_gain": 1.0,
+    "rmse_highpass_um": 0.020820366218686104,
+    "afm_rms_highpass_um": 0.026540496526408816,
+    "n_pixels": 693787
+  },
+  "vs_afm_in_sample": {
+    "rmse_um": 0.020330172032117844,
+    "mae_um": 0.011392711661756039,
+    "afm_rms_um": 0.04027882186087246,
+    "relative_rmse": 0.5047360149296453,
+    "pearson_r": 0.863336392760843,
+    "fitted_gain": 1.0,
+    "rmse_highpass_um": 0.015627915039658546,
+    "afm_rms_highpass_um": 0.02653016831081265,
+    "n_pixels": 693787
+  },
+  "cross_validation": {
+    "folds": [
+      {
+        "train": "left",
+        "gain": 0.678277884300228,
+        "rmse_um": 0.02438477799296379,
+        "mae_um": 0.013997062109410763,
+        "afm_rms_um": 0.04843880985111855,
+        "relative_rmse": 0.5034140613262962,
+        "pearson_r": 0.8693079345016385,
+        "fitted_gain": 1.0,
+        "rmse_highpass_um": 0.02047756128013134,
+        "afm_rms_highpass_um": 0.030900816068034524,
+        "n_pixels": 344617
+      },
+      {
+        "train": "right",
+        "gain": 0.597627910135867,
+        "rmse_um": 0.011332863941788673,
+        "mae_um": 0.007299866992980242,
+        "afm_rms_um": 0.029631529556217423,
+        "relative_rmse": 0.38245963375895864,
+        "pearson_r": 0.9306707068918689,
+        "fitted_gain": 1.0,
+        "rmse_highpass_um": 0.009528030641376972,
+        "afm_rms_highpass_um": 0.02050374625647933,
+        "n_pixels": 349170
+      }
+    ],
+    "rmse_um": 0.01901382658605607
+  },
+  "uncertainty": {
+    "sigma_noise_um": 7.034964801277965e-05,
+    "rms_sigma_calib_um": 0.003203115426003933,
+    "sigma_model_um": {
+      "edges": 0.05051659792661667,
+      "off_edges": 0.013270990923047066
+    },
+    "coverage_2sigma_cv": 0.9604849903500642,
+    "note": "model term is estimated from the same CV residuals; coverage is informative mainly per class (edges vs off-edges)."
+  },
+  "composition_edges": {
+    "rmse_cv_on_edges_um": 0.05162913352251053,
+    "rmse_cv_off_edges_um": 0.013497785665094852
+  },
+  "sfs_processing_note": "stored SfS passes the instrument's 'Auto Adjust' step (min = 0); absolute scale is therefore set here by AFM.",
+  "notes": []
+}

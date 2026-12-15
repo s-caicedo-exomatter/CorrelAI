@@ -47,6 +47,16 @@ KNOWN_ISSUES: list[dict] = [
     },
     {
         "sample": "*",
+        "files": ["height_shape_from_shading_processed.tif", "bsd_height_shape_from_shading.tif",
+                  "bsd_height_broad.tif"],
+        "action": "note",
+        "issue": "Instrument shape-from-shading height passed an 'Auto Adjust' step (alpha=-0.4) and is "
+                 "offset to min=0: good shape, unreliable absolute scale. Use "
+                 "corrai.height_from_bsd.sfs_calibration.calibrate_sfs to rescale it with AFM.",
+        "evidence": "pipeline_string in the sidecar (Shape From Shading Height -> Auto Adjust); stored min = 0.",
+    },
+    {
+        "sample": "*",
         "files": ["eds_*element_map*", "element_map_*", "eds_*um_1000px.tif"],
         "action": "note",
         "issue": "EDS element maps are stored instrument values, not concentrations (brass ~1e-5 '%', "

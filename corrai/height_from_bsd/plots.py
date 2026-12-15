@@ -93,3 +93,61 @@ def plot_height(res, out: str | Path, pitch_um: float) -> Path:
     fig.savefig(out, dpi=72)
     plt.close(fig)
     return out
+
+
+def plot_sfs(res, out: str | Path) -> Path:
+    """2×3 panel for an AFM-rescaled instrument SfS (:class:`SfsCalibration`)."""
+    m = res.metrics
+    ov = res.overlap
+    box = _crop_box(ov)
+    fig, ax = plt.subplots(2, 3, figsize=(16, 10))
+
+    def show(a, img, title, cmap="viridis", sym=False, unit="µm", vlim=None):
+        f = img[np.isfinite(img)]
+        if vlim is None and f.size:
+            lo, hi = np.percentile(f, [1, 99])
+            if sym:
+                hi = max(abs(lo), abs(hi))
+                lo = -hi
+            vlim = (lo, hi)
+        h = a.imshow(img, cmap=cmap, vmin=vlim[0], vmax=vlim[1])
+        a.set_title(title, fontsize=9)
+        a.axis("off")
+        cb = plt.colorbar(h, ax=a, fraction=0.046, pad=0.02)
+        cb.set_label(unit, fontsize=8)
+        cb.ax.tick_params(labelsize=7)
+        return vlim
+
+    zc = res.z_calibrated - np.nanmean(res.z_calibrated[ov])
+    show(ax[0, 0], zc, f"SfS × g (g = {m['gain']:.2f} ± {m['gain_std']:.2f}), full field")
+    ax[0, 0].contour(ov, levels=[0.5], colors="w", linewidths=0.8)
+    za = (res.z_afm - np.nanmean(res.z_afm[ov]))[box]
+    v = show(ax[0, 1], za, "AFM on SE grid (overlap)")
+    show(ax[0, 2], zc[box], f"SfS × g (overlap), CV RMSE {m['cross_validation']['rmse_um']*1e3:.0f} nm", vlim=v)
+    show(ax[1, 0], res.error_cv[box], "held-out (CV) error AFM − SfS×g", "RdBu_r", sym=True)
+    sm = m["uncertainty"]["sigma_model_um"]
+    show(ax[1, 1], res.sigma["sigma_predicted"] * 1e3,
+         f"σ predicted (model: edges {sm['edges']*1e3:.0f}, off {sm['off_edges']*1e3:.0f} nm)", "magma", unit="nm")
+    a = ax[1, 2]
+    k = ov & np.isfinite(res.z_afm)
+    xa = (res.z_afm - np.nanmean(res.z_afm[k]))[k]
+    xb = zc[k]
+    sel = np.random.default_rng(0).choice(xa.size, min(20000, xa.size), replace=False)
+    a.scatter(xa[sel], xb[sel], s=1, alpha=0.2, c="k")
+    lim = np.percentile(np.r_[xa, xb], [0.5, 99.5])
+    a.plot(lim, lim, "r--", lw=1)
+    a.set_xlim(lim)
+    a.set_ylim(lim)
+    a.set_xlabel("AFM height (µm)")
+    a.set_ylabel("SfS × g (µm)")
+    folds = m["cross_validation"]["folds"]
+    a.set_title(f"CV r = {folds[0]['pearson_r']:.2f} / {folds[1]['pearson_r']:.2f}; "
+                f"CV-half gains {folds[0]['gain']:.2f} / {folds[1]['gain']:.2f}", fontsize=9)
+    fig.suptitle(f"{res.sample}/{res.field}: instrument shape-from-shading rescaled with AFM ({m['afm_key']})"
+                 + ("\n⚠ " + "; ".join(m["notes"]) if m["notes"] else ""), fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=72)
+    plt.close(fig)
+    return out

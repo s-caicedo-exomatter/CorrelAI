@@ -126,7 +126,29 @@ BSD height vs AFM (`report/height/summary.md`; nm):
 | polymer fine | 12.5 | 12.0 | 0.48 | 9.3 | 0.65 | 3.1 | 3.8 | 37 / 8 |
 | polymer broad | 48 | 33 | 0.56 | 61 | 0.85 | 5.9 | 8.9 | 37 / 31 |
 
-Take-aways: the first-order linear quadrant model recovers coarse shape, but the dominant error is
+**Team decision (15 Dec): use the instrument SfS rescaled with AFM as the height product.**
+`corrai.height_from_bsd.sfs_calibration.calibrate_sfs` fits `z_AFM = g·z_SfS + quadratic background`
+in the overlap, with 2-fold spatial CV and per-pixel σ (noise, conservative gain uncertainty, model term
+on/off composition edges). Outputs: `report/height/<field>/sfs_*` and `report/height/sfs_summary.md`.
+
+| field | gain g | CV-half gains | transferable | raw SfS RMSE | rescaled CV RMSE | CV r | our 4-quadrant model CV RMSE |
+|---|---|---|---|---|---|---|---|
+| brass | 0.62 ± 0.07 | 0.68 / 0.60 | yes | 29 | **19** | 0.87 / 0.93 | 28 |
+| polymer fine | 1.06 ± 0.34 | 0.53 / 1.20 | **no** | 9.3 | 10.1 | 0.71 / 0.39 | 12.0 |
+| polymer broad | 0.51 ± 0.32 | 0.46 / 1.11 | **no** | 61 | 55 | 0.86 / 0.87 | 33 |
+
+Brass: clear win (the inclusion pit depth is now recovered). Polymer: the SfS *shape* is good
+(r ≈ 0.86 on the broad field) but the gain differs by ×2 between the two halves of the overlap, so
+the absolute scale does not transfer; a per-phase gain (Otsu on BSD composition) did not help, and a
+quadratic background only partly (broad 63 → 55 nm). Treat polymer BSD heights as relative.
+
+Metadata (BSD height sidecars, `pipeline_string`): the SfS processor stores detector geometry
+(inner/outer radius 3 / 9.35, height offset 2.8, signal offset 0.048, quadrant azimuths NE 225°,
+NW 45°, SE 315°, SW 135°, geometric correction on, slope gain 1) followed by an "Auto Adjust" step;
+working distance ≈ 15.5–15.9 mm. Enough in principle for a physics-based tilt model; not pursued
+(BSD is semi-quantitative).
+
+Take-aways for our own 4-quadrant model: the first-order linear quadrant model recovers coarse shape, but the dominant error is
 **model error at composition edges and steep features** (e.g. the brass inclusion pit is under-
 estimated), not detector noise. The instrument's saved shape-from-shading has better shape fidelity
 (higher r) but an unreliable absolute scale; our AFM-calibrated model has the better absolute scale
@@ -134,7 +156,7 @@ on the polymer broad field. Wire: no BSD in the package, so no BSD height is pos
 
 ## Decisions and open questions
 
-* Wire AFM: stage coordinates kept (`nominal`). A 15 µm search finds a weak candidate at
+* Wire AFM: stage coordinates kept (`nominal`); Sebastian is looking for a manual landmark. A 15 µm search finds a weak candidate at
   (−9.8, +7.0) µm (PSR 5.5) that is not visually confirmed. A manual landmark (the scratch at the
   top-left of the AFM topography) would settle it.
 * Search radius per sample (brass 15, polymer 8, wire 4 µm) is set in `scripts/run_registration.py`.

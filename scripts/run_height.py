@@ -18,7 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
 
 from corrai.height_from_bsd.pipeline import HeightConfig, bsd_height  # noqa: E402
-from corrai.height_from_bsd.plots import plot_height  # noqa: E402
+from corrai.height_from_bsd.plots import plot_height, plot_sfs  # noqa: E402
+from corrai.height_from_bsd.sfs_calibration import calibrate_sfs  # noqa: E402
 from corrai.loaders import load_sample  # noqa: E402
 from corrai.registration.transforms import load_results  # noqa: E402
 
@@ -29,7 +30,7 @@ def main() -> None:
     ap.add_argument("--reg", default="report/registration")
     ap.add_argument("--out", default="report/height")
     args = ap.parse_args()
-    rows = []
+    rows, sfs_rows = [], []
     for s in ("brass", "polymer", "wire"):
         smp = load_sample(args.data, s)
         for fname, fld in smp.fields.items():
@@ -71,13 +72,38 @@ def main() -> None:
                    "notes": m["notes"]}
             rows.append(row)
             print(json.dumps(row), flush=True)
+
+            # instrument shape-from-shading rescaled with AFM (team's chosen height product)
+            if fld.by_modality("BSD_HEIGHT"):
+                sc = calibrate_sfs(fld, reg)
+                (od / "sfs_metrics.json").write_text(json.dumps(sc.metrics, indent=2, default=float))
+                np.savez_compressed(od / "sfs_maps.npz", z_calibrated=sc.z_calibrated, z_afm=sc.z_afm,
+                                    error_cv=sc.error_cv, overlap=sc.overlap, edge_mask=sc.edge_mask, **sc.sigma)
+                plot_sfs(sc, od / "sfs_overview.png")
+                sm = sc.metrics
+                sfs_rows.append({
+                    "sample": s, "field": fname, "gain": round(sm["gain"], 3), "gain_std": round(sm["gain_std"], 3),
+                    "gain_transferable": sm["gain_transferable"],
+                    "cv_half_gains": [round(f["gain"], 2) for f in sm["cross_validation"]["folds"]],
+                    "afm_rms_nm": round(sm["vs_afm_in_sample"]["afm_rms_um"] * 1e3, 1),
+                    "raw_sfs_rmse_nm": round(sm["vs_afm_raw_sfs"]["rmse_um"] * 1e3, 1),
+                    "rescaled_rmse_cv_nm": round(sm["cross_validation"]["rmse_um"] * 1e3, 1),
+                    "cv_r": [round(f["pearson_r"], 2) for f in sm["cross_validation"]["folds"]],
+                    "our_bsd_model_rmse_cv_nm": row["bsd_rmse_cv_nm"],
+                    "sigma_model_edges_nm": round(sm["uncertainty"]["sigma_model_um"]["edges"] * 1e3, 1),
+                    "sigma_model_off_nm": round(sm["uncertainty"]["sigma_model_um"]["off_edges"] * 1e3, 1),
+                    "coverage_2sigma_cv": round(sm["uncertainty"]["coverage_2sigma_cv"], 3),
+                    "notes": sm["notes"]})
+                print("SfS:", json.dumps(sfs_rows[-1]), flush=True)
     Path(args.out).mkdir(parents=True, exist_ok=True)
     (Path(args.out) / "summary.json").write_text(json.dumps(rows, indent=2))
-    if rows:
-        hdr = list(rows[0])
-        md = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
-        md += ["| " + " | ".join(str(r[h]) for h in hdr) + " |" for r in rows]
-        (Path(args.out) / "summary.md").write_text("\n".join(md) + "\n")
+    (Path(args.out) / "sfs_summary.json").write_text(json.dumps(sfs_rows, indent=2))
+    for name, rr in (("summary.md", rows), ("sfs_summary.md", sfs_rows)):
+        if rr:
+            hdr = list(rr[0])
+            md = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
+            md += ["| " + " | ".join(str(r[h]) for h in hdr) + " |" for r in rr]
+            (Path(args.out) / name).write_text("\n".join(md) + "\n")
 
 
 if __name__ == "__main__":

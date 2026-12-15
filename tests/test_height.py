@@ -76,3 +76,13 @@ def test_monte_carlo_sigma_scales_with_noise():
     b = monte_carlo_sigma(integ, {"noise": draw(2 * s1)}, n=16, seed=0)
     assert np.allclose(b["sigma_noise"], 2 * a["sigma_noise"], rtol=1e-4)
     assert np.allclose(a["sigma_total"], a["sigma_noise"])
+
+
+def test_sfs_gain_plane_fit_recovers_gain():
+    from corrai.height_from_bsd.sfs_calibration import _fit_gain_plane
+    rng = np.random.default_rng(4)
+    z = _surface().astype(np.float32)
+    yy, xx = np.indices(z.shape)
+    z_afm = 2.5 * z + 0.1 + 0.3 * xx / z.shape[1] - 0.2 * yy / z.shape[0] + 0.002 * rng.normal(size=z.shape)
+    g, a, b, c = _fit_gain_plane(z_afm, z, np.ones_like(z, bool))
+    assert g == pytest.approx(2.5, rel=0.01) and b == pytest.approx(0.3, abs=0.01)
