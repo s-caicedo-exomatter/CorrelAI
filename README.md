@@ -75,7 +75,7 @@ Per moving frame group (channels sharing a stored frame move together):
 2. common working pitch (the coarser of the two);
 3. masked NCC (overlap-normalised) inside a search window, over candidate proxy pairs
    (reference: SE / BSD composition / BSD height; moving: AFM height/phase, FIRE, EDS maps or
-   cube total counts; intensity ±polarity and gradient; two feature scales), screened on a
+   cube total counts; intensity ±polarity and gradient, optionally watershed `ws_mask`; two feature scales), screened on a
    ≤600 px pyramid level, winner polished at full working resolution;
 4. SimpleITK Mattes-MI affine (similarity for small images), **accepted only if MI improves and
    rotation < 3°, |scale−1| < 10 %, |shear| < 0.05**;
@@ -116,7 +116,7 @@ Registration (`report/registration/summary.md`):
 | polymer fine EDS → SE | **nominal** | 4.5 | — | stage coords | — |
 | polymer broad AFM/FIRE → SE | registered (moderate) | 11.1 | 0.02 → 0.23 | (2.1, −0.9) | 0.39 µm, 6/16 tiles |
 | wire EDS 60 µm → SE | registered | 10.3 | 0.05 → 0.65 | (1.3, 0.3) | 0.07 µm |
-| wire AFM 20 µm → SE | **nominal** | 3.9 | — | stage coords | — |
+| wire AFM 20 µm → SE | registered (wide nested search) | 15.9 | 0.02 → grad 0.51 | (−5.5, −18.5) | 0.07 µm, 10/10 tiles |
 
 BSD height vs AFM (`report/height/summary.md`; nm):
 
@@ -156,11 +156,22 @@ on the polymer broad field. Wire: no BSD in the package, so no BSD height is pos
 
 ## Decisions and open questions
 
-* Wire AFM: stage coordinates kept (`nominal`); Sebastian is looking for a manual landmark. A 15 µm search finds a weak candidate at
-  (−9.8, +7.0) µm (PSR 5.5) that is not visually confirmed. A manual landmark (the scratch at the
-  top-left of the AFM topography) would settle it.
-* Search radius per sample (brass 15, polymer 8, wire 4 µm) is set in `scripts/run_registration.py`.
-  The wire is tighter because its quasi-periodic filament lattice creates false NCC peaks.
+* Wire AFM (resolved 15 Dec): the 20 µm AFM scan is ≈(−5.5, −18.5) µm from its stored stage coordinates,
+  outside the earlier 4 µm (and 15 µm exploratory) search. With a 22 µm search **and** ≥90 % overlap
+  required (the scan is nested inside the 60 µm SE field), one peak clearly wins (watershed-mask NCC 0.61
+  vs ≤0.35 at the next-best positions within 25 µm; PSR ≤5.7 for all 7 flipped/rotated AFM
+  orientations, so the scan orientation is right); intensity, gradient and watershed
+  proxies agree within 0.2 µm, and the top-left scratch lines up. The earlier (−9.8, +7.0) µm candidate
+  was a partial-overlap edge position on the quasi-periodic filament lattice.
+* Search radius per sample (brass 15, polymer 8, wire 4 µm; wire AFM 22 µm with `min_overlap` 0.9) is
+  set in `scripts/run_registration.py`. `RegConfig.search_radius_um` and `min_overlap` accept
+  per-group dicts.
+* Watershed segmentation proxy (`corrai/registration/segment.py`, kinds `ws_mask` / `ws_boundary`):
+  Otsu foreground + distance-transform watershed, then the smoothed mask (or boundaries) is
+  correlated. It compares *where* objects are, not their contrast. On the wire AFM it finds the same
+  shift independently (PSR 11.5, consensus 1.0, highest NCC 0.57) but the plain gradient proxy has the
+  higher PSR; `ws_boundary` is weak (modalities split objects differently). Enabled for the wire only;
+  add `"ws_mask"` to `RegConfig.kinds` to use it elsewhere.
 * Shared-frame checks: BSD quadrants show ±1–3 px apparent shifts against SE in *different
   directions per quadrant*, consistent with directional shading moving edge positions, not
   misregistration. They are therefore not corrected.

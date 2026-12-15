@@ -30,6 +30,9 @@ from .search import search_translation
 from .transforms import (FrameGroup, PairResult, decompose, frame_groups, metadata_transform,
                          scale_matrix, warp_to_reference)
 
+# proxy kinds whose sign can flip between modalities (search also the most negative NCC)
+INVERTIBLE_KINDS = ("intensity", "ws_mask")
+
 REF_CANDIDATES = {
     "EDS": ("SE", "BSD_COMP"),
     "AFM": ("SE", "BSD_HEIGHT", "BSD_COMP"),
@@ -42,9 +45,9 @@ class RegConfig:
     """Tunable parameters (defaults used for all three samples)."""
 
     search_radius_um: float | dict[str, float] = 15.0  # float or {group_name: radius}
-    min_overlap: float = 0.25
+    min_overlap: float | dict[str, float] = 0.25      # float or {group_name: fraction}
     max_candidates: int = 6
-    kinds: tuple[str, ...] = ("intensity", "gradient")
+    kinds: tuple[str, ...] = ("intensity", "gradient")  # also "ws_mask", "ws_boundary" (watershed)
     refine: bool = True
     max_rotation_deg: float = 3.0
     max_scale_dev: float = 0.1
@@ -59,6 +62,15 @@ class RegConfig:
     def radius(self, group: str) -> float:
         r = self.search_radius_um
         return float(r.get(group, r.get("default", 15.0))) if isinstance(r, dict) else float(r)
+
+    def overlap(self, group: str) -> float:
+        """Minimum overlap (fraction of the smaller image) for ``group``.
+
+        Use ~0.9 for a scan known to be nested inside the reference field: it
+        stops partial-overlap positions at the field edge from winning.
+        """
+        o = self.min_overlap
+        return float(o.get(group, o.get("default", 0.25))) if isinstance(o, dict) else float(o)
 
 
 @dataclass
@@ -131,6 +143,7 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
     ref_w += [W(lbl, img, pr) for lbl, img in (extra_refs or [])]
     mov_w = [W(lbl, img, pm) for lbl, img in _moving_candidates(fld, g, cfg.max_candidates)]
     radius_px = cfg.radius(g.name) / pw
+    min_ov = cfg.overlap(g.name)
 
     # coarse level for the candidate screen (keeps big fields tractable)
     f = max(1, int(np.ceil(max(max(r.img.shape) for r in ref_w) / cfg.coarse_max_px)))
@@ -152,8 +165,8 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
                     mb = down(mw.mask.astype(np.float32)) > 0.99
                     try:
                         pk = search_translation(a, b, (pred_rc[0] / f, pred_rc[1] / f), radius_px / f, ma, mb,
-                                                allow_inversion=(kind == "intensity"),
-                                                min_overlap=cfg.min_overlap)
+                                                allow_inversion=(kind in INVERTIBLE_KINDS),
+                                                min_overlap=min_ov)
                     except RuntimeError:
                         continue
                     pk.offset_rc = (pk.offset_rc[0] * f, pk.offset_rc[1] * f)
@@ -173,7 +186,7 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
         a = P.make_proxy(rw.img, best["kind"], pw, best["scale_um"])
         b = P.make_proxy(mw.img, best["kind"], pw, best["scale_um"])
         fine = search_translation(a, b, best["peak"].offset_rc, 2.0 * f, rw.mask, mw.mask,
-                                  allow_inversion=(best["kind"] == "intensity"), min_overlap=cfg.min_overlap)
+                                  allow_inversion=(best["kind"] in INVERTIBLE_KINDS), min_overlap=min_ov)
         best["peak"].offset_rc = fine.offset_rc
         best["peak"].ncc = fine.ncc
     T_w0 = np.eye(3)
@@ -183,15 +196,21 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
     b_int = best["peak"].polarity * P.make_proxy(mw.img, "intensity", pw, fs)
     a_gr = P.make_proxy(rw.img, "gradient", pw, fs)
     b_gr = P.make_proxy(mw.img, "gradient", pw, fs)
+    # proxy of the winning kind (identical to the above for intensity/gradient)
+    if best["kind"] == "intensity":
+        a_best, b_best = a_int, b_int
+    elif best["kind"] == "gradient":
+        a_best, b_best = a_gr, b_gr
+    else:
+        a_best = P.make_proxy(rw.img, best["kind"], pw, fs)
+        b_best = best["peak"].polarity * P.make_proxy(mw.img, best["kind"], pw, fs)
 
     warnings: list[str] = []
     T_w, method, refine_info = T_w0, "translation (masked NCC)", None
     if cfg.refine:
         kind = "affine" if min(mw.img.shape) >= 150 else "similarity"
-        b_ref = b_int if best["kind"] == "intensity" else b_gr
-        a_ref = a_int if best["kind"] == "intensity" else a_gr
         try:
-            r = refine_mi(a_ref, b_ref, T_w0, kind, rw.mask, mw.mask)
+            r = refine_mi(a_best, b_best, T_w0, kind, rw.mask, mw.mask)
             d = decompose(r["T"])
             dT = np.hypot(*(r["T"][:2, 2] - T_w0[:2, 2]))
             sane = (abs(d["rotation_deg"]) <= cfg.max_rotation_deg
@@ -215,6 +234,7 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
         msk = rw.mask
         ov = np.isfinite(wi) & msk
         return {"ncc_intensity": ncc(a_int, wi, msk), "ncc_gradient": ncc(a_gr, wg, msk),
+                "ncc_best_kind": ncc(a_best, warped(b_best, T), msk), "best_kind": best["kind"],
                 "nmi_intensity": normalized_mi(a_int, wi, mask=msk),
                 "overlap_fraction_of_moving": float(ov.sum() / max(mw.mask.sum(), 1))}
 
@@ -224,7 +244,7 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
     drift = drift_summary(tiles, pw)
     drift["tiles"] = tiles
     status = "registered"
-    low_ncc = max(after["ncc_intensity"], after["ncc_gradient"]) < 0.2
+    low_ncc = max(after["ncc_intensity"], after["ncc_gradient"], after["ncc_best_kind"]) < 0.2
     unsupported = ((low_ncc and (best["peak"].psr < cfg.weak_psr or consensus < 0.6))
                    or (best["peak"].psr < cfg.fallback_psr and consensus < 0.6))
     if unsupported:
@@ -234,7 +254,7 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
         drift = drift_summary(tiles, pw)
         drift["tiles"] = tiles
         warnings.append("registration not supported by the data; fell back to stage coordinates")
-    if after["ncc_intensity"] < 0.2 and after["ncc_gradient"] < 0.2:
+    if max(after["ncc_intensity"], after["ncc_gradient"], after["ncc_best_kind"]) < 0.2:
         warnings.append("low cross-modal correlation after registration: treat as nominal/uncertain")
     if best["peak"].psr < 5:
         warnings.append(f"weak search peak (PSR={best['peak'].psr:.1f})")
@@ -256,7 +276,8 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
                                  "psr": c["peak"].psr,
                                  "ncc": c["peak"].ncc, "polarity": c["peak"].polarity,
                                  "offset_rc_px": list(c["peak"].offset_rc)} for c in cands[:10]],
-                 "search_radius_um": cfg.radius(g.name), "refinement": refine_info},
+                 "search_radius_um": cfg.radius(g.name), "min_overlap": min_ov, "kinds": list(cfg.kinds),
+                 "refinement": refine_info},
         metrics={"before_metadata": before, "after": after,
                  "correction_vs_metadata_um_xy": shift_vs_meta_um.tolist(),
                  "final_decomposition_ref_px": decompose(T_final)},

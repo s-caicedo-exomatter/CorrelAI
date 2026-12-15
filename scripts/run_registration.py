@@ -29,7 +29,12 @@ from corrai.registration.transforms import frame_groups, save_results  # noqa: E
 CONFIGS = {
     "brass": RegConfig(search_radius_um=15.0),
     "polymer": RegConfig(search_radius_um=8.0),
-    "wire": RegConfig(search_radius_um=4.0),
+    # Wire AFM (20 µm, nested in the 60 µm SE field): stored stage coordinates are off by ≈19 µm, so it
+    # needs a wide search; requiring ≥90 % overlap keeps edge positions from winning on the
+    # quasi-periodic filament lattice. The watershed proxy is an independent cross-check.
+    "wire": RegConfig(search_radius_um={"AFM": 22.0, "default": 4.0},
+                      min_overlap={"AFM": 0.9, "default": 0.25},
+                      kinds=("intensity", "gradient", "ws_mask")),
 }
 
 

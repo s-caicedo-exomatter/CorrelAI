@@ -89,9 +89,14 @@ def base_image(ch: Channel) -> np.ndarray:
 def make_proxy(img: np.ndarray, kind: str, pitch_um: float, feature_um: float = 0.3) -> np.ndarray:
     """Build a proxy of ``kind`` from an image already at working pitch.
 
-    ``kind`` is ``"intensity"`` (high-passed, normalised) or ``"gradient"``
-    (gradient magnitude, normalised). ``feature_um`` sets the smoothing scale.
+    ``kind`` is ``"intensity"`` (high-passed, normalised), ``"gradient"``
+    (gradient magnitude, normalised), or a watershed-segmentation proxy
+    ``"ws_mask"`` / ``"ws_boundary"`` (see :mod:`corrai.registration.segment`).
+    ``feature_um`` sets the smoothing scale.
     """
+    if kind.startswith("ws_"):
+        from .segment import segmentation_proxy  # local import: segment imports this module
+        return segmentation_proxy(img, kind, pitch_um, feature_um)
     sigma = max(feature_um / pitch_um, 0.5)
     hp = highpass(img, sigma_px=max(30 * sigma, 8.0))
     if kind == "intensity":
