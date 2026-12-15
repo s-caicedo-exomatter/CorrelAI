@@ -21,12 +21,13 @@ maps (`report/height/*/maps.npz`) are not versioned; `python scripts/run_height.
 
 ```
 Data/                 the three datasets (not versioned; see "Data structure" above)
+config/landmarks.json manual registration landmarks (safeguard when cross-correlation is not reliable)
 corrai/
   loaders/            JSON sidecars + TIFF/NumPy -> Sample / Field / Channel / SpectralCube
   registration/       metadata init -> masked-NCC search -> MI refinement -> drift check
   height_from_bsd/    4-quadrant BSD -> slopes -> height, AFM calibration & comparison
   uncertainty/        noise model (Immerkær), delta method, Monte Carlo propagation
-  features/           (next) feature detection / ranking / measurement planning
+  features/           feature schema, topographic detection, ranking, measurement plan, queries
 scripts/
   run_registration.py   all samples -> report/registration/
   run_height.py         all BSD fields -> report/height/
@@ -43,6 +44,7 @@ pip install -r requirements.txt
 python -m pytest -q
 python scripts/run_registration.py   # ~2 min on 2 CPU cores
 python scripts/run_height.py         # ~4 min
+python scripts/run_features.py       # ~2 min
 ```
 
 ## Using the loader
@@ -82,7 +84,13 @@ Per moving frame group (channels sharing a stored frame move together):
 5. weak groups are retried with already-registered groups as extra references (chaining), accepted
    only if the chained result is strong on its own;
 6. if the data do not support a fit (low NCC with weak or inconsistent peaks) the group falls back to
-   stage coordinates and is labelled `status: nominal`.
+   stage coordinates and is labelled `status: nominal`;
+7. **safeguard → manual landmark**: when cross-correlation is not reliable (status `nominal`, or PSR < 6 with
+   < 60 % top-5 consensus), the run lists the pair in `report/registration/landmark_requests.json` and writes
+   `landmark_request_<sample>_<field>_<group>.png` (moving and reference images side by side with µm grids).
+   Pick one feature visible in both, add its (x, y) in µm to `config/landmarks.json`, and re-run: the landmark
+   becomes the initial guess and the automatic refinement runs in a small window around it (wire AFM example
+   in that file).
 
 Quality per pair: NCC / gradient-NCC / NMI before vs after, peak-to-sidelobe ratio (PSR), top-5
 consensus, and 4×4 tile phase-correlation residuals with a linear drift fit.
@@ -116,7 +124,7 @@ Registration (`report/registration/summary.md`):
 | polymer fine EDS → SE | **nominal** | 4.5 | — | stage coords | — |
 | polymer broad AFM/FIRE → SE | registered (moderate) | 11.1 | 0.02 → 0.23 | (2.1, −0.9) | 0.39 µm, 6/16 tiles |
 | wire EDS 60 µm → SE | registered | 10.3 | 0.05 → 0.65 | (1.3, 0.3) | 0.07 µm |
-| wire AFM 20 µm → SE | registered (wide nested search) | 15.9 | 0.02 → grad 0.51 | (−5.5, −18.5) | 0.07 µm, 10/10 tiles |
+| wire AFM 20 µm → SE | registered (wide nested search) | 15.9 | 0.02 → grad 0.51 | (−5.1, −18.9) at AFM centre, rot −2.5° | 0.07 µm, 10/10 tiles |
 
 BSD height vs AFM (`report/height/summary.md`; nm):
 
@@ -154,15 +162,63 @@ estimated), not detector noise. The instrument's saved shape-from-shading has be
 (higher r) but an unreliable absolute scale; our AFM-calibrated model has the better absolute scale
 on the polymer broad field. Wire: no BSD in the package, so no BSD height is possible.
 
+## Features (topography side) — `corrai/features/`
+
+Work split (15 Dec): topography (BSD quadrants, SfS/AFM height, registration, relief features) here;
+composition (BSD-comp + EDS) by Sebastian. Both produce `Feature` records (`features/schema.py`:
+position in px and stage µm, bbox, area, properties, per-channel `evidence`, confidence, score,
+recommendations, flags), so ranking, queries and the measurement plan work on both.
+
+Topographic detection (`features/topography.py`), unsupervised:
+relief = height − robust background (global plane removed, then a 3 µm Gaussian background
+re-estimated without the outliers, so deep pits do not create fake halos); robust noise
+σ = 1.4826·MAD; regions beyond 3σ → pit / protrusion, elongated (≥ 4:1, ≥ 2 µm) → groove / ridge.
+Per feature: relief, extreme, volume, size, Rq inside/around, SNR vs the height σ map, AFM
+confirmation where covered, and for each evidence map a local contrast (vs a ring) plus the
+position within the field (percentile). Confidence combines detection SNR, the σ map, AFM
+confirmation and the registration status.
+
+Recommendations (`features/recommend.py`): not covered by AFM → AFM scan; smaller than ~10 AFM
+pixels → high-resolution AFM; composition contrast → EDS point/map. Nearby AFM requests are merged
+into one scan; times come from stored parameters (AFM 0.5 lines/s, EDS 0.5 s/pixel).
+`query()` answers requests like the challenge example, and `roughness_advice()` says whether Rq can
+be read from existing AFM or needs a new scan.
+
+Height used: SfS × AFM gain (brass, polymer; polymer flagged *relative*); for the wire, the 20 µm AFM
+itself (positions *nominal*). Demo evidence until the composition module lands: brass Cu/(Cu+Zn) from
+the EDS cube; polymer FIRE stiffness; wire EDS Cu/Nb/Sn.
+
+Results (`report/features/`, `summary.md`):
+
+| field | features | plan | notable |
+|---|---|---|---|
+| brass | 27 pits, 8 protrusions | 11 steps, ~44 min AFM | inclusion pit −85 nm (AFM confirms, darker in BSD comp → EDS map); height uncorrelated with Cu fraction (r = 0.04): the phase boundary has no relief |
+| polymer fine | 63 pits, 166 protrusions | 23 steps, ~22 min AFM | height anti-correlated with FIRE stiffness (r = −0.70): raised particles are softer |
+| polymer broad | 11 | 6 steps, ~65 min AFM | relative heights only (gain not transferable) |
+| wire | 14 (AFM) | 9 steps | feature #1 = the scratch (the registration landmark); after registration, height correlates with Nb (+0.63) and anti-correlates with Cu (−0.66), so recessed features are Cu-matrix channels |
+
+Challenge example, brass: *"Cu-rich regions with notable relief, where to measure roughness"* →
+4 features in the upper 40 % of Cu/(Cu+Zn) with |relief| ≥ 15 nm: three are already covered by AFM
+(Rq read from it: 106, 13, 6 nm); one (T004, +16 nm, outside AFM) gets a 4 µm AFM scan at 20 nm/pixel.
+
 ## Decisions and open questions
 
-* Wire AFM (resolved 15 Dec): the 20 µm AFM scan is ≈(−5.5, −18.5) µm from its stored stage coordinates,
-  outside the earlier 4 µm (and 15 µm exploratory) search. With a 22 µm search **and** ≥90 % overlap
-  required (the scan is nested inside the 60 µm SE field), one peak clearly wins (watershed-mask NCC 0.61
-  vs ≤0.35 at the next-best positions within 25 µm; PSR ≤5.7 for all 7 flipped/rotated AFM
-  orientations, so the scan orientation is right); intensity, gradient and watershed
-  proxies agree within 0.2 µm, and the top-left scratch lines up. The earlier (−9.8, +7.0) µm candidate
-  was a partial-overlap edge position on the quasi-periodic filament lattice.
+* Wire AFM (resolved 15 Dec): the **AFM centre** sits (−5.1, −18.9) µm from its stage position (≈19.6 µm),
+  rotated −2.5°; because of the rotation the AFM top-left corner moves (−5.5, −18.5) µm (the
+  `correction_vs_metadata_um_xy` in the reports). This is outside the default search windows. Default
+  method: a 22 µm search with ≥ 90 % overlap required (the scan is nested in the 60 µm SE field), so
+  partial-overlap edge positions on the quasi-periodic filament lattice cannot win (the earlier
+  (−9.8, +7.0) µm candidate was one). One peak clearly wins (PSR 15.9; watershed-mask NCC 0.61 vs ≤ 0.35
+  at the next-best positions within 25 µm; PSR ≤ 5.7 for all 7 flipped/rotated AFM orientations, so the
+  orientation is right); intensity, gradient and watershed proxies agree within 0.2 µm.
+  Two independent confirmations: (1) the manual landmark (scratch, feature wire-wire10-T001, at
+  (25, 24) µm in the SE) followed by refinement gives the AFM centre at (−5.03, −18.87) µm and −2.65°,
+  i.e. the two methods **agree within ≈ 0.1 µm / 0.1°**. It is kept as an inactive example in
+  `config/landmarks.json` (key starts with `_`; an active landmark would replace the wide search with a
+  2 µm window). (2) AFM height vs EDS Nb r = +0.63 and vs Cu r = −0.66 at the registered position
+  (raised Nb filaments, recessed Cu matrix) vs r ≈ 0 at the stage position; this check is not used by
+  the registration and is a real-data test (`tests/test_segment.py`). Scale is exactly the nominal
+  20 µm, so the larger-looking filaments in AFM come from tip convolution, not a scan-size error.
 * Search radius per sample (brass 15, polymer 8, wire 4 µm; wire AFM 22 µm with `min_overlap` 0.9) is
   set in `scripts/run_registration.py`. `RegConfig.search_radius_um` and `min_overlap` accept
   per-group dicts.
@@ -171,7 +227,11 @@ on the polymer broad field. Wire: no BSD in the package, so no BSD height is pos
   correlated. It compares *where* objects are, not their contrast. On the wire AFM it finds the same
   shift independently (PSR 11.5, consensus 1.0, highest NCC 0.57) but the plain gradient proxy has the
   higher PSR; `ws_boundary` is weak (modalities split objects differently). Enabled for the wire only;
-  add `"ws_mask"` to `RegConfig.kinds` to use it elsewhere.
+  add `"ws_mask"` to `RegConfig.kinds` to use it elsewhere. Tried on polymer fine (round particles):
+  FIRE → SE is then won by `ws_mask` (PSR 17.1 → 18.5) at the same shift (≤ 0.03 µm); AFM and SE do not
+  change (`ws_mask` alone agrees within 0.05 µm except AFM x, 0.44 µm, plausibly tip-enlarged particles);
+  EDS stays `nominal` (maps too noisy to segment). No gain in the final transforms, so polymer keeps
+  intensity + gradient.
 * Shared-frame checks: BSD quadrants show ±1–3 px apparent shifts against SE in *different
   directions per quadrant*, consistent with directional shading moving edge positions, not
   misregistration. They are therefore not corrected.

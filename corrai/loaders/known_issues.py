@@ -46,6 +46,16 @@ KNOWN_ISSUES: list[dict] = [
         "evidence": "AFM px (280,70) maps nominally to SEM px (57.7,466.5); provider anchor is (360,270).",
     },
     {
+        "sample": "wire",
+        "files": ["afm_*_20um_500px.tif", "afm_topography_retrace_60um_500px.tif"],
+        "action": "note",
+        "issue": "Stage coordinates place the 20 µm AFM ≈19.5 µm away from its true position in the 60 µm SE "
+                 "(centre shift (-5.1, -18.9) µm, rotation -2.5°). Registration uses a wide nested search (22 µm, "
+                 "min_overlap 0.9, scripts/run_registration.py); the manual landmark (scratch at SE (25, 24) µm, "
+                 "inactive example in config/landmarks.json) gives the same position within ~0.1 µm.",
+        "evidence": "AFM height vs EDS Nb: r = -0.03 at the stage position, +0.63 after registration.",
+    },
+    {
         "sample": "*",
         "files": ["height_shape_from_shading_processed.tif", "bsd_height_shape_from_shading.tif",
                   "bsd_height_broad.tif"],

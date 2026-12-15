@@ -1,0 +1,18 @@
+{
+  "_help": "Manual landmarks used as the initial guess when cross-correlation is not reliable. Key: '<sample>/<field>/<group>'. Coordinates in µm from the TOP-LEFT corner of each image (x to the right, y down), as read on the grids of the landmark_request_*.png figures. The automatic refinement then runs in a small window around the landmark. 'moving_key' can be any channel of the moving frame group (they share one scan frame). When a registration is not reliable, run_registration.py writes report/registration/landmark_requests.json and a landmark_request_*.png figure for it.",
+  "_example:wire/wire10/AFM": {
+    "moving_key": "afm_topography_retrace_20um_500px",
+    "moving_xy_um": [
+      5.577,
+      4.092
+    ],
+    "reference_xy_um": [
+      25.0,
+      24.0
+    ],
+    "search_radius_um": 2.0,
+    "source": "scratch (feature wire-wire10-T001), picked by eye in the 60 µm SE by S. Caicedo-Dávila, 15 Dec 2026",
+    "validation": "after refinement: AFM centre (-5.03, -18.87) µm from stage, rotation -2.65°; AFM height vs EDS Nb r = +0.62, vs Cu r = -0.66 (r ~ 0 at stage position); independent wide automatic search by S. Caicedo-Dávila: (-5.13, -18.90) µm, -2.53°",
+    "status": "INACTIVE EXAMPLE (key starts with '_', so run_registration.py skips it). The wire AFM is registered by the default wide nested search (22 µm, min_overlap 0.9); this landmark gives the same position within ~0.1 µm. Rename the key to 'wire/wire10/AFM' to use it as the initial guess instead (it then also sets a 2 µm search window)."
+  }
+}

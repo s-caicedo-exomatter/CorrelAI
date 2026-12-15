@@ -159,27 +159,22 @@
     "sample": "wire",
     "field": "wire10",
     "group": "AFM",
-    "status": "nominal",
-    "method": "stage coordinates only (data do not support a fit)",
-    "proxy": "afm_topography_retrace_60um_500px vs se_60um_4000px (intensity)",
-    "psr": 3.9,
-    "consensus": 1.0,
-    "ncc_before": -0.07,
-    "ncc_after": -0.07,
-    "gradncc_after": -0.012,
+    "status": "registered",
+    "method": "translation (masked NCC) + affine (Mattes MI)",
+    "proxy": "afm_phase_retrace_20um_500px vs se_60um_4000px (gradient)",
+    "psr": 15.9,
+    "consensus": 0.8,
+    "ncc_before": 0.017,
+    "ncc_after": -0.447,
+    "gradncc_after": 0.511,
     "shift_vs_stage_um": [
-      -0.0,
-      0.0
+      -5.51,
+      -18.49
     ],
-    "median_tile_residual_um": NaN,
-    "drift_um": NaN,
-    "reliable_tiles": "0/16",
-    "warnings": [
-      "registration not supported by the data; fell back to stage coordinates",
-      "low cross-modal correlation after registration: treat as nominal/uncertain",
-      "weak search peak (PSR=3.9)",
-      "chained references tried; did not improve"
-    ]
+    "median_tile_residual_um": 0.067,
+    "drift_um": 0.173,
+    "reliable_tiles": "10/10",
+    "warnings": []
   },
   {
     "sample": "wire",

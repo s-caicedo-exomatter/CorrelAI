@@ -60,7 +60,8 @@ def plot_pair(fld: Field, res: PairResult, out: str | Path, max_px: int = 1000) 
 
     fig, ax = plt.subplots(1, 4, figsize=(18, 4.9))
     ax[0].imshow(composite(ref_disp, before))
-    ax[0].set_title(f"before (stage coords)\nNCC={res.metrics['before_metadata']['ncc_intensity']:.2f}", fontsize=9)
+    init = "manual landmark" if res.proxies.get("initialisation") else "stage coords"
+    ax[0].set_title(f"before ({init})\nNCC={res.metrics['before_metadata']['ncc_intensity']:.2f}", fontsize=9)
     ax[1].imshow(composite(ref_disp, after))
     a = res.metrics["after"]
     ax[1].set_title(f"after: {res.method}\nNCC={a['ncc_intensity']:.2f}  gradNCC={a['ncc_gradient']:.2f}", fontsize=9)

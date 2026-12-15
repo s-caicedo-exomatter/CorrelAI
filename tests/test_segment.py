@@ -85,3 +85,33 @@ def test_wire_nested_afm_registers_far_from_stage(data_root):
     assert r.status == "registered"
     assert r.metrics["correction_vs_metadata_um_xy"] == pytest.approx([-5.5, -18.5], abs=0.5)
     assert r.drift["n_reliable"] >= 6
+
+
+@requires_data
+def test_wire_afm_position_confirmed_by_eds(data_root):
+    """Independent check not used by the registration: at the registered position AFM height follows
+    composition (raised Nb filaments, recessed Cu matrix); at the stage position it does not.
+
+    Filament masks look alike all over the quasi-periodic lattice, so a wrong lattice position could
+    still give a good mask NCC; this check would catch it.
+    """
+    from corrai.loaders import load_sample
+    from corrai.registration import proxies as P
+    from corrai.registration.transforms import warp_to_reference
+
+    w = load_sample(data_root, "wire")["wire10"]
+    cfg = RegConfig(search_radius_um={"AFM": 22.0, "default": 4.0}, min_overlap={"AFM": 0.9, "default": 0.25},
+                    kinds=("intensity", "gradient", "ws_mask"))      # same as scripts/run_registration.py
+    res = {r.group: r for r in register_field(w, cfg)[0]}
+    assert res["AFM"].status == "registered" and res["EDS"].status == "registered"
+    se, afm = w[w.reference], w["afm_topography_retrace_20um_500px"]
+    eds = {el: warp_to_reference(w[f"eds_{el}_60um_1000px"].data, res["EDS"].T, se.shape) for el in ("Nb", "Cu")}
+
+    def corr(T_afm, el):
+        z = warp_to_reference(P.base_image(afm), T_afm, se.shape)
+        ok = np.isfinite(z) & np.isfinite(eds[el])
+        return np.corrcoef(z[ok][::7], eds[el][ok][::7])[0, 1]
+
+    T, T_stage = res["AFM"].T, np.asarray(res["AFM"].T_metadata)
+    assert corr(T, "Nb") > 0.4 and corr(T, "Cu") < -0.4                  # ≈ +0.63 / −0.66
+    assert abs(corr(T_stage, "Nb")) < 0.15 and abs(corr(T_stage, "Cu")) < 0.15  # ≈ 0 at stage coords

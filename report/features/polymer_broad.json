@@ -1,0 +1,885 @@
+{
+  "sample": "polymer",
+  "field": "broad",
+  "height_source": "bsd_height_broad \u00d7 0.51 (AFM-scaled)",
+  "gain_transferable": false,
+  "grid": {
+    "name": "polymer-broad",
+    "pitch_um": [
+      0.034059402465820315,
+      0.034059402465820315
+    ],
+    "registration_status": "registered"
+  },
+  "stats": {
+    "relief_noise_sigma_nm": 8.49938951432705,
+    "threshold_nm": 25.498168542981148,
+    "scale_um": 3.0,
+    "n_features": 11,
+    "counts": {
+      "pit": 4,
+      "protrusion": 4,
+      "groove": 1,
+      "ridge": 2
+    },
+    "median_roughness_nm": 1.9666457176208496,
+    "height_vs_evidence_correlation": {
+      "fire_log_stiffness": -0.069
+    }
+  },
+  "measurement_plan": [
+    {
+      "action": "AFM topography scan",
+      "priority": 457.32015830782836,
+      "scan_box_um": [
+        -712.1945217156593,
+        45.006135883394634,
+        34.39999649047852,
+        34.39999649047852
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "partly outside AFM; BSD relief -86 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-T001"
+      ],
+      "pixels": 688,
+      "est_time_min": 22.9,
+      "step": 1
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 409.3803641938186,
+      "scan_box_um": [
+        -725.3644927111327,
+        42.02900330702377,
+        33.71880844116211,
+        33.71880844116211
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "partly outside AFM; BSD relief 85 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-T002"
+      ],
+      "pixels": 675,
+      "est_time_min": 22.5,
+      "step": 2
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 113.24943279768993,
+      "scan_box_um": [
+        -715.4369052100112,
+        61.577995903279884,
+        8.310494201660157,
+        8.310494201660157
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "polymer-broad-T004"
+      ],
+      "pixels": 167,
+      "est_time_min": 5.6,
+      "step": 3
+    },
+    {
+      "action": "EDS map",
+      "priority": 60.3996974921013,
+      "position_um": [
+        -711.2816581091812,
+        65.73324300410997
+      ],
+      "scan_box_um": [
+        -714.6058557898452,
+        62.4090453234459,
+        6.648395361328126,
+        6.648395361328126
+      ],
+      "why": "composition contrast: bsd_composition z=+2.1",
+      "members": [
+        "polymer-broad-T004"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 4
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 11.805717155316398,
+      "scan_box_um": [
+        -686.4425095939637,
+        60.84428379797935,
+        2.2479205627441408,
+        2.2479205627441408
+      ],
+      "suggested_pixel_um": 0.0202,
+      "why": "feature 404 nm wide < 10 AFM pixels (44 nm)",
+      "members": [
+        "polymer-broad-T006"
+      ],
+      "pixels": 112,
+      "est_time_min": 3.7,
+      "step": 5
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.6067533418353334,
+      "scan_box_um": [
+        -683.5886408571896,
+        43.88652323897735,
+        4.8023757476806646,
+        4.8023757476806646
+      ],
+      "suggested_pixel_um": 0.0153,
+      "why": "feature 305 nm wide < 10 AFM pixels (44 nm)",
+      "members": [
+        "polymer-broad-T011"
+      ],
+      "pixels": 314,
+      "est_time_min": 10.5,
+      "step": 6
+    }
+  ],
+  "queries": {},
+  "features": [
+    {
+      "id": "polymer-broad-T001",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        843.1975261690029,
+        590.6773878083234
+      ],
+      "centroid_um": [
+        -694.9945234704201,
+        62.2061341286339
+      ],
+      "bbox_px": [
+        576,
+        284,
+        1000,
+        789
+      ],
+      "area_um2": 128.1104972989593,
+      "properties": {
+        "mean_relief_nm": -86.2762222290039,
+        "extreme_relief_nm": -231.1197052001953,
+        "volume_um3": -11.052889823913574,
+        "length_um": 15.304135546503801,
+        "width_um": 13.60440285838454,
+        "eq_diameter_um": 12.771662039715983,
+        "orientation_deg": -26.332227997818467,
+        "rq_inside_nm": 49.24348068237305,
+        "rq_surroundings_nm": 5.30648946762085,
+        "relief_scale": "relative",
+        "afm_coverage": 0.5540312941432142
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": -86.2762222290039,
+          "detection_snr": 10.150873184204102,
+          "verdict": "pit",
+          "sigma_nm": 88.98881530761719,
+          "snr_vs_sigma": 0.9695175953378369
+        },
+        "afm": {
+          "verdict": "not covered (55% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.29750895500183105,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": 0.12142903357744217,
+          "level_zscore_in_field": -0.18382112681865692,
+          "level_percentile_in_field": 0.4281148308726258,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.4683137037101083,
+      "score": 457.32015830782836,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 457.32015830782836,
+          "scan_box_um": [
+            -712.1945217156593,
+            45.006135883394634,
+            34.39999649047852,
+            34.39999649047852
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "partly outside AFM; BSD relief -86 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T002",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        745.7875200962741,
+        194.0008743642056
+      ],
+      "centroid_um": [
+        -708.5050884905517,
+        58.888407527604826
+      ],
+      "bbox_px": [
+        505,
+        0,
+        1000,
+        482
+      ],
+      "area_um2": 123.38564258221238,
+      "properties": {
+        "mean_relief_nm": 85.26656341552734,
+        "extreme_relief_nm": 200.65750122070312,
+        "volume_um3": 10.520669937133789,
+        "length_um": 20.244068860587987,
+        "width_um": 13.198611376043845,
+        "eq_diameter_um": 12.533933117271355,
+        "orientation_deg": 83.031570565327,
+        "rq_inside_nm": 38.93503189086914,
+        "rq_surroundings_nm": 12.0407075881958,
+        "relief_scale": "relative",
+        "afm_coverage": 0.16308302699246918
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": 85.26656341552734,
+          "detection_snr": 10.03208065032959,
+          "verdict": "protrusion",
+          "sigma_nm": 95.15411376953125,
+          "snr_vs_sigma": 0.8960890920811672
+        },
+        "afm": {
+          "verdict": "not covered (16% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.6814178824424744,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.4057757258415222,
+          "level_zscore_in_field": -1.1874375343322754,
+          "level_percentile_in_field": 0.1316060099844536,
+          "verdict": "no local contrast, sits below 87% of the field"
+        }
+      },
+      "confidence": 0.43223102312530043,
+      "score": 409.3803641938186,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 409.3803641938186,
+          "scan_box_um": [
+            -725.3644927111327,
+            42.02900330702377,
+            33.71880844116211,
+            33.71880844116211
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "partly outside AFM; BSD relief 85 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T003",
+      "kind": "ridge",
+      "source": "topography",
+      "centroid_px": [
+        693.982924727814,
+        986.4307198245476
+      ],
+      "centroid_um": [
+        -681.5154014580901,
+        57.12397396437147
+      ],
+      "bbox_px": [
+        427,
+        963,
+        1000,
+        1000
+      ],
+      "area_um2": 14.810267657428858,
+      "properties": {
+        "mean_relief_nm": 31.604938507080078,
+        "extreme_relief_nm": 52.434051513671875,
+        "volume_um3": 0.4680776000022888,
+        "length_um": 18.393936283103372,
+        "width_um": 1.154984082994201,
+        "eq_diameter_um": 4.342466862228268,
+        "orientation_deg": 0.5264046030946234,
+        "rq_inside_nm": 4.4989848136901855,
+        "rq_surroundings_nm": 3.5147504806518555,
+        "relief_scale": "relative",
+        "rq_afm_inside_nm": 26.4825496673584,
+        "afm_coverage": 0.8930837314952612
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": 31.604938507080078,
+          "detection_snr": 3.7184951305389404,
+          "verdict": "ridge",
+          "sigma_nm": 48.846588134765625,
+          "snr_vs_sigma": 0.6470244844918015
+        },
+        "afm": {
+          "relief_nm": 24.96071434020996,
+          "verdict": "confirms"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.21282659471035004,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.4483819007873535,
+          "level_zscore_in_field": 0.20433728396892548,
+          "level_percentile_in_field": 0.5831357847065981,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.9,
+      "score": 109.46591530285342,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T004",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        946.7550938337802,
+        112.47949061662199
+      ],
+      "centroid_um": [
+        -711.2816581091812,
+        65.73324300410997
+      ],
+      "bbox_px": [
+        878,
+        67,
+        1000,
+        163
+      ],
+      "area_um2": 8.653920006612303,
+      "properties": {
+        "mean_relief_nm": -56.720375061035156,
+        "extreme_relief_nm": -88.82799530029297,
+        "volume_um3": -0.49085360765457153,
+        "length_um": 4.453839554605654,
+        "width_um": 2.5432114529484235,
+        "eq_diameter_um": 3.319414582331283,
+        "orientation_deg": 27.421811001316463,
+        "rq_inside_nm": 16.747434616088867,
+        "rq_surroundings_nm": 19.993453979492188,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": -56.720375061035156,
+          "detection_snr": 6.673464775085449,
+          "verdict": "pit",
+          "sigma_nm": 55.90040588378906,
+          "snr_vs_sigma": 1.0146683939818026
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 2.0980217456817627,
+          "verdict": "brighter (higher Z)"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": NaN,
+          "level_zscore_in_field": NaN,
+          "level_percentile_in_field": NaN,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.4524798505562425,
+      "score": 75.49962186512663,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 113.24943279768993,
+          "scan_box_um": [
+            -715.4369052100112,
+            61.577995903279884,
+            8.310494201660157,
+            8.310494201660157
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "relief estimated from BSD only; BSD height unreliable on this composition edge"
+        },
+        {
+          "action": "EDS map",
+          "priority": 60.3996974921013,
+          "position_um": [
+            -711.2816581091812,
+            65.73324300410997
+          ],
+          "scan_box_um": [
+            -714.6058557898452,
+            62.4090453234459,
+            6.648395361328126,
+            6.648395361328126
+          ],
+          "why": "composition contrast: bsd_composition z=+2.1"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "polymer-broad-T005",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        925.496365767878,
+        198.97397420867526
+      ],
+      "centroid_um": [
+        -708.3357076814461,
+        65.00918342900198
+      ],
+      "bbox_px": [
+        890,
+        160,
+        958,
+        246
+      ],
+      "area_um2": 4.94758295284202,
+      "properties": {
+        "mean_relief_nm": 38.4857063293457,
+        "extreme_relief_nm": 57.358890533447266,
+        "volume_um3": 0.19041123986244202,
+        "length_um": 3.096244760899014,
+        "width_um": 2.083318629806399,
+        "eq_diameter_um": 2.5098721613691857,
+        "orientation_deg": 63.75579586190825,
+        "rq_inside_nm": 8.473502159118652,
+        "rq_surroundings_nm": 11.08911418914795,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": 38.4857063293457,
+          "detection_snr": 4.528055191040039,
+          "verdict": "protrusion",
+          "sigma_nm": 86.60901641845703,
+          "snr_vs_sigma": 0.4443614293389448
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.6869301795959473,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": NaN,
+          "level_zscore_in_field": NaN,
+          "level_percentile_in_field": NaN,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.1730669472300679,
+      "score": 14.81528931774647,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T006",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        836.2129629629629,
+        874.7685185185185
+      ],
+      "centroid_um": [
+        -685.3185493125916,
+        61.96824407935142
+      ],
+      "bbox_px": [
+        826,
+        867,
+        848,
+        883
+      ],
+      "area_um2": 0.25056926560700504,
+      "properties": {
+        "mean_relief_nm": 26.205108642578125,
+        "extreme_relief_nm": 28.58298110961914,
+        "volume_um3": 0.006566195283085108,
+        "length_um": 0.8487648725397193,
+        "width_um": 0.4039496703025431,
+        "eq_diameter_um": 0.5648315657486639,
+        "orientation_deg": 34.49119441593845,
+        "rq_inside_nm": 0.6846619844436646,
+        "rq_surroundings_nm": 3.547407865524292,
+        "relief_scale": "relative",
+        "rq_afm_inside_nm": 4.6654839515686035,
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": 26.205108642578125,
+          "detection_snr": 3.0831754207611084,
+          "verdict": "protrusion",
+          "sigma_nm": 37.72745895385742,
+          "snr_vs_sigma": 0.6945898125455067
+        },
+        "afm": {
+          "relief_nm": 78.74018859863281,
+          "verdict": "confirms"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.2496098279953003,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.15620964765548706,
+          "level_zscore_in_field": -0.4683978259563446,
+          "level_percentile_in_field": 0.32404573150124083,
+          "verdict": "no local contrast, sits below 68% of the field"
+        }
+      },
+      "confidence": 0.9,
+      "score": 11.805717155316398,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 11.805717155316398,
+          "scan_box_um": [
+            -686.4425095939637,
+            60.84428379797935,
+            2.2479205627441408,
+            2.2479205627441408
+          ],
+          "suggested_pixel_um": 0.0202,
+          "why": "feature 404 nm wide < 10 AFM pixels (44 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T007",
+      "kind": "groove",
+      "source": "topography",
+      "centroid_px": [
+        109.11211832061069,
+        9.122375954198473
+      ],
+      "centroid_um": [
+        -714.8019396751746,
+        37.203623778439656
+      ],
+      "bbox_px": [
+        0,
+        0,
+        239,
+        28
+      ],
+      "area_um2": 4.862899821410023,
+      "properties": {
+        "mean_relief_nm": -28.831811904907227,
+        "extreme_relief_nm": -35.76752471923828,
+        "volume_um3": -0.1402062177658081,
+        "length_um": 9.616460805046328,
+        "width_um": 0.8405029551392591,
+        "eq_diameter_um": 2.488299892437566,
+        "orientation_deg": -0.7685370958363086,
+        "rq_inside_nm": 2.2993407249450684,
+        "rq_surroundings_nm": 2.8797552585601807,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": -28.831811904907227,
+          "detection_snr": 3.392221450805664,
+          "verdict": "groove",
+          "sigma_nm": 86.7451171875,
+          "snr_vs_sigma": 0.33237388846437455
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.09091787785291672,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": NaN,
+          "level_zscore_in_field": NaN,
+          "level_percentile_in_field": NaN,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.13544117212295534,
+      "score": 8.611331360880563,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T008",
+      "kind": "ridge",
+      "source": "topography",
+      "centroid_px": [
+        160.28363228699553,
+        993.9192825112108
+      ],
+      "centroid_um": [
+        -681.2603454876545,
+        38.9464949674061
+      ],
+      "bbox_px": [
+        0,
+        980,
+        353,
+        1000
+      ],
+      "area_um2": 4.1390330541008975,
+      "properties": {
+        "mean_relief_nm": 27.79610824584961,
+        "extreme_relief_nm": 33.57506561279297,
+        "volume_um3": 0.11504901200532913,
+        "length_um": 13.485503326000934,
+        "width_um": 0.4984233648217924,
+        "eq_diameter_um": 2.2956438228626013,
+        "orientation_deg": 0.3703705857234613,
+        "rq_inside_nm": 1.6241165399551392,
+        "rq_surroundings_nm": 2.891784429550171,
+        "relief_scale": "relative",
+        "afm_coverage": 0.29091928251121074
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": 27.79610824584961,
+          "detection_snr": 3.2703652381896973,
+          "verdict": "ridge",
+          "sigma_nm": 83.05817413330078,
+          "snr_vs_sigma": 0.33465831070689556
+        },
+        "afm": {
+          "verdict": "not covered (29% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.0465768426656723,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": 0.013592069037258625,
+          "level_zscore_in_field": 0.17513936758041382,
+          "level_percentile_in_field": 0.5711090564981025,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.13276488780975343,
+      "score": 7.507868794843582,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T009",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        443.36746987951807,
+        2.0301204819277108
+      ],
+      "centroid_um": [
+        -715.0434976586951,
+        48.58816132353874
+      ],
+      "bbox_px": [
+        426,
+        0,
+        461,
+        6
+      ],
+      "area_um2": 0.19256712079056867,
+      "properties": {
+        "mean_relief_nm": -27.257654190063477,
+        "extreme_relief_nm": -30.41742706298828,
+        "volume_um3": -0.005248928442597389,
+        "length_um": 1.2651544262434127,
+        "width_um": 0.21203917304175698,
+        "eq_diameter_um": 0.49516065393601777,
+        "orientation_deg": 0.803801751374765,
+        "rq_inside_nm": 1.197333574295044,
+        "rq_surroundings_nm": 4.126507759094238,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": -27.257654190063477,
+          "detection_snr": 3.2070133686065674,
+          "verdict": "pit",
+          "sigma_nm": 58.93021774291992,
+          "snr_vs_sigma": 0.4625412094856599
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.08821370452642441,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": NaN,
+          "level_zscore_in_field": NaN,
+          "level_percentile_in_field": NaN,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.1518638028159261,
+      "score": 1.8164933688398468,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T010",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        878.7283950617284,
+        252.06172839506172
+      ],
+      "centroid_um": [
+        -706.5275704956055,
+        63.41629429221153
+      ],
+      "bbox_px": [
+        873,
+        247,
+        885,
+        259
+      ],
+      "area_um2": 0.09396347460262688,
+      "properties": {
+        "mean_relief_nm": -26.454627990722656,
+        "extreme_relief_nm": -28.091102600097656,
+        "volume_um3": -0.0024857688695192337,
+        "length_um": 0.5640156610969049,
+        "width_um": 0.24894100096398575,
+        "eq_diameter_um": 0.3458872816753786,
+        "orientation_deg": 54.35755099022033,
+        "rq_inside_nm": 0.7469520568847656,
+        "rq_surroundings_nm": 7.915146827697754,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": -26.454627990722656,
+          "detection_snr": 3.112532615661621,
+          "verdict": "pit",
+          "sigma_nm": 48.54718780517578,
+          "snr_vs_sigma": 0.5449260644486237
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.3771841824054718,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": NaN,
+          "level_zscore_in_field": NaN,
+          "level_percentile_in_field": NaN,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.17591969480182595,
+      "score": 1.4265784380793414,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-T011",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        375.8251748251748,
+        996.0594405594405
+      ],
+      "centroid_um": [
+        -681.1874529833493,
+        46.28771111281768
+      ],
+      "bbox_px": [
+        355,
+        990,
+        402,
+        1000
+      ],
+      "area_um2": 0.3317722683500159,
+      "properties": {
+        "mean_relief_nm": 26.92276382446289,
+        "extreme_relief_nm": 30.837617874145508,
+        "volume_um3": 0.00893222726881504,
+        "length_um": 1.669334505436279,
+        "width_um": 0.3054422784986876,
+        "eq_diameter_um": 0.6499427451012332,
+        "orientation_deg": 2.0366091172846996,
+        "rq_inside_nm": 1.0783921480178833,
+        "rq_surroundings_nm": 2.4058070182800293,
+        "relief_scale": "relative",
+        "rq_afm_inside_nm": 1.3321973085403442,
+        "afm_coverage": 1.0
+      },
+      "evidence": {
+        "height_sfs_afm_scaled": {
+          "relief_nm": 26.92276382446289,
+          "detection_snr": 3.167611598968506,
+          "verdict": "protrusion",
+          "sigma_nm": 71.6636962890625,
+          "snr_vs_sigma": 0.3756820429114806
+        },
+        "afm": {
+          "relief_nm": -2.6490259170532227,
+          "verdict": "does not confirm"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.049491845071315765,
+          "verdict": "no clear contrast"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.5409396290779114,
+          "level_zscore_in_field": -0.19475629925727844,
+          "level_percentile_in_field": 0.42394820443989534,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.03912663459777832,
+      "score": 0.6067533418353334,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 0.6067533418353334,
+          "scan_box_um": [
+            -683.5886408571896,
+            43.88652323897735,
+            4.8023757476806646,
+            4.8023757476806646
+          ],
+          "suggested_pixel_um": 0.0153,
+          "why": "feature 305 nm wide < 10 AFM pixels (44 nm)"
+        }
+      ],
+      "flags": [
+        "not confirmed by AFM"
+      ]
+    }
+  ]
+}

@@ -111,17 +111,36 @@ def _moving_candidates(fld: Field, g: FrameGroup, cap: int) -> list[tuple[str, n
     return out[:cap]
 
 
+def landmark_transform(moving_px: tuple[float, float], reference_px: tuple[float, float],
+                       T_metadata: np.ndarray) -> np.ndarray:
+    """Initial transform from one manual landmark (e.g. a scratch picked by eye).
+
+    Keeps the metadata transform's linear part (pixel-size ratio) and sets the
+    translation so that ``moving_px`` (col, row) lands on ``reference_px`` (col, row).
+    """
+    T = np.array(T_metadata, dtype=np.float64, copy=True)
+    T[:2, 2] = 0.0
+    mapped = T @ np.array([moving_px[0], moving_px[1], 1.0])
+    T[0, 2] = reference_px[0] - mapped[0]
+    T[1, 2] = reference_px[1] - mapped[1]
+    return T
+
+
 def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
-                   extra_refs: list[tuple[str, np.ndarray]] | None = None) -> PairResult:
+                   extra_refs: list[tuple[str, np.ndarray]] | None = None,
+                   init_T: np.ndarray | None = None) -> PairResult:
     """Register one moving frame group to the field's reference channel.
 
     ``extra_refs`` are additional reference-grid images (e.g. EDS maps already
     warped onto the SE grid by their own registration) offered as proxies;
     this lets a hard pair be solved through an easier intermediate modality.
+    ``init_T`` (moving px → reference px) replaces the stage-coordinate
+    initialisation, e.g. from :func:`landmark_transform`; ``T_metadata`` in the
+    result then records this initialisation.
     """
     ref = fld[fld.reference]
     mov0 = fld[g.keys[0]]
-    T_meta = metadata_transform(mov0, ref)
+    T_meta = metadata_transform(mov0, ref) if init_T is None else np.asarray(init_T, dtype=np.float64)
     pr, pm = ref.pixel_size_um, mov0.pixel_size_um
     pw = max(abs(pr[0]), abs(pr[1]), abs(pm[0]), abs(pm[1]))
     S_ref = scale_matrix(abs(pr[1]) / pw, abs(pr[0]) / pw)
@@ -309,8 +328,12 @@ def _is_weak(r: PairResult, cfg: RegConfig) -> bool:
     return r.status != "registered" or r.proxies["best"]["psr"] < cfg.weak_psr or r.proxies["consensus_top5"] < 0.6
 
 
-def register_field(fld: Field, cfg: RegConfig | None = None) -> tuple[list[PairResult], list[dict]]:
+def register_field(fld: Field, cfg: RegConfig | None = None,
+                   init_T: dict[str, np.ndarray] | None = None) -> tuple[list[PairResult], list[dict]]:
     """Register all moving groups of a field; also check the shared frame.
+
+    ``init_T`` maps a group name to an initial transform (e.g. from a manual
+    landmark, :func:`landmark_transform`) replacing the stage coordinates.
 
     Groups whose direct result is weak are retried with the channels of
     strongly registered groups (warped onto the reference grid) as extra
@@ -318,7 +341,8 @@ def register_field(fld: Field, cfg: RegConfig | None = None) -> tuple[list[PairR
     """
     cfg = cfg or RegConfig()
     groups = [g for g in frame_groups(fld) if g.name != "REF"]
-    results = {g.name: register_group(fld, g, cfg) for g in groups}
+    init_T = init_T or {}
+    results = {g.name: register_group(fld, g, cfg, init_T=init_T.get(g.name)) for g in groups}
     strong = [results[g.name] for g in groups if not _is_weak(results[g.name], cfg)]
     ref = fld[fld.reference]
     for g in groups:
@@ -334,7 +358,7 @@ def register_field(fld: Field, cfg: RegConfig | None = None) -> tuple[list[PairR
                 extra.append((f"{k} [via {s.group}]", warp_to_reference(P.base_image(c), s.T, ref.shape)))
         if not extra:
             continue
-        r1 = register_group(fld, g, cfg, extra_refs=extra)
+        r1 = register_group(fld, g, cfg, extra_refs=extra, init_T=init_T.get(g.name))
         # accept only if the chained result is strong on its own (more candidates
         # inflate the best PSR by chance, so "better than direct" is not enough)
         if not _is_weak(r1, cfg) and r1.proxies["best"]["psr"] > r0.proxies["best"]["psr"]:
