@@ -217,7 +217,7 @@ def points_inside_maps(plan: list[dict], feats_by_id: dict, min_contrast_diff: f
     return out
 
 
-def combined_plan(sources: list[list], min_contrast_diff: float = 2.0) -> list[dict]:
+def combined_plan(sources: list[list], min_contrast_diff: float = 2.0, max_scan_um: float = 30.0) -> list[dict]:
     """Measurement plan over several feature lists, each source's priorities scaled to its top score;
     point spectra inside a planned EDS map are reduced to representatives (:func:`points_inside_maps`)."""
     scaled = []
@@ -225,7 +225,7 @@ def combined_plan(sources: list[list], min_contrast_diff: float = 2.0) -> list[d
         top = max((f.score for f in feats), default=0.0) or 1.0
         scaled += [dataclasses.replace(f, recommendations=[dict(r, priority=r["priority"] / top) for r in f.recommendations])
                    for f in feats]
-    plan = measurement_plan(scaled, InstrumentTiming())
+    plan = measurement_plan(scaled, InstrumentTiming(), max_scan_um=max_scan_um)
     return points_inside_maps(plan, {f.id: f for f in scaled}, min_contrast_diff)
 
 
