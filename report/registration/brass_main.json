@@ -28,6 +28,7 @@
     "skimage": "0.26.0",
     "SimpleITK": "2.5.8"
   },
+  "landmarks": {},
   "shared_frame_check": [
     {
       "key": "bsd_NE",
@@ -276,6 +277,11 @@
           }
         ],
         "search_radius_um": 15.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "affine",
           "mattes_mi_init": -0.14870541908730503,
@@ -296,12 +302,18 @@
         "before_metadata": {
           "ncc_intensity": 0.010711848735809326,
           "ncc_gradient": -0.08330423384904861,
+          "ncc_best_kind": 0.010711848735809326,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0052182696533143,
           "overlap_fraction_of_moving": 0.3817875751503006
         },
         "after": {
           "ncc_intensity": 0.6347354650497437,
           "ncc_gradient": 0.5441045165061951,
+          "ncc_best_kind": 0.6347354650497437,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0482226661102112,
           "overlap_fraction_of_moving": 0.9520921843687374
         },
@@ -723,6 +735,11 @@
           }
         ],
         "search_radius_um": 15.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "similarity",
           "mattes_mi_init": -0.2682239065714165,
@@ -743,12 +760,18 @@
         "before_metadata": {
           "ncc_intensity": -0.032542429864406586,
           "ncc_gradient": -0.018606016412377357,
+          "ncc_best_kind": -0.018606016412377357,
+          "best_kind": "gradient",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.026933587816006,
           "overlap_fraction_of_moving": 0.4822222222222222
         },
         "after": {
           "ncc_intensity": 0.6662768125534058,
           "ncc_gradient": 0.8842440843582153,
+          "ncc_best_kind": 0.8842440843582153,
+          "best_kind": "gradient",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0769471367857881,
           "overlap_fraction_of_moving": 0.4822222222222222
         },

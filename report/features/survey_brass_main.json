@@ -1,0 +1,2478 @@
+{
+  "sample": "brass",
+  "field": "main",
+  "mode": "survey (SE/BSD only; AFM/EDS/FIRE used after detection)",
+  "detection_channels": [
+    "height_shape_from_shading_processed",
+    "composition_processed"
+  ],
+  "stats": {
+    "relief_noise_sigma_nm": 6.307024043053389,
+    "threshold_nm": 18.921072129160166,
+    "scale_um": 3.0,
+    "n_features": 35,
+    "counts": {
+      "pit": 27,
+      "protrusion": 8,
+      "groove": 0,
+      "ridge": 0
+    },
+    "median_roughness_nm": 2.5721020698547363
+  },
+  "validation_vs_afm": {
+    "precision": 0.631578947368421,
+    "n_survey_in_ref": 19,
+    "n_confirmed": 12,
+    "recall": 0.34375,
+    "n_ref_features": 32,
+    "n_ref_found": 11,
+    "ref_noise_sigma_nm": 6.443697027862072,
+    "threshold_k": 3.0,
+    "min_area_um2": 0.05,
+    "note": "precision: survey features inside the reference field confirmed with the same sign; recall: reference relief features (same robust threshold) overlapped by a same-sign survey feature."
+  },
+  "afm_key": "afm_height_trace_processed",
+  "calibration_after_afm": {
+    "gain": 0.6201830761024646,
+    "transferable": true
+  },
+  "material": "metal",
+  "measurement_plan": [
+    {
+      "action": "EDS map",
+      "priority": 708.9653819000713,
+      "position_um": [
+        528.7700432956883,
+        -259.4725391901516
+      ],
+      "scan_box_um": [
+        521.5687381870457,
+        -266.6738442987942,
+        14.402610217285156,
+        14.402610217285156
+      ],
+      "why": "composition contrast: bsd_composition z=-3.9",
+      "members": [
+        "brass-main-survey-T001"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 1
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        524.526189652211,
+        -268.49069322769725,
+        11.205602930988903,
+        11.205602930988903
+      ],
+      "suggested_pixel_um": 0.018,
+      "priority": 139.092537452086,
+      "members": [
+        "brass-main-survey-T002",
+        "brass-main-survey-T005",
+        "brass-main-survey-T007",
+        "brass-main-survey-T008",
+        "brass-main-survey-T009",
+        "brass-main-survey-T010",
+        "brass-main-survey-T015"
+      ],
+      "why": "relief estimated from BSD only; BSD relief 25 nm needs AFM confirmation",
+      "pixels": 623,
+      "est_time_min": 20.8,
+      "step": 2
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 10.871489777400942,
+      "position_um": [
+        526.5722939215955,
+        -265.41361529253436
+      ],
+      "scan_box_um": null,
+      "why": "composition contrast: bsd_composition z=-2.4",
+      "members": [
+        "brass-main-survey-T008"
+      ],
+      "est_time_min": 1.0,
+      "step": 3
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 10.099202567007598,
+      "scan_box_um": [
+        518.5380881644305,
+        -259.72414423431695,
+        1.9229491195678712,
+        1.9229491195678712
+      ],
+      "suggested_pixel_um": 0.0201,
+      "why": "feature 402 nm wide < 10 AFM pixels (48 nm)",
+      "members": [
+        "brass-main-survey-T012"
+      ],
+      "pixels": 96,
+      "est_time_min": 3.2,
+      "step": 4
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 10.022935058989361,
+      "scan_box_um": [
+        519.924690847172,
+        -256.6974203490878,
+        2.7590139541625978,
+        2.7590139541625978
+      ],
+      "suggested_pixel_um": 0.0238,
+      "why": "feature 476 nm wide < 10 AFM pixels (48 nm)",
+      "members": [
+        "brass-main-survey-T013"
+      ],
+      "pixels": 116,
+      "est_time_min": 3.9,
+      "step": 5
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 9.595458730248241,
+      "scan_box_um": [
+        534.9431226346479,
+        -254.14557302453383,
+        2.675407470703125,
+        2.675407470703125
+      ],
+      "suggested_pixel_um": 0.0174,
+      "why": "feature 348 nm wide < 10 AFM pixels (48 nm)",
+      "members": [
+        "brass-main-survey-T014"
+      ],
+      "pixels": 154,
+      "est_time_min": 5.1,
+      "step": 6
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 8.831044019644402,
+      "position_um": [
+        534.2317925831999,
+        -263.25417618391884
+      ],
+      "scan_box_um": null,
+      "why": "composition contrast: bsd_composition z=-2.2",
+      "members": [
+        "brass-main-survey-T010"
+      ],
+      "est_time_min": 1.0,
+      "step": 7
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 8.07936205360608,
+      "position_um": [
+        519.4995627242145,
+        -258.762669674533
+      ],
+      "scan_box_um": null,
+      "why": "composition contrast: bsd_composition z=-2.5",
+      "members": [
+        "brass-main-survey-T012"
+      ],
+      "est_time_min": 1.0,
+      "step": 8
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 7.6763669841985935,
+      "position_um": [
+        536.2808263699994,
+        -252.80786928918226
+      ],
+      "scan_box_um": null,
+      "why": "composition contrast: bsd_composition z=-4.0",
+      "members": [
+        "brass-main-survey-T014"
+      ],
+      "est_time_min": 1.0,
+      "step": 9
+    }
+  ],
+  "features": [
+    {
+      "id": "brass-main-survey-T001",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        249.30858113531576,
+        426.65871460305016
+      ],
+      "centroid_um": [
+        528.7700432956883,
+        -259.4725391901516
+      ],
+      "bbox_px": [
+        113,
+        281,
+        402,
+        604
+      ],
+      "area_um2": 41.607072357776566,
+      "properties": {
+        "mean_relief_nm": -137.4849090576172,
+        "extreme_relief_nm": -539.994873046875,
+        "volume_um3": -5.720344543457031,
+        "length_um": 9.419701353585484,
+        "width_um": 5.824804539179892,
+        "eq_diameter_um": 7.278445566642537,
+        "orientation_deg": -48.87059305918687,
+        "rq_inside_nm": 138.0066375732422,
+        "rq_surroundings_nm": 7.971796989440918,
+        "relief_scale": "relative",
+        "afm_coverage": 0.9889865785592952,
+        "validated": true,
+        "relief_nm_if_calibrated": -85.26581381702063
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -137.4849090576172,
+          "detection_snr": 21.798696517944336,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -3.8909685611724854,
+          "verdict": "darker (lower Z)"
+        },
+        "afm": {
+          "relief_nm": -71.79650664329529,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.32790279388427734,
+          "level_percentile_in_field": 0.627202,
+          "verdict": "no local contrast, sits above 63% of the field"
+        }
+      },
+      "confidence": 0.9993012547492981,
+      "score": 886.206727375089,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 708.9653819000713,
+          "position_um": [
+            528.7700432956883,
+            -259.4725391901516
+          ],
+          "scan_box_um": [
+            521.5687381870457,
+            -266.6738442987942,
+            14.402610217285156,
+            14.402610217285156
+          ],
+          "why": "composition contrast: bsd_composition z=-3.9"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T002",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        30.715708989805375,
+        475.45250231696014
+      ],
+      "centroid_um": [
+        530.1298689641644,
+        -265.5644663066157
+      ],
+      "bbox_px": [
+        2,
+        438,
+        79,
+        543
+      ],
+      "area_um2": 3.352114470444152,
+      "properties": {
+        "mean_relief_nm": 25.395217895507812,
+        "extreme_relief_nm": 31.321548461914062,
+        "volume_um3": 0.08512767404317856,
+        "length_um": 2.939935349805008,
+        "width_um": 1.8786046232190337,
+        "eq_diameter_um": 2.0659246603515005,
+        "orientation_deg": -54.78675338619407,
+        "rq_inside_nm": 3.350163459777832,
+        "rq_surroundings_nm": 4.410614490509033,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 15.749684352728393
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 25.395217895507812,
+          "detection_snr": 4.026497840881348,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.3001181483268738,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.4954255223274231,
+          "level_percentile_in_field": 0.919335,
+          "verdict": "no local contrast, sits above 92% of the field"
+        }
+      },
+      "confidence": 0.7387208938598633,
+      "score": 34.34723224186454,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 34.34723224186454,
+          "scan_box_um": [
+            527.2036420430828,
+            -268.49069322769725,
+            5.852453842163086,
+            5.852453842163086
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "relief estimated from BSD only; BSD relief 25 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T003",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        246.51013250194856,
+        232.03390491036632
+      ],
+      "centroid_um": [
+        523.3460779848969,
+        -259.55052867327754
+      ],
+      "bbox_px": [
+        208,
+        194,
+        293,
+        261
+      ],
+      "area_um2": 1.9929392333548874,
+      "properties": {
+        "mean_relief_nm": -27.63828468322754,
+        "extreme_relief_nm": -48.86785888671875,
+        "volume_um3": -0.05508142337203026,
+        "length_um": 2.151444741864688,
+        "width_um": 1.7001923859547152,
+        "eq_diameter_um": 1.592949792730964,
+        "orientation_deg": 19.61141502478892,
+        "rq_inside_nm": 6.188072681427002,
+        "rq_surroundings_nm": 9.730297088623047,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -17.140796413039688
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -27.63828468322754,
+          "detection_snr": 4.382143497467041,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.0767587423324585,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -1.0069399140775204,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.10955838114023209,
+          "level_percentile_in_field": 0.862768,
+          "verdict": "no local contrast, sits above 86% of the field"
+        }
+      },
+      "confidence": 0.7679295539855957,
+      "score": 29.962599977146006,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T004",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        681.8745519713261,
+        137.10394265232975
+      ],
+      "centroid_um": [
+        520.7004912117852,
+        -247.41743262820773
+      ],
+      "bbox_px": [
+        654,
+        122,
+        707,
+        156
+      ],
+      "area_um2": 0.8667654654809253,
+      "properties": {
+        "mean_relief_nm": -34.70460891723633,
+        "extreme_relief_nm": -68.48168182373047,
+        "volume_um3": -0.030080759897828102,
+        "length_um": 1.2803338489810066,
+        "width_um": 0.9550546960446896,
+        "eq_diameter_um": 1.0505237106610659,
+        "orientation_deg": 5.904223395686577,
+        "rq_inside_nm": 13.280913352966309,
+        "rq_surroundings_nm": 13.800768852233887,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -21.523211113224647
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -34.70460891723633,
+          "detection_snr": 5.502533435821533,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.7289822101593018,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -16.22244156897068,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.32512542605400085,
+          "level_percentile_in_field": 0.766406,
+          "verdict": "no local contrast, sits above 77% of the field"
+        }
+      },
+      "confidence": 0.8402552008628845,
+      "score": 27.148707828870986,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T005",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        30.44795918367347,
+        387.8316326530612
+      ],
+      "centroid_um": [
+        527.6879780340779,
+        -265.5719281798616
+      ],
+      "bbox_px": [
+        2,
+        375,
+        60,
+        402
+      ],
+      "area_um2": 0.7611381327699881,
+      "properties": {
+        "mean_relief_nm": -27.176868438720703,
+        "extreme_relief_nm": -42.05066680908203,
+        "volume_um3": -0.02068535052239895,
+        "length_um": 1.839369340855689,
+        "width_um": 0.6058304071485774,
+        "eq_diameter_um": 0.9844344415189015,
+        "orientation_deg": 8.027133833966522,
+        "rq_inside_nm": 5.29276180267334,
+        "rq_surroundings_nm": 12.815868377685547,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -16.85463386715779
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -27.176868438720703,
+          "detection_snr": 4.308984279632568,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.3811126947402954,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.21387651562690735,
+          "level_percentile_in_field": 0.951391,
+          "verdict": "no local contrast, sits above 95% of the field"
+        }
+      },
+      "confidence": 0.762200653553009,
+      "score": 18.071760778807185,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 27.107641168210776,
+          "scan_box_um": [
+            526.0715860205281,
+            -267.18832019341136,
+            3.2327840270996093,
+            3.2327840270996093
+          ],
+          "suggested_pixel_um": 0.03,
+          "why": "relief estimated from BSD only; BSD height unreliable on this composition edge"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T006",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        392.75214408233273,
+        204.16981132075472
+      ],
+      "centroid_um": [
+        522.5695383582926,
+        -255.4749352325191
+      ],
+      "bbox_px": [
+        362,
+        189,
+        423,
+        218
+      ],
+      "area_um2": 0.9055990436834757,
+      "properties": {
+        "mean_relief_nm": -25.275653839111328,
+        "extreme_relief_nm": -36.93024444580078,
+        "volume_um3": -0.02288960851728916,
+        "length_um": 1.5532017856025384,
+        "width_um": 0.8055894417162842,
+        "eq_diameter_um": 1.0737991032274832,
+        "orientation_deg": 0.15377097686370597,
+        "rq_inside_nm": 4.709527969360352,
+        "rq_surroundings_nm": 7.858339786529541,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -15.675532748441132
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -25.275653839111328,
+          "detection_snr": 4.007540225982666,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.735074520111084,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -16.20880328118801,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.2818581759929657,
+          "level_percentile_in_field": 0.737567,
+          "verdict": "no local contrast, sits above 74% of the field"
+        }
+      },
+      "confidence": 0.7370645999908447,
+      "score": 17.728660756915243,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T007",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        86.83731019522777,
+        573.9088937093276
+      ],
+      "centroid_um": [
+        532.8737331836395,
+        -264.00042306564893
+      ],
+      "bbox_px": [
+        75,
+        560,
+        98,
+        589
+      ],
+      "area_um2": 0.3580455910275148,
+      "properties": {
+        "mean_relief_nm": -29.060514450073242,
+        "extreme_relief_nm": -41.066165924072266,
+        "volume_um3": -0.010404989123344421,
+        "length_um": 0.8118336642063235,
+        "width_um": 0.5963944430175125,
+        "eq_diameter_um": 0.6751872372270563,
+        "orientation_deg": 78.05971740470345,
+        "rq_inside_nm": 6.459910869598389,
+        "rq_surroundings_nm": 13.519004821777344,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -18.022839244766544
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -29.060514450073242,
+          "detection_snr": 4.607643127441406,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.6498620510101318,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.34672021865844727,
+          "level_percentile_in_field": 0.867155,
+          "verdict": "no local contrast, sits above 87% of the field"
+        }
+      },
+      "confidence": 0.7847340703010559,
+      "score": 13.645673378119845,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 20.468510067179768,
+          "scan_box_um": [
+            531.3737331836395,
+            -265.50042306564893,
+            3.0,
+            3.0
+          ],
+          "suggested_pixel_um": 0.03,
+          "why": "relief estimated from BSD only; BSD height unreliable on this composition edge"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T008",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        36.12860310421286,
+        347.79822616407984
+      ],
+      "centroid_um": [
+        526.5722939215955,
+        -265.41361529253436
+      ],
+      "bbox_px": [
+        23,
+        334,
+        50,
+        361
+      ],
+      "area_um2": 0.35027887538700475,
+      "properties": {
+        "mean_relief_nm": -29.200597763061523,
+        "extreme_relief_nm": -47.320735931396484,
+        "volume_um3": -0.0102283526211977,
+        "length_um": 0.9181134170365108,
+        "width_um": 0.5006533911591655,
+        "eq_diameter_um": 0.6678240156119685,
+        "orientation_deg": -43.62420680710609,
+        "rq_inside_nm": 7.386959552764893,
+        "rq_surroundings_nm": 13.68304443359375,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -18.109716544726243
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -29.200597763061523,
+          "detection_snr": 4.62985372543335,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -2.3928439617156982,
+          "verdict": "darker (lower Z)"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.4230004549026489,
+          "level_percentile_in_field": 0.9400244999999999,
+          "verdict": "no local contrast, sits above 94% of the field"
+        }
+      },
+      "confidence": 0.7863218784332275,
+      "score": 13.589362221751177,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 20.384043332626767,
+          "scan_box_um": [
+            525.0722939215955,
+            -266.91361529253436,
+            3.0,
+            3.0
+          ],
+          "suggested_pixel_um": 0.025,
+          "why": "relief estimated from BSD only; BSD height unreliable on this composition edge"
+        },
+        {
+          "action": "EDS point spectrum",
+          "priority": 10.871489777400942,
+          "position_um": [
+            526.5722939215955,
+            -265.41361529253436
+          ],
+          "scan_box_um": null,
+          "why": "composition contrast: bsd_composition z=-2.4"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T009",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        16.213011542497377,
+        587.5372507869885
+      ],
+      "centroid_um": [
+        533.2535395205039,
+        -265.96863948469775
+      ],
+      "bbox_px": [
+        3,
+        560,
+        31,
+        615
+      ],
+      "area_um2": 0.7401680005406109,
+      "properties": {
+        "mean_relief_nm": 21.492971420288086,
+        "extreme_relief_nm": 25.591279983520508,
+        "volume_um3": 0.015908408910036087,
+        "length_um": 1.4155103380266776,
+        "width_um": 0.7369565680207694,
+        "eq_diameter_um": 0.9707786400801488,
+        "orientation_deg": 69.34619358300404,
+        "rq_inside_nm": 1.7255598306655884,
+        "rq_surroundings_nm": 2.5822036266326904,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 13.329577130016622
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 21.492971420288086,
+          "detection_snr": 3.407783269882202,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.4158499538898468,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 1.138965129852295,
+          "level_percentile_in_field": 0.9322334999999999,
+          "verdict": "no local contrast, sits above 93% of the field"
+        }
+      },
+      "confidence": 0.6788759231567383,
+      "score": 12.553129823481159,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 12.553129823481159,
+          "scan_box_um": [
+            531.7207539904135,
+            -267.5014250147881,
+            3.065571060180664,
+            3.065571060180664
+          ],
+          "suggested_pixel_um": 0.037,
+          "why": "relief estimated from BSD only; BSD relief 21 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T010",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        113.61442786069652,
+        622.639303482587
+      ],
+      "centroid_um": [
+        534.2317925831999,
+        -263.25417618391884
+      ],
+      "bbox_px": [
+        97,
+        608,
+        129,
+        636
+      ],
+      "area_um2": 0.31222196874850533,
+      "properties": {
+        "mean_relief_nm": -26.30582046508789,
+        "extreme_relief_nm": -38.50535202026367,
+        "volume_um3": -0.008213254623115063,
+        "length_um": 1.1099841299146902,
+        "width_um": 0.3678422990617634,
+        "eq_diameter_um": 0.6305024641868286,
+        "orientation_deg": 39.046294565484054,
+        "rq_inside_nm": 5.554887294769287,
+        "rq_surroundings_nm": 10.30389404296875,
+        "relief_scale": "relative",
+        "afm_coverage": 0.19651741293532338,
+        "validated": null,
+        "relief_nm_if_calibrated": -16.314424655437374
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -26.30582046508789,
+          "detection_snr": 4.170876979827881,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -2.1576168537139893,
+          "verdict": "darker (lower Z)"
+        },
+        "afm": {
+          "verdict": "not covered (20% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.1756182461977005,
+          "level_percentile_in_field": 0.595385,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.7509974837303162,
+      "score": 11.038805024555502,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 16.558207536833255,
+          "scan_box_um": [
+            532.7317925831999,
+            -264.75417618391884,
+            3.0,
+            3.0
+          ],
+          "suggested_pixel_um": 0.018,
+          "why": "partly outside AFM; BSD height unreliable on this composition edge"
+        },
+        {
+          "action": "EDS point spectrum",
+          "priority": 8.831044019644402,
+          "position_um": [
+            534.2317925831999,
+            -263.25417618391884
+          ],
+          "scan_box_um": null,
+          "why": "composition contrast: bsd_composition z=-2.2"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T011",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        160.6937212863706,
+        635.9632465543644
+      ],
+      "centroid_um": [
+        534.6031152585484,
+        -261.9421314615597
+      ],
+      "bbox_px": [
+        137,
+        618,
+        182,
+        663
+      ],
+      "area_um2": 0.5071665313253084,
+      "properties": {
+        "mean_relief_nm": -21.337438583374023,
+        "extreme_relief_nm": -30.87320327758789,
+        "volume_um3": -0.010821634903550148,
+        "length_um": 1.3610068275139993,
+        "width_um": 0.910378976023413,
+        "eq_diameter_um": 0.803582281692141,
+        "orientation_deg": 31.318248179445575,
+        "rq_inside_nm": 2.6930322647094727,
+        "rq_surroundings_nm": 5.004622936248779,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -13.233118296784316
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -21.337438583374023,
+          "detection_snr": 3.3831231594085693,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.5984747409820557,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": 17.761729657649994,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.06729297339916229,
+          "level_percentile_in_field": 0.46133450000000004,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.6762254238128662,
+      "score": 10.275644524297316,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T012",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        274.7803921568627,
+        94.01176470588236
+      ],
+      "centroid_um": [
+        519.4995627242145,
+        -258.762669674533
+      ],
+      "bbox_px": [
+        268,
+        82,
+        283,
+        105
+      ],
+      "area_um2": 0.19805124883300712,
+      "properties": {
+        "mean_relief_nm": -28.960575103759766,
+        "extreme_relief_nm": -44.3431510925293,
+        "volume_um3": -0.005735677666962147,
+        "length_um": 0.6462076093606093,
+        "width_um": 0.4019742085216356,
+        "eq_diameter_um": 0.5021620076214134,
+        "orientation_deg": 87.502898412255,
+        "rq_inside_nm": 7.005938529968262,
+        "rq_surroundings_nm": 11.315773963928223,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -17.960858553546185
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -28.960575103759766,
+          "detection_snr": 4.591796875,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -2.4711875915527344,
+          "verdict": "darker (lower Z)"
+        },
+        "afm": {
+          "relief_nm": 20.203763619065285,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.08689583837985992,
+          "level_percentile_in_field": 0.9329925,
+          "verdict": "no local contrast, sits above 93% of the field"
+        }
+      },
+      "confidence": 0.783594012260437,
+      "score": 10.099202567007598,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 10.099202567007598,
+          "scan_box_um": [
+            518.5380881644305,
+            -259.72414423431695,
+            1.9229491195678712,
+            1.9229491195678712
+          ],
+          "suggested_pixel_um": 0.0201,
+          "why": "feature 402 nm wide < 10 AFM pixels (48 nm)"
+        },
+        {
+          "action": "EDS point spectrum",
+          "priority": 8.07936205360608,
+          "position_um": [
+            519.4995627242145,
+            -258.762669674533
+          ],
+          "scan_box_um": null,
+          "why": "composition contrast: bsd_composition z=-2.5"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T013",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        398.38646288209605,
+        158.76637554585153
+      ],
+      "centroid_um": [
+        521.3041978242533,
+        -255.31791337200647
+      ],
+      "bbox_px": [
+        387,
+        143,
+        409,
+        176
+      ],
+      "area_um2": 0.3557155763353618,
+      "properties": {
+        "mean_relief_nm": -23.5860652923584,
+        "extreme_relief_nm": -32.46858215332031,
+        "volume_um3": -0.008389931172132492,
+        "length_um": 0.9964488292330906,
+        "width_um": 0.47557867526421976,
+        "eq_diameter_um": 0.6729867297862879,
+        "orientation_deg": 64.9854579704156,
+        "rq_inside_nm": 3.6502912044525146,
+        "rq_surroundings_nm": 8.813162803649902,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -14.627678526168408
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -23.5860652923584,
+          "detection_snr": 3.739650249481201,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.0381817817687988,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -14.471618458628654,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.03112603910267353,
+          "level_percentile_in_field": 0.7140285,
+          "verdict": "no local contrast, sits above 71% of the field"
+        }
+      },
+      "confidence": 0.7125051021575928,
+      "score": 10.022935058989361,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 10.022935058989361,
+          "scan_box_um": [
+            519.924690847172,
+            -256.6974203490878,
+            2.7590139541625978,
+            2.7590139541625978
+          ],
+          "suggested_pixel_um": 0.0238,
+          "why": "feature 476 nm wide < 10 AFM pixels (48 nm)"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T014",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        488.45283018867923,
+        696.1635220125786
+      ],
+      "centroid_um": [
+        536.2808263699994,
+        -252.80786928918226
+      ],
+      "bbox_px": [
+        481,
+        680,
+        497,
+        712
+      ],
+      "area_um2": 0.24698155736822064,
+      "properties": {
+        "mean_relief_nm": -25.897085189819336,
+        "extreme_relief_nm": -37.99132537841797,
+        "volume_um3": -0.006396102719008923,
+        "length_um": 0.9082371159839421,
+        "width_um": 0.3481243122467513,
+        "eq_diameter_um": 0.5607732925715121,
+        "orientation_deg": -70.84136562633714,
+        "rq_inside_nm": 5.05401086807251,
+        "rq_surroundings_nm": 9.411672592163086,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -16.060933955109736
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -25.897085189819336,
+          "detection_snr": 4.106070518493652,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -4.040005207061768,
+          "verdict": "darker (lower Z)"
+        },
+        "afm": {
+          "relief_nm": -9.265595115721226,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.047074008733034134,
+          "level_percentile_in_field": 0.436769,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.7455599904060364,
+      "score": 9.595458730248241,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 9.595458730248241,
+          "scan_box_um": [
+            534.9431226346479,
+            -254.14557302453383,
+            2.675407470703125,
+            2.675407470703125
+          ],
+          "suggested_pixel_um": 0.0174,
+          "why": "feature 348 nm wide < 10 AFM pixels (48 nm)"
+        },
+        {
+          "action": "EDS point spectrum",
+          "priority": 7.6763669841985935,
+          "position_um": [
+            536.2808263699994,
+            -252.80786928918226
+          ],
+          "scan_box_um": null,
+          "why": "composition contrast: bsd_composition z=-4.0"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T015",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        112.80405405405405,
+        328.2027027027027
+      ],
+      "centroid_um": [
+        526.026189652211,
+        -263.27676035200585
+      ],
+      "bbox_px": [
+        98,
+        318,
+        128,
+        342
+      ],
+      "area_um2": 0.3448421744386477,
+      "properties": {
+        "mean_relief_nm": 20.01712417602539,
+        "extreme_relief_nm": 21.60716438293457,
+        "volume_um3": 0.0069027491845190525,
+        "length_um": 0.9419093727940829,
+        "width_um": 0.5188579587231473,
+        "eq_diameter_um": 0.6626210781342134,
+        "orientation_deg": -33.75487028079615,
+        "rq_inside_nm": 0.6741327047348022,
+        "rq_surroundings_nm": 2.5483205318450928,
+        "relief_scale": "relative",
+        "afm_coverage": 0.17117117117117117,
+        "validated": null,
+        "relief_nm_if_calibrated": 12.414281646212439
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 20.01712417602539,
+          "detection_snr": 3.1737828254699707,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.4698081314563751,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (17% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.14193616807460785,
+          "level_percentile_in_field": 0.9376565,
+          "verdict": "no local contrast, sits above 94% of the field"
+        }
+      },
+      "confidence": 0.6528254747390747,
+      "score": 7.673773281889709,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 7.673773281889709,
+          "scan_box_um": [
+            524.526189652211,
+            -264.77676035200585,
+            3.0,
+            3.0
+          ],
+          "suggested_pixel_um": 0.026,
+          "why": "partly outside AFM; BSD relief 20 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T016",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        299.1972972972973,
+        905.372972972973
+      ],
+      "centroid_um": [
+        542.1112485370945,
+        -258.0821991492813
+      ],
+      "bbox_px": [
+        286,
+        881,
+        315,
+        932
+      ],
+      "area_um2": 0.28736847869887305,
+      "properties": {
+        "mean_relief_nm": -20.555917739868164,
+        "extreme_relief_nm": -23.327295303344727,
+        "volume_um3": -0.005907122511416674,
+        "length_um": 1.7464492058186425,
+        "width_um": 0.22237787471968912,
+        "eq_diameter_um": 0.6048875192875031,
+        "orientation_deg": 62.71873349317543,
+        "rq_inside_nm": 1.024226427078247,
+        "rq_surroundings_nm": 5.563872337341309,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -12.74843229602066
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -20.555917739868164,
+          "detection_snr": 3.2592101097106934,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.5102065801620483,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.11868374794721603,
+          "level_percentile_in_field": 0.5157045,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.6625720858573914,
+      "score": 7.301121414347367,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T017",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        977.3196202531645,
+        54.39873417721519
+      ],
+      "centroid_um": [
+        518.3955939969896,
+        -239.18372489004497
+      ],
+      "bbox_px": [
+        960,
+        48,
+        996,
+        62
+      ],
+      "area_um2": 0.24542821424011863,
+      "properties": {
+        "mean_relief_nm": -21.53626823425293,
+        "extreme_relief_nm": -25.195491790771484,
+        "volume_um3": -0.0052856081165373325,
+        "length_um": 0.9733551134134691,
+        "width_um": 0.32840445801072515,
+        "eq_diameter_um": 0.5590070730896458,
+        "orientation_deg": -14.270557189387343,
+        "rq_inside_nm": 1.644373893737793,
+        "rq_surroundings_nm": 6.790200710296631,
+        "relief_scale": "relative",
+        "afm_coverage": 0.8322784810126582,
+        "validated": true,
+        "relief_nm_if_calibrated": -13.356429081286775
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -21.53626823425293,
+          "detection_snr": 3.4146482944488525,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.475859522819519,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -5.466807633638382,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.2610507011413574,
+          "level_percentile_in_field": 0.114192,
+          "verdict": "no local contrast, sits below 89% of the field"
+        }
+      },
+      "confidence": 0.6796099543571472,
+      "score": 7.25090853506077,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T018",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        119.11842105263158,
+        566.7587719298245
+      ],
+      "centroid_um": [
+        532.6744676708757,
+        -263.1007863453313
+      ],
+      "bbox_px": [
+        111,
+        560,
+        129,
+        576
+      ],
+      "area_um2": 0.1770811166036299,
+      "properties": {
+        "mean_relief_nm": -22.991958618164062,
+        "extreme_relief_nm": -33.333900451660156,
+        "volume_um3": -0.004071441479027271,
+        "length_um": 0.5412994033611971,
+        "width_um": 0.4342355232608448,
+        "eq_diameter_um": 0.474833318424055,
+        "orientation_deg": -30.653095119172434,
+        "rq_inside_nm": 3.6594817638397217,
+        "rq_surroundings_nm": 7.187398910522461,
+        "relief_scale": "relative",
+        "afm_coverage": 0.3333333333333333,
+        "validated": null,
+        "relief_nm_if_calibrated": -14.25922362143356
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -22.991958618164062,
+          "detection_snr": 3.6454529762268066,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.8812029361724854,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (33% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.2026546448469162,
+          "level_percentile_in_field": 0.9035245,
+          "verdict": "no local contrast, sits above 90% of the field"
+        }
+      },
+      "confidence": 0.7033348083496094,
+      "score": 6.804938528303926,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T019",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        186.78438661710038,
+        246.90706319702602
+      ],
+      "centroid_um": [
+        523.7605754723248,
+        -261.215015201753
+      ],
+      "bbox_px": [
+        173,
+        239,
+        198,
+        255
+      ],
+      "area_um2": 0.20892465072972125,
+      "properties": {
+        "mean_relief_nm": -21.179494857788086,
+        "extreme_relief_nm": -23.697227478027344,
+        "volume_um3": -0.004424918908625841,
+        "length_um": 0.6841949949678436,
+        "width_um": 0.4190241778607698,
+        "eq_diameter_um": 0.5157626655537052,
+        "orientation_deg": -4.7756847797528055,
+        "rq_inside_nm": 1.2432020902633667,
+        "rq_surroundings_nm": 9.582551002502441,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -13.135164271199345
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -21.179494857788086,
+          "detection_snr": 3.3580806255340576,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.004789827857166529,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": 8.491354994475842,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.46959200501441956,
+          "level_percentile_in_field": 0.969701,
+          "verdict": "no local contrast, sits above 97% of the field"
+        }
+      },
+      "confidence": 0.6735113859176636,
+      "score": 6.520116897373095,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T020",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        256.79237288135596,
+        836.5974576271186
+      ],
+      "centroid_um": [
+        540.1945555417013,
+        -259.2639746865418
+      ],
+      "bbox_px": [
+        248,
+        828,
+        267,
+        846
+      ],
+      "area_um2": 0.18329448911603796,
+      "properties": {
+        "mean_relief_nm": -21.80890655517578,
+        "extreme_relief_nm": -24.759592056274414,
+        "volume_um3": -0.003997452557086945,
+        "length_um": 0.6071682641441887,
+        "width_um": 0.3953506735963942,
+        "eq_diameter_um": 0.48309190830996995,
+        "orientation_deg": 39.568234593689375,
+        "rq_inside_nm": 1.6558712720870972,
+        "rq_surroundings_nm": 7.757756233215332,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -13.52551475382012
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -21.80890655517578,
+          "detection_snr": 3.457875967025757,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.9735186696052551,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 1.0578032732009888,
+          "level_percentile_in_field": 0.8043125,
+          "verdict": "no local contrast, sits above 80% of the field"
+        }
+      },
+      "confidence": 0.6841933727264404,
+      "score": 6.388331713315468,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T021",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        186.90222222222224,
+        689.6266666666667
+      ],
+      "centroid_um": [
+        536.0986518738811,
+        -261.21173126156276
+      ],
+      "bbox_px": [
+        180,
+        676,
+        194,
+        705
+      ],
+      "area_um2": 0.17475110191147686,
+      "properties": {
+        "mean_relief_nm": -22.095083236694336,
+        "extreme_relief_nm": -25.755916595458984,
+        "volume_um3": -0.0038611399941146374,
+        "length_um": 0.8476280127711462,
+        "width_um": 0.2685435845035567,
+        "eq_diameter_um": 0.4716990708489225,
+        "orientation_deg": 68.28458659552457,
+        "rq_inside_nm": 1.9655574560165405,
+        "rq_surroundings_nm": 9.315872192382812,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -13.702996688473092
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -22.095083236694336,
+          "detection_snr": 3.5032501220703125,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.1745351552963257,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": 24.01001565158367,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.1238059252500534,
+          "level_percentile_in_field": 0.164596,
+          "verdict": "no local contrast, sits below 84% of the field"
+        }
+      },
+      "confidence": 0.6889339685440063,
+      "score": 6.363311770489464,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T022",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        316.1081081081081,
+        223.86936936936937
+      ],
+      "centroid_um": [
+        523.118541949676,
+        -257.61091467450115
+      ],
+      "bbox_px": [
+        305,
+        218,
+        328,
+        231
+      ],
+      "area_um2": 0.17242108721932384,
+      "properties": {
+        "mean_relief_nm": -21.960561752319336,
+        "extreme_relief_nm": -25.68448257446289,
+        "volume_um3": -0.003786463988944888,
+        "length_um": 0.6438829581344376,
+        "width_um": 0.3438487734914074,
+        "eq_diameter_um": 0.4685438577058434,
+        "orientation_deg": -12.728970946092323,
+        "rq_inside_nm": 1.8972312211990356,
+        "rq_surroundings_nm": 6.163218975067139,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -13.619568740491536
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -21.960561752319336,
+          "detection_snr": 3.481921434402466,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.8990294933319092,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -13.425448909401894,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.7982053756713867,
+          "level_percentile_in_field": 0.8540905,
+          "verdict": "no local contrast, sits above 85% of the field"
+        }
+      },
+      "confidence": 0.6867145299911499,
+      "score": 6.262026071289166,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T023",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        723.1125827814569,
+        146.57615894039736
+      ],
+      "centroid_um": [
+        520.9644707765896,
+        -246.2681770479316
+      ],
+      "bbox_px": [
+        714,
+        142,
+        733,
+        152
+      ],
+      "area_um2": 0.11727740617170225,
+      "properties": {
+        "mean_relief_nm": -23.625181198120117,
+        "extreme_relief_nm": -28.682491302490234,
+        "volume_um3": -0.0027707000263035297,
+        "length_um": 0.537545096488037,
+        "width_um": 0.27884479896191083,
+        "eq_diameter_um": 0.38642234826906546,
+        "orientation_deg": -0.2856576737716318,
+        "rq_inside_nm": 2.7460711002349854,
+        "rq_surroundings_nm": 7.783046245574951,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -14.651937548928244
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -23.625181198120117,
+          "detection_snr": 3.745852470397949,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -3.009570360183716,
+          "verdict": "darker (lower Z)"
+        },
+        "afm": {
+          "relief_nm": -14.960085041821003,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.050311554223299026,
+          "level_percentile_in_field": 0.70776,
+          "verdict": "no local contrast, sits above 71% of the field"
+        }
+      },
+      "confidence": 0.7130988836288452,
+      "score": 5.769419003572128,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T024",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        970.8028169014085,
+        993.6713615023474
+      ],
+      "centroid_um": [
+        544.5720211237876,
+        -239.3653405605907
+      ],
+      "bbox_px": [
+        958,
+        984,
+        981,
+        1000
+      ],
+      "area_um2": 0.16543104314286478,
+      "properties": {
+        "mean_relief_nm": 20.396867752075195,
+        "extreme_relief_nm": 22.669843673706055,
+        "volume_um3": 0.0033742752857506275,
+        "length_um": 0.5757900242921125,
+        "width_um": 0.43758532862089194,
+        "eq_diameter_um": 0.4589480864501825,
+        "orientation_deg": -16.902528490569246,
+        "rq_inside_nm": 0.998353123664856,
+        "rq_surroundings_nm": 3.9632041454315186,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 12.649792185337157
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 20.396867752075195,
+          "detection_snr": 3.233992338180542,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.30395328998565674,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.4256046414375305,
+          "level_percentile_in_field": 0.9490635,
+          "verdict": "no local contrast, sits above 95% of the field"
+        }
+      },
+      "confidence": 0.6597237586975098,
+      "score": 5.473109143438748,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T025",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        416.8723404255319,
+        444.45212765957444
+      ],
+      "centroid_um": [
+        529.2659248604876,
+        -254.80273363365012
+      ],
+      "bbox_px": [
+        410,
+        436,
+        424,
+        454
+      ],
+      "area_um2": 0.14601425404158958,
+      "properties": {
+        "mean_relief_nm": -20.386585235595703,
+        "extreme_relief_nm": -22.77263641357422,
+        "volume_um3": -0.0029767323285341263,
+        "length_um": 0.49843325069260935,
+        "width_um": 0.37619126924926455,
+        "eq_diameter_um": 0.4311741206760418,
+        "orientation_deg": -82.72603423638783,
+        "rq_inside_nm": 0.9913310408592224,
+        "rq_surroundings_nm": 5.227018356323242,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -12.643415142636831
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -20.386585235595703,
+          "detection_snr": 3.2323622703552246,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.7842470407485962,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -5.850449670106173,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.16478249430656433,
+          "level_percentile_in_field": 0.619957,
+          "verdict": "no local contrast, sits above 62% of the field"
+        }
+      },
+      "confidence": 0.6595388054847717,
+      "score": 5.137862384459293,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T026",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        636.3377483443709,
+        145.2251655629139
+      ],
+      "centroid_um": [
+        520.9268201747667,
+        -248.6864899679525
+      ],
+      "bbox_px": [
+        626,
+        141,
+        647,
+        150
+      ],
+      "area_um2": 0.11727740617170225,
+      "properties": {
+        "mean_relief_nm": -21.56622314453125,
+        "extreme_relief_nm": -23.838134765625,
+        "volume_um3": -0.0025292309001088142,
+        "length_um": 0.6188339844714601,
+        "width_um": 0.2421908090488344,
+        "eq_diameter_um": 0.38642234826906546,
+        "orientation_deg": -9.331203644985383,
+        "rq_inside_nm": 1.375773310661316,
+        "rq_surroundings_nm": 7.569764614105225,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -13.375006609687558
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -21.56622314453125,
+          "detection_snr": 3.4193975925445557,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.5591905117034912,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": 15.179159119725227,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.10072208940982819,
+          "level_percentile_in_field": 0.6962995,
+          "verdict": "no local contrast, sits above 70% of the field"
+        }
+      },
+      "confidence": 0.6801167726516724,
+      "score": 5.023018247624477,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T027",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        15.381720430107526,
+        277.73118279569894
+      ],
+      "centroid_um": [
+        524.6196075541179,
+        -265.99180659357705
+      ],
+      "bbox_px": [
+        6,
+        268,
+        25,
+        286
+      ],
+      "area_um2": 0.14446091091348753,
+      "properties": {
+        "mean_relief_nm": 19.262611389160156,
+        "extreme_relief_nm": 20.24557876586914,
+        "volume_um3": 0.0027826945297420025,
+        "length_um": 0.5683058797171555,
+        "width_um": 0.49329949656486743,
+        "eq_diameter_um": 0.428874508969134,
+        "orientation_deg": -45.11204255584042,
+        "rq_inside_nm": 0.2776648700237274,
+        "rq_surroundings_nm": 2.4374446868896484,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 11.946345585095715
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 19.262611389160156,
+          "detection_snr": 3.054152250289917,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.04869026318192482,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.3960340619087219,
+          "level_percentile_in_field": 0.903209,
+          "verdict": "no local contrast, sits above 90% of the field"
+        }
+      },
+      "confidence": 0.6387014985084534,
+      "score": 4.676148264821442,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T028",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        43.70748299319728,
+        558.2448979591836
+      ],
+      "centroid_um": [
+        532.4371959831083,
+        -265.2024007938411
+      ],
+      "bbox_px": [
+        35,
+        553,
+        52,
+        564
+      ],
+      "area_um2": 0.11417071991549822,
+      "properties": {
+        "mean_relief_nm": 19.80853271484375,
+        "extreme_relief_nm": 21.15166664123535,
+        "volume_um3": 0.002261554356664419,
+        "length_um": 0.5269920126299614,
+        "width_um": 0.28758686654692683,
+        "eq_diameter_um": 0.3812698197435705,
+        "orientation_deg": -16.89442476916169,
+        "rq_inside_nm": 0.5304796099662781,
+        "rq_surroundings_nm": 3.8282310962677,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 12.284916752168101
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 19.80853271484375,
+          "detection_snr": 3.14070987701416,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.8709745407104492,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -1.1206791400909424,
+          "level_percentile_in_field": 0.8368065,
+          "verdict": "no local contrast, sits above 84% of the field"
+        }
+      },
+      "confidence": 0.6489769220352173,
+      "score": 4.3436910718754245,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T029",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        491.77142857142854,
+        181.40714285714284
+      ],
+      "centroid_um": [
+        521.9351694701604,
+        -252.71538384225028
+      ],
+      "bbox_px": [
+        480,
+        177,
+        507,
+        186
+      ],
+      "area_um2": 0.10873401896714116,
+      "properties": {
+        "mean_relief_nm": -19.976787567138672,
+        "extreme_relief_nm": -21.552764892578125,
+        "volume_um3": -0.0021721564698964357,
+        "length_um": 0.8214244089727731,
+        "width_um": 0.1848281924503109,
+        "eq_diameter_um": 0.3720812449008245,
+        "orientation_deg": -10.439180422939554,
+        "rq_inside_nm": 0.6645552515983582,
+        "rq_surroundings_nm": 4.741801738739014,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -12.389265564033531
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -19.976787567138672,
+          "detection_snr": 3.1673872470855713,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.6843626499176025,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -18.52303184568882,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.3487112820148468,
+          "level_percentile_in_field": 0.2196245,
+          "verdict": "no local contrast, sits below 78% of the field"
+        }
+      },
+      "confidence": 0.6520845890045166,
+      "score": 4.295486001500696,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T030",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        746.5701754385965,
+        112.73684210526316
+      ],
+      "centroid_um": [
+        520.0214086821708,
+        -245.61444143710222
+      ],
+      "bbox_px": [
+        740,
+        108,
+        755,
+        118
+      ],
+      "area_um2": 0.08854055830181495,
+      "properties": {
+        "mean_relief_nm": -20.3917236328125,
+        "extreme_relief_nm": -21.96268653869629,
+        "volume_um3": -0.001805494655855,
+        "length_um": 0.43698998289087293,
+        "width_um": 0.26293369711796305,
+        "eq_diameter_um": 0.3357578593909605,
+        "orientation_deg": 8.753778692306954,
+        "rq_inside_nm": 0.8039488196372986,
+        "rq_surroundings_nm": 6.923291206359863,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -12.64660188962898
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -20.3917236328125,
+          "detection_snr": 3.2331767082214355,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.9782227873802185,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -19.044581800699234,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.12071218341588974,
+          "level_percentile_in_field": 0.810034,
+          "verdict": "no local contrast, sits above 81% of the field"
+        }
+      },
+      "confidence": 0.6596311926841736,
+      "score": 4.002453075883459,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T031",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        13.458333333333334,
+        325.7916666666667
+      ],
+      "centroid_um": [
+        525.9589969040553,
+        -266.04540913740794
+      ],
+      "bbox_px": [
+        4,
+        320,
+        23,
+        332
+      ],
+      "area_um2": 0.093200587686121,
+      "properties": {
+        "mean_relief_nm": 19.574312210083008,
+        "extreme_relief_nm": 20.438106536865234,
+        "volume_um3": 0.001824337407015264,
+        "length_um": 0.6268568087125869,
+        "width_um": 0.19759528076319818,
+        "eq_diameter_um": 0.3444802952775765,
+        "orientation_deg": -24.345200065573998,
+        "rq_inside_nm": 0.38392168283462524,
+        "rq_surroundings_nm": 7.014389514923096,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 12.139657159039311
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 19.574312210083008,
+          "detection_snr": 3.1035735607147217,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.11745910346508026,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.7810966372489929,
+          "level_percentile_in_field": 0.815099,
+          "verdict": "no local contrast, sits above 82% of the field"
+        }
+      },
+      "confidence": 0.6446046829223633,
+      "score": 3.8520267351880473,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T032",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        134.11428571428573,
+        951.6190476190476
+      ],
+      "centroid_um": [
+        543.4000724287488,
+        -262.6828691750663
+      ],
+      "bbox_px": [
+        129,
+        946,
+        140,
+        958
+      ],
+      "area_um2": 0.08155051422535588,
+      "properties": {
+        "mean_relief_nm": 19.897184371948242,
+        "extreme_relief_nm": 21.85138511657715,
+        "volume_um3": 0.0016226257430389524,
+        "length_um": 0.35759482923509633,
+        "width_um": 0.2916911306527501,
+        "eq_diameter_um": 0.32223181035585313,
+        "orientation_deg": 57.967993280796236,
+        "rq_inside_nm": 0.6787359118461609,
+        "rq_surroundings_nm": 3.9233620166778564,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 12.339897009572747
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 19.897184371948242,
+          "detection_snr": 3.154766082763672,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.40801113843917847,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": 0.6004469394683838,
+          "level_percentile_in_field": 0.9304855,
+          "verdict": "no local contrast, sits above 93% of the field"
+        }
+      },
+      "confidence": 0.6506177186965942,
+      "score": 3.696841771245353,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T033",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        958.7065217391304,
+        309.9782608695652
+      ],
+      "centroid_um": [
+        525.5182958206509,
+        -239.70245012772602
+      ],
+      "bbox_px": [
+        953,
+        306,
+        966,
+        315
+      ],
+      "area_um2": 0.07145378389269276,
+      "properties": {
+        "mean_relief_nm": -20.182598114013672,
+        "extreme_relief_nm": -21.68949317932129,
+        "volume_um3": -0.001442123088054359,
+        "length_um": 0.3772215170748289,
+        "width_um": 0.24143778726369822,
+        "eq_diameter_um": 0.3016252364659443,
+        "orientation_deg": -17.525830703696023,
+        "rq_inside_nm": 0.7235191464424133,
+        "rq_surroundings_nm": 4.573924541473389,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": -12.516905782088799
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -20.182598114013672,
+          "detection_snr": 3.200019359588623,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.7936123609542847,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -2.0348618272691965,
+          "verdict": "does not confirm"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.022054506465792656,
+          "level_percentile_in_field": 0.0576125,
+          "verdict": "no local contrast, sits below 94% of the field"
+        }
+      },
+      "confidence": 0.6558484435081482,
+      "score": 3.538288009209747,
+      "recommendations": [],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "brass-main-survey-T034",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        519.4444444444445,
+        173.66666666666666
+      ],
+      "centroid_um": [
+        521.7194514719646,
+        -251.94416932762994
+      ],
+      "bbox_px": [
+        513,
+        171,
+        526,
+        177
+      ],
+      "area_um2": 0.048930308535213525,
+      "properties": {
+        "mean_relief_nm": -19.943553924560547,
+        "extreme_relief_nm": -21.31441307067871,
+        "volume_um3": -0.0009758442174643278,
+        "length_um": 0.3870688677559079,
+        "width_um": 0.16257753344900666,
+        "eq_diameter_um": 0.2495996870252972,
+        "orientation_deg": -12.649852892625297,
+        "rq_inside_nm": 0.6110652685165405,
+        "rq_surroundings_nm": 4.7381110191345215,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": -12.36865462134934
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -19.943553924560547,
+          "detection_snr": 3.1621179580688477,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.699110746383667,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -18.48839595913887,
+          "verdict": "confirms"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.5889415144920349,
+          "level_percentile_in_field": 0.2914065,
+          "verdict": "no local contrast, sits below 71% of the field"
+        }
+      },
+      "confidence": 0.6514729261398315,
+      "score": 2.874007525331895,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-survey-T035",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        669.9487179487179,
+        905.3076923076923
+      ],
+      "centroid_um": [
+        542.1094292414739,
+        -247.7497916431916
+      ],
+      "bbox_px": [
+        667,
+        903,
+        674,
+        909
+      ],
+      "area_um2": 0.030290190997989325,
+      "properties": {
+        "mean_relief_nm": -19.77886199951172,
+        "extreme_relief_nm": -20.57662010192871,
+        "volume_um3": -0.0005991055513732135,
+        "length_um": 0.21609432688207286,
+        "width_um": 0.1799720972492108,
+        "eq_diameter_um": 0.1963839835531937,
+        "orientation_deg": -6.938764901604007,
+        "rq_inside_nm": 0.4772680401802063,
+        "rq_surroundings_nm": 4.595865726470947,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -12.26651547666332
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -19.77886199951172,
+          "detection_snr": 3.1360056400299072,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -1.0734645128250122,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "eds_Cu_fraction": {
+          "zscore_vs_ring": -0.5412368178367615,
+          "level_percentile_in_field": 0.0483655,
+          "verdict": "no local contrast, sits below 95% of the field"
+        }
+      },
+      "confidence": 0.6484260559082031,
+      "score": 2.232095460165348,
+      "recommendations": [],
+      "flags": []
+    }
+  ]
+}

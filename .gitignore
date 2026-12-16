@@ -221,4 +221,5 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-.DS_Store
+.DS_StoreData/
+Data/

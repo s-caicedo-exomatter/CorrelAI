@@ -28,6 +28,7 @@
     "skimage": "0.26.0",
     "SimpleITK": "2.5.8"
   },
+  "landmarks": {},
   "shared_frame_check": [
     {
       "key": "bsd_composition",
@@ -273,6 +274,11 @@
           }
         ],
         "search_radius_um": 8.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "affine",
           "mattes_mi_init": -0.14313387837446606,
@@ -293,12 +299,18 @@
         "before_metadata": {
           "ncc_intensity": 0.05057172849774361,
           "ncc_gradient": 0.1266256719827652,
+          "ncc_best_kind": 0.05057172849774361,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.005952458167586,
           "overlap_fraction_of_moving": 0.996004
         },
         "after": {
           "ncc_intensity": 0.6399329900741577,
           "ncc_gradient": 0.7255595922470093,
+          "ncc_best_kind": 0.6399329900741577,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0532028903660522,
           "overlap_fraction_of_moving": 1.03054
         },
@@ -730,6 +742,11 @@
           }
         ],
         "search_radius_um": 8.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "similarity",
           "mattes_mi_init": -0.048241208635421674,
@@ -748,14 +765,20 @@
       },
       "metrics": {
         "before_metadata": {
-          "ncc_intensity": 0.03436581790447235,
+          "ncc_intensity": -0.03436581790447235,
           "ncc_gradient": 0.029722126200795174,
+          "ncc_best_kind": 0.029722126200795174,
+          "best_kind": "gradient",
+          "intensity_polarity": -1,
           "nmi_intensity": 1.0105820024620153,
           "overlap_fraction_of_moving": 0.9779012345679012
         },
         "after": {
-          "ncc_intensity": 0.03436581790447235,
+          "ncc_intensity": -0.03436581790447235,
           "ncc_gradient": 0.029722126200795174,
+          "ncc_best_kind": 0.029722126200795174,
+          "best_kind": "gradient",
+          "intensity_polarity": -1,
           "nmi_intensity": 1.0105820024620153,
           "overlap_fraction_of_moving": 0.9779012345679012
         },
@@ -786,7 +809,7 @@
               -10.5,
               -6.699999809265137
             ],
-            "ncc": -0.07522839307785034,
+            "ncc": 0.07522839307785034,
             "reliable": false
           },
           {
@@ -798,7 +821,7 @@
               -5.5,
               -8.600000381469727
             ],
-            "ncc": -0.09689472615718842,
+            "ncc": 0.09689472615718842,
             "reliable": false
           },
           {
@@ -810,7 +833,7 @@
               1.2999999523162842,
               9.0
             ],
-            "ncc": 0.1035824716091156,
+            "ncc": -0.1035824716091156,
             "reliable": false
           },
           {
@@ -822,7 +845,7 @@
               7.099999904632568,
               -13.800000190734863
             ],
-            "ncc": -0.04385627061128616,
+            "ncc": 0.04385627061128616,
             "reliable": false
           },
           {
@@ -834,7 +857,7 @@
               8.600000381469727,
               -5.199999809265137
             ],
-            "ncc": 0.06327026337385178,
+            "ncc": -0.06327026337385178,
             "reliable": false
           },
           {
@@ -846,7 +869,7 @@
               14.100000381469727,
               4.400000095367432
             ],
-            "ncc": 0.21748009324073792,
+            "ncc": -0.21748009324073792,
             "reliable": false
           },
           {
@@ -858,7 +881,7 @@
               9.699999809265137,
               11.0
             ],
-            "ncc": 0.1236429214477539,
+            "ncc": -0.1236429214477539,
             "reliable": false
           },
           {
@@ -870,7 +893,7 @@
               5.300000190734863,
               0.699999988079071
             ],
-            "ncc": 0.10282186418771744,
+            "ncc": -0.10282186418771744,
             "reliable": false
           },
           {
@@ -882,7 +905,7 @@
               -12.399999618530273,
               -12.100000381469727
             ],
-            "ncc": -0.19130238890647888,
+            "ncc": 0.19130238890647888,
             "reliable": false
           }
         ]
@@ -1094,6 +1117,11 @@
           }
         ],
         "search_radius_um": 8.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "affine",
           "mattes_mi_init": -0.22828982762349045,
@@ -1114,12 +1142,18 @@
         "before_metadata": {
           "ncc_intensity": 0.03957773372530937,
           "ncc_gradient": 0.11069168895483017,
+          "ncc_best_kind": 0.03957773372530937,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0080996333414747,
           "overlap_fraction_of_moving": 0.996004
         },
         "after": {
           "ncc_intensity": 0.8663575649261475,
           "ncc_gradient": 0.8792234659194946,
+          "ncc_best_kind": 0.8663575649261475,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.1068640661881408,
           "overlap_fraction_of_moving": 1.0377
         },
@@ -1462,6 +1496,11 @@
           }
         ],
         "search_radius_um": 8.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "affine",
           "mattes_mi_init": -0.01006709248874366,
@@ -1482,12 +1521,18 @@
         "before_metadata": {
           "ncc_intensity": -0.002123423619195819,
           "ncc_gradient": 0.002941709477454424,
+          "ncc_best_kind": -0.002123423619195819,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0001420981685896,
           "overlap_fraction_of_moving": 0.996003
         },
         "after": {
           "ncc_intensity": 0.26850834488868713,
           "ncc_gradient": 0.2894746661186218,
+          "ncc_best_kind": 0.26850834488868713,
+          "best_kind": "intensity",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.008598418000596,
           "overlap_fraction_of_moving": 0.728391
         },

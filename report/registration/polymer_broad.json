@@ -28,6 +28,7 @@
     "skimage": "0.26.0",
     "SimpleITK": "2.5.8"
   },
+  "landmarks": {},
   "shared_frame_check": [
     {
       "key": "bsd_composition_broad",
@@ -275,6 +276,11 @@
           }
         ],
         "search_radius_um": 8.0,
+        "min_overlap": 0.25,
+        "kinds": [
+          "intensity",
+          "gradient"
+        ],
         "refinement": {
           "kind": "affine",
           "mattes_mi_init": -0.022529673038453837,
@@ -295,12 +301,18 @@
         "before_metadata": {
           "ncc_intensity": 0.01925111748278141,
           "ncc_gradient": -0.0036763385869562626,
+          "ncc_best_kind": -0.0036763385869562626,
+          "best_kind": "gradient",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0038771881822812,
           "overlap_fraction_of_moving": 0.996004
         },
         "after": {
           "ncc_intensity": 0.22717736661434174,
           "ncc_gradient": 0.22406411170959473,
+          "ncc_best_kind": 0.22406411170959473,
+          "best_kind": "gradient",
+          "intensity_polarity": 1,
           "nmi_intensity": 1.0134720803440722,
           "overlap_fraction_of_moving": 0.992492
         },
