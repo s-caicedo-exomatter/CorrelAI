@@ -1,0 +1,484 @@
+{
+  "summary": {
+    "field": "polymer/broad",
+    "material": "polymer",
+    "survey": "11 relief + 0 composition features",
+    "plan_steps": 11,
+    "plan_time_min": 166.1,
+    "simulable_steps": 1,
+    "simulated_time_min": 5.0,
+    "full_field_afm_min": 22.7,
+    "not_simulable": {
+      "outside the existing scan": 10
+    },
+    "afm_features_covered": 0,
+    "afm_features_confirmed": 0,
+    "registration_error_um_median": 0.74,
+    "stage_error_um_median": 2.4,
+    "aim_error_um_stage_only": 2.4,
+    "aim_error_um_after_learning": null,
+    "n_aimed_with_correction": 0,
+    "runtime_s": 7.2,
+    "headline": "polymer/broad: 11 steps planned from BSD; 1 simulable with existing data; registration error 0.74 \u00b5m"
+  },
+  "plan": [
+    {
+      "action": "AFM topography scan",
+      "priority": 1853.3390507533768,
+      "scan_box_um": [
+        -712.1945217156593,
+        45.006135883394634,
+        34.39999649047852,
+        34.39999649047852
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD relief -169 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T001"
+      ],
+      "pixels": 688,
+      "est_time_min": 22.9,
+      "step": 1
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1795.006652878877,
+      "scan_box_um": [
+        -725.3644927111327,
+        42.02900330702377,
+        33.71880844116211,
+        33.71880844116211
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD relief 168 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T002"
+      ],
+      "pixels": 675,
+      "est_time_min": 22.5,
+      "step": 2
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 438.5329220358349,
+      "scan_box_um": [
+        -715.4369052100112,
+        61.577995903279884,
+        8.310494201660157,
+        8.310494201660157
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "polymer-broad-loop-T003"
+      ],
+      "pixels": 167,
+      "est_time_min": 5.6,
+      "step": 3
+    },
+    {
+      "action": "FIRE mechanical map",
+      "priority": 233.8842250857786,
+      "scan_box_um": [
+        -715.4369052100112,
+        61.577995903279884,
+        8.310494201660157,
+        8.310494201660157
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "composition contrast: bsd_composition z=+2.1; polymer: EDS cannot separate hydrocarbons, stiffness can",
+      "members": [
+        "polymer-broad-loop-T003"
+      ],
+      "pixels": 167,
+      "est_time_min": 5.6,
+      "step": 4
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 169.7628119179055,
+      "scan_box_um": [
+        -701.0314390710051,
+        37.60793635145643,
+        39.032075225830084,
+        39.032075225830084
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD relief 62 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T004"
+      ],
+      "pixels": 781,
+      "est_time_min": 26.0,
+      "step": 5
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        -711.2648162935067,
+        61.91629429221153,
+        6.23724579790121,
+        6.23724579790121
+      ],
+      "suggested_pixel_um": 0.012,
+      "priority": 141.28375588180535,
+      "members": [
+        "polymer-broad-loop-T005",
+        "polymer-broad-loop-T011"
+      ],
+      "why": "relief estimated from BSD only; BSD relief 76 nm needs AFM confirmation",
+      "pixels": 520,
+      "est_time_min": 17.3,
+      "step": 6
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 84.58638904925147,
+      "scan_box_um": [
+        -722.9421368645056,
+        29.0634265891086,
+        16.28039437866211,
+        16.28039437866211
+      ],
+      "suggested_pixel_um": 0.042,
+      "why": "relief estimated from BSD only; BSD relief -57 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T006"
+      ],
+      "pixels": 388,
+      "est_time_min": 12.9,
+      "step": 7
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 73.74742332222102,
+      "scan_box_um": [
+        -693.283314558089,
+        26.923525896971533,
+        24.045938140869143,
+        24.045938140869143
+      ],
+      "suggested_pixel_um": 0.025,
+      "why": "relief estimated from BSD only; BSD relief 55 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T007"
+      ],
+      "pixels": 962,
+      "est_time_min": 32.1,
+      "step": 8
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 19.866483411202328,
+      "scan_box_um": [
+        -682.7882448992428,
+        44.68691919692413,
+        3.2015838317871097,
+        3.2015838317871097
+      ],
+      "suggested_pixel_um": 0.015,
+      "why": "relief estimated from BSD only; BSD relief 53 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T008"
+      ],
+      "pixels": 214,
+      "est_time_min": 7.1,
+      "step": 9
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 16.548810452691388,
+      "scan_box_um": [
+        -686.8185493125916,
+        60.46824407935142,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.02,
+      "why": "relief estimated from BSD only; BSD relief 51 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T009"
+      ],
+      "pixels": 150,
+      "est_time_min": 5.0,
+      "step": 10
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 15.430260856414638,
+      "scan_box_um": [
+        -716.5434976586951,
+        47.08816132353874,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.011,
+      "why": "relief estimated from BSD only; BSD relief -54 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-loop-T010"
+      ],
+      "pixels": 273,
+      "est_time_min": 9.1,
+      "step": 11
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T001"
+      ],
+      "simulable": false,
+      "reason": "only 36% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 2,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T002"
+      ],
+      "simulable": false,
+      "reason": "only 26% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 3,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T003"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 4,
+      "action": "FIRE mechanical map",
+      "members": [
+        "polymer-broad-loop-T003"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 5,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T004"
+      ],
+      "simulable": false,
+      "reason": "only 26% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 6,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T005",
+        "polymer-broad-loop-T011"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 7,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T006"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 8,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T007"
+      ],
+      "simulable": false,
+      "reason": "only 16% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 9,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T008"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 10,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T009"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "FIRE",
+      "crop_px": [
+        412,
+        480,
+        410,
+        479
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 6.248951428525213,
+        "best_kind": "intensity",
+        "warnings": [
+          "MI refinement rejected (improved=False, physical=True); kept translation",
+          "top candidates disagree (consensus=0.40)"
+        ]
+      },
+      "error_um": 0.7398491668727132,
+      "error_nominal_um": 2.399737307693302,
+      "aim_error_um": 2.4013541440536823,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 1.009,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "afm_key": "afm_topography_trace",
+        "n_members": 1,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "noise_nm": 17.37,
+        "per_feature": {
+          "polymer-broad-loop-T009": "not covered (31%)"
+        },
+        "outcome": "registered"
+      }
+    },
+    {
+      "step": 11,
+      "action": "AFM topography scan",
+      "members": [
+        "polymer-broad-loop-T010"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing FIRE scan",
+      "category": "outside the existing scan",
+      "group": "FIRE",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    }
+  ]
+}

@@ -52,9 +52,10 @@ MATERIALS = {
     "polymer": "FIRE mechanical map: blends such as PS/LDPE are all hydrocarbons, so EDS "
                "cannot separate them, while stiffness can.",
     "nanostructure": "high-resolution AFM (+ FIRE where available) for features smaller than "
-                     "the EDS interaction volume (assumed ~1 um at 15 kV); EDS only above that.",
+                     "the EDS resolution (0.9 um at 15 kV); EDS only above that.",
 }
-EDS_RESOLUTION_UM = 1.0  # assumption: lateral EDS resolution in bulk samples at 15 kV
+EDS_RESOLUTION_UM = 0.9  # lateral EDS resolution at 15 kV (instrument setting; same value as
+                         # ``eds_resolution_um`` in corrai.composition.features)
 
 
 def describe_materials() -> str:
@@ -152,8 +153,9 @@ def _merge(boxes: list[dict], max_side_um: float = 30.0, waste: float = 1.6) -> 
     return out
 
 
-def measurement_plan(features: list[Feature], timing: InstrumentTiming | None = None) -> list[dict]:
-    """Ordered list of measurements (AFM scans merged), with time estimates."""
+def measurement_plan(features: list[Feature], timing: InstrumentTiming | None = None,
+                     max_scan_um: float = 30.0) -> list[dict]:
+    """Ordered list of measurements (AFM scans merged up to ``max_scan_um`` per side), with time estimates."""
     t = timing or InstrumentTiming()
     afm, other = [], []
     for f in features:
@@ -162,7 +164,7 @@ def measurement_plan(features: list[Feature], timing: InstrumentTiming | None = 
             (afm if r["action"].startswith(("AFM", "high-resolution AFM", "FIRE")) else other).append(item)
     plan = []
     for kind in ("AFM topography scan", "high-resolution AFM", "FIRE mechanical map"):
-        for m in _merge([a for a in afm if a["action"] == kind]):
+        for m in _merge([a for a in afm if a["action"] == kind], max_side_um=max_scan_um):
             n = int(np.ceil(m["scan_box_um"][2] / m["suggested_pixel_um"]))
             n = min(max(n, 64), 2048)
             plan.append({**m, "pixels": n, "est_time_min": round(n / t.afm_line_frequency_hz / 60, 1)})
