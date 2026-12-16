@@ -19,7 +19,11 @@
     "aim_error_um_stage_only": 4.98,
     "aim_error_um_after_learning": 0.72,
     "n_aimed_with_correction": 2,
-    "runtime_s": 84.2,
+    "eds_maps_simulated": 5,
+    "eds_maps_confirmed": 0,
+    "eds_points_simulated": 0,
+    "eds_points_confirmed": 0,
+    "runtime_s": 19.2,
     "headline": "polymer/fine: 32 steps planned from BSD; 9 simulable with existing data; AFM confirms 1/1 targeted features; scans land 4.98 \u00b5m off target with stage coordinates, 0.72 \u00b5m after learning the offset; registration error 0.328 \u00b5m"
   },
   "plan": [
@@ -142,7 +146,7 @@
         9.737511255063055
       ],
       "suggested_pixel_um": 0.046,
-      "priority": 2.473985228303466,
+      "priority": 2.473985124754747,
       "members": [
         "polymer-fine-loop-T006",
         "polymer-fine-loop-T007",
@@ -221,7 +225,7 @@
         9.737511255063055
       ],
       "suggested_pixel_um": 0.05,
-      "priority": 1.3194587884285154,
+      "priority": 1.319458733202532,
       "members": [
         "polymer-fine-loop-T006",
         "polymer-fine-loop-T007",
@@ -256,7 +260,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.991556217425415,
+      "priority": 0.9915562768763638,
       "scan_box_um": [
         -500.0405950375417,
         -69.5245271115563,
@@ -441,7 +445,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.6646424886419005,
+      "priority": 0.6646425295073948,
       "scan_box_um": [
         -529.2650193862254,
         -64.62573572454701,
@@ -477,7 +481,7 @@
     },
     {
       "action": "FIRE mechanical map",
-      "priority": 0.5288299826268881,
+      "priority": 0.5288300143340607,
       "scan_box_um": [
         -500.0405950375417,
         -69.5245271115563,
@@ -603,7 +607,7 @@
     },
     {
       "action": "FIRE mechanical map",
-      "priority": 0.35447599394234697,
+      "priority": 0.3544760157372772,
       "scan_box_um": [
         -529.2650193862254,
         -64.62573572454701,
@@ -657,11 +661,10 @@
       ],
       "registration": {
         "status": "registered",
-        "method": "translation (masked NCC)",
-        "psr": 6.400085764118753,
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 6.4000916324668715,
         "best_kind": "intensity",
         "warnings": [
-          "MI refinement rejected (improved=False, physical=True); kept translation",
           "top candidates disagree (consensus=0.40)"
         ]
       },
@@ -674,6 +677,21 @@
         "box_fraction_simulated": 0.871,
         "note": "no ground truth: the full EDS map is not registered",
         "learned_stage_correction": true,
+        "measured_channels": [
+          "element_map_Z07_N",
+          "element_map_Z10_Ne",
+          "element_map_Z12_Mg",
+          "element_map_Z13_Al",
+          "element_map_Z14_Si",
+          "element_map_Z21_Sc",
+          "element_map_Z26_Fe",
+          "element_map_Z27_Co",
+          "element_map_Z28_Ni",
+          "element_map_Z30_Zn",
+          "element_map_Z45_Rh",
+          "element_map_Z54_Xe"
+        ],
+        "validation_method": "validate.registered_only",
         "outcome": "no ground truth"
       }
     },
@@ -688,18 +706,19 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        40,
-        85,
+        42,
+        87,
         23,
         68
       ],
       "registration": {
-        "status": "registered",
-        "method": "translation (masked NCC)",
-        "psr": 6.777788515448386,
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 8.45692179486647,
         "best_kind": "intensity",
         "warnings": [
-          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "registration not supported by the data; fell back to stage coordinates",
+          "low cross-modal correlation after registration: treat as nominal/uncertain",
           "top candidates disagree (consensus=0.40)"
         ]
       },
@@ -707,10 +726,25 @@
       "error_nominal_um": null,
       "aim_error_um": null,
       "aimed_with_correction": true,
-      "position_source": "registration",
+      "position_source": "learned stage correction",
       "score": {
         "box_fraction_simulated": 1.0,
         "note": "no ground truth: the full EDS map is not registered",
+        "measured_channels": [
+          "element_map_Z07_N",
+          "element_map_Z10_Ne",
+          "element_map_Z12_Mg",
+          "element_map_Z13_Al",
+          "element_map_Z14_Si",
+          "element_map_Z21_Sc",
+          "element_map_Z26_Fe",
+          "element_map_Z27_Co",
+          "element_map_Z28_Ni",
+          "element_map_Z30_Zn",
+          "element_map_Z45_Rh",
+          "element_map_Z54_Xe"
+        ],
+        "validation_method": "validate.registered_only",
         "outcome": "no ground truth"
       }
     },
@@ -733,13 +767,12 @@
       "registration": {
         "status": "nominal",
         "method": "stage coordinates only (data do not support a fit)",
-        "psr": 5.931545194468327,
-        "best_kind": "intensity",
+        "psr": 6.332835879742445,
+        "best_kind": "gradient",
         "warnings": [
-          "MI refinement rejected (improved=True, physical=False); kept translation",
           "registration not supported by the data; fell back to stage coordinates",
           "low cross-modal correlation after registration: treat as nominal/uncertain",
-          "top candidates disagree (consensus=0.40)"
+          "top candidates disagree (consensus=0.20)"
         ]
       },
       "error_um": null,
@@ -750,6 +783,21 @@
       "score": {
         "box_fraction_simulated": 0.933,
         "note": "no ground truth: the full EDS map is not registered",
+        "measured_channels": [
+          "element_map_Z07_N",
+          "element_map_Z10_Ne",
+          "element_map_Z12_Mg",
+          "element_map_Z13_Al",
+          "element_map_Z14_Si",
+          "element_map_Z21_Sc",
+          "element_map_Z26_Fe",
+          "element_map_Z27_Co",
+          "element_map_Z28_Ni",
+          "element_map_Z30_Zn",
+          "element_map_Z45_Rh",
+          "element_map_Z54_Xe"
+        ],
+        "validation_method": "validate.registered_only",
         "outcome": "no ground truth"
       }
     },
@@ -764,28 +812,46 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        32,
-        64,
+        33,
+        65,
         9,
-        41
+        40
       ],
       "registration": {
-        "status": "registered",
-        "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 121.74285653612907,
-        "best_kind": "gradient",
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 62.7402126539125,
+        "best_kind": "intensity",
         "warnings": [
-          "low cross-modal correlation after registration: treat as nominal/uncertain"
+          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "registration not supported by the data; fell back to stage coordinates",
+          "low cross-modal correlation after registration: treat as nominal/uncertain",
+          "top candidates disagree (consensus=0.40)"
         ]
       },
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
       "aimed_with_correction": true,
-      "position_source": "registration",
+      "position_source": "learned stage correction",
       "score": {
-        "box_fraction_simulated": 1.009,
+        "box_fraction_simulated": 0.977,
         "note": "no ground truth: the full EDS map is not registered",
+        "measured_channels": [
+          "element_map_Z07_N",
+          "element_map_Z10_Ne",
+          "element_map_Z12_Mg",
+          "element_map_Z13_Al",
+          "element_map_Z14_Si",
+          "element_map_Z21_Sc",
+          "element_map_Z26_Fe",
+          "element_map_Z27_Co",
+          "element_map_Z28_Ni",
+          "element_map_Z30_Zn",
+          "element_map_Z45_Rh",
+          "element_map_Z54_Xe"
+        ],
+        "validation_method": "validate.registered_only",
         "outcome": "no ground truth"
       }
     },
@@ -796,7 +862,7 @@
         "polymer-fine-C051"
       ],
       "simulable": false,
-      "reason": "only 30% of the box lies inside the existing EDS scan",
+      "reason": "only 24% of the box lies inside the existing EDS scan",
       "category": "outside the existing scan",
       "group": "EDS",
       "crop_px": null,
@@ -844,30 +910,43 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        49,
-        76,
-        60,
-        86
+        51,
+        77,
+        61,
+        87
       ],
       "registration": {
-        "status": "nominal",
-        "method": "stage coordinates only (data do not support a fit)",
-        "psr": 8.122997476688989,
-        "best_kind": "intensity",
+        "status": "registered",
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 8.74646525586957,
+        "best_kind": "gradient",
         "warnings": [
-          "registration not supported by the data; fell back to stage coordinates",
-          "low cross-modal correlation after registration: treat as nominal/uncertain",
-          "top candidates disagree (consensus=0.40)"
+          "top candidates disagree (consensus=0.20)"
         ]
       },
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
       "aimed_with_correction": true,
-      "position_source": "learned stage correction",
+      "position_source": "registration",
       "score": {
-        "box_fraction_simulated": 0.995,
+        "box_fraction_simulated": 0.958,
         "note": "no ground truth: the full EDS map is not registered",
+        "measured_channels": [
+          "element_map_Z07_N",
+          "element_map_Z10_Ne",
+          "element_map_Z12_Mg",
+          "element_map_Z13_Al",
+          "element_map_Z14_Si",
+          "element_map_Z21_Sc",
+          "element_map_Z26_Fe",
+          "element_map_Z27_Co",
+          "element_map_Z28_Ni",
+          "element_map_Z30_Zn",
+          "element_map_Z45_Rh",
+          "element_map_Z54_Xe"
+        ],
+        "validation_method": "validate.registered_only",
         "outcome": "no ground truth"
       }
     },
@@ -912,11 +991,11 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 6.296844574499863,
+        "psr": 6.296844284204905,
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.5021949428309164,
+      "error_um": 0.5019952650802627,
       "error_nominal_um": 4.899106163187176,
       "aim_error_um": 4.901894470893549,
       "aimed_with_correction": false,
@@ -925,14 +1004,31 @@
         "box_fraction_simulated": 0.997,
         "weak_match_error_um": null,
         "learned_stage_correction": true,
+        "measured_channels": [
+          "afm_topography_retrace",
+          "afm_topography_retrace_processed",
+          "afm_topography_trace",
+          "afm_topography_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_topography_trace_processed",
         "n_members": 2,
         "n_covered": 0,
         "n_confirmed": 0,
-        "noise_nm": 5.99,
+        "noise_nm": 6.0,
         "per_feature": {
           "polymer-fine-loop-T010": "not covered (0%)",
           "polymer-fine-loop-T011": "not covered (0%)"
+        },
+        "member_results": {
+          "polymer-fine-loop-T010": {
+            "tested": false,
+            "note": "not covered (0%)"
+          },
+          "polymer-fine-loop-T011": {
+            "tested": false,
+            "note": "not covered (0%)"
+          }
         },
         "outcome": "registered"
       }
@@ -967,7 +1063,7 @@
         "polymer-fine-C073"
       ],
       "simulable": false,
-      "reason": "crop of 14x14 px is too small to register (< 24 px)",
+      "reason": "crop of 12x14 px is too small to register (< 24 px)",
       "category": "too few pixels to register",
       "group": "EDS",
       "crop_px": null,
@@ -1127,12 +1223,12 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 10.018501539677723,
+        "psr": 10.018500724944277,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.16710539483613898,
-      "error_nominal_um": 5.057321115117569,
+      "error_um": 0.167109694306651,
+      "error_nominal_um": 5.05732111511757,
       "aim_error_um": 5.051429603460035,
       "aimed_with_correction": false,
       "position_source": "registration",
@@ -1140,8 +1236,31 @@
         "box_fraction_simulated": 0.997,
         "weak_match_error_um": null,
         "learned_stage_correction": true,
+        "measured_channels": [
+          "fire_adhesion_retrace",
+          "fire_adhesion_trace",
+          "fire_error_retrace",
+          "fire_error_trace",
+          "fire_stiffness_retrace",
+          "fire_stiffness_trace",
+          "fire_topography_retrace",
+          "fire_topography_retrace_processed",
+          "fire_topography_trace",
+          "fire_topography_trace_processed"
+        ],
+        "validation_method": "validate.map_contrast",
         "map": "fire_stiffness_trace",
         "zscore_vs_ring": {},
+        "member_results": {
+          "polymer-fine-loop-T010": {
+            "tested": false,
+            "note": "not covered by the registered map"
+          },
+          "polymer-fine-loop-T011": {
+            "tested": false,
+            "note": "not covered by the registered map"
+          }
+        },
         "n_with_contrast": 0,
         "n_scored": 0,
         "outcome": "registered"
@@ -1166,13 +1285,13 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.38687466160304,
+        "psr": 5.386875905244101,
         "best_kind": "intensity",
         "warnings": [
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.4888243255556685,
+      "error_um": 0.4881870776159308,
       "error_nominal_um": 4.850210676777331,
       "aim_error_um": 0.8718983268814491,
       "aimed_with_correction": true,
@@ -1180,13 +1299,28 @@
       "score": {
         "box_fraction_simulated": 0.757,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_topography_retrace",
+          "afm_topography_retrace_processed",
+          "afm_topography_trace",
+          "afm_topography_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_topography_trace_processed",
         "n_members": 1,
         "n_covered": 1,
         "n_confirmed": 1,
-        "noise_nm": 9.27,
+        "noise_nm": 9.28,
         "per_feature": {
           "polymer-fine-loop-T009": "protrusion: AFM +24.5 nm vs rest of scan -> confirms"
+        },
+        "member_results": {
+          "polymer-fine-loop-T009": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": 24.5,
+            "threshold_nm": 3.8
+          }
         },
         "outcome": "confirmed"
       }
@@ -1198,7 +1332,7 @@
         "polymer-fine-C075"
       ],
       "simulable": false,
-      "reason": "only 18% of the box lies inside the existing EDS scan",
+      "reason": "only 6% of the box lies inside the existing EDS scan",
       "category": "outside the existing scan",
       "group": "EDS",
       "crop_px": null,
@@ -1399,11 +1533,11 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.924047996010816,
+        "psr": 5.924048563372059,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.11047747098286022,
+      "error_um": 0.11018277465421605,
       "error_nominal_um": 5.0258637121883485,
       "aim_error_um": 0.5739880440711328,
       "aimed_with_correction": true,
@@ -1411,9 +1545,29 @@
       "score": {
         "box_fraction_simulated": 0.687,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "fire_adhesion_retrace",
+          "fire_adhesion_trace",
+          "fire_error_retrace",
+          "fire_error_trace",
+          "fire_stiffness_retrace",
+          "fire_stiffness_trace",
+          "fire_topography_retrace",
+          "fire_topography_retrace_processed",
+          "fire_topography_trace",
+          "fire_topography_trace_processed"
+        ],
+        "validation_method": "validate.map_contrast",
         "map": "fire_stiffness_trace",
         "zscore_vs_ring": {
-          "polymer-fine-loop-T009": -9.18
+          "polymer-fine-loop-T009": -9.22
+        },
+        "member_results": {
+          "polymer-fine-loop-T009": {
+            "tested": true,
+            "confirmed": true,
+            "zscore_vs_ring": -9.22
+          }
         },
         "n_with_contrast": 1,
         "n_scored": 1,
@@ -1483,5 +1637,1579 @@
         "outcome": "not simulable"
       }
     }
-  ]
+  ],
+  "record": {
+    "sample": "polymer",
+    "field": "fine",
+    "material": "polymer",
+    "survey_path": "BSD",
+    "survey_path_reason": "the field has BSD quadrants and the BSD SfS height",
+    "reference_channel": "sem_se_7p5kV",
+    "channels": [
+      {
+        "key": "afm_topography_retrace",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "afm_topography_retrace_processed",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "afm_topography_trace",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "afm_topography_trace_processed",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "bsd_composition",
+        "modality": "BSD_COMP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "bsd_height_shape_from_shading",
+        "modality": "BSD_HEIGHT",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "bsd_ne",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "bsd_nw",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "bsd_se",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "bsd_sw",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z07_N",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z10_Ne",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z12_Mg",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z13_Al",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z14_Si",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z21_Sc",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z26_Fe",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z27_Co",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z28_Ni",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z30_Zn",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z45_Rh",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "element_map_Z54_Xe",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "fire_adhesion_retrace",
+        "modality": "FIRE_ADHESION",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_adhesion_trace",
+        "modality": "FIRE_ADHESION",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_error_retrace",
+        "modality": "FIRE_ERROR",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_error_trace",
+        "modality": "FIRE_ERROR",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_stiffness_retrace",
+        "modality": "FIRE_STIFFNESS",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_stiffness_trace",
+        "modality": "FIRE_STIFFNESS",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_topography_retrace",
+        "modality": "AFM_HEIGHT",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_topography_retrace_processed",
+        "modality": "AFM_HEIGHT",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_topography_trace",
+        "modality": "AFM_HEIGHT",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "fire_topography_trace_processed",
+        "modality": "AFM_HEIGHT",
+        "group": "FIRE",
+        "role": "measurement",
+        "pixel_um": 0.044,
+        "size_um": [
+          22.0,
+          22.0
+        ]
+      },
+      {
+        "key": "sem_se_15kV",
+        "modality": "SE",
+        "group": "SE",
+        "role": "measurement",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "sem_se_7p5kV",
+        "modality": "SE",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.04,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "eds_cube",
+        "modality": "EDS_CUBE",
+        "group": null,
+        "role": "measurement",
+        "shape": [
+          90,
+          90
+        ]
+      }
+    ],
+    "ground_truth_registration": {
+      "AFM": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 15.2407,
+        "correction_vs_stage_um": [
+          2.5848618751580057,
+          -4.169851466867049
+        ],
+        "warnings": []
+      },
+      "EDS": {
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 4.4536,
+        "correction_vs_stage_um": [
+          -3.552713678800501e-17,
+          -3.552713678800501e-17
+        ],
+        "warnings": [
+          "registration not supported by the data; fell back to stage coordinates",
+          "low cross-modal correlation after registration: treat as nominal/uncertain",
+          "weak search peak (PSR=4.5)",
+          "top candidates disagree (consensus=0.40)",
+          "chained references tried; did not improve"
+        ]
+      },
+      "FIRE": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 17.0688,
+        "correction_vs_stage_um": [
+          2.6697629287035967,
+          -4.254414337845185
+        ],
+        "warnings": []
+      },
+      "SE": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 13.2858,
+        "correction_vs_stage_um": [
+          7.373167688672294,
+          3.9642536352608393
+        ],
+        "warnings": []
+      }
+    },
+    "methods": [
+      {
+        "id": "detect.bsd_sfs_relief",
+        "stage": "detection",
+        "inputs": [
+          "BSD_HEIGHT",
+          "BSD_COMP"
+        ],
+        "code": "corrai.features.topography.detect_relief_features (scripts/run_pipeline.py: survey)",
+        "description": "Relief features from the instrument's BSD shape-from-shading height: plane removed, a robust 3.0 \u00b5m Gaussian background subtracted, noise \u03c3 = 1.4826\u00b7MAD (0.003 height units). Regions beyond 3.0\u03c3 and \u2265 0.02 \u00b5m\u00b2 become pits / protrusions, or grooves / ridges when elongated (\u2265 4:1, \u2265 2 \u00b5m). Confidence = 1 \u2212 exp(\u2212SNR/3.0). Each feature gets the BSD composition contrast against a ring around it, and a flag when it lies on a composition edge (BSD height least reliable there). Heights are in the SfS scale (relative).",
+        "params": {
+          "scale_um": 3.0,
+          "k": 3.0,
+          "min_area_um2": 0.02,
+          "channel": "bsd_height_shape_from_shading",
+          "noise_sigma": 0.00319,
+          "n_features": 229
+        }
+      },
+      {
+        "id": "detect.bsd_composition",
+        "stage": "detection",
+        "inputs": [
+          "BSD_Q",
+          "BSD_COMP"
+        ],
+        "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
+        "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects whose contrast is compositional (relief classifier input: bsd) and the regions of an automatic BSD phase map (smoothing 0.6 \u00b5m, up to 5 phases) become features. AFM and EDS, where present, are attached as evidence only.",
+        "params": {
+          "relief_features": "bsd",
+          "phase_smooth_um": 0.6,
+          "k_max": 5,
+          "features_file": "report/composition/polymer_fine/features.json"
+        }
+      },
+      {
+        "id": "plan.composition",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.composition.features.object_features / phase_features",
+        "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
+        "params": {
+          "cluster_um": 5.0,
+          "max_map_um": 20.0,
+          "cluster_min": 3,
+          "eds_resolution_um": 0.9,
+          "boundary_box_um": 10.0
+        }
+      },
+      {
+        "id": "plan.relief",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.features.recommend.recommend",
+        "description": "Top 15 relief features: not covered by AFM and confidence \u2265 0.3 \u2192 AFM topography scan (box around the feature, pixel = width/20 within 0.01\u20130.05 \u00b5m; priority \u00d7 1.5 on a composition edge). BSD composition contrast |z| > 2.0 \u2192 the confirming measurement for the material (FIRE mechanical map (EDS cannot separate hydrocarbons)).",
+        "params": {
+          "top": 15,
+          "comp_z": 2.0,
+          "material": "polymer",
+          "material_rule": "FIRE mechanical map (EDS cannot separate hydrocarbons)"
+        }
+      },
+      {
+        "id": "plan.combined",
+        "stage": "planning",
+        "inputs": [],
+        "code": "scripts/run_features.py: combined_plan; corrai.features.recommend.measurement_plan",
+        "description": "Recommendations of all sources in one list: each source's priorities divided by its top score; AFM requests merged into squares \u2264 10.0 \u00b5m; EDS point spectra inside a planned EDS map kept only as representatives of distinct contrast levels; sorted by priority. Times: AFM 0.5 lines/s, EDS 0.5 s/pixel.",
+        "params": {
+          "max_scan_um": 10.0,
+          "afm_line_hz": 0.5,
+          "eds_s_per_px": 0.5
+        }
+      },
+      {
+        "id": "simulate.crop_register",
+        "stage": "simulation",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.simulate_step",
+        "description": "The planned box is cut out of the existing map of that instrument at the stage position (so the real stage offset is in the crop), then registered to the survey like a new measurement. The first scan of each instrument is aimed with stage coordinates; once one is registered with confidence (PSR \u2265 the weak-peak limit), its stage offset is learned and later scans are aimed with it and registered in a \u00b12 \u00b5m window. Ground truth: the registration of the full map. A step is not simulable when the box lies outside the existing scan, needs finer pixels than it has, or the crop is too small to register.",
+        "params": {
+          "local_radius_um": 2.0
+        }
+      },
+      {
+        "id": "validate.registered_only",
+        "stage": "validation",
+        "inputs": [],
+        "code": "scripts/run_pipeline.py: run_field",
+        "description": "No scoring rule for this instrument and sample: the step is only registered and its position error reported.",
+        "params": {}
+      },
+      {
+        "id": "validate.afm_relief_sign",
+        "stage": "validation",
+        "inputs": [
+          "AFM_HEIGHT"
+        ],
+        "code": "scripts/run_pipeline.py: score_afm",
+        "description": "The scan's plane is removed (fitted outside the survey features); a member feature covered \u2265 80 % is confirmed when its mean height minus the rest of the scan has the survey's sign (pit/groove down, protrusion/ridge up) and exceeds 2\u03c3/\u221an_eff (n_eff = pixels/25).",
+        "params": {}
+      },
+      {
+        "id": "validate.map_contrast",
+        "stage": "validation",
+        "inputs": [
+          "FIRE_STIFFNESS",
+          "EDS_MAP"
+        ],
+        "code": "scripts/run_pipeline.py: score_map",
+        "description": "The registered map (fire_stiffness_trace) is warped onto the survey; for each member feature the contrast inside vs a ring around it is computed in noise units; a step is confirmed when at least one member has |z| > 2.",
+        "params": {
+          "map": "fire_stiffness_trace"
+        }
+      }
+    ],
+    "features": {
+      "n_by_method_and_kind": {
+        "detect.bsd_sfs_relief": {
+          "protrusion": 166,
+          "pit": 63
+        },
+        "detect.bsd_composition": {
+          "compositional_dark": 39,
+          "compositional_bright": 39
+        }
+      },
+      "planned": [
+        {
+          "id": "polymer-fine-loop-T001",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9994,
+          "area_um2": 1.456,
+          "centroid_um": [
+            -534.1669,
+            -50.5808
+          ],
+          "properties": {
+            "mean_relief_nm": 71.125,
+            "extreme_relief_nm": 203.606,
+            "volume_um3": 0.1036,
+            "length_um": 1.8533,
+            "width_um": 1.1672,
+            "eq_diameter_um": 1.3616,
+            "orientation_deg": 0.0726,
+            "rq_inside_nm": 61.0101,
+            "rq_surroundings_nm": 17.3515,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 71.125,
+              "detection_snr": 22.3293
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -5.1305
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T002",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9941,
+          "area_um2": 1.3504,
+          "centroid_um": [
+            -498.4406,
+            -67.9245
+          ],
+          "properties": {
+            "mean_relief_nm": 49.08,
+            "extreme_relief_nm": 123.94,
+            "volume_um3": 0.0663,
+            "length_um": 1.7119,
+            "width_um": 1.0458,
+            "eq_diameter_um": 1.3113,
+            "orientation_deg": -57.937,
+            "rq_inside_nm": 33.0922,
+            "rq_surroundings_nm": 18.855,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 49.08,
+              "detection_snr": 15.4084
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -4.8039
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T003",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9754,
+          "area_um2": 2.4448,
+          "centroid_um": [
+            -499.8675,
+            -64.2937
+          ],
+          "properties": {
+            "mean_relief_nm": 35.413,
+            "extreme_relief_nm": 121.524,
+            "volume_um3": 0.0866,
+            "length_um": 1.9781,
+            "width_um": 1.745,
+            "eq_diameter_um": 1.7643,
+            "orientation_deg": 42.6799,
+            "rq_inside_nm": 29.1568,
+            "rq_surroundings_nm": 8.7339,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 35.413,
+              "detection_snr": 11.1177
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.1569
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T004",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.984,
+          "area_um2": 1.9264,
+          "centroid_um": [
+            -529.1783,
+            -40.0291
+          ],
+          "properties": {
+            "mean_relief_nm": 39.5068,
+            "extreme_relief_nm": 112.1102,
+            "volume_um3": 0.0761,
+            "length_um": 2.8136,
+            "width_um": 0.8964,
+            "eq_diameter_um": 1.5661,
+            "orientation_deg": -34.5087,
+            "rq_inside_nm": 28.0414,
+            "rq_surroundings_nm": 13.3934,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 39.5068,
+              "detection_snr": 12.403
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.9426
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T005",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9892,
+          "area_um2": 1.4608,
+          "centroid_um": [
+            -530.2693,
+            -67.2926
+          ],
+          "properties": {
+            "mean_relief_nm": 43.298,
+            "extreme_relief_nm": 100.7555,
+            "volume_um3": 0.0632,
+            "length_um": 1.8102,
+            "width_um": 1.0399,
+            "eq_diameter_um": 1.3638,
+            "orientation_deg": -5.8325,
+            "rq_inside_nm": 26.8232,
+            "rq_surroundings_nm": 17.2422,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 43.298,
+              "detection_snr": 13.5932
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.7658
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T006",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9959,
+          "area_um2": 0.9712,
+          "centroid_um": [
+            -531.3268,
+            -43.8806
+          ],
+          "properties": {
+            "mean_relief_nm": 52.5033,
+            "extreme_relief_nm": 127.1462,
+            "volume_um3": 0.051,
+            "length_um": 1.2737,
+            "width_um": 0.9805,
+            "eq_diameter_um": 1.112,
+            "orientation_deg": -58.9708,
+            "rq_inside_nm": 34.9639,
+            "rq_surroundings_nm": 22.3056,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 52.5033,
+              "detection_snr": 16.4832
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.9521
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T007",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9922,
+          "area_um2": 1.2368,
+          "centroid_um": [
+            -531.1369,
+            -45.4726
+          ],
+          "properties": {
+            "mean_relief_nm": 46.3368,
+            "extreme_relief_nm": 123.8207,
+            "volume_um3": 0.0573,
+            "length_um": 1.7254,
+            "width_um": 0.9242,
+            "eq_diameter_um": 1.2549,
+            "orientation_deg": 80.8667,
+            "rq_inside_nm": 33.2523,
+            "rq_surroundings_nm": 18.2831,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 46.3368,
+              "detection_snr": 14.5472
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -4.106
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T008",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9856,
+          "area_um2": 1.16,
+          "centroid_um": [
+            -506.5321,
+            -48.57
+          ],
+          "properties": {
+            "mean_relief_nm": 40.5379,
+            "extreme_relief_nm": 96.3022,
+            "volume_um3": 0.047,
+            "length_um": 2.012,
+            "width_um": 0.7544,
+            "eq_diameter_um": 1.2153,
+            "orientation_deg": 69.0962,
+            "rq_inside_nm": 23.8057,
+            "rq_surroundings_nm": 18.0373,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 40.5379,
+              "detection_snr": 12.7267
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.6159
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T009",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9885,
+          "area_um2": 0.968,
+          "centroid_um": [
+            -501.1383,
+            -67.4745
+          ],
+          "properties": {
+            "mean_relief_nm": 42.6824,
+            "extreme_relief_nm": 112.7138,
+            "volume_um3": 0.0413,
+            "length_um": 1.2015,
+            "width_um": 1.0433,
+            "eq_diameter_um": 1.1102,
+            "orientation_deg": -81.5596,
+            "rq_inside_nm": 29.2518,
+            "rq_surroundings_nm": 16.2851,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 42.6824,
+              "detection_snr": 13.3999
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -4.6878
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T010",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9925,
+          "area_um2": 0.7584,
+          "centroid_um": [
+            -510.2181,
+            -65.8873
+          ],
+          "properties": {
+            "mean_relief_nm": 46.7825,
+            "extreme_relief_nm": 111.5206,
+            "volume_um3": 0.0355,
+            "length_um": 1.1164,
+            "width_um": 0.8653,
+            "eq_diameter_um": 0.9827,
+            "orientation_deg": -75.9006,
+            "rq_inside_nm": 30.5121,
+            "rq_surroundings_nm": 24.0909,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 46.7825,
+              "detection_snr": 14.6871
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -4.8957
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T011",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9841,
+          "area_um2": 1.064,
+          "centroid_um": [
+            -509.6179,
+            -67.0775
+          ],
+          "properties": {
+            "mean_relief_nm": 39.5631,
+            "extreme_relief_nm": 106.1467,
+            "volume_um3": 0.0421,
+            "length_um": 1.8025,
+            "width_um": 0.808,
+            "eq_diameter_um": 1.1639,
+            "orientation_deg": -87.9735,
+            "rq_inside_nm": 26.0584,
+            "rq_surroundings_nm": 18.1586,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 39.5631,
+              "detection_snr": 12.4206
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -4.3134
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T012",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9263,
+          "area_um2": 2.8256,
+          "centroid_um": [
+            -526.5293,
+            -44.3577
+          ],
+          "properties": {
+            "mean_relief_nm": 24.9239,
+            "extreme_relief_nm": 65.0633,
+            "volume_um3": 0.0704,
+            "length_um": 4.2585,
+            "width_um": 1.6015,
+            "eq_diameter_um": 1.8968,
+            "orientation_deg": -30.005,
+            "rq_inside_nm": 14.4312,
+            "rq_surroundings_nm": 8.3505,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 24.9239,
+              "detection_snr": 7.8247
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -2.2729
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T013",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9354,
+          "area_um2": 2.4288,
+          "centroid_um": [
+            -533.5397,
+            -42.6643
+          ],
+          "properties": {
+            "mean_relief_nm": 26.1852,
+            "extreme_relief_nm": 68.9383,
+            "volume_um3": 0.0636,
+            "length_um": 3.1444,
+            "width_um": 1.1344,
+            "eq_diameter_um": 1.7585,
+            "orientation_deg": 48.0146,
+            "rq_inside_nm": 13.5876,
+            "rq_surroundings_nm": 9.6576,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 26.1852,
+              "detection_snr": 8.2207
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -2.8057
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T014",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9694,
+          "area_um2": 1.384,
+          "centroid_um": [
+            -527.745,
+            -63.1057
+          ],
+          "properties": {
+            "mean_relief_nm": 33.3247,
+            "extreme_relief_nm": 79.3673,
+            "volume_um3": 0.0461,
+            "length_um": 1.6501,
+            "width_um": 1.1231,
+            "eq_diameter_um": 1.3275,
+            "orientation_deg": 46.2585,
+            "rq_inside_nm": 19.7496,
+            "rq_surroundings_nm": 11.779,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 33.3247,
+              "detection_snr": 10.4621
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.0323
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-loop-T015",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9623,
+          "area_um2": 1.5856,
+          "centroid_um": [
+            -512.7535,
+            -48.9528
+          ],
+          "properties": {
+            "mean_relief_nm": 31.3318,
+            "extreme_relief_nm": 80.3014,
+            "volume_um3": 0.0497,
+            "length_um": 2.0422,
+            "width_um": 1.0237,
+            "eq_diameter_um": 1.4209,
+            "orientation_deg": -35.9353,
+            "rq_inside_nm": 19.2701,
+            "rq_surroundings_nm": 11.0516,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 31.3318,
+              "detection_snr": 9.8365
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.5647
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "polymer-fine-C005",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7536,
+          "area_um2": 4.2096,
+          "centroid_um": [
+            -527.3805,
+            -76.017
+          ],
+          "properties": {
+            "S_rel": -0.0244,
+            "S_contrast_sigma": -6.0291,
+            "d_peak_sigma": 3.0537,
+            "dipole_z": 5.8268,
+            "eq_diameter_um": 2.3151,
+            "width_um": 2.3151,
+            "bsd_class": "compositional",
+            "bsd_object_label": 15,
+            "p_relief": 0.2753,
+            "eds_group": "polymer-fine-C005",
+            "eds_group_size": 14
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -6.0291,
+              "S_rel": -0.0244
+            },
+            "bsd_shading": {
+              "verdict": "relief dipole detected",
+              "d_peak_sigma": 3.0537
+            },
+            "relief_classifier": {
+              "verdict": "flat (contrast is compositional)",
+              "p_flat": 0.7247,
+              "p_raised": 0.2628,
+              "p_pit": 0.0124
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": []
+        },
+        {
+          "id": "polymer-fine-C069",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7,
+          "area_um2": 1.5168,
+          "centroid_um": [
+            -528.5555,
+            -44.2704
+          ],
+          "properties": {
+            "S_rel": 0.0376,
+            "S_contrast_sigma": 9.3601,
+            "d_peak_sigma": 2.5592,
+            "dipole_z": 0.2856,
+            "eq_diameter_um": 1.3897,
+            "width_um": 1.3897,
+            "bsd_class": "compositional",
+            "bsd_object_label": 175,
+            "p_relief": 0.951,
+            "eds_group": "polymer-fine-C069",
+            "eds_group_size": 16
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 9.3601,
+              "S_rel": 0.0376
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.5592
+            },
+            "relief_classifier": {
+              "verdict": "pit (contrast may be partly shading)",
+              "p_flat": 0.049,
+              "p_raised": 0.0311,
+              "p_pit": 0.9199
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": [
+            "relief classifier sees relief here: BSD contrast may be partly topographic"
+          ]
+        },
+        {
+          "id": "polymer-fine-C035",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7,
+          "area_um2": 1.6208,
+          "centroid_um": [
+            -532.5891,
+            -61.1231
+          ],
+          "properties": {
+            "S_rel": 0.0334,
+            "S_contrast_sigma": 8.3378,
+            "d_peak_sigma": 2.3971,
+            "dipole_z": 0.1401,
+            "eq_diameter_um": 1.4365,
+            "width_um": 1.4365,
+            "bsd_class": "compositional",
+            "bsd_object_label": 87,
+            "p_relief": 0.7975,
+            "eds_group": "polymer-fine-C035",
+            "eds_group_size": 9
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.3378,
+              "S_rel": 0.0334
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.3971
+            },
+            "relief_classifier": {
+              "verdict": "pit (contrast may be partly shading)",
+              "p_flat": 0.2025,
+              "p_raised": 0.0604,
+              "p_pit": 0.7371
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": [
+            "relief classifier sees relief here: BSD contrast may be partly topographic"
+          ]
+        },
+        {
+          "id": "polymer-fine-C031",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7,
+          "area_um2": 1.4128,
+          "centroid_um": [
+            -495.2458,
+            -62.9436
+          ],
+          "properties": {
+            "S_rel": 0.0351,
+            "S_contrast_sigma": 8.756,
+            "d_peak_sigma": 2.4092,
+            "dipole_z": 0.6682,
+            "eq_diameter_um": 1.3412,
+            "width_um": 1.3412,
+            "bsd_class": "compositional",
+            "bsd_object_label": 80,
+            "p_relief": 0.8622,
+            "eds_group": "polymer-fine-C031",
+            "eds_group_size": 22
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.756,
+              "S_rel": 0.0351
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.4092
+            },
+            "relief_classifier": {
+              "verdict": "pit (contrast may be partly shading)",
+              "p_flat": 0.1378,
+              "p_raised": 0.0783,
+              "p_pit": 0.7838
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": [
+            "relief classifier sees relief here: BSD contrast may be partly topographic"
+          ]
+        },
+        {
+          "id": "polymer-fine-C073",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7,
+          "area_um2": 1.1552,
+          "centroid_um": [
+            -531.646,
+            -40.8551
+          ],
+          "properties": {
+            "S_rel": 0.035,
+            "S_contrast_sigma": 8.7181,
+            "d_peak_sigma": 2.1934,
+            "dipole_z": -0.2063,
+            "eq_diameter_um": 1.2128,
+            "width_um": 1.2128,
+            "bsd_class": "compositional",
+            "bsd_object_label": 190,
+            "p_relief": 0.924,
+            "eds_group": "polymer-fine-C073",
+            "eds_group_size": 2
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.7181,
+              "S_rel": 0.035
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.1934
+            },
+            "relief_classifier": {
+              "verdict": "pit (contrast may be partly shading)",
+              "p_flat": 0.076,
+              "p_raised": 0.0417,
+              "p_pit": 0.8823
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": [
+            "relief classifier sees relief here: BSD contrast may be partly topographic"
+          ]
+        },
+        {
+          "id": "polymer-fine-C051",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7,
+          "area_um2": 1.304,
+          "centroid_um": [
+            -497.5328,
+            -53.6591
+          ],
+          "properties": {
+            "S_rel": 0.0327,
+            "S_contrast_sigma": 8.1612,
+            "d_peak_sigma": 3.1143,
+            "dipole_z": 0.3669,
+            "eq_diameter_um": 1.2885,
+            "width_um": 1.2885,
+            "bsd_class": "compositional",
+            "bsd_object_label": 130,
+            "p_relief": 0.8399,
+            "eds_group": "polymer-fine-C051",
+            "eds_group_size": 7
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.1612,
+              "S_rel": 0.0327
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 3.1143
+            },
+            "relief_classifier": {
+              "verdict": "pit (contrast may be partly shading)",
+              "p_flat": 0.1601,
+              "p_raised": 0.0339,
+              "p_pit": 0.806
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": [
+            "relief classifier sees relief here: BSD contrast may be partly topographic"
+          ]
+        },
+        {
+          "id": "polymer-fine-C065",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7538,
+          "area_um2": 2.0128,
+          "centroid_um": [
+            -507.26,
+            -46.7741
+          ],
+          "properties": {
+            "S_rel": -0.0244,
+            "S_contrast_sigma": -6.0301,
+            "d_peak_sigma": 2.7128,
+            "dipole_z": 6.062,
+            "eq_diameter_um": 1.6009,
+            "width_um": 1.6009,
+            "bsd_class": "compositional",
+            "bsd_object_label": 161,
+            "p_relief": 0.4543,
+            "eds_group": "polymer-fine-C065",
+            "eds_group_size": 6
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -6.0301,
+              "S_rel": -0.0244
+            },
+            "bsd_shading": {
+              "verdict": "relief dipole detected",
+              "d_peak_sigma": 2.7128
+            },
+            "relief_classifier": {
+              "verdict": "raised?",
+              "p_flat": 0.5457,
+              "p_raised": 0.4346,
+              "p_pit": 0.0197
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": []
+        },
+        {
+          "id": "polymer-fine-C075",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.6321,
+          "area_um2": 1.4912,
+          "centroid_um": [
+            -500.8283,
+            -40.7064
+          ],
+          "properties": {
+            "S_rel": -0.0205,
+            "S_contrast_sigma": -5.0569,
+            "d_peak_sigma": 3.267,
+            "dipole_z": 4.9432,
+            "eq_diameter_um": 1.3779,
+            "width_um": 1.3779,
+            "bsd_class": "compositional",
+            "bsd_object_label": 192,
+            "p_relief": 0.2212,
+            "eds_group": "polymer-fine-C075",
+            "eds_group_size": 2
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -5.0569,
+              "S_rel": -0.0205
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 3.267
+            },
+            "relief_classifier": {
+              "verdict": "flat (contrast is compositional)",
+              "p_flat": 0.7788,
+              "p_raised": 0.2166,
+              "p_pit": 0.0047
+            }
+          },
+          "reference_evidence": {
+            "afm": {
+              "verdict": "not covered (0% of the object)",
+              "coverage": 0.0
+            }
+          },
+          "flags": []
+        }
+      ]
+    }
+  }
 }

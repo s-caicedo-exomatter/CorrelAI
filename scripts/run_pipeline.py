@@ -58,12 +58,25 @@ from corrai.workflow.eds_maps import element_keys, score_map_phases, simulate_po
 from corrai.composition.pipeline import BSD_MODALITIES, CompositionConfig, se_only_stage  # noqa: E402
 from corrai.composition.se_relief import boundary_step_scans, se_relief_candidates  # noqa: E402
 from corrai.workflow.afm_checks import fit_phase_plane, phase_step, relief_vs_texture  # noqa: E402
+from corrai.describe.record import build_record  # noqa: E402
+from corrai.registration.transforms import frame_groups  # noqa: E402
 from run_features import combined_plan, composition_edges, composition_features, grid_of  # noqa: E402
 from run_registration import CONFIGS  # noqa: E402
 
 FIELDS = [("brass", "main"), ("polymer", "fine"), ("polymer", "broad"), ("wire", "wire10")]
 #: element pair that separates the EDS phases of samples without a cube (exported maps only)
 EDS_PHASE_ELEMENTS = {"wire": ("Nb", "Cu")}
+#: SE-only AFM recommendations (corrai.composition.se_relief); recorded as used
+SE_RELIEF_PARAMS = {"smooth_um": 0.15, "k": 4.0, "min_area_um2": 0.2, "background_um": 1.5, "band_um": 0.4,
+                    "top_n": 15, "min_box_um": 6.0}
+SE_STEP_PARAMS = {"box_um": 10.0, "min_share": 0.3, "pixel_um": 0.05}
+#: relief survey (detect_relief_features defaults used by survey(); recorded as used)
+RELIEF_PARAMS = {"scale_um": 3.0, "k": 3.0, "min_area_um2": 0.02}
+RECOMMEND_PARAMS = {"top": 15, "comp_z": 2.0}
+MATERIAL_RULE = {None: "EDS map when the feature is > 4 µm², else an EDS point spectrum (material not described)",
+                 "metal": "EDS map when the feature is > 4 µm², else an EDS point spectrum",
+                 "polymer": "FIRE mechanical map (EDS cannot separate hydrocarbons)",
+                 "nanostructure": "high-resolution AFM below the EDS resolution, EDS above it"}
 OUTCOME_COLORS = {"confirmed": "#2ca02c", "not confirmed": "#d62728", "registered": "#1f77b4",
                   "registration not confident": "#9467bd", "not simulable": "#9e9e9e", "no ground truth": "#ff7f0e"}
 
@@ -80,9 +93,23 @@ def survey(s: str, fname: str, fld, comp_dir: Path) -> dict:
     feats, maps, stats = detect_relief_features(
         z=z, valid=valid, grid=grid, sigma=None, z_afm=None, composition=comp,
         edge_mask=composition_edges(comp, valid), extra_evidence=None,
-        height_label="bsd_sfs_height_survey", relative_scale=True)
+        height_label="bsd_sfs_height_survey", relative_scale=True, **RELIEF_PARAMS)
+    comp_feats = composition_features(comp_dir, s, fname)
+    params = {"detect.bsd_sfs_relief": {**RELIEF_PARAMS, "channel": h.key,
+                                        "noise_sigma": round(stats["relief_noise_sigma_nm"] / 1e3, 5),
+                                        "n_features": stats["n_features"]}}
+    if comp_feats:
+        mp = comp_dir / f"{s}_{fname}" / "metrics.json"
+        ccfg = json.loads(mp.read_text())["config"] if mp.exists() else {}
+        params["detect.bsd_composition"] = {k: ccfg.get(k) for k in ("relief_features", "phase_smooth_um", "k_max")}
+        params["detect.bsd_composition"]["features_file"] = f"{comp_dir}/{s}_{fname}/features.json"
+        params["plan.composition"] = {"cluster_um": ccfg.get("eds_cluster_um"), "max_map_um": ccfg.get("eds_max_map_um"),
+                                      "cluster_min": ccfg.get("eds_cluster_min"),
+                                      "eds_resolution_um": ccfg.get("eds_resolution_um"),
+                                      "boundary_box_um": ccfg.get("eds_boundary_box_um")}
     return {"feats": feats, "labels": maps["labels"], "z": np.where(valid, z, np.nan), "grid": grid,
-            "stats": stats, "comp_feats": composition_features(comp_dir, s, fname), "image": comp}
+            "stats": stats, "comp_feats": comp_feats, "image": comp, "params": params,
+            "method_of": lambda f: "detect.bsd_sfs_relief" if f.source == "topography" else "detect.bsd_composition"}
 
 
 def survey_se(s: str, fname: str, fld, comp_dir: Path) -> dict:
@@ -93,14 +120,27 @@ def survey_se(s: str, fname: str, fld, comp_dir: Path) -> dict:
     comp = composition_features(comp_dir, s, fname)
     if not comp:
         raise FileNotFoundError(f"{comp_dir}/{s}_{fname}/features.json is missing or empty: run run_composition.py first")
-    _, a = se_only_stage(s, fname, fld, CompositionConfig())
+    ccfg = CompositionConfig()
+    m, a = se_only_stage(s, fname, fld, ccfg)
     img, phases, grid = a["image"], a["phases"].labels, a["grid"]
-    cands, cand_labels = se_relief_candidates(img, phases, grid, prefix=f"{s}-{fname}")
-    steps = boundary_step_scans(phases, grid, prefix=f"{s}-{fname}")
+    cands, cand_labels = se_relief_candidates(img, phases, grid, prefix=f"{s}-{fname}", **SE_RELIEF_PARAMS)
+    steps = boundary_step_scans(phases, grid, prefix=f"{s}-{fname}", **SE_STEP_PARAMS)
+    params = {"detect.se_phases": {"method": m["method"], "channel": m["se_channel"], "pitch_um": m["working_pitch_um"],
+                                   "n_phases": m["n_phases"], "separation_D": round(m["separation_D"], 2),
+                                   "features_file": f"{comp_dir}/{s}_{fname}/features.json"},
+              "detect.se_relief": {**SE_RELIEF_PARAMS, "n_features": len(cands)},
+              "detect.se_boundary_steps": {k: SE_STEP_PARAMS[k] for k in ("box_um", "min_share")} | {"n_features": len(steps)},
+              "plan.composition": {"cluster_um": ccfg.eds_cluster_um, "max_map_um": ccfg.eds_max_map_um,
+                                   "cluster_min": ccfg.eds_cluster_min, "eds_resolution_um": ccfg.eds_resolution_um,
+                                   "boundary_box_um": ccfg.eds_boundary_box_um},
+              "plan.se_afm": {"min_box_um": SE_RELIEF_PARAMS["min_box_um"], "box_um": SE_STEP_PARAMS["box_um"],
+                              "step_pixel_um": SE_STEP_PARAMS["pixel_um"]}}
     _, _, ostats = detect_objects(img, grid, feature_um=1.0, background_um=8.0, min_area_um2=0.5)
     return {"feats": cands + steps, "labels": np.zeros(ref.shape, np.int32), "grid": grid,
             "image": ref.data.astype(np.float32), "se_only": True,
-            "sources": [cands, steps, comp], "cand_labels": cand_labels, "phase_labels": phases,
+            "sources": [cands, steps, comp], "cand_labels": cand_labels, "phase_labels": phases, "params": params,
+            "method_of": lambda f: ("detect.se_boundary_steps" if f.kind == "phase_boundary" else "detect.se_relief")
+            if f.source == "se_relief" else "detect.se_phases",
             "stats": {"n_features": len(cands) + len(steps), "n_se_relief": len(cands), "n_step_scans": len(steps),
                       "n_se_objects": ostats["n_objects"]}, "comp_feats": comp}
 
@@ -167,7 +207,7 @@ def score_afm(st, fld, sv: dict) -> tuple[dict, np.ndarray | None]:
     rest = flat[bg] if bg.sum() > 100 else flat[fin]
     sigma = float(1.4826 * np.median(np.abs(rest - np.median(rest))))
     index = {f.id: i + 1 for i, f in enumerate(sv["feats"])}
-    per, n_cov, n_ok = {}, 0, 0
+    per, n_cov, n_ok, res = {}, 0, 0, {}
     for fid in st.members:
         if fid not in index:
             continue
@@ -183,8 +223,12 @@ def score_afm(st, fld, sv: dict) -> tuple[dict, np.ndarray | None]:
         n_cov += 1
         n_ok += ok
         per[fid] = f"{f.kind}: AFM {mean*1e3:+.1f} nm vs rest of scan -> {'confirms' if ok else 'does not confirm'}"
+        res[fid] = {"tested": True, "confirmed": ok, "afm_relief_nm": round(mean * 1e3, 1),
+                    "threshold_nm": round(2 * sigma * 1e3 / np.sqrt(max(reg.sum() / 25.0, 1.0)), 1)}
+    for fid in st.members:
+        res.setdefault(fid, {"tested": False, "note": per.get(fid, "not a relief feature of this survey")})
     return {"afm_key": key, "n_members": len(per), "n_covered": n_cov, "n_confirmed": n_ok,
-            "noise_nm": round(sigma * 1e3, 2), "per_feature": per}, z_ref
+            "noise_nm": round(sigma * 1e3, 2), "per_feature": per, "member_results": res}, z_ref
 
 
 def score_afm_se(st, fld, sv: dict) -> dict:
@@ -210,7 +254,7 @@ def score_afm_se(st, fld, sv: dict) -> dict:
     res, _ = fit_phase_plane(zc, lab)
     pw = float(g.pitch_um[0])
     feats = {f.id: (i, f) for i, f in enumerate(sv["feats"], 1)}
-    per, n_cov, n_ok, n_sign = {}, 0, 0, 0
+    per, n_cov, n_ok, n_sign, res = {}, 0, 0, 0, {}
     for fid in st.members:
         if fid not in feats:
             continue
@@ -223,6 +267,8 @@ def score_afm_se(st, fld, sv: dict) -> dict:
                 continue
             n_cov += 1
             n_ok += r["significant"]
+            res[fid] = {"tested": True, "confirmed": r["significant"], **{k: r[k] for k in
+                        ("step_nm", "stderr_nm", "texture_nm", "share_a", "share_b")}}
             per[fid] = (f"phases {pa + 1}/{pb + 1}: step {r['step_nm']:+.1f} ± {r['stderr_nm']:.1f} nm "
                         f"(phase {pb + 1} minus {pa + 1}) -> {'measured' if r['significant'] else 'not significant'}")
             continue
@@ -239,10 +285,14 @@ def score_afm_se(st, fld, sv: dict) -> dict:
         n_ok += r["confirmed"]
         agree = (r["relief_nm"] < 0) == (f.kind == "se_dark_spot")
         n_sign += agree
+        res[fid] = {"tested": True, "confirmed": r["confirmed"], "afm_relief_nm": r["relief_nm"],
+                    "threshold_nm": r["random_q_nm"], "sign_as_se_suggests": bool(agree)}
         per[fid] = (f"{f.kind}: AFM {r['relief_nm']:+.1f} nm vs ring (same shape elsewhere in the scan: 95 % below {r['random_q_nm']:.0f} nm) -> "
                     f"{'confirms' if r['confirmed'] else 'does not confirm'}; sign {'as' if agree else 'opposite to'} SE suggests")
+    for fid in st.members:
+        res.setdefault(fid, {"tested": False, "note": per.get(fid, "")})
     return {"afm_key": key, "n_members": len(per), "n_covered": n_cov, "n_confirmed": n_ok, "n_sign_as_se": n_sign,
-            "per_feature": per}
+            "per_feature": per, "member_results": res}
 
 
 def score_map(st, fld, sv: dict, name: str, img: np.ndarray, T: np.ndarray) -> dict:
@@ -263,7 +313,9 @@ def score_map(st, fld, sv: dict, name: str, img: np.ndarray, T: np.ndarray) -> d
             reg[r0:r1, c0:c1] = True
         if reg.any() and np.isfinite(m[reg]).mean() > 0.5:
             out[fid] = round(float(contrast_zscore(m, reg)), 2)
-    return {"map": name, "zscore_vs_ring": out,
+    res = {fid: ({"tested": True, "confirmed": bool(np.isfinite(out[fid]) and abs(out[fid]) > 2), "zscore_vs_ring": out[fid]}
+                 if fid in out else {"tested": False, "note": "not covered by the registered map"}) for fid in st.members}
+    return {"map": name, "zscore_vs_ring": out, "member_results": res,
             "n_with_contrast": int(sum(abs(v) > 2 for v in out.values() if np.isfinite(v))), "n_scored": len(out)}
 
 
@@ -342,8 +394,14 @@ def run_field(s, fname, args, material) -> dict:
         if not x.simulable:
             x.score["outcome"] = "not simulable"
             continue
+        if x.crops:
+            x.score["measured_channels"] = sorted(x.crops)
         if x.action == "EDS point spectrum":     # simulated and scored by simulate_point
+            x.score["validation_method"] = "validate.eds_point_phase"
+            x.score["member_results"] = {m: {"tested": True, "confirmed": x.score.get("outcome") == "confirmed"}
+                                         for m in x.members}
             continue
+        x.score["validation_method"] = "validate.registered_only"
         if x.error_um is None:
             x.score["outcome"] = "no ground truth"
         if x.T_used is None:
@@ -353,6 +411,8 @@ def run_field(s, fname, args, material) -> dict:
         if x.group == "AFM" or (x.action.startswith(("AFM", "high-resolution AFM")) and x.group):
             sc = score_afm_se(x, fld, sv) if se_only else score_afm(x, fld, sv)[0]
             x.score.update(sc)
+            if sc:
+                x.score["validation_method"] = "validate.afm_se" if se_only else "validate.afm_relief_sign"
             if sc.get("n_covered"):
                 x.score["outcome"] = "confirmed" if sc["n_confirmed"] else "not confirmed"
             elif "n_covered" in sc:
@@ -363,6 +423,7 @@ def run_field(s, fname, args, material) -> dict:
             if k is not None:
                 x.score.update(score_map(x, fld, sv, k, np.log(np.clip(x.crops[k].data, 1e-6, None)),
                                          x.T_used))
+                x.score["validation_method"] = "validate.map_contrast"
             if x.error_um is not None:
                 x.score["outcome"] = "confirmed" if x.score.get("n_with_contrast") else "registered"
         elif x.group == "EDS":
@@ -370,13 +431,17 @@ def run_field(s, fname, args, material) -> dict:
             zn = next((k for k in x.crops if "Zn" in k), None)
             if eds_keys:                         # SE-only sample: does the map hold both EDS phases?
                 x.score.update(score_map_phases(x.crops, eds_keys, elements))
+                x.score["validation_method"] = "validate.eds_map_phases"
                 if x.error_um is not None:
                     x.score["outcome"] = "confirmed" if x.score["both_phases"] else "registered"
+                x.score["member_results"] = {m: {"tested": True, "confirmed": bool(x.score["both_phases"])}
+                                             for m in x.members}
                 continue
             if cu and zn:
                 a, b = (cv2.GaussianBlur(np.nan_to_num(x.crops[k].data).astype(np.float32), (0, 0), 0.7)
                         for k in (cu, zn))
                 x.score.update(score_map(x, fld, sv, "Cu/(Cu+Zn)", a / np.maximum(a + b, 1e-6), x.T_used))
+                x.score["validation_method"] = "validate.map_contrast"
             if x.error_um is not None:
                 x.score["outcome"] = "confirmed" if x.score.get("n_with_contrast") else "registered"
 
@@ -424,8 +489,24 @@ def run_field(s, fname, args, material) -> dict:
         + (f"; scans land {summary['aim_error_um_stage_only']} µm off target with stage coordinates, "
            f"{summary['aim_error_um_after_learning']} µm after learning the offset" if aim_first and aim_corr else "")
         + (f"; registration error {summary['registration_error_um_median']} µm" if errs else ""))
+    params = dict(sv["params"])
+    if not se_only:
+        params["plan.relief"] = {**RECOMMEND_PARAMS, "material": material, "material_rule": MATERIAL_RULE[material]}
+    params["plan.combined"] = {"max_scan_um": args.max_scan_um, "afm_line_hz": t.afm_line_frequency_hz,
+                               "eds_s_per_px": t.eds_map_time_per_pixel_s}
+    params["simulate.crop_register"] = {"local_radius_um": 2.0}
+    if eds_keys:
+        params["simulate.eds_point"] = {"radius_um": 0.45, "elements": list(elements)}
+    for x in sims:
+        vm = x.score.get("validation_method")
+        if vm and vm not in params:
+            params[vm] = {"map": x.score["map"]} if vm == "validate.map_contrast" else \
+                {"elements": "/".join(elements)} if vm == "validate.eds_map_phases" and elements else {}
+    record = build_record(sample=s, field=fname, material=material, fld=fld, groups=frame_groups(fld), reg=reg,
+                          se_only=se_only, sv=sv, plan=plan, params=params)
     (out / f"{s}_{fname}.json").write_text(json.dumps(
-        {"summary": summary, "plan": plan, "steps": [x.to_dict() for x in sims]}, indent=2, default=float))
+        {"summary": summary, "plan": plan, "steps": [x.to_dict() for x in sims], "record": record},
+        indent=2, default=float))
     figure(s, fname, fld, sv, plan, sims, summary, out / f"{s}_{fname}.png", source)
     return summary
 

@@ -31,12 +31,14 @@ corrai/
   features/           feature schema, topographic detection, ranking, measurement plan, queries
   composition/        EDS maps, BSD vs EDS, compositional vs topographic contrast, phase maps (see its README)
   workflow/           measurement loop: plan steps simulated with existing data (crop at stage position, register)
+  describe/           task 4: describes loop results (methods, signals, validation, confidence) for Python / LLMs
 scripts/
   run_registration.py   all samples -> report/registration/
   run_height.py         all BSD fields -> report/height/
   run_composition.py    all fields -> report/composition/
   run_features.py       relief + composition features, survey mode, measurement plans -> report/features/
   run_pipeline.py       the 5-step measurement loop -> report/pipeline/
+  run_descriptions.py   task-4 descriptions from report/pipeline/ -> report/descriptions/ (JSON + Markdown)
   make_colab_notebook.py  builds notebooks/CorrAI_full_pipeline_colab.ipynb (all code inlined) from the repo
   experiments/          calibration_variants.py, composition_studies.py (how defaults were chosen)
 report/               generated JSON + figures (deterministic, shareable)
@@ -297,6 +299,47 @@ known, 2 scans fall inside it: both SE-dark spots are confirmed (−132 and −6
 `corrai/composition/README.md` (*AFM recommendations without BSD*). The EDS map that misses the Cu phase is the
 boundary between two SE phases that are both Nb-rich (the rim and the core of the filament bundles), the known extra
 phase of the SE-only method (`corrai/composition/README.md`, *Fields without BSD*).
+
+## Descriptions for task 4 — `corrai/describe/`
+
+*"Describe which signals support each conclusion and how confidence changes across channels and scan
+scales."*
+
+The descriptions come from the measurement loop's own results, so they work for any sample the loop
+runs on.
+- **What the loop writes:** `run_pipeline.py` adds a `record` to each `report/pipeline/<sample>_<field>.json`. The record holds:
+  - the field's channels, with their frame group, pixel size and field of view;
+  - the full-map registrations used as ground truth;
+  - the survey path (BSD, or SE when the sample has no BSD image);
+  - every detection, planning, simulation and validation method used, with its parameters;
+  - the features the plan targets, keeping their survey signals apart from reference evidence (AFM/EDS/FIRE), which the plan never uses.
+- **Per-target results:** each simulated step stores its validation method, the channels it cut, and a per-target `member_results` (tested / confirmed, with values).
+- **Building the file:** `python scripts/run_descriptions.py` (after `run_pipeline.py`) turns `report/pipeline/*.json` into
+  `report/descriptions/descriptions.json`, plus `descriptions.md`, the same content rendered for reading.
+
+For each field the file has:
+
+| section | content |
+|---|---|
+| `data` | survey and measurement channels; which modalities were used to detect; full-map registration |
+| `detection` | why this survey path; each method's description (from `corrai/describe/methods.py`, filled with the run's parameters) and what it found (features by method and kind) |
+| `planning` | the planning methods and rules; every step with its reason and the survey signals of its targets |
+| `validation` | how steps were simulated and scored; per step: outcome, crop size and channels, aim and registration error, the result |
+| `confidence` | per detection method and per validation method: targets tested / confirmed → a level by a fixed rule (`methods.CONFIDENCE_RULE`: high ≥ 80 % of ≥ 3, medium 50–80 % or all of 1–2, low < 50 %, untested); per instrument: outcomes and errors |
+| `findings` | sentences built only from these numbers |
+
+Per sample, `across_fields` lists the same counts for each field with its survey pixel size and field of view (the scale comparison; e.g. polymer fine vs broad).
+
+Method descriptions are written once, in `METHODS`, and describe what the code does. A new method needs a
+`METHODS` entry and a line in `run_pipeline.py` that records it.
+
+```python
+from corrai.describe import load_descriptions, get_section, to_llm_context, TOOL_DEFINITION, run_tool
+d = load_descriptions()
+get_section(d, "wire", "wire10", "confidence")                 # dict
+context = to_llm_context(d, samples=["polymer"], max_steps=10)  # Markdown for a prompt
+# or as a tool the model calls: tools=[TOOL_DEFINITION]; answer with run_tool(d, tool_use.input)
+```
 
 ## Decisions and open questions
 
