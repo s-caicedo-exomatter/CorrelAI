@@ -17,6 +17,9 @@ The stages, per field:
    records (:mod:`corrai.composition.features`), with evidence and recommendations, so ranking,
    queries and the measurement plan work on composition and topography together.
 8. **Wire**: exported EDS maps only (no cube, no BSD quadrants).
+9. **SE only** (samples with no BSD image in any field, i.e. the wire): phases from the SE image alone
+   (:mod:`corrai.composition.se_only`, method ``cfg.se_only_method``, default ``texture+split``)
+   and the EDS plan from them, as ``Feature`` records like step 7.
 
 Research comparisons (feature sets, transfer between fields and materials, the brass crop, mask
 variants for phase maps) are in ``scripts/experiments/composition_studies.py``.
@@ -37,7 +40,10 @@ from .data import CompositionField, load_composition
 from .features import grid_of, object_features, phase_features, validate_features
 from .maps import element_maps_from_cube, find_peaks, sum_spectrum
 from .phases import choose_n_phases, phase_map_by_contrast, relief_mask
+from .se_features import se_features, stack_features
+from .se_only import SE_ONLY_METHODS, se_eds_plan, se_phases
 
+BSD_MODALITIES = ("BSD_Q", "BSD_COMP", "BSD_HEIGHT")   # any of these: the sample has BSD, no SE-only stage
 EDS_ELEMENTS = {"brass": ("Cu", "Zn"), "polymer": ("C", "O", "Si", "Sn")}
 
 
@@ -51,11 +57,54 @@ class CompositionConfig:
     k_max: int = 5
     near_relief_um: float = 1.0            # "near relief" band for phase scores
     seed: int = 0
+    relief_features: str = "bsd"           # relief classifier input: "bsd", "se" or "bsd+se" (see RELIEF_FEATURE_SETS)
     eds_resolution_um: float = 0.9         # EDS spatial resolution (instrument setting) for the recommendations
     eds_cluster_um: float = 5.0            # objects closer than this share one EDS map
     eds_boundary_box_um: float = 10.0      # EDS map across a phase boundary
     eds_cluster_min: int = 3
     eds_max_map_um: float = 20.0           # maximum side of an EDS map over a group of objects
+    se_only_method: str = "texture+split"  # phases of fields without BSD (see se_only.SE_ONLY_METHODS)
+    se_only_pitch_um: float = 0.06         # working pitch for SE-only phases (finer SE is area-averaged)
+
+
+#: input feature sets of the relief classifier (``CompositionConfig.relief_features``):
+#: BSD-only (default; best on the polymer and for transfer between fields), SE-only, and BSD+SE
+#: (best within the brass field: SE adds slopes and scratches that BSD misses). See
+#: ``scripts/experiments/relief_feature_sets.py`` for the comparison.
+RELIEF_FEATURE_SETS = ("bsd", "se", "bsd+se")
+
+#: relief classifier input chosen from the material type the user describes (the optional
+#: ``--material`` of the scripts, types as in ``corrai.features.recommend.MATERIALS``).
+#: metal → BSD+SE (brass: composition purity 0.73 → 0.82, relief leakage 0.19 → 0.13);
+#: polymer → BSD-only (polymer fine is best with BSD; SE adds little on soft, rounded relief);
+#: nanostructure → BSD-only (not tested on our data, so the default is kept).
+RELIEF_FEATURES_BY_MATERIAL = {"metal": "bsd+se", "polymer": "bsd", "nanostructure": "bsd"}
+
+
+def relief_features_for(material: str | None, explicit: str | None = None) -> str:
+    """Relief feature set for a sample: ``explicit`` if given, else the one for ``material``,
+    else BSD-only (the default when no material is described)."""
+    if explicit is not None:
+        if explicit not in RELIEF_FEATURE_SETS:
+            raise ValueError(f"relief_features must be one of {RELIEF_FEATURE_SETS}, not {explicit!r}")
+        return explicit
+    if material is None:
+        return "bsd"
+    if material not in RELIEF_FEATURES_BY_MATERIAL:
+        raise ValueError(f"unknown material {material!r}; use one of {sorted(RELIEF_FEATURES_BY_MATERIAL)} or None")
+    return RELIEF_FEATURES_BY_MATERIAL[material]
+
+
+def relief_features(bc: BSDContrast, se: np.ndarray | None, pitch: float, which: str = "bsd") -> tuple[np.ndarray, list[str]]:
+    """Per-pixel input features of the relief classifier for one of :data:`RELIEF_FEATURE_SETS`."""
+    if which not in RELIEF_FEATURE_SETS:
+        raise ValueError(f"relief_features must be one of {RELIEF_FEATURE_SETS}, not {which!r}")
+    if which != "bsd" and se is None:
+        raise ValueError(f"relief_features={which!r} needs the SE image of the field")
+    if which == "bsd":
+        return K.bsd_features(bc, pitch)
+    Fs = se_features(se.astype(np.float32), bc.valid, pitch)
+    return Fs if which == "se" else stack_features(K.bsd_features(bc, pitch), Fs)
 
 
 # ------------------------------------------------------------------ AFM on the BSD grid
@@ -317,14 +366,15 @@ def _auc(y: np.ndarray, s: np.ndarray) -> float:
 
 
 def relief_stage(fields: dict, cfg: CompositionConfig) -> dict:
-    """``fields``: name → dict(bc=BSDContrast (raw), pitch, afm=AFMOnGrid|None, objects=BSDObjects).
+    """``fields``: name → dict(bc=BSDContrast (raw), pitch, afm=AFMOnGrid|None, objects=BSDObjects,
+    se=SE image on the same grid). The classifier's input features follow ``cfg.relief_features``.
 
     Per field with AFM: labels, spatial CV (out-of-fold P), baselines. Then one model trained on
     all labelled fields of the sample, applied to every field. Returns name → dict(metrics, ...).
     """
     out = {}
     for name, d in fields.items():
-        F, names = K.bsd_features(d["bc"], d["pitch"])
+        F, names = relief_features(d["bc"], d.get("se"), d["pitch"], cfg.relief_features)
         out[name] = {"F": F, "names": names}
         if d["afm"] is None:
             continue
@@ -341,7 +391,7 @@ def relief_stage(fields: dict, cfg: CompositionConfig) -> dict:
         for thr in (3, 5):
             yp = (dmag > thr * 2 * sd)[lab]
             baseline[f"|d| > {thr}x(2 sigma)"] = {"relief_found": float(np.mean(yp[yt])), "flat_kept": float(np.mean(~yp[~yt]))}
-        m = {"labels": rl.info, "cv": K.relief_scores(cv.oof_proba, rl), "cv_confusion": cv.confusion.tolist(),
+        m = {"features": cfg.relief_features, "labels": rl.info, "cv": K.relief_scores(cv.oof_proba, rl), "cv_confusion": cv.confusion.tolist(),
              "baseline_fixed_d": baseline,
              "roc_auc_relief_vs_flat": {
                  "|d|": _auc(yt, dmag[lab]),
@@ -485,6 +535,40 @@ def features_stage(sample: str, fname: str, fld: Field, r: "FieldResult", rel: d
     return feats, val
 
 
+def se_only_stage(sample: str, fname: str, fld: Field, cfg: CompositionConfig | None = None) -> tuple[dict, dict]:
+    """Fields without BSD quadrants: phases from the SE image alone and the EDS plan from them.
+
+    The SE image is area-averaged to ``cfg.se_only_pitch_um`` (if finer) and analysed with
+    ``cfg.se_only_method``; recommendations follow the same rules as the BSD path (one map across
+    each phase boundary, one point per phase). AFM and EDS are not used.
+    """
+    from ..features.objects import downsample_to
+    from ..features.schema import Grid
+    cfg = cfg or CompositionConfig()
+    if cfg.se_only_method not in SE_ONLY_METHODS:
+        raise ValueError(f"se_only_method must be one of {SE_ONLY_METHODS}, not {cfg.se_only_method!r}")
+    se = fld[fld.reference]
+    pw = max(cfg.se_only_pitch_um, *(abs(v) for v in se.pixel_size_um))
+    img = downsample_to(se.data, se.pixel_size_um, pw)
+    M = se.pixel_to_world_matrix()
+    x0 = M[0, 2] - 0.5 * abs(se.pixel_size_um[1]) + 0.5 * pw
+    y0 = M[1, 2] - 0.5 * abs(se.pixel_size_um[0]) + 0.5 * pw
+    grid = Grid(img.shape, (pw, pw), (x0, y0), f"{sample}-{fname}-se", "registered")
+    valid = np.isfinite(img)
+    ph = se_phases(cfg.se_only_method, img, valid, grid)
+    plan = se_eds_plan(ph, grid, prefix=f"{sample}-{fname}", eds_resolution_um=cfg.eds_resolution_um,
+                       cluster_um=cfg.eds_cluster_um, cluster_min=cfg.eds_cluster_min, max_map_um=cfg.eds_max_map_um,
+                       map_box_um=cfg.eds_boundary_box_um)
+    feats = sorted(plan["phases"] + plan["objects"], key=lambda f: -f.score)
+    lab = ph.labels
+    m = {"method": ph.method, "se_channel": se.key, "working_pitch_um": pw, "n_phases": ph.n_phases,
+         "separation_D": ph.separation_D,
+         "phase_fractions": (np.bincount(lab[lab >= 0], minlength=max(ph.n_phases, 1)) / max((lab >= 0).sum(), 1)).tolist(),
+         "mean_se_by_phase": [float(np.mean(ph.brightness[lab == j])) for j in range(ph.n_phases)],
+         "split_tree": ph.info.get("tree")}
+    return m, {"image": img, "grid": grid, "phases": ph, "features": feats}
+
+
 # ------------------------------------------------------------------ orchestration
 
 @dataclass
@@ -503,11 +587,16 @@ def run_sample(data_root: str | Path, sample: str, reg_dir: str | Path = "report
     comp = load_composition(data_root, sample, sample_obj=smp)
     res: dict[str, FieldResult] = {}
     bsd_fields = {}
+    # SE-only phases only for samples without any BSD image: a sample with BSD (brass, polymer)
+    # keeps the BSD path, and its SE-only fields (e.g. the brass survey) are not analysed
+    sample_has_bsd = any(f.by_modality(mod) for f in smp.fields.values() for mod in BSD_MODALITIES)
     for fname, fld in smp.fields.items():
         cf = comp.get(fname)
         has_q = len(fld.by_modality("BSD_Q")) >= 4
         has_eds = cf is not None and (cf.cube is not None or cf.eds_maps)
-        if not (has_q or has_eds):
+        se_only = (not sample_has_bsd and fld.reference in fld.channels
+                   and fld[fld.reference].modality == "SE")
+        if not (has_q or has_eds or se_only):
             continue
         r = res[fname] = FieldResult(sample, fname)
         r.arrays["composition_field"] = cf
@@ -518,6 +607,13 @@ def run_sample(data_root: str | Path, sample: str, reg_dir: str | Path = "report
         elif cf is not None and cf.eds_maps:
             r.metrics["wire"], r.arrays["wire"] = wire_stage(cf)
         if not has_q:
+            if se_only:
+                r.metrics["se_only"], r.arrays["se_only"] = se_only_stage(sample, fname, fld, cfg)
+                feats = r.arrays["features"] = r.arrays["se_only"]["features"]
+                r.metrics["features"] = {"n": len(feats),
+                                         "by_kind": {k: sum(f.kind == k for f in feats) for k in sorted({f.kind for f in feats})},
+                                         "recommendations": {a: sum(x["action"] == a for f in feats for x in f.recommendations)
+                                                             for a in ("EDS map", "EDS point spectrum")}}
             continue
         shape = fld[fld.reference].shape
         afm = afm_on_grid(fld, reg_all, shape)
@@ -531,7 +627,7 @@ def run_sample(data_root: str | Path, sample: str, reg_dir: str | Path = "report
                 r.metrics["particles_vs_matrix"] = particles_vs_matrix_stage(cf, reg_all["EDS"], maps)
         r.arrays["pitch"] = bsd_pitch(fld)
         bsd_fields[fname] = {"bc": r.arrays["contrast"]["bc_raw"], "pitch": r.arrays["pitch"], "afm": afm,
-                             "objects": r.arrays["contrast"]["objects"]}
+                             "objects": r.arrays["contrast"]["objects"], "se": fld[fld.reference].data}
     if bsd_fields:
         rel = relief_stage(bsd_fields, cfg)
         for fname, d in bsd_fields.items():

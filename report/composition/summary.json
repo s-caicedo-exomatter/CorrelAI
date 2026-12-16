@@ -59,6 +59,8 @@
     "relief_cv_bal_acc": null,
     "relief_found@flat_kept": null,
     "auc_model_vs_abs_d": null,
+    "composition_features": "phase:24",
+    "se_only_phases": "texture+split: 3",
     "wire_elements": "Nb,Sn,Cu,Ta"
   },
   {
@@ -73,6 +75,8 @@
     "relief_cv_bal_acc": null,
     "relief_found@flat_kept": null,
     "auc_model_vs_abs_d": null,
+    "composition_features": "phase:223",
+    "se_only_phases": "texture+split: 4",
     "wire_elements": "Nb,Sn,Cu"
   }
 ]
