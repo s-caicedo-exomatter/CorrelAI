@@ -44,7 +44,8 @@ import matplotlib.patches as mpatches  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from corrai.features.recommend import InstrumentTiming, measurement_plan, query, recommend, roughness_advice  # noqa: E402
+from corrai.features.recommend import (MATERIALS, InstrumentTiming, describe_materials, measurement_plan,  # noqa: E402
+                                      query, recommend, roughness_advice)
 from corrai.features.schema import Grid  # noqa: E402
 from corrai.features.objects import detect_objects, downsample_to  # noqa: E402
 from corrai.features.topography import detect_relief_features  # noqa: E402
@@ -57,7 +58,7 @@ from corrai.registration.transforms import load_results, warp_to_reference  # no
 
 KIND_COLORS = {"pit": "#1f77b4", "protrusion": "#d62728", "groove": "#17becf", "ridge": "#ff7f0e",
                "object": "#2ca02c"}
-MATERIAL = {"brass": "metal", "polymer": "polymer", "wire": "metal"}
+MATERIAL: dict[str, str | None] = {}  # filled from --material (optional, described by the user)
 
 
 def grid_of(ch, status="registered", name="") -> Grid:
@@ -200,12 +201,12 @@ def survey_bsd_field(s: str, fname: str, fld, reg, out: Path) -> dict:
         calib = {"error": str(e)}
     for f in feats:
         f.properties["afm_coverage"] = f.properties.get("afm_coverage", 0.0)
-    recommend(feats, grid, afm_pitch, material=MATERIAL[s])
+    recommend(feats, grid, afm_pitch, material=MATERIAL.get(s))
     plan = measurement_plan(feats, InstrumentTiming())
     payload = {"sample": s, "field": fname, "mode": "survey (SE/BSD only; AFM/EDS/FIRE used after detection)",
                "detection_channels": [inst.key, fld.by_modality("BSD_COMP")[0].key],
                "stats": stats, "validation_vs_afm": val, "afm_key": akey, "calibration_after_afm": calib,
-               "material": MATERIAL[s], "measurement_plan": plan, "features": [f.to_dict() for f in feats[:150]]}
+               "material": MATERIAL.get(s) or "not described", "measurement_plan": plan, "features": [f.to_dict() for f in feats[:150]]}
     (out / f"survey_{s}_{fname}.json").write_text(json.dumps(payload, indent=2, default=float))
     title = (f"SURVEY {s}/{fname}: {stats['n_features']} relief features from BSD only "
              f"(raw SfS, relative units) | vs AFM: precision "
@@ -286,7 +287,17 @@ def main() -> None:
     ap.add_argument("--data", default="Data")
     ap.add_argument("--reg", default="report/registration")
     ap.add_argument("--out", default="report/features")
+    ap.add_argument("--material", action="append", default=[], metavar="SAMPLE=TYPE",
+                    help="optional material type per sample, used to choose how composition "
+                         "contrast is confirmed. TYPE is one of: " + ", ".join(MATERIALS)
+                         + ". Example: --material brass=metal --material polymer=polymer. "
+                         "Without it, EDS is recommended by default.")
     args = ap.parse_args()
+    for item in args.material:
+        name, _, kind = item.partition("=")
+        if kind not in MATERIALS:
+            ap.error(f"--material {item}: TYPE must be one of {', '.join(MATERIALS)}\n" + describe_materials())
+        MATERIAL[name] = kind
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -316,7 +327,7 @@ def main() -> None:
         if s == "wire":
             for f in feats:
                 f.properties["afm_coverage"] = 1.0
-        recommend(feats, inp["grid"], afm_pitch, material=MATERIAL[s])
+        recommend(feats, inp["grid"], afm_pitch, material=MATERIAL.get(s))
         plan = measurement_plan(feats, InstrumentTiming())
         demo = {}
         if s == "brass":

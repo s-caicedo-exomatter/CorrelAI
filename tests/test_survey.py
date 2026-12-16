@@ -78,15 +78,19 @@ def test_detect_objects_finds_blobs():
 
 
 def test_recommend_material_aware():
-    """Polymer composition contrast → FIRE map, metal → EDS."""
-    z, grid = _surface()
-    for material, expected in (("polymer", "FIRE mechanical map"), ("metal", "EDS")):
+    """Material is optional: polymer → FIRE map, metal or not given → EDS, nanostructure → AFM."""
+    import pytest
+    z, grid = _surface(pitch=0.02)   # features ~0.4 um wide, below the ~1 um EDS resolution
+    for material, expected in (("polymer", "FIRE mechanical map"), ("metal", "EDS"), (None, "EDS"),
+                               ("nanostructure", "high-resolution AFM")):
         feats, labels = _detect(z, grid)
         for f in feats:
             f.evidence["bsd_composition"] = {"zscore_vs_ring": 5.0}
         recommend(feats, grid, afm_pitch_um=0.05, material=material)
         actions = [r["action"] for f in feats for r in f.recommendations]
-        assert any(a.startswith(expected) for a in actions), actions
+        assert any(a.startswith(expected) for a in actions), (material, actions)
+    with pytest.raises(ValueError):
+        recommend(feats, grid, afm_pitch_um=0.05, material="ceramic")
 
 
 def test_survey_relief_on_brass():

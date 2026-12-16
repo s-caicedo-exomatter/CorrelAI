@@ -7,10 +7,10 @@ Rules (deliberately simple and explainable):
 * on a **composition edge** (BSD height least reliable) and not covered → AFM
   (higher priority, since BSD alone cannot be trusted there);
 * clear **composition contrast** (BSD or an EDS evidence map) → the confirming
-  technique suited to the material: EDS point spectrum / small map for metals,
+  technique for the material *the user describes* (optional): EDS for metals,
   a FIRE mechanical map for polymers (EDS cannot separate hydrocarbons such as
-  PS and LDPE: hydrogen is invisible and the carbon fractions differ by only a
-  few per cent).
+  PS and LDPE), high-resolution AFM for nanostructures below the EDS
+  resolution; EDS by default when no material is given.
 
 Nearby AFM requests are merged into one scan when that does not waste much
 area, and each scan gets an acquisition-time estimate from stored instrument
@@ -45,22 +45,60 @@ def _box_um(f: Feature, grid: Grid, margin: float = 0.5, min_um: float = 3.0) ->
     return [x - side / 2, y - side / 2, side, side]  # x0, y0, width, height
 
 
-CONFIRM_COMPOSITION = {
-    "metal": "EDS",
-    "polymer": "FIRE mechanical map",
+#: How each material type confirms a composition contrast. The material is
+#: optional and described by the user (it is not inferred from the data).
+MATERIALS = {
+    "metal": "EDS: elements differ between phases and the X-ray signal is strong.",
+    "polymer": "FIRE mechanical map: blends such as PS/LDPE are all hydrocarbons, so EDS "
+               "cannot separate them, while stiffness can.",
+    "nanostructure": "high-resolution AFM (+ FIRE where available) for features smaller than "
+                     "the EDS interaction volume (assumed ~1 um at 15 kV); EDS only above that.",
 }
+EDS_RESOLUTION_UM = 1.0  # assumption: lateral EDS resolution in bulk samples at 15 kV
+
+
+def describe_materials() -> str:
+    """One line per supported material type, for a CLI prompt or the README."""
+    return "\n".join(f"  {k:<13} {v}" for k, v in MATERIALS.items())
+
+
+def _composition_rec(f: Feature, grid: Grid, material: str | None, why: str, score: float) -> dict:
+    """The measurement that confirms a composition contrast, chosen by material type."""
+    width = f.properties.get("width_um") or float(np.sqrt(f.area_um2))
+    eds_ok = width >= EDS_RESOLUTION_UM
+    if material == "polymer":
+        return {"action": "FIRE mechanical map", "priority": score,
+                "scan_box_um": _box_um(f, grid, margin=0.5), "suggested_pixel_um": 0.05,
+                "why": why + "; polymer: EDS cannot separate hydrocarbons, stiffness can"}
+    if material == "nanostructure" and not eds_ok:
+        return {"action": "high-resolution AFM", "priority": score,
+                "scan_box_um": _box_um(f, grid, margin=1.0, min_um=1.0),
+                "suggested_pixel_um": round(max(width / 20, 0.002), 4),
+                "why": why + f"; nanostructure: {width*1e3:.0f} nm is below the EDS resolution "
+                             f"(~{EDS_RESOLUTION_UM:g} um), use AFM (+ FIRE) contrast instead"}
+    big = f.area_um2 > 4.0
+    rec = {"action": "EDS map" if big else "EDS point spectrum", "priority": score,
+           "position_um": list(f.centroid_um),
+           "scan_box_um": _box_um(f, grid, margin=0.3) if big else None, "why": why}
+    if material is None:
+        rec["why"] += ("; material not described: EDS by default (describe it as 'polymer' "
+                       "for a FIRE map, or 'nanostructure' for sub-micron features)")
+    return rec
 
 
 def recommend(features: list[Feature], grid: Grid, afm_pitch_um: float | None,
-              top: int = 15, comp_z: float = 2.0, material: str = "metal",
+              top: int = 15, comp_z: float = 2.0, material: str | None = None,
               covered_key: str = "afm_coverage") -> None:
     """Attach recommendations to the ``top`` features (in place).
 
-    ``material`` ("metal" or "polymer") picks the technique that confirms a
-    composition contrast (see :data:`CONFIRM_COMPOSITION`). ``covered_key`` is
-    the property holding the existing-AFM coverage of each feature.
+    ``material`` is optional and comes from the user: one of :data:`MATERIALS`
+    ("metal", "polymer", "nanostructure") or ``None``. It only changes how a
+    composition contrast is confirmed; topography recommendations are the same
+    for every material. ``covered_key`` is the property holding the
+    existing-AFM coverage of each feature.
     """
-    confirm = CONFIRM_COMPOSITION.get(material, "EDS")
+    if material is not None and material not in MATERIALS:
+        raise ValueError(f"unknown material {material!r}; use one of {sorted(MATERIALS)} or None")
     for f in features[:top]:
         recs: list[dict[str, Any]] = []
         cov = f.properties.get(covered_key) or 0.0
@@ -82,17 +120,9 @@ def recommend(features: list[Feature], grid: Grid, afm_pitch_um: float | None,
                 if "zscore_vs_ring" in v and np.isfinite(v["zscore_vs_ring"]) and abs(v["zscore_vs_ring"]) > comp_z]
         if comp:
             why = "composition contrast: " + ", ".join(f"{k} z={z:+.1f}" for k, z in comp)
-            if confirm == "EDS":
-                big = f.area_um2 > 4.0
-                recs.append({"action": "EDS map" if big else "EDS point spectrum",
-                             "priority": f.score * 0.8,
-                             "position_um": list(f.centroid_um),
-                             "scan_box_um": _box_um(f, grid, margin=0.3) if big else None,
-                             "why": why})
-            else:
-                recs.append({"action": confirm, "priority": f.score * 0.8,
-                             "scan_box_um": _box_um(f, grid, margin=0.5), "suggested_pixel_um": 0.05,
-                             "why": why + f"; {material}: EDS cannot resolve it, mechanical contrast can"})
+            rec = _composition_rec(f, grid, material, why, f.score * 0.8)
+            if not any(r["action"] == rec["action"] for r in recs):
+                recs.append(rec)
         f.recommendations = recs
 
 

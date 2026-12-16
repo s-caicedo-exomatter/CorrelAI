@@ -77,7 +77,7 @@
         "polymer-fine-survey-T007",
         "polymer-fine-survey-T013"
       ],
-      "why": "composition contrast: bsd_composition z=-3.9; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-3.9; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "pixels": 295,
       "est_time_min": 9.8,
       "step": 2
@@ -164,7 +164,7 @@
         4.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-5.1; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-5.1; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T001"
       ],
@@ -204,7 +204,7 @@
         "polymer-fine-survey-T010",
         "polymer-fine-survey-T011"
       ],
-      "why": "composition contrast: bsd_composition z=-4.9, fire_log_stiffness z=-2.5; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-4.9, fire_log_stiffness z=-2.5; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "pixels": 90,
       "est_time_min": 3.0,
       "step": 9
@@ -273,7 +273,7 @@
         3.2
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-4.8; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-4.8; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T002"
       ],
@@ -291,7 +291,7 @@
         4.16
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-3.2; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-3.2; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T003"
       ],
@@ -309,7 +309,7 @@
         3.68
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-3.8; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-3.8; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T005"
       ],
@@ -327,7 +327,7 @@
         3.68
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T008"
       ],
@@ -345,7 +345,7 @@
         3.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-4.7, fire_log_stiffness z=-7.3; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-4.7, fire_log_stiffness z=-7.3; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T009"
       ],
@@ -363,7 +363,7 @@
         3.04
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-3.0; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-3.0; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T014"
       ],
@@ -381,7 +381,7 @@
         3.36
       ],
       "suggested_pixel_um": 0.05,
-      "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot resolve it, mechanical contrast can",
+      "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot separate hydrocarbons, stiffness can",
       "members": [
         "polymer-fine-survey-T015"
       ],
@@ -467,7 +467,7 @@
             4.0
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-5.1; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-5.1; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -550,7 +550,7 @@
             3.2
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-4.8; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-4.8; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -633,7 +633,7 @@
             4.16
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-3.2; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-3.2; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -716,7 +716,7 @@
             4.8
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-3.9; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-3.9; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -799,7 +799,7 @@
             3.68
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-3.8; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-3.8; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -882,7 +882,7 @@
             3.0
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-4.0; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-4.0; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -965,7 +965,7 @@
             3.2800000000000002
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-4.1; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-4.1; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1048,7 +1048,7 @@
             3.68
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1133,7 +1133,7 @@
             3.0
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-4.7, fire_log_stiffness z=-7.3; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-4.7, fire_log_stiffness z=-7.3; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1207,7 +1207,7 @@
             3.0
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-4.9, fire_log_stiffness z=-2.5; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-4.9, fire_log_stiffness z=-2.5; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1281,7 +1281,7 @@
             3.52
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-4.3, fire_log_stiffness z=-3.0; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-4.3, fire_log_stiffness z=-3.0; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1364,7 +1364,7 @@
             6.88
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-2.3; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-2.3; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1447,7 +1447,7 @@
             5.2
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-2.8; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-2.8; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1530,7 +1530,7 @@
             3.04
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-3.0; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-3.0; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [
@@ -1613,7 +1613,7 @@
             3.36
           ],
           "suggested_pixel_um": 0.05,
-          "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot resolve it, mechanical contrast can"
+          "why": "composition contrast: bsd_composition z=-3.6; polymer: EDS cannot separate hydrocarbons, stiffness can"
         }
       ],
       "flags": [

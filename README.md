@@ -216,9 +216,13 @@ features from the fast channels only, then decide where to measure. AFM and EDS/
   confirms with the same sign; *recall* = AFM's own relief features (same 3σ robust threshold,
   ≥ 0.05 µm²) overlapped by a same-sign survey feature. Objects: fraction whose contrast vs the
   surrounding ring has the physically expected sign.
-* **After AFM exists**: the SfS→nm gain can be applied (`relief_nm_if_calibrated`); the confirming
-  technique depends on the material: EDS for metals, a **FIRE mechanical map for polymers** (PS and
-  LDPE are both hydrocarbons, EDS cannot separate them).
+* **After AFM exists**: the SfS→nm gain can be applied (`relief_nm_if_calibrated`).
+* **Material (optional, described by the user)**: `recommend(..., material=...)` /
+  `run_features.py --material SAMPLE=TYPE` only changes how a composition contrast is confirmed:
+  `metal` → EDS; `polymer` → **FIRE mechanical map** (PS and LDPE are both hydrocarbons, EDS cannot
+  separate them); `nanostructure` → high-resolution AFM for features below the EDS resolution
+  (assumed ~1 µm at 15 kV), EDS above it. Not given → EDS, with a note saying what to describe.
+  The challenge reports use `--material brass=metal --material polymer=polymer --material wire=metal`.
 
 Results (`report/features/survey_summary.md`):
 
