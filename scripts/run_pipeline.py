@@ -1,0 +1,367 @@
+"""The CorrAI measurement loop in five steps, with the existing data standing in for new measurements.
+
+1. **Survey** (SE + BSD only): relief features from the instrument SfS height, composition
+   features from ``run_composition.py`` (BSD-only, if its report exists), SE objects for the wire.
+2. **Suggest**: the material-aware measurement plan, made *before* any slow measurement
+   (no AFM, EDS or FIRE is used for it).
+3. **Measure + register (simulated)**: every plan step the existing AFM / FIRE / EDS data covers is
+   cut out of the raw map at the stage position and registered to the survey frame like a new
+   measurement (``corrai.workflow.simulate``). The full-map registration is the ground truth.
+4. **Validate**: does each simulated AFM scan confirm its features (same relief sign)? FIRE:
+   stiffness contrast; EDS (brass): Cu/(Cu+Zn) contrast. Each instrument learns its stage offset
+   from its first confidently registered scan and aims the next ones with it.
+5. **Display**: one figure per field (plan on the survey image, outcome per step, registration
+   error with and without registration) and ``report/pipeline/summary.md``.
+
+Run after ``run_registration.py`` (ground truth) and, optionally, ``run_composition.py``::
+
+    python scripts/run_pipeline.py --material brass=metal --material polymer=polymer --material wire=metal
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import cv2
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from corrai.features.objects import detect_objects, downsample_to  # noqa: E402
+from corrai.features.recommend import (MATERIALS, InstrumentTiming, measurement_plan,  # noqa: E402
+                                       recommend)
+from corrai.features.schema import Grid  # noqa: E402
+from corrai.features.topography import contrast_zscore, detect_relief_features  # noqa: E402
+from corrai.height_from_bsd.integrate import remove_plane  # noqa: E402
+from corrai.loaders.catalog import load_sample  # noqa: E402
+from corrai.registration.transforms import load_results, warp_to_reference  # noqa: E402
+from corrai.workflow import is_confident, learned_correction, simulate_step  # noqa: E402
+from run_features import combined_plan, composition_edges, composition_features, grid_of  # noqa: E402
+from run_registration import CONFIGS  # noqa: E402
+
+FIELDS = [("brass", "main"), ("polymer", "fine"), ("polymer", "broad"), ("wire", "wire10")]
+OUTCOME_COLORS = {"confirmed": "#2ca02c", "not confirmed": "#d62728", "registered": "#1f77b4",
+                  "registration not confident": "#9467bd", "not simulable": "#9e9e9e", "no ground truth": "#ff7f0e"}
+
+
+# ------------------------------------------------------------------ step 1: survey
+def survey(s: str, fname: str, fld, comp_dir: Path) -> dict:
+    """Features from SE/BSD only."""
+    ref = fld[fld.reference]
+    h = fld.by_modality("BSD_HEIGHT")[0]
+    valid = np.isfinite(h.data)
+    z = remove_plane(np.where(valid, h.data, 0), valid)
+    comp = fld.by_modality("BSD_COMP")[0].data
+    grid = grid_of(ref, name=f"{s}-{fname}-loop")
+    feats, maps, stats = detect_relief_features(
+        z=z, valid=valid, grid=grid, sigma=None, z_afm=None, composition=comp,
+        edge_mask=composition_edges(comp, valid), extra_evidence=None,
+        height_label="bsd_sfs_height_survey", relative_scale=True)
+    return {"feats": feats, "labels": maps["labels"], "z": np.where(valid, z, np.nan), "grid": grid,
+            "stats": stats, "comp_feats": composition_features(comp_dir, s, fname), "image": comp}
+
+
+# ------------------------------------------------------------------ step 2: plan
+def suggest(sv: dict, material: str | None, max_scan_um: float) -> list[dict]:
+    """Plan made before any slow measurement: no feature is covered by AFM yet."""
+    for f in sv["feats"]:
+        f.properties["afm_coverage"] = 0.0
+    recommend(sv["feats"], sv["grid"], afm_pitch_um=None, material=material)
+    if sv["comp_feats"]:
+        return combined_plan([sv["feats"], sv["comp_feats"]], max_scan_um=max_scan_um)
+    return measurement_plan(sv["feats"], InstrumentTiming(), max_scan_um=max_scan_um)
+
+
+def _group_of(fld, step) -> str | None:
+    from corrai.workflow import source_group
+    return source_group(fld, step["action"])
+
+
+# ------------------------------------------------------------------ step 4 helpers
+def _afm_height_key(keys: list[str], fld) -> str | None:
+    """Prefer a processed trace AFM height channel among ``keys``."""
+    hs = [k for k in keys if fld[k].modality == "AFM_HEIGHT"]
+    hs.sort(key=lambda k: ("processed" not in k, "retrace" in k, k))
+    return hs[0] if hs else None
+
+
+def _sub_labels(labels: np.ndarray, feats: list, ids: list[str]) -> tuple[list, np.ndarray]:
+    """Member features and a label map numbering them 1..n (as validate_relief expects)."""
+    index = {f.id: i + 1 for i, f in enumerate(feats)}
+    sub = [f for f in feats if f.id in ids]
+    out = np.zeros(labels.shape, np.int32)
+    for j, f in enumerate(sub, 1):
+        out[labels == index[f.id]] = j
+    return sub, out
+
+
+def score_afm(st, fld, sv: dict) -> tuple[dict, np.ndarray | None]:
+    """Does the simulated AFM scan confirm each member feature?
+
+    As an operator would read a small scan: remove the scan's plane (fitted outside the survey
+    features), then compare the mean height inside each feature with the rest of the scan. A
+    feature is confirmed when the sign matches the survey (pit/groove down, protrusion/ridge up)
+    and the mean exceeds 2 noise σ / √(independent pixels), the rule of ``validate_relief``.
+    """
+    key = _afm_height_key(list(st.crops), fld)
+    if key is None or st.T_used is None:
+        return {}, None
+    ref = fld[fld.reference]
+    z_ref = warp_to_reference(st.crops[key].data.astype(np.float32), st.T_used, ref.shape)
+    fin = np.isfinite(z_ref)
+    if fin.sum() < 200:
+        return {"note": "scan too small on the survey grid"}, z_ref
+    rr, cc = np.nonzero(fin)
+    bg = fin & (sv["labels"] == 0)
+    A = lambda r, c: np.c_[np.ones(r.size), c, r]
+    br, bc = np.nonzero(bg) if bg.sum() > 100 else (rr, cc)
+    coef = np.linalg.lstsq(A(br, bc), z_ref[br, bc].astype(np.float64), rcond=None)[0]
+    flat = np.full(z_ref.shape, np.nan, np.float32)
+    flat[rr, cc] = z_ref[rr, cc] - A(rr, cc) @ coef
+    rest = flat[bg] if bg.sum() > 100 else flat[fin]
+    sigma = float(1.4826 * np.median(np.abs(rest - np.median(rest))))
+    index = {f.id: i + 1 for i, f in enumerate(sv["feats"])}
+    per, n_cov, n_ok = {}, 0, 0
+    for fid in st.members:
+        if fid not in index:
+            continue
+        f = sv["feats"][index[fid] - 1]
+        reg = sv["labels"] == index[fid]
+        cov = float(fin[reg].mean()) if reg.any() else 0.0
+        if cov < 0.8:
+            per[fid] = f"not covered ({cov:.0%})"
+            continue
+        mean = float(np.nanmean(flat[reg]) - np.median(rest))
+        sign = -1 if f.kind in ("pit", "groove") else 1
+        ok = bool(np.sign(mean) == sign and abs(mean) > 2 * sigma / np.sqrt(max(reg.sum() / 25.0, 1.0)))
+        n_cov += 1
+        n_ok += ok
+        per[fid] = f"{f.kind}: AFM {mean*1e3:+.1f} nm vs rest of scan -> {'confirms' if ok else 'does not confirm'}"
+    return {"afm_key": key, "n_members": len(per), "n_covered": n_cov, "n_confirmed": n_ok,
+            "noise_nm": round(sigma * 1e3, 2), "per_feature": per}, z_ref
+
+
+def score_map(st, fld, sv: dict, name: str, img: np.ndarray, T: np.ndarray) -> dict:
+    """Contrast (vs ring) of a registered simulated map at each member feature."""
+    ref = fld[fld.reference]
+    m = warp_to_reference(img.astype(np.float32), T, ref.shape)
+    index = {f.id: i + 1 for i, f in enumerate(sv["feats"])}
+    out = {}
+    for fid in st.members:
+        if fid in index:
+            reg = sv["labels"] == index[fid]
+        else:
+            f = next((c for c in sv["comp_feats"] if c.id == fid), None)
+            if f is None:
+                continue
+            r0, c0, r1, c1 = f.bbox_px
+            reg = np.zeros(ref.shape, bool)
+            reg[r0:r1, c0:c1] = True
+        if reg.any() and np.isfinite(m[reg]).mean() > 0.5:
+            out[fid] = round(float(contrast_zscore(m, reg)), 2)
+    return {"map": name, "zscore_vs_ring": out,
+            "n_with_contrast": int(sum(abs(v) > 2 for v in out.values() if np.isfinite(v))), "n_scored": len(out)}
+
+
+# ------------------------------------------------------------------ step 5: display
+def figure(s, fname, fld, sv, plan, sims, summary, path: Path) -> None:
+    ref = fld[fld.reference]
+    fig, ax = plt.subplots(1, 2, figsize=(17, 8), gridspec_kw={"width_ratios": [1.15, 1]})
+    img = sv["image"]
+    lo, hi = np.nanpercentile(img, (1, 99))
+    ax[0].imshow(img, cmap="gray", vmin=lo, vmax=hi)
+    sim_by_step = {x.step: x for x in sims}
+    for p in plan:
+        x = sim_by_step[p["step"]]
+        col = OUTCOME_COLORS[x.score.get("outcome", "not simulable")]
+        if p.get("scan_box_um"):
+            bx, by, bw, bh = p["scan_box_um"]
+            cs, rs = ref.world_to_pixel(np.array([bx, bx + bw]), np.array([by, by + bh]))
+            ax[0].add_patch(Rectangle((min(cs), min(rs)), abs(cs[1] - cs[0]), abs(rs[1] - rs[0]), fill=False,
+                                      ec=col, lw=1.6 if x.simulable else 0.8, ls="-" if x.simulable else "--"))
+            ax[0].text(min(cs), min(rs) - 4, str(p["step"]), color=col, fontsize=7)
+        elif p.get("position_um"):
+            c, r = ref.world_to_pixel(*p["position_um"])
+            ax[0].plot(c, r, "+", color=col, ms=7)
+    for k, c in OUTCOME_COLORS.items():
+        ax[0].plot([], [], "s", color=c, label=k)
+    ax[0].legend(loc="lower left", fontsize=8, framealpha=0.8)
+    ax[0].set_title(f"{s}/{fname}: plan made from BSD only ({len(plan)} steps); colour = simulated outcome",
+                    fontsize=10)
+    ax[0].axis("off")
+    reg = [x for x in sims if x.error_um is not None]
+    if reg:
+        y = np.arange(len(reg))
+        ax[1].barh(y + 0.2, [x.error_nominal_um for x in reg], 0.4, color="#bdbdbd", label="stage coordinates")
+        ax[1].barh(y - 0.2, [x.error_um for x in reg], 0.4, color="#1f77b4", label="after registration")
+        ax[1].set_yticks(y, [f"step {x.step}: {x.action}" for x in reg], fontsize=8)
+        ax[1].invert_yaxis()
+        ax[1].set_xlabel("position error of the simulated scan (µm)")
+        ax[1].legend(fontsize=8)
+    else:
+        ax[1].text(0.5, 0.5, "no simulable step with ground truth", ha="center", va="center")
+        ax[1].axis("off")
+    ax[1].set_title("registration of the simulated measurements vs ground truth", fontsize=10)
+    fig.suptitle(summary["headline"], fontsize=11)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(path, dpi=80)
+    plt.close(fig)
+
+
+# ------------------------------------------------------------------ main loop
+def run_field(s, fname, args, material) -> dict:
+    t0 = time.time()
+    fld = load_sample(args.data, s)[fname]
+    reg = load_results(Path(args.reg) / f"{s}_{fname}.json")
+    out = Path(args.out)
+    if s == "wire":                      # no BSD: SE objects only, no plan yet
+        se = fld[fld.reference]
+        pw = 0.06
+        img = downsample_to(se.data, se.pixel_size_um, pw)
+        M = se.pixel_to_world_matrix()
+        grid = Grid(img.shape, (pw, pw), (M[0, 2] - 0.5 * abs(se.pixel_size_um[1]) + 0.5 * pw,
+                                          M[1, 2] - 0.5 * abs(se.pixel_size_um[0]) + 0.5 * pw), "wire-loop", "registered")
+        feats, _, stats = detect_objects(img, grid, feature_um=1.0, background_um=8.0, min_area_um2=0.5)
+        summary = {"field": f"{s}/{fname}", "survey": f"{stats['n_objects']} SE objects", "plan_steps": 0,
+                   "headline": f"{s}/{fname}: {stats['n_objects']} SE-only objects; measurement suggestions for "
+                               "SE-only fields come with the SE featurisation (composition side)"}
+        (out / f"{s}_{fname}.json").write_text(json.dumps(summary, indent=2))
+        return summary
+
+    sv = survey(s, fname, fld, Path(args.composition))                     # 1
+    plan = suggest(sv, material, args.max_scan_um)                                            # 2
+    cfg = CONFIGS[s]
+    sims, learned = [], {}                                                  # 3
+    for p in plan:          # in plan order; each instrument learns its stage correction from its first good scan
+        x = simulate_step(fld, p, reg, cfg, correction=learned.get(_group_of(fld, p)))
+        if x.simulable and x.group not in learned and is_confident(x.registration, cfg):
+            learned[x.group] = learned_correction(x.registration, next(iter(x.crops.values())), fld[fld.reference])
+            x.score["learned_stage_correction"] = True
+        sims.append(x)
+    for x in sims:                                                          # 4
+        if not x.simulable:
+            x.score["outcome"] = "not simulable"
+            continue
+        if x.error_um is None:
+            x.score["outcome"] = "no ground truth"
+        if x.T_used is None:
+            x.score["outcome"] = "registration not confident"
+            x.score["note"] = "weak match and no learned correction yet: on the instrument this triggers a landmark request"
+            continue
+        if x.group == "AFM" or (x.action.startswith(("AFM", "high-resolution AFM")) and x.group):
+            sc, _ = score_afm(x, fld, sv)
+            x.score.update(sc)
+            if sc.get("n_covered"):
+                x.score["outcome"] = "confirmed" if sc["n_confirmed"] else "not confirmed"
+            elif "n_covered" in sc:
+                x.score["outcome"] = "registered"
+        elif x.group == "FIRE":
+            k = next((k for k in x.crops if fld[k].modality == "FIRE_STIFFNESS"
+                      and fld[k].attrs.get("direction") == "trace"), None)
+            if k is not None:
+                x.score.update(score_map(x, fld, sv, k, np.log(np.clip(x.crops[k].data, 1e-6, None)),
+                                         x.T_used))
+            if x.error_um is not None:
+                x.score["outcome"] = "confirmed" if x.score.get("n_with_contrast") else "registered"
+        elif x.group == "EDS":
+            cu = next((k for k in x.crops if "Cu" in k), None)
+            zn = next((k for k in x.crops if "Zn" in k), None)
+            if cu and zn:
+                a, b = (cv2.GaussianBlur(np.nan_to_num(x.crops[k].data).astype(np.float32), (0, 0), 0.7)
+                        for k in (cu, zn))
+                x.score.update(score_map(x, fld, sv, "Cu/(Cu+Zn)", a / np.maximum(a + b, 1e-6), x.T_used))
+            if x.error_um is not None:
+                x.score["outcome"] = "confirmed" if x.score.get("n_with_contrast") else "registered"
+
+    t = InstrumentTiming()
+    plan_min = sum(p.get("est_time_min", 0) for p in plan)
+    sim_min = sum(p.get("est_time_min", 0) for p, x in zip(plan, sims) if x.simulable)
+    ref = fld[fld.reference]
+    full_afm_min = round(min(int(np.ceil(ref.size_um[1] / 0.05)), 2048) / t.afm_line_frequency_hz / 60, 1)
+    afm = [x for x in sims if x.simulable and "n_confirmed" in x.score]
+    n_cov = sum(x.score.get("n_covered") or 0 for x in afm)
+    n_ok = sum(x.score.get("n_confirmed") or 0 for x in afm)
+    errs = [x.error_um for x in sims if x.error_um is not None]
+    errs0 = [x.error_nominal_um for x in sims if x.error_nominal_um is not None]
+    aim_first = [x.aim_error_um for x in sims if x.aim_error_um is not None and not x.aimed_with_correction]
+    aim_corr = [x.aim_error_um for x in sims if x.aim_error_um is not None and x.aimed_with_correction]
+    n_sim = sum(x.simulable for x in sims)
+    summary = {
+        "field": f"{s}/{fname}", "material": material or "not described",
+        "survey": f"{sv['stats']['n_features']} relief + {len(sv['comp_feats'])} composition features",
+        "plan_steps": len(plan), "plan_time_min": round(plan_min, 1),
+        "simulable_steps": n_sim, "simulated_time_min": round(sim_min, 1),
+        "full_field_afm_min": full_afm_min,
+        "not_simulable": {c: sum(1 for x in sims if not x.simulable and x.category == c)
+                          for c in sorted({x.category for x in sims if not x.simulable})},
+        "afm_features_covered": n_cov, "afm_features_confirmed": n_ok,
+        "registration_error_um_median": round(float(np.median(errs)), 3) if errs else None,
+        "stage_error_um_median": round(float(np.median(errs0)), 2) if errs0 else None,
+        "aim_error_um_stage_only": round(float(np.median(aim_first)), 2) if aim_first else None,
+        "aim_error_um_after_learning": round(float(np.median(aim_corr)), 2) if aim_corr else None,
+        "n_aimed_with_correction": len(aim_corr),
+        "runtime_s": round(time.time() - t0, 1)}
+    summary["headline"] = (
+        f"{s}/{fname}: {len(plan)} steps planned from BSD; {n_sim} simulable with existing data"
+        + (f"; AFM confirms {n_ok}/{n_cov} targeted features" if n_cov else "")
+        + (f"; scans land {summary['aim_error_um_stage_only']} µm off target with stage coordinates, "
+           f"{summary['aim_error_um_after_learning']} µm after learning the offset" if aim_first and aim_corr else "")
+        + (f"; registration error {summary['registration_error_um_median']} µm" if errs else ""))
+    (out / f"{s}_{fname}.json").write_text(json.dumps(
+        {"summary": summary, "plan": plan, "steps": [x.to_dict() for x in sims]}, indent=2, default=float))
+    figure(s, fname, fld, sv, plan, sims, summary, out / f"{s}_{fname}.png")
+    return summary
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", default="Data")
+    ap.add_argument("--reg", default="report/registration")
+    ap.add_argument("--composition", default="report/composition")
+    ap.add_argument("--out", default="report/pipeline")
+    ap.add_argument("--max-scan-um", type=float, default=10.0,
+                    help="largest merged AFM/FIRE scan side (10 µm at 20 nm pixels = 500 lines ≈ 17 min)")
+    ap.add_argument("--fields", nargs="*", default=[f"{s}/{f}" for s, f in FIELDS])
+    ap.add_argument("--material", action="append", default=[], metavar="SAMPLE=TYPE",
+                    help="optional material per sample: " + ", ".join(MATERIALS))
+    args = ap.parse_args()
+    mats = {}
+    for item in args.material:
+        name, _, kind = item.partition("=")
+        if kind not in MATERIALS:
+            ap.error(f"--material {item}: TYPE must be one of {', '.join(MATERIALS)}")
+        mats[name] = kind
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    rows = []
+    for item in args.fields:
+        s, fname = item.split("/")
+        row = run_field(s, fname, args, mats.get(s))
+        rows.append(row)
+        print("PIPELINE", json.dumps({k: v for k, v in row.items() if k != "not_simulable"}), flush=True)
+    cols = ["field", "survey", "plan_steps", "simulable_steps", "aim_error_um_stage_only",
+            "aim_error_um_after_learning", "registration_error_um_median", "afm_features_confirmed",
+            "afm_features_covered", "plan_time_min"]
+    md = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
+    md += ["| " + " | ".join(str(r.get(c, "-")) for c in cols) + " |" for r in rows]
+    why = [f"- {r['field']}: " + ", ".join(f"{v}× {k}" for k, v in r["not_simulable"].items())
+           for r in rows if r.get("not_simulable")]
+    (Path(args.out) / "summary.md").write_text(
+        "Measurement loop: plan from SE/BSD only, then the plan's steps simulated with the existing data "
+        "(cropped at the stage position, registered like new measurements).\n\n" + "\n".join(md)
+        + "\n\nWhy some steps cannot be simulated with the existing data:\n" + "\n".join(why)
+        + "\n\nAim error: distance between the planned box centre and where the scan really lands (ground truth "
+          "= registration of the full map). The first scan of each instrument is placed with stage coordinates; "
+          "once it is registered with confidence, the stage offset is learned and later scans are aimed with it.\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,1150 @@
+{
+  "summary": {
+    "field": "brass/main",
+    "material": "metal",
+    "survey": "35 relief + 33 composition features",
+    "plan_steps": 24,
+    "plan_time_min": 126.8,
+    "simulable_steps": 7,
+    "simulated_time_min": 44.2,
+    "full_field_afm_min": 18.6,
+    "not_simulable": {
+      "outside the existing scan": 4,
+      "point spectrum": 8,
+      "too few pixels to register": 5
+    },
+    "afm_features_covered": 4,
+    "afm_features_confirmed": 2,
+    "registration_error_um_median": 0.616,
+    "stage_error_um_median": 12.08,
+    "aim_error_um_stage_only": 8.63,
+    "aim_error_um_after_learning": 0.67,
+    "n_aimed_with_correction": 5,
+    "runtime_s": 63.6,
+    "headline": "brass/main: 24 steps planned from BSD; 7 simulable with existing data; AFM confirms 2/4 targeted features; scans land 8.63 \u00b5m off target with stage coordinates, 0.67 \u00b5m after learning the offset; registration error 0.616 \u00b5m"
+  },
+  "plan": [
+    {
+      "action": "AFM topography scan",
+      "priority": 1.5,
+      "scan_box_um": [
+        519.7684119098851,
+        -268.4741705759549,
+        18.003262771606444,
+        18.003262771606444
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "brass-main-loop-T001"
+      ],
+      "pixels": 361,
+      "est_time_min": 12.0,
+      "step": 1
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 1.0,
+      "position_um": [
+        521.868085220337,
+        -260.34507264709475
+      ],
+      "scan_box_um": null,
+      "why": "composition of BSD phase 1 of 2: deepest point of its largest region (5.0 \u00b5m from the edge)",
+      "members": [
+        "brass-main-P01"
+      ],
+      "est_time_min": 1.0,
+      "step": 2
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.9591031021618035,
+      "position_um": [
+        536.4574165840149,
+        -254.14425845718384
+      ],
+      "scan_box_um": [
+        531.4549619903565,
+        -259.14671305084227,
+        10.004909187316894,
+        10.004909187316894
+      ],
+      "why": "boundary between BSD phases 1 and 2 of 2: the box holds 50% / 50% of them",
+      "members": [
+        "brass-main-P01"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 3
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.918206204323607,
+      "position_um": [
+        535.7188926467896,
+        -244.98934851837157
+      ],
+      "scan_box_um": null,
+      "why": "composition of BSD phase 2 of 2: deepest point of its largest region (6.4 \u00b5m from the edge)",
+      "members": [
+        "brass-main-P02"
+      ],
+      "est_time_min": 1.0,
+      "step": 4
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.8,
+      "position_um": [
+        528.7700432956883,
+        -259.4725391901516
+      ],
+      "scan_box_um": [
+        521.5687381870457,
+        -266.6738442987942,
+        14.402610217285156,
+        14.402610217285156
+      ],
+      "why": "composition contrast: bsd_composition z=-3.9",
+      "members": [
+        "brass-main-loop-T001"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 5,
+      "covers": [
+        "brass-main-loop-T008",
+        "brass-main-loop-T010"
+      ]
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.13690125642186493,
+      "position_um": [
+        537.0287275543213,
+        -261.98933348846435
+      ],
+      "scan_box_um": [
+        530.106110723877,
+        -268.9119503189087,
+        13.84523366088867,
+        13.84523366088867
+      ],
+      "suggested_pixel_um": 0.45,
+      "why": "9 compositional objects within 5 \u00b5m of each other: one map instead of 9 measurements",
+      "members": [
+        "brass-main-C008"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 6
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        525.0722939215955,
+        -268.49069322769725,
+        9.714031128998727,
+        9.714031128998727
+      ],
+      "suggested_pixel_um": 0.025,
+      "priority": 0.12960923180623518,
+      "members": [
+        "brass-main-loop-T002",
+        "brass-main-loop-T005",
+        "brass-main-loop-T007",
+        "brass-main-loop-T008",
+        "brass-main-loop-T009"
+      ],
+      "why": "relief estimated from BSD only; BSD relief 25 nm needs AFM confirmation",
+      "pixels": 389,
+      "est_time_min": 13.0,
+      "step": 7
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.07480951330214243,
+      "position_um": [
+        524.0697226181031,
+        -261.94753024673463
+      ],
+      "scan_box_um": [
+        520.1402178955079,
+        -265.8770349693298,
+        7.859009445190429,
+        7.859009445190429
+      ],
+      "suggested_pixel_um": 0.45,
+      "why": "5 compositional objects within 5 \u00b5m of each other: one map instead of 5 measurements",
+      "members": [
+        "brass-main-C007"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 8
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.05924743951783827,
+      "position_um": [
+        530.9951263313294,
+        -252.98770210266113
+      ],
+      "scan_box_um": [
+        528.0354568168641,
+        -255.94737161712646,
+        5.919339028930664,
+        5.919339028930664
+      ],
+      "suggested_pixel_um": 0.45,
+      "why": "4 compositional objects within 5 \u00b5m of each other: one map instead of 4 measurements",
+      "members": [
+        "brass-main-C019"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 9
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.05071491713049276,
+      "scan_box_um": [
+        520.9772276202118,
+        -261.9193790379626,
+        4.737700729370117,
+        4.737700729370117
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "brass-main-loop-T003"
+      ],
+      "pixels": 95,
+      "est_time_min": 3.2,
+      "step": 10
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        519.8041978242533,
+        -257.1749337295284,
+        4.465339031048643,
+        4.465339031048643
+      ],
+      "suggested_pixel_um": 0.024,
+      "priority": 0.04697256210589327,
+      "members": [
+        "brass-main-loop-T006",
+        "brass-main-loop-T013"
+      ],
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "pixels": 187,
+      "est_time_min": 6.2,
+      "step": 11
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.0459521050496563,
+      "scan_box_um": [
+        519.2004912117852,
+        -248.91743262820773,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.048,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "brass-main-loop-T004"
+      ],
+      "pixels": 64,
+      "est_time_min": 2.1,
+      "step": 12
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        532.7317925831999,
+        -264.75417618391884,
+        4.312044722359133,
+        4.312044722359133
+      ],
+      "suggested_pixel_um": 0.018,
+      "priority": 0.036076999509495916,
+      "members": [
+        "brass-main-loop-T010",
+        "brass-main-loop-T011"
+      ],
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "pixels": 240,
+      "est_time_min": 8.0,
+      "step": 13
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.030247654189400383,
+      "position_um": [
+        533.5656034427412,
+        -242.48727671160844
+      ],
+      "scan_box_um": null,
+      "why": "object 0.36 \u00b5m < EDS resolution 0.9 \u00b5m, no other object within 5 \u00b5m; BSD contrast -3.2 %",
+      "members": [
+        "brass-main-C026"
+      ],
+      "est_time_min": 1.0,
+      "step": 14
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.02494256559637963,
+      "position_um": [
+        521.9656261177064,
+        -245.28197121047975
+      ],
+      "scan_box_um": [
+        518.6046454826356,
+        -248.64295184555056,
+        6.721961270141601,
+        6.721961270141601
+      ],
+      "suggested_pixel_um": 0.45,
+      "why": "3 compositional objects within 5 \u00b5m of each other: one map instead of 3 measurements",
+      "members": [
+        "brass-main-C024"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 15
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.02294901600417481,
+      "position_um": [
+        539.5369220581056,
+        -252.0122931289673
+      ],
+      "scan_box_um": [
+        536.92839977417,
+        -254.62081541290283,
+        5.217044567871094,
+        5.217044567871094
+      ],
+      "suggested_pixel_um": 0.45,
+      "why": "3 compositional objects within 5 \u00b5m of each other: one map instead of 3 measurements",
+      "members": [
+        "brass-main-C021"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 16
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.0170939857365876,
+      "scan_box_um": [
+        517.9995627242145,
+        -260.262669674533,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.02,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "brass-main-loop-T012"
+      ],
+      "pixels": 150,
+      "est_time_min": 5.0,
+      "step": 17
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.016241346349698975,
+      "scan_box_um": [
+        534.7808263699994,
+        -254.30786928918226,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.017,
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "members": [
+        "brass-main-loop-T014"
+      ],
+      "pixels": 177,
+      "est_time_min": 5.9,
+      "step": 18
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.010873797461351547,
+      "position_um": [
+        525.5566065494313,
+        -239.79918917263257
+      ],
+      "scan_box_um": null,
+      "why": "object 0.29 \u00b5m < EDS resolution 0.9 \u00b5m, no other object within 5 \u00b5m; BSD contrast -2.2 %",
+      "members": [
+        "brass-main-C028"
+      ],
+      "est_time_min": 1.0,
+      "step": 19
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.00911679239284672,
+      "position_um": [
+        519.4995627242145,
+        -258.762669674533
+      ],
+      "scan_box_um": null,
+      "why": "composition contrast: bsd_composition z=-2.5",
+      "members": [
+        "brass-main-loop-T012"
+      ],
+      "est_time_min": 1.0,
+      "step": 20
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.009034684620093325,
+      "position_um": [
+        543.9118119364139,
+        -248.67422686343724
+      ],
+      "scan_box_um": null,
+      "why": "object 0.23 \u00b5m < EDS resolution 0.9 \u00b5m, no other object within 5 \u00b5m; BSD contrast -2.2 %",
+      "members": [
+        "brass-main-C022"
+      ],
+      "est_time_min": 1.0,
+      "step": 21
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.008662051386506121,
+      "position_um": [
+        536.2808263699994,
+        -252.80786928918226
+      ],
+      "scan_box_um": null,
+      "why": "composition contrast: bsd_composition z=-4.0",
+      "members": [
+        "brass-main-loop-T014"
+      ],
+      "est_time_min": 1.0,
+      "step": 22,
+      "representative_in_map": "brass-main-P01",
+      "represents": [
+        "brass-main-loop-T008",
+        "brass-main-loop-T010"
+      ]
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.008659124836356877,
+      "scan_box_um": [
+        524.526189652211,
+        -264.77676035200585,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.026,
+      "why": "relief estimated from BSD only; BSD relief 20 nm needs AFM confirmation",
+      "members": [
+        "brass-main-loop-T015"
+      ],
+      "pixels": 116,
+      "est_time_min": 3.9,
+      "step": 23
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.0053823781774181055,
+      "position_um": [
+        537.46117488256,
+        -240.41597777373215
+      ],
+      "scan_box_um": null,
+      "why": "object 0.17 \u00b5m < EDS resolution 0.9 \u00b5m, no other object within 5 \u00b5m; BSD contrast -2.0 %",
+      "members": [
+        "brass-main-C027"
+      ],
+      "est_time_min": 1.0,
+      "step": 24
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T001"
+      ],
+      "simulable": false,
+      "reason": "only 18% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 2,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-P01"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 3,
+      "action": "EDS map",
+      "members": [
+        "brass-main-P01"
+      ],
+      "simulable": false,
+      "reason": "crop of 22x23 px is too small to register (< 24 px)",
+      "category": "too few pixels to register",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 4,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-P02"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 5,
+      "action": "EDS map",
+      "members": [
+        "brass-main-loop-T001"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        7,
+        39,
+        29,
+        62
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 7.065206629942935,
+        "best_kind": "intensity",
+        "warnings": [
+          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "top candidates disagree (consensus=0.40)"
+        ]
+      },
+      "error_um": 1.1866318483653717,
+      "error_nominal_um": 4.994725600994596,
+      "aim_error_um": 5.085932268941495,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 1.006,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "map": "Cu/(Cu+Zn)",
+        "zscore_vs_ring": {
+          "brass-main-loop-T001": -0.84
+        },
+        "n_with_contrast": 0,
+        "n_scored": 1,
+        "outcome": "registered"
+      }
+    },
+    {
+      "step": 6,
+      "action": "EDS map",
+      "members": [
+        "brass-main-C008"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        0,
+        28,
+        41,
+        72
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 9.625309781766292,
+        "best_kind": "intensity",
+        "warnings": [
+          "MI refinement rejected (improved=False, physical=False); kept translation",
+          "low cross-modal correlation after registration: treat as nominal/uncertain"
+        ]
+      },
+      "error_um": 2.6132702493809163,
+      "error_nominal_um": 4.994725600994666,
+      "aim_error_um": 1.4562399722368726,
+      "aimed_with_correction": true,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 0.894,
+        "weak_match_error_um": null,
+        "map": "Cu/(Cu+Zn)",
+        "zscore_vs_ring": {
+          "brass-main-C008": -0.48
+        },
+        "n_with_contrast": 0,
+        "n_scored": 1,
+        "outcome": "registered"
+      }
+    },
+    {
+      "step": 7,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T002",
+        "brass-main-loop-T005",
+        "brass-main-loop-T007",
+        "brass-main-loop-T008",
+        "brass-main-loop-T009"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 8,
+      "action": "EDS map",
+      "members": [
+        "brass-main-C007"
+      ],
+      "simulable": false,
+      "reason": "crop of 18x18 px is too small to register (< 24 px)",
+      "category": "too few pixels to register",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 9,
+      "action": "EDS map",
+      "members": [
+        "brass-main-C019"
+      ],
+      "simulable": false,
+      "reason": "crop of 13x14 px is too small to register (< 24 px)",
+      "category": "too few pixels to register",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 10,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T003"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 11,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T006",
+        "brass-main-loop-T013"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        0,
+        85,
+        308,
+        401
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 7.278887359433385,
+        "best_kind": "gradient",
+        "warnings": []
+      },
+      "error_um": 0.32822287640507225,
+      "error_nominal_um": 12.287636156415342,
+      "aim_error_um": 12.180168768498554,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 0.917,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 2,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "noise_nm": 16.51,
+        "per_feature": {
+          "brass-main-loop-T006": "not covered (0%)",
+          "brass-main-loop-T013": "not covered (0%)"
+        },
+        "outcome": "registered"
+      }
+    },
+    {
+      "step": 12,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T004"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        282,
+        345,
+        75,
+        137
+      ],
+      "registration": {
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 4.427299288058815,
+        "best_kind": "intensity",
+        "warnings": [
+          "registration not supported by the data; fell back to stage coordinates",
+          "low cross-modal correlation after registration: treat as nominal/uncertain",
+          "weak search peak (PSR=4.4)",
+          "top candidates disagree (consensus=0.40)"
+        ]
+      },
+      "error_um": 0.668626538436324,
+      "error_nominal_um": 11.840673981723356,
+      "aim_error_um": 0.6703692489650347,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "score": {
+        "box_fraction_simulated": 1.004,
+        "weak_match_error_um": null,
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 1,
+        "noise_nm": 8.29,
+        "per_feature": {
+          "brass-main-loop-T004": "pit: AFM -7.7 nm vs rest of scan -> confirms"
+        },
+        "outcome": "confirmed"
+      }
+    },
+    {
+      "step": 13,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T010",
+        "brass-main-loop-T011"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        0,
+        55,
+        352,
+        442
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 5.379336908614387,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.3240130070796918,
+      "error_nominal_um": 12.329454206662351,
+      "aim_error_um": 0.7733141380182589,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "score": {
+        "box_fraction_simulated": 0.616,
+        "weak_match_error_um": null,
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 2,
+        "n_covered": 1,
+        "n_confirmed": 1,
+        "noise_nm": 7.38,
+        "per_feature": {
+          "brass-main-loop-T010": "not covered (28%)",
+          "brass-main-loop-T011": "pit: AFM -5.7 nm vs rest of scan -> confirms"
+        },
+        "outcome": "confirmed"
+      }
+    },
+    {
+      "step": 14,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-C026"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 15,
+      "action": "EDS map",
+      "members": [
+        "brass-main-C024"
+      ],
+      "simulable": false,
+      "reason": "crop of 15x15 px is too small to register (< 24 px)",
+      "category": "too few pixels to register",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 16,
+      "action": "EDS map",
+      "members": [
+        "brass-main-C021"
+      ],
+      "simulable": false,
+      "reason": "crop of 12x12 px is too small to register (< 24 px)",
+      "category": "too few pixels to register",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 17,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T012"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        53,
+        115,
+        53,
+        116
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 8.624115621627986,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.37387564778838944,
+      "error_nominal_um": 12.081595751186125,
+      "aim_error_um": 0.3667644452090599,
+      "aimed_with_correction": true,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 1.004,
+        "weak_match_error_um": null,
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 0,
+        "noise_nm": 3.9,
+        "per_feature": {
+          "brass-main-loop-T012": "pit: AFM -2.2 nm vs rest of scan -> does not confirm"
+        },
+        "outcome": "not confirmed"
+      }
+    },
+    {
+      "step": 18,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T014"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        177,
+        240,
+        391,
+        454
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 4.955017054231943,
+        "best_kind": "gradient",
+        "warnings": [
+          "MI refinement rejected (improved=False, physical=True); kept translation",
+          "weak search peak (PSR=5.0)"
+        ]
+      },
+      "error_um": 0.6163610617100295,
+      "error_nominal_um": 12.144804839489966,
+      "aim_error_um": 0.6245484778346722,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "score": {
+        "box_fraction_simulated": 1.02,
+        "weak_match_error_um": null,
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 0,
+        "noise_nm": 4.96,
+        "per_feature": {
+          "brass-main-loop-T014": "pit: AFM -0.9 nm vs rest of scan -> does not confirm"
+        },
+        "outcome": "not confirmed"
+      }
+    },
+    {
+      "step": 19,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-C028"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 20,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-loop-T012"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 21,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-C022"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 22,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-loop-T014"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 23,
+      "action": "AFM topography scan",
+      "members": [
+        "brass-main-loop-T015"
+      ],
+      "simulable": false,
+      "reason": "only 42% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 24,
+      "action": "EDS point spectrum",
+      "members": [
+        "brass-main-C027"
+      ],
+      "simulable": false,
+      "reason": "point spectrum (simulated on the composition side from the EDS cube)",
+      "category": "point spectrum",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    }
+  ]
+}

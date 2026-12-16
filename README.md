@@ -30,14 +30,23 @@ corrai/
   uncertainty/        noise model (Immerkær), delta method, Monte Carlo propagation
   features/           feature schema, topographic detection, ranking, measurement plan, queries
   composition/        EDS maps, BSD vs EDS, compositional vs topographic contrast, phase maps (see its README)
+  workflow/           measurement loop: plan steps simulated with existing data (crop at stage position, register)
 scripts/
   run_registration.py   all samples -> report/registration/
   run_height.py         all BSD fields -> report/height/
   run_composition.py    all fields -> report/composition/
+  run_features.py       relief + composition features, survey mode, measurement plans -> report/features/
+  run_pipeline.py       the 5-step measurement loop -> report/pipeline/
+  make_colab_notebook.py  builds notebooks/CorrAI_full_pipeline_colab.ipynb (all code inlined) from the repo
   experiments/          calibration_variants.py, composition_studies.py (how defaults were chosen)
 report/               generated JSON + figures (deterministic, shareable)
 tests/                pytest; synthetic tests + real-data tests (skipped without data)
 ```
+
+**Run everything in Google Colab:** [`notebooks/CorrAI_full_pipeline_colab.ipynb`](notebooks/CorrAI_full_pipeline_colab.ipynb)
+([open in Colab](https://colab.research.google.com/github/s-caicedo-exomatter/CorrAI/blob/main/notebooks/CorrAI_full_pipeline_colab.ipynb)).
+It contains all the code (nothing to clone) and only needs the data on Google Drive. After changing the code,
+regenerate it with `python scripts/make_colab_notebook.py . notebooks/CorrAI_full_pipeline_colab.ipynb`.
 
 Install and run:
 
@@ -45,10 +54,11 @@ Install and run:
 pip install -r requirements.txt
 # data goes in Data/ as described above (or point CORRAI_DATA elsewhere)
 python -m pytest -q
-python scripts/run_registration.py   # ~2 min on 2 CPU cores
+python scripts/run_registration.py   # ~10 min on 2 CPU cores
 python scripts/run_height.py         # ~4 min
-python scripts/run_features.py       # ~2 min
-python scripts/run_composition.py    # ~5 min
+python scripts/run_composition.py    # ~11 min
+python scripts/run_features.py --material brass=metal --material polymer=polymer --material wire=metal   # ~10 min
+python scripts/run_pipeline.py --material brass=metal --material polymer=polymer --material wire=metal   # ~4 min
 ```
 
 ## Using the loader
@@ -225,7 +235,7 @@ features from the fast channels only, then decide where to measure. AFM and EDS/
   `run_features.py --material SAMPLE=TYPE` only changes how a composition contrast is confirmed:
   `metal` → EDS; `polymer` → **FIRE mechanical map** (PS and LDPE are both hydrocarbons, EDS cannot
   separate them); `nanostructure` → high-resolution AFM for features below the EDS resolution
-  (assumed ~1 µm at 15 kV), EDS above it. Not given → EDS, with a note saying what to describe.
+  (0.9 µm at 15 kV, same value as the composition module), EDS above it. Not given → EDS, with a note saying what to describe.
   The challenge reports use `--material brass=metal --material polymer=polymer --material wire=metal`.
 
 Results (`report/features/survey_summary.md`):
@@ -241,7 +251,40 @@ Reading: about 2 in 3 survey features are real relief; the survey misses most sm
 features (recall 30–40 %), which is expected from a BSD shading signal and is why the plan proposes
 AFM scans on the top-ranked features. Survey and AFM thresholds are both 3σ of their own noise.
 
+## The measurement loop — `scripts/run_pipeline.py`
+
+The workflow of a real session, in five steps, with the existing data standing in for new measurements:
+
+1. **Survey (SE + BSD only):** relief features (SfS), composition features (`run_composition.py`), SE objects (wire).
+2. **Suggest:** the material-aware plan, made **before any slow measurement** (no AFM/EDS/FIRE used).
+   Merged AFM/FIRE scans are capped at 10 µm per side (`--max-scan-um`; 500 lines at 20 nm ≈ 17 min).
+3. **Measure + register (simulated, `corrai/workflow/simulate.py`):** each step is cut out of the raw
+   AFM / FIRE / EDS map **at the stage position** (so the real stage offset is in the crop) and registered
+   to the survey frame like a new measurement. The full-map registration is the ground truth. Each
+   instrument learns its stage offset from its first confidently registered scan and aims the next ones
+   with it; a later weak local match keeps the predicted position, a weak first match gives no position
+   (landmark request), as on the instrument.
+4. **Validate:** a simulated AFM scan confirms a feature when, after removing the scan's plane, the
+   feature's mean height has the survey's sign and exceeds 2σ/√n_eff. FIRE: stiffness contrast; brass EDS:
+   Cu/(Cu+Zn) contrast.
+5. **Display:** `report/pipeline/<field>.png` (plan on the survey image, outcome per step, position error
+   with stage coordinates vs after registration) and `report/pipeline/summary.md`.
+
+Results (`report/pipeline/summary.md`):
+
+| field | plan steps | simulable | scan lands off target: stage only → after learning | registration error | AFM confirms |
+|---|---|---|---|---|---|
+| brass | 24 | 7 | 8.6 → 0.7 µm | 0.6 µm | 2 of 4 targeted features |
+| polymer fine | 32 | 9 | 5.0 → 0.7 µm | 0.3 µm | 1 of 1 |
+| polymer broad | 11 | 1 | 2.4 µm (one scan) | 0.7 µm | – |
+
+Most steps cannot be simulated: they lie outside the existing AFM/FIRE/EDS scans, are EDS point spectra,
+or the crop has too few pixels to register (EDS maps at 0.44 µm/pixel). The AFM confirmations are few
+because few planned scans fall inside the existing AFM; they are a check of the loop, not a statistic.
+The wire has no plan yet: suggestions for SE-only fields come with the SE featurisation (composition side).
+
 ## Decisions and open questions
+
 
 * Wire AFM (resolved 15 Dec): the **AFM centre** sits (−5.1, −18.9) µm from its stage position (≈19.6 µm),
   rotated −2.5°; because of the rotation the AFM top-left corner moves (−5.5, −18.5) µm (the
