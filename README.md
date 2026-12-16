@@ -77,7 +77,7 @@ Per moving frame group (channels sharing a stored frame move together):
 2. common working pitch (the coarser of the two);
 3. masked NCC (overlap-normalised) inside a search window, over candidate proxy pairs
    (reference: SE / BSD composition / BSD height; moving: AFM height/phase, FIRE, EDS maps or
-   cube total counts; intensity ±polarity and gradient; two feature scales), screened on a
+   cube total counts; intensity ±polarity and gradient, optionally watershed `ws_mask`; two feature scales), screened on a
    ≤600 px pyramid level, winner polished at full working resolution;
 4. SimpleITK Mattes-MI affine (similarity for small images), **accepted only if MI improves and
    rotation < 3°, |scale−1| < 10 %, |shear| < 0.05**;
@@ -124,7 +124,7 @@ Registration (`report/registration/summary.md`):
 | polymer fine EDS → SE | **nominal** | 4.5 | — | stage coords | — |
 | polymer broad AFM/FIRE → SE | registered (moderate) | 11.1 | 0.02 → 0.23 | (2.1, −0.9) | 0.39 µm, 6/16 tiles |
 | wire EDS 60 µm → SE | registered | 10.3 | 0.05 → 0.65 | (1.3, 0.3) | 0.07 µm |
-| wire AFM 20 µm → SE | registered (manual landmark + refinement) | 5.8 | 0.06 → 0.61 | (−4.8, −17.2) from stage | 0.06 µm, 10/10 tiles |
+| wire AFM 20 µm → SE | registered (wide nested search) | 15.9 | 0.02 → grad 0.51 | (−5.1, −18.9) at AFM centre, rot −2.5° | 0.07 µm, 10/10 tiles |
 
 BSD height vs AFM (`report/height/summary.md`; nm):
 
@@ -195,7 +195,7 @@ Results (`report/features/`, `summary.md`):
 | brass | 27 pits, 8 protrusions | 11 steps, ~44 min AFM | inclusion pit −85 nm (AFM confirms, darker in BSD comp → EDS map); height uncorrelated with Cu fraction (r = 0.04): the phase boundary has no relief |
 | polymer fine | 63 pits, 166 protrusions | 23 steps, ~22 min AFM | height anti-correlated with FIRE stiffness (r = −0.70): raised particles are softer |
 | polymer broad | 11 | 6 steps, ~65 min AFM | relative heights only (gain not transferable) |
-| wire | 14 (AFM) | 9 steps | feature #1 = the scratch (used as registration landmark); after landmark registration, height correlates with Nb (+0.62) and anti-correlates with Cu (−0.66), so recessed features are Cu-matrix channels |
+| wire | 14 (AFM) | 9 steps | feature #1 = the scratch (the registration landmark); after registration, height correlates with Nb (+0.63) and anti-correlates with Cu (−0.66), so recessed features are Cu-matrix channels |
 
 Challenge example, brass: *"Cu-rich regions with notable relief, where to measure roughness"* →
 4 features in the upper 40 % of Cu/(Cu+Zn) with |relief| ≥ 15 nm: three are already covered by AFM
@@ -203,17 +203,35 @@ Challenge example, brass: *"Cu-rich regions with notable relief, where to measur
 
 ## Decisions and open questions
 
-* Wire AFM: **resolved with a manual landmark.** Sebastian located the AFM scratch (feature wire-wire10-T001)
-  at (25, 24) µm in the 60 µm SE; `scripts/run_registration.py` (`LANDMARKS`) uses it as the initial guess, then
-  the usual NCC + MI refinement runs in a 2 µm window. The AFM sits (−4.8, −17.2) µm from its stage position (outside
-  every automatic search window). Scale is exactly the nominal 20 µm (rotation −2.6°), so the larger-looking
-  filaments in AFM come from tip convolution, not a scan-size error. Independent check, not used by the
-  registration: AFM height vs EDS Nb r = +0.62 and vs Cu r = −0.66 (raised Nb filaments, recessed Cu matrix),
-  versus r ≈ 0 at the stage position. A 15 µm search finds a weak candidate at
-  (−9.8, +7.0) µm (PSR 5.5) that is not visually confirmed. A manual landmark (the scratch at the
-  top-left of the AFM topography) would settle it.
-* Search radius per sample (brass 15, polymer 8, wire 4 µm) is set in `scripts/run_registration.py`.
-  The wire is tighter because its quasi-periodic filament lattice creates false NCC peaks.
+* Wire AFM (resolved 15 Dec): the **AFM centre** sits (−5.1, −18.9) µm from its stage position (≈19.6 µm),
+  rotated −2.5°; because of the rotation the AFM top-left corner moves (−5.5, −18.5) µm (the
+  `correction_vs_metadata_um_xy` in the reports). This is outside the default search windows. Default
+  method: a 22 µm search with ≥ 90 % overlap required (the scan is nested in the 60 µm SE field), so
+  partial-overlap edge positions on the quasi-periodic filament lattice cannot win (the earlier
+  (−9.8, +7.0) µm candidate was one). One peak clearly wins (PSR 15.9; watershed-mask NCC 0.61 vs ≤ 0.35
+  at the next-best positions within 25 µm; PSR ≤ 5.7 for all 7 flipped/rotated AFM orientations, so the
+  orientation is right); intensity, gradient and watershed proxies agree within 0.2 µm.
+  Two independent confirmations: (1) the manual landmark (scratch, feature wire-wire10-T001, at
+  (25, 24) µm in the SE) followed by refinement gives the AFM centre at (−5.03, −18.87) µm and −2.65°,
+  i.e. the two methods **agree within ≈ 0.1 µm / 0.1°**. It is kept as an inactive example in
+  `config/landmarks.json` (key starts with `_`; an active landmark would replace the wide search with a
+  2 µm window). (2) AFM height vs EDS Nb r = +0.63 and vs Cu r = −0.66 at the registered position
+  (raised Nb filaments, recessed Cu matrix) vs r ≈ 0 at the stage position; this check is not used by
+  the registration and is a real-data test (`tests/test_segment.py`). Scale is exactly the nominal
+  20 µm, so the larger-looking filaments in AFM come from tip convolution, not a scan-size error.
+* Search radius per sample (brass 15, polymer 8, wire 4 µm; wire AFM 22 µm with `min_overlap` 0.9) is
+  set in `scripts/run_registration.py`. `RegConfig.search_radius_um` and `min_overlap` accept
+  per-group dicts.
+* Watershed segmentation proxy (`corrai/registration/segment.py`, kinds `ws_mask` / `ws_boundary`):
+  Otsu foreground + distance-transform watershed, then the smoothed mask (or boundaries) is
+  correlated. It compares *where* objects are, not their contrast. On the wire AFM it finds the same
+  shift independently (PSR 11.5, consensus 1.0, highest NCC 0.57) but the plain gradient proxy has the
+  higher PSR; `ws_boundary` is weak (modalities split objects differently). Enabled for the wire only;
+  add `"ws_mask"` to `RegConfig.kinds` to use it elsewhere. Tried on polymer fine (round particles):
+  FIRE → SE is then won by `ws_mask` (PSR 17.1 → 18.5) at the same shift (≤ 0.03 µm); AFM and SE do not
+  change (`ws_mask` alone agrees within 0.05 µm except AFM x, 0.44 µm, plausibly tip-enlarged particles);
+  EDS stays `nominal` (maps too noisy to segment). No gain in the final transforms, so polymer keeps
+  intensity + gradient.
 * Shared-frame checks: BSD quadrants show ±1–3 px apparent shifts against SE in *different
   directions per quadrant*, consistent with directional shading moving edge positions, not
   misregistration. They are therefore not corrected.

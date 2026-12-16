@@ -161,23 +161,20 @@
     "group": "AFM",
     "status": "registered",
     "method": "translation (masked NCC) + affine (Mattes MI)",
-    "proxy": "afm_topography_retrace_20um_500px vs se_60um_4000px (gradient)",
-    "psr": 5.8,
-    "consensus": 0.6,
-    "ncc_before": 0.056,
-    "ncc_after": 0.613,
-    "gradncc_after": 0.593,
+    "proxy": "afm_phase_retrace_20um_500px vs se_60um_4000px (gradient)",
+    "psr": 15.9,
+    "consensus": 0.8,
+    "ncc_before": 0.017,
+    "ncc_after": -0.447,
+    "gradncc_after": 0.511,
     "shift_vs_stage_um": [
-      -0.64,
-      -1.27
+      -5.51,
+      -18.49
     ],
-    "median_tile_residual_um": 0.056,
-    "drift_um": 0.072,
+    "median_tile_residual_um": 0.067,
+    "drift_um": 0.173,
     "reliable_tiles": "10/10",
-    "warnings": [
-      "chained references tried; did not improve",
-      "initialised from a manual landmark (see proxies.initialisation)"
-    ]
+    "warnings": []
   },
   {
     "sample": "wire",
