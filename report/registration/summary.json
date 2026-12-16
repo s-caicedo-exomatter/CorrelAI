@@ -54,14 +54,14 @@
     "psr": 11.1,
     "consensus": 1.0,
     "ncc_before": 0.019,
-    "ncc_after": 0.227,
-    "gradncc_after": 0.224,
+    "ncc_after": 0.228,
+    "gradncc_after": 0.223,
     "shift_vs_stage_um": [
       2.14,
-      -0.86
+      -0.85
     ],
-    "median_tile_residual_um": 0.391,
-    "drift_um": 1.022,
+    "median_tile_residual_um": 0.375,
+    "drift_um": 1.091,
     "reliable_tiles": "6/16",
     "warnings": []
   },
@@ -165,15 +165,15 @@
     "psr": 15.9,
     "consensus": 0.8,
     "ncc_before": 0.017,
-    "ncc_after": -0.447,
-    "gradncc_after": 0.511,
+    "ncc_after": -0.423,
+    "gradncc_after": 0.501,
     "shift_vs_stage_um": [
-      -5.51,
-      -18.49
+      -5.47,
+      -18.53
     ],
-    "median_tile_residual_um": 0.067,
-    "drift_um": 0.173,
-    "reliable_tiles": "10/10",
+    "median_tile_residual_um": 0.078,
+    "drift_um": 0.225,
+    "reliable_tiles": "12/12",
     "warnings": []
   },
   {
@@ -185,7 +185,7 @@
     "proxy": "eds_Nb_60um_1000px vs se_60um_4000px (gradient)",
     "psr": 10.3,
     "consensus": 1.0,
-    "ncc_before": 0.046,
+    "ncc_before": 0.045,
     "ncc_after": 0.649,
     "gradncc_after": 0.417,
     "shift_vs_stage_um": [
