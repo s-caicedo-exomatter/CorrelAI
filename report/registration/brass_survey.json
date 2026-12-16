@@ -28,6 +28,7 @@
     "skimage": "0.26.0",
     "SimpleITK": "2.5.8"
   },
+  "landmarks": {},
   "shared_frame_check": [],
   "field_notes": [],
   "pairs": []

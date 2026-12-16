@@ -95,8 +95,8 @@
     "proxy": "element_map_Z54_Xe vs bsd_composition (gradient)",
     "psr": 4.5,
     "consensus": 0.4,
-    "ncc_before": 0.034,
-    "ncc_after": 0.034,
+    "ncc_before": -0.034,
+    "ncc_after": -0.034,
     "gradncc_after": 0.03,
     "shift_vs_stage_um": [
       -0.0,
@@ -164,16 +164,16 @@
     "proxy": "afm_phase_retrace_20um_500px vs se_60um_4000px (gradient)",
     "psr": 15.9,
     "consensus": 0.8,
-    "ncc_before": 0.017,
-    "ncc_after": -0.447,
-    "gradncc_after": 0.511,
+    "ncc_before": -0.017,
+    "ncc_after": 0.423,
+    "gradncc_after": 0.501,
     "shift_vs_stage_um": [
-      -5.51,
-      -18.49
+      -5.47,
+      -18.53
     ],
-    "median_tile_residual_um": 0.067,
-    "drift_um": 0.173,
-    "reliable_tiles": "10/10",
+    "median_tile_residual_um": 0.078,
+    "drift_um": 0.225,
+    "reliable_tiles": "12/12",
     "warnings": []
   },
   {

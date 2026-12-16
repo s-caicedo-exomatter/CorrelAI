@@ -83,24 +83,21 @@
       "step": 3
     },
     {
-      "action": "EDS map",
+      "action": "FIRE mechanical map",
       "priority": 60.3996974921013,
-      "position_um": [
-        -711.2816581091812,
-        65.73324300410997
-      ],
       "scan_box_um": [
-        -714.6058557898452,
-        62.4090453234459,
-        6.648395361328126,
-        6.648395361328126
+        -715.4369052100112,
+        61.577995903279884,
+        8.310494201660157,
+        8.310494201660157
       ],
-      "why": "composition contrast: bsd_composition z=+2.1",
+      "suggested_pixel_um": 0.05,
+      "why": "composition contrast: bsd_composition z=+2.1; polymer: EDS cannot resolve it, mechanical contrast can",
       "members": [
         "polymer-broad-T004"
       ],
-      "pixels": 32,
-      "est_time_min": 8.5,
+      "pixels": 167,
+      "est_time_min": 5.6,
       "step": 4
     },
     {
@@ -417,19 +414,16 @@
           "why": "relief estimated from BSD only; BSD height unreliable on this composition edge"
         },
         {
-          "action": "EDS map",
+          "action": "FIRE mechanical map",
           "priority": 60.3996974921013,
-          "position_um": [
-            -711.2816581091812,
-            65.73324300410997
-          ],
           "scan_box_um": [
-            -714.6058557898452,
-            62.4090453234459,
-            6.648395361328126,
-            6.648395361328126
+            -715.4369052100112,
+            61.577995903279884,
+            8.310494201660157,
+            8.310494201660157
           ],
-          "why": "composition contrast: bsd_composition z=+2.1"
+          "suggested_pixel_um": 0.05,
+          "why": "composition contrast: bsd_composition z=+2.1; polymer: EDS cannot resolve it, mechanical contrast can"
         }
       ],
       "flags": [

@@ -6,8 +6,11 @@ Rules (deliberately simple and explainable):
 * covered, but **smaller than ~10 AFM pixels** across → higher-resolution AFM;
 * on a **composition edge** (BSD height least reliable) and not covered → AFM
   (higher priority, since BSD alone cannot be trusted there);
-* clear **composition contrast** (BSD or an EDS evidence map) → EDS point
-  spectrum at the centroid (or a small map for large features).
+* clear **composition contrast** (BSD or an EDS evidence map) → the confirming
+  technique suited to the material: EDS point spectrum / small map for metals,
+  a FIRE mechanical map for polymers (EDS cannot separate hydrocarbons such as
+  PS and LDPE: hydrogen is invisible and the carbon fractions differ by only a
+  few per cent).
 
 Nearby AFM requests are merged into one scan when that does not waste much
 area, and each scan gets an acquisition-time estimate from stored instrument
@@ -42,12 +45,25 @@ def _box_um(f: Feature, grid: Grid, margin: float = 0.5, min_um: float = 3.0) ->
     return [x - side / 2, y - side / 2, side, side]  # x0, y0, width, height
 
 
+CONFIRM_COMPOSITION = {
+    "metal": "EDS",
+    "polymer": "FIRE mechanical map",
+}
+
+
 def recommend(features: list[Feature], grid: Grid, afm_pitch_um: float | None,
-              top: int = 15, comp_z: float = 2.0) -> None:
-    """Attach recommendations to the ``top`` features (in place)."""
+              top: int = 15, comp_z: float = 2.0, material: str = "metal",
+              covered_key: str = "afm_coverage") -> None:
+    """Attach recommendations to the ``top`` features (in place).
+
+    ``material`` ("metal" or "polymer") picks the technique that confirms a
+    composition contrast (see :data:`CONFIRM_COMPOSITION`). ``covered_key`` is
+    the property holding the existing-AFM coverage of each feature.
+    """
+    confirm = CONFIRM_COMPOSITION.get(material, "EDS")
     for f in features[:top]:
         recs: list[dict[str, Any]] = []
-        cov = f.properties.get("afm_coverage", 0.0)
+        cov = f.properties.get(covered_key) or 0.0
         width = f.properties.get("width_um", 0.0)
         on_edge = any("composition edge" in x for x in f.flags)
         if cov < 0.8 and f.confidence >= 0.3:
@@ -65,12 +81,18 @@ def recommend(features: list[Feature], grid: Grid, afm_pitch_um: float | None,
         comp = [(k, v["zscore_vs_ring"]) for k, v in f.evidence.items()
                 if "zscore_vs_ring" in v and np.isfinite(v["zscore_vs_ring"]) and abs(v["zscore_vs_ring"]) > comp_z]
         if comp:
-            big = f.area_um2 > 4.0
-            recs.append({"action": "EDS map" if big else "EDS point spectrum",
-                         "priority": f.score * 0.8,
-                         "position_um": list(f.centroid_um),
-                         "scan_box_um": _box_um(f, grid, margin=0.3) if big else None,
-                         "why": "composition contrast: " + ", ".join(f"{k} z={z:+.1f}" for k, z in comp)})
+            why = "composition contrast: " + ", ".join(f"{k} z={z:+.1f}" for k, z in comp)
+            if confirm == "EDS":
+                big = f.area_um2 > 4.0
+                recs.append({"action": "EDS map" if big else "EDS point spectrum",
+                             "priority": f.score * 0.8,
+                             "position_um": list(f.centroid_um),
+                             "scan_box_um": _box_um(f, grid, margin=0.3) if big else None,
+                             "why": why})
+            else:
+                recs.append({"action": confirm, "priority": f.score * 0.8,
+                             "scan_box_um": _box_um(f, grid, margin=0.5), "suggested_pixel_um": 0.05,
+                             "why": why + f"; {material}: EDS cannot resolve it, mechanical contrast can"})
         f.recommendations = recs
 
 
@@ -107,9 +129,9 @@ def measurement_plan(features: list[Feature], timing: InstrumentTiming | None = 
     for f in features:
         for r in f.recommendations:
             item = dict(r, feature=f.id)
-            (afm if r["action"].startswith(("AFM", "high-resolution AFM")) else other).append(item)
+            (afm if r["action"].startswith(("AFM", "high-resolution AFM", "FIRE")) else other).append(item)
     plan = []
-    for kind in ("AFM topography scan", "high-resolution AFM"):
+    for kind in ("AFM topography scan", "high-resolution AFM", "FIRE mechanical map"):
         for m in _merge([a for a in afm if a["action"] == kind]):
             n = int(np.ceil(m["scan_box_um"][2] / m["suggested_pixel_um"]))
             n = min(max(n, 64), 2048)

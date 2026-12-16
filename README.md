@@ -201,6 +201,38 @@ Challenge example, brass: *"Cu-rich regions with notable relief, where to measur
 4 features in the upper 40 % of Cu/(Cu+Zn) with |relief| ≥ 15 nm: three are already covered by AFM
 (Rq read from it: 106, 13, 6 nm); one (T004, +16 nm, outside AFM) gets a 4 µm AFM scan at 20 nm/pixel.
 
+## Survey mode (challenge workflow) — SE/BSD only for detection
+
+`scripts/run_features.py` also runs a **survey mode**, which is the challenge's actual question: find
+features from the fast channels only, then decide where to measure. AFM and EDS/FIRE are used
+**only after detection**, as evidence and ground truth.
+
+* **brass, polymer** — detection on the raw instrument SfS height (plane removed, relative units) and
+  BSD composition edges (`features/survey.py: survey_relief(fld)` gives the relief map + a topography
+  mask, reusable by the composition module).
+* **wire** — no BSD, so SE only: Sebastian's watershed segmentation (`features/objects.py:
+  detect_objects`) gives filament-bundle objects.
+* **Validation** (`features/validate.py`): *precision* = survey features inside the AFM field that AFM
+  confirms with the same sign; *recall* = AFM's own relief features (same 3σ robust threshold,
+  ≥ 0.05 µm²) overlapped by a same-sign survey feature. Objects: fraction whose contrast vs the
+  surrounding ring has the physically expected sign.
+* **After AFM exists**: the SfS→nm gain can be applied (`relief_nm_if_calibrated`); the confirming
+  technique depends on the material: EDS for metals, a **FIRE mechanical map for polymers** (PS and
+  LDPE are both hydrocarbons, EDS cannot separate them).
+
+Results (`report/features/survey_summary.md`):
+
+| field | survey channels | features | precision vs AFM | recall vs AFM |
+|---|---|---|---|---|
+| brass | BSD SfS + BSD comp | 35 | 63 % (12/19) | 34 % (11/32) |
+| polymer fine | BSD SfS + BSD comp | 229 | 62 % (38/61) | 42 % (51/121) |
+| polymer broad | BSD SfS + BSD comp | 11 | 67 % (2/3) | 29 % (5/17) |
+| wire | SE only (watershed) | 183 objects | AFM raised in 13/13 objects | EDS: Nb-rich and Cu-poor in 171/171 |
+
+Reading: about 2 in 3 survey features are real relief; the survey misses most small/shallow AFM
+features (recall 30–40 %), which is expected from a BSD shading signal and is why the plan proposes
+AFM scans on the top-ranked features. Survey and AFM thresholds are both 3σ of their own noise.
+
 ## Decisions and open questions
 
 * Wire AFM (resolved 15 Dec): the **AFM centre** sits (−5.1, −18.9) µm from its stage position (≈19.6 µm),
