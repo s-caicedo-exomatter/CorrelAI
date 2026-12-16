@@ -59,6 +59,7 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 | `bsd_contrast.py` | The four BSD quadrants combined: the sum, which is the instrument's BSD composition map, and the opposite-detector differences d1 = (NE−SW)/(NE+SW) and d2 = (NW−SE)/(NW+SE), which carry the directional shading from relief. It removes the gradient crosstalk (`remove_gradient_crosstalk`), sorts objects into compositional and topographic (`classify_objects`, `analyse_bsd_contrast`), and checks the objects against AFM height (`object_heights`). |
 | `bsd_classifier.py` | A learned classifier that labels each pixel flat, raised or pit from multi-scale BSD features. Its training labels come from AFM (`afm_relief_labels`), and it is evaluated with spatially blocked cross-validation (`spatial_cv`). `contrast_map` combines its output with the BSD contrast into four classes: no contrast, compositional, raised and pit. |
 | `se_only.py` | Phases and EDS plan from the SE image alone, for fields without BSD (the wire): `se_phases(method, …)` with `contrast`, `texture`, `watershed`, `superpixel`, `contrast+split`, `texture+split`; `se_eds_plan` applies the same EDS rules as the BSD path. The pipeline uses `texture+split` (`pipeline.se_only_stage`); the methods are compared in `scripts/experiments/se_only_eds.py`. `plot_se_only` draws the figure. |
+| `se_relief.py` | AFM recommendations for fields without BSD, from the SE phases: `se_relief_candidates` (SE spots that stand out from their phase → AFM topography scans) and `boundary_step_scans` (one scan across each SE phase boundary, in the EDS map's box, to measure the height step). Used by `scripts/run_pipeline.py`; checked with `corrai/workflow/afm_checks.py`. See [AFM recommendations without BSD](#afm-recommendations-without-bsd-wire). |
 | `se_features.py` | Multi-scale SE features for the same classifier (`se_features`): brightness, local contrast, signed gradient (slope direction to the SE detector), gradient magnitude, Hessian, local std; `stack_features` combines them with the BSD features. The pipeline picks the set with `relief_features` (`pipeline.RELIEF_FEATURE_SETS`). |
 | `phases.py` | Phase maps from BSD brightness: a relief mask (`relief_mask`), smoothing that skips masked pixels (`masked_smooth`), and brightness thresholds (`phase_map_by_contrast`). `choose_n_phases` picks the number of phases automatically. |
 | `pipeline.py` | The stages above (`run_sample`, one function per stage) and the AFM pair on the BSD grid (`afm_on_grid`). |
@@ -226,6 +227,23 @@ Purity = each found phase mapped to its majority EDS phase; bF1 = boundary F1 wi
   - The superpixel size (2 µm) was chosen on wire10; with 1–3 µm it finds 1–4 phases.
   - The texture mixture can turn a boundary band into an extra phase. Fitting it on phase interiors (as `choose_n_phases` does) made this worse (3 phases on wire10, 7 on wire11), so it was not kept.
   - One field per scale.
+
+### AFM recommendations without BSD (wire)
+
+Without BSD there is no SfS height, so the relief path gives the wire no AFM plan. `se_relief.py` plans two kinds of AFM topography scan from the SE phases, and `corrai/workflow/afm_checks.py` reads the scans.
+
+| Recommendation | From SE | AFM check |
+|---|---|---|
+| **SE spot** (`se_dark_spot` / `se_bright_spot`), top 15 by \|z\|·√area, box ≥ 6 µm | brightness minus the phase's local background (phase-wise smooth, 1.5 µm) after 0.15 µm smoothing, \|z\| > 4 robust σ of that phase, area ≥ 0.2 µm², ≥ 0.4 µm from any phase boundary | plane + one offset per SE phase removed; the spot's mean minus its 0.5 µm ring beats 95 % of the same shape placed elsewhere in the scan (unsigned); the SE hypothesis dark = lower is reported |
+| **Boundary step**, one per pair of touching SE phases, 10 µm, 50 nm pixels | same box as that pair's EDS boundary map | phase-height step from the same fit; measured when each phase fills ≥ 20 % of the scan, significant above 3 standard errors (texture σ, independent 0.3 µm patches) |
+
+**Check on wire10**, using the full registered 20 µm AFM (sandbox; the loop itself cannot reach these places, see the main README):
+
+- **SE-dark spots:** 5 of 6 are confirmed, as depressions of 68–153 nm (holes and gaps between filaments). The sixth is −58 nm, against a 59 nm threshold.
+- **SE-bright spots:** all 3 are 18–36 nm bumps, within the texture. They are bright SE edges along a crack.
+- **Sign:** all 9 candidates have the sign SE suggests.
+- **Steps:** SE phase 1 (Cu matrix) is 68–135 nm below phases 2 and 3 in all 12 windows of 10 µm. Phases 2 and 3 (the rim and core of the filament bundles) differ by −11 to +44 nm.
+- **Settings:** chosen on wire10. Coarser smoothing (0.25–0.4 µm) and larger areas leave almost no candidates.
 
 ### Phase maps from BSD brightness (brass, scored against the EDS phases)
 

@@ -1,6 +1,1024 @@
 {
-  "field": "wire/wire10",
-  "survey": "183 SE objects",
-  "plan_steps": 0,
-  "headline": "wire/wire10: 183 SE-only objects; measurement suggestions for SE-only fields come with the SE featurisation (composition side)"
+  "summary": {
+    "field": "wire/wire10",
+    "material": "metal",
+    "survey": "24 SE-phase features, 15 SE relief candidates, 3 phase-boundary step scans (183 SE objects, reference only)",
+    "plan_steps": 22,
+    "plan_time_min": 107.6,
+    "simulable_steps": 6,
+    "simulated_time_min": 28.5,
+    "full_field_afm_min": 40.0,
+    "not_simulable": {
+      "outside the existing scan": 16
+    },
+    "afm_features_covered": 0,
+    "afm_features_confirmed": 0,
+    "registration_error_um_median": 0.048,
+    "stage_error_um_median": 1.79,
+    "aim_error_um_stage_only": 1.84,
+    "aim_error_um_after_learning": 0.58,
+    "n_aimed_with_correction": 4,
+    "eds_maps_simulated": 3,
+    "eds_maps_confirmed": 2,
+    "eds_points_simulated": 3,
+    "eds_points_confirmed": 3,
+    "runtime_s": 21.6,
+    "headline": "wire/wire10: 22 steps planned from SE; 6 simulable with existing data; EDS maps with both phases 2/3, EDS points in the planned phase 3/3; scans land 1.84 \u00b5m off target with stage coordinates, 0.58 \u00b5m after learning the offset; registration error 0.048 \u00b5m"
+  },
+  "plan": [
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        5.0211073825416435,
+        -34.471278937924396,
+        8.408907471216068,
+        8.408907471216068
+      ],
+      "suggested_pixel_um": 0.05,
+      "priority": 1.6789759032877627,
+      "members": [
+        "wire-wire10-SR03",
+        "wire-wire10-SR07"
+      ],
+      "why": "SE spot darker than its phase by 5.2 \u03c3 (0.59 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "pixels": 169,
+      "est_time_min": 5.6,
+      "step": 1
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        -7.798053441533423,
+        -39.68621475930289,
+        8.970452422260777,
+        8.970452422260777
+      ],
+      "suggested_pixel_um": 0.05,
+      "priority": 1.6318641683359392,
+      "members": [
+        "wire-wire10-SR02",
+        "wire-wire10-SR13"
+      ],
+      "why": "SE spot darker than its phase by 5.2 \u03c3 (0.64 \u00b5m\u00b2, eccentricity 0.95), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "pixels": 180,
+      "est_time_min": 6.0,
+      "step": 2
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        -20.40845974074602,
+        -65.73401318449973,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.048,
+      "why": "SE spot darker than its phase by 6.2 \u03c3 (0.54 \u00b5m\u00b2, eccentricity 0.72), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR01"
+      ],
+      "pixels": 125,
+      "est_time_min": 4.2,
+      "step": 3
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        9.37234025925398,
+        -17.81881318449974,
+        10.02,
+        10.02
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 1 and 2 of 3 (the box holds 50% / 50% of them; same box as their EDS map): polishing leaves the harder phase higher",
+      "members": [
+        "wire-wire10-SB01"
+      ],
+      "pixels": 201,
+      "est_time_min": 6.7,
+      "step": 4
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 1.0,
+      "position_um": [
+        -29.20765974074602,
+        -36.77881318449974
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 1 of 3: the point of this phase farthest from any other (2.3 \u00b5m from the edge)",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "est_time_min": 1.0,
+      "step": 5
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.9999281738364751,
+      "scan_box_um": [
+        -16.00765974074602,
+        -55.91881318449974,
+        10.02,
+        10.02
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 1 and 3 of 3 (the box holds 50% / 50% of them; same box as their EDS map): polishing leaves the harder phase higher",
+      "members": [
+        "wire-wire10-SB02"
+      ],
+      "pixels": 201,
+      "est_time_min": 6.7,
+      "step": 6
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8418907776627413,
+      "scan_box_um": [
+        -20.26465974074602,
+        -41.996188184499744,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.58 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR04"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 7
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8363505974349202,
+      "scan_box_um": [
+        10.447057240386059,
+        -49.77919054299031,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 5.0 \u03c3 (0.57 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a bump)",
+      "members": [
+        "wire-wire10-SR05"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 8
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8186908801545323,
+      "scan_box_um": [
+        -13.949571505451903,
+        -52.291019066852684,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.49 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR06"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 9
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.7836861733313464,
+      "scan_box_um": [
+        -26.642007566832977,
+        -53.99663927145626,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot darker than its phase by 5.1 \u03c3 (0.50 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR08"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 10
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.7619297088323738,
+      "scan_box_um": [
+        -26.432787945874225,
+        -16.124967030653586,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.041999999999999996,
+      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.42 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR09"
+      ],
+      "pixels": 143,
+      "est_time_min": 4.8,
+      "step": 11
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.7591033073200087,
+      "scan_box_um": [
+        -19.816275125361404,
+        -28.860659338345897,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.47 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR10"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 12
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.7299580488957605,
+      "scan_box_um": [
+        -13.062474555560836,
+        -47.91733170301826,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.036,
+      "why": "SE spot brighter than its phase by 6.1 \u03c3 (0.29 \u00b5m\u00b2, eccentricity 0.64), away from phase boundaries: measure its relief (SE suggests a bump)",
+      "members": [
+        "wire-wire10-SR11"
+      ],
+      "pixels": 167,
+      "est_time_min": 5.6,
+      "step": 13
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.7183290019707798,
+      "scan_box_um": [
+        -12.297282382255457,
+        -13.536737712801632,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.041999999999999996,
+      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.38 \u00b5m\u00b2, eccentricity 0.80), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR12"
+      ],
+      "pixels": 143,
+      "est_time_min": 4.8,
+      "step": 14
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.707791774025245,
+      "scan_box_um": [
+        12.304906630935392,
+        -60.785715839367,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.41 \u00b5m\u00b2, eccentricity 0.96), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR14"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 15
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.6643764138422419,
+      "scan_box_um": [
+        -33.80523549832178,
+        -35.473358639045195,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot darker than its phase by 5.1 \u03c3 (0.36 \u00b5m\u00b2, eccentricity 0.91), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "members": [
+        "wire-wire10-SR15"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 16
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.65949099979182,
+      "scan_box_um": [
+        -34.72765974074602,
+        -32.63881318449974,
+        10.02,
+        10.02
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 2 and 3 of 3 (the box holds 41% / 41% of them; same box as their EDS map): polishing leaves the harder phase higher",
+      "members": [
+        "wire-wire10-SB03"
+      ],
+      "pixels": 201,
+      "est_time_min": 6.7,
+      "step": 17
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.610927286434393,
+      "position_um": [
+        14.38234025925398,
+        -12.80881318449974
+      ],
+      "scan_box_um": [
+        9.37234025925398,
+        -17.81881318449974,
+        10.02,
+        10.02
+      ],
+      "why": "boundary between SE phases 1 and 2 of 3: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 18
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.5953347675526849,
+      "position_um": [
+        -10.99765974074602,
+        -50.90881318449974
+      ],
+      "scan_box_um": [
+        -16.00765974074602,
+        -55.91881318449974,
+        10.02,
+        10.02
+      ],
+      "why": "boundary between SE phases 1 and 3 of 3: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 19
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.22185457286878582,
+      "position_um": [
+        -2.3276597407460216,
+        -61.19881318449974
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 2 of 3: the point of this phase farthest from any other (3.1 \u00b5m from the edge)",
+      "members": [
+        "wire-wire10-texture+split-P02"
+      ],
+      "est_time_min": 1.0,
+      "step": 20
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.2062620539870778,
+      "position_um": [
+        -29.717659740746022,
+        -27.62881318449974
+      ],
+      "scan_box_um": [
+        -34.72765974074602,
+        -32.63881318449974,
+        10.02,
+        10.02
+      ],
+      "why": "boundary between SE phases 2 and 3 of 3: the box holds 41% / 41% of them",
+      "members": [
+        "wire-wire10-texture+split-P18"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 21
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.1906695351053698,
+      "position_um": [
+        -30.94765974074602,
+        -27.658813184499742
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 3 of 3: the point of this phase farthest from any other (1.9 \u00b5m from the edge)",
+      "members": [
+        "wire-wire10-texture+split-P08"
+      ],
+      "est_time_min": 1.0,
+      "step": 22
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR03",
+        "wire-wire10-SR07"
+      ],
+      "simulable": false,
+      "reason": "only 23% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 2,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR02",
+        "wire-wire10-SR13"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 3,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR01"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 4,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SB01"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 5,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 1.685541647604623,
+      "aimed_with_correction": false,
+      "position_source": "stage coordinates",
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Cu",
+          "purity": 0.96,
+          "Nb_fraction": 0.0,
+          "Cu_fraction": 0.96
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Cu",
+          "purity": 1.0,
+          "Nb_fraction": 0.0,
+          "Cu_fraction": 1.0
+        },
+        "landing_error_um": 1.69,
+        "map_key": "eds_Nb_60um_1000px",
+        "beam_px_in_map": [
+          500.0,
+          92.0
+        ],
+        "planned_px_in_map": [
+          490.0,
+          65.9
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Cu like the planned spot"
+      }
+    },
+    {
+      "step": 6,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SB02"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 7,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR04"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 8,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR05"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 9,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR06"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 10,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR08"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 11,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR09"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 12,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR10"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 13,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR11"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 14,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR12"
+      ],
+      "simulable": false,
+      "reason": "only 45% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 15,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR14"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 16,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SR15"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 17,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire10-SB03"
+      ],
+      "simulable": false,
+      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "category": "outside the existing scan",
+      "group": "AFM",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 18,
+      "action": "EDS map",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        817,
+        984,
+        736,
+        902
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 8.321998839520687,
+        "best_kind": "gradient",
+        "warnings": []
+      },
+      "error_um": 0.011066272934597074,
+      "error_nominal_um": 1.9829171842042694,
+      "aim_error_um": 1.9959009447267357,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 0.994,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "eds_phases": "Nb / Cu",
+        "Nb_fraction": 0.535,
+        "Cu_fraction": 0.355,
+        "mixed_fraction": 0.11,
+        "both_phases": true,
+        "outcome": "confirmed"
+      }
+    },
+    {
+      "step": 19,
+      "action": "EDS map",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        170,
+        337,
+        282,
+        449
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 7.081015723575723,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.04777054188512129,
+      "error_nominal_um": 1.501597428065045,
+      "aim_error_um": 0.46985965997418716,
+      "aimed_with_correction": true,
+      "position_source": "registration",
+      "score": {
+        "box_fraction_simulated": 1.0,
+        "weak_match_error_um": null,
+        "eds_phases": "Nb / Cu",
+        "Nb_fraction": 0.584,
+        "Cu_fraction": 0.226,
+        "mixed_fraction": 0.189,
+        "both_phases": true,
+        "outcome": "confirmed"
+      }
+    },
+    {
+      "step": 20,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire10-texture+split-P02"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 0.6820941647475105,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Nb",
+          "purity": 0.943,
+          "Nb_fraction": 0.943,
+          "Cu_fraction": 0.0
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Nb",
+          "purity": 0.422,
+          "Nb_fraction": 0.422,
+          "Cu_fraction": 0.081
+        },
+        "landing_error_um": 0.68,
+        "map_key": "eds_Nb_60um_1000px",
+        "beam_px_in_map": [
+          81.5,
+          508.1
+        ],
+        "planned_px_in_map": [
+          87.8,
+          517.5
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Nb like the planned spot"
+      }
+    },
+    {
+      "step": 21,
+      "action": "EDS map",
+      "members": [
+        "wire-wire10-texture+split-P18"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        557,
+        724,
+        0,
+        141
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 5.890694380946552,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.0960742337439592,
+      "error_nominal_um": 1.791875803036924,
+      "aim_error_um": 0.8410122171858513,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "score": {
+        "box_fraction_simulated": 0.844,
+        "weak_match_error_um": null,
+        "eds_phases": "Nb / Cu",
+        "Nb_fraction": 0.787,
+        "Cu_fraction": 0.122,
+        "mixed_fraction": 0.091,
+        "both_phases": false,
+        "outcome": "registered"
+      }
+    },
+    {
+      "step": 22,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire10-texture+split-P08"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 0.10149284382375476,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Nb",
+          "purity": 1.0,
+          "Nb_fraction": 1.0,
+          "Cu_fraction": 0.0
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Nb",
+          "purity": 1.0,
+          "Nb_fraction": 1.0,
+          "Cu_fraction": 0.0
+        },
+        "landing_error_um": 0.1,
+        "map_key": "eds_Nb_60um_1000px",
+        "beam_px_in_map": [
+          639.1,
+          36.6
+        ],
+        "planned_px_in_map": [
+          640.3,
+          35.5
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Nb like the planned spot"
+      }
+    }
+  ]
 }

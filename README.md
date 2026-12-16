@@ -255,7 +255,10 @@ AFM scans on the top-ranked features. Survey and AFM thresholds are both 3σ of 
 
 The workflow of a real session, in five steps, with the existing data standing in for new measurements:
 
-1. **Survey (SE + BSD only):** relief features (SfS), composition features (`run_composition.py`), SE objects (wire).
+1. **Survey (SE + BSD only):** relief features (SfS), composition features (`run_composition.py`). The wire (no BSD in the
+   sample) uses its SE-only phases and their EDS plan from `run_composition.py`, and AFM scans from the same SE phases
+   (`corrai/composition/se_relief.py`): SE spots that stand out from their phase, and one height-step scan across each
+   phase boundary, in the box of its EDS map. The SE watershed objects are counted for reference.
 2. **Suggest:** the material-aware plan, made **before any slow measurement** (no AFM/EDS/FIRE used).
    Merged AFM/FIRE scans are capped at 10 µm per side (`--max-scan-um`; 500 lines at 20 nm ≈ 17 min).
 3. **Measure + register (simulated, `corrai/workflow/simulate.py`):** each step is cut out of the raw
@@ -265,8 +268,13 @@ The workflow of a real session, in five steps, with the existing data standing i
    with it; a later weak local match keeps the predicted position, a weak first match gives no position
    (landmark request), as on the instrument.
 4. **Validate:** a simulated AFM scan confirms a feature when, after removing the scan's plane, the
-   feature's mean height has the survey's sign and exceeds 2σ/√n_eff. FIRE: stiffness contrast; brass EDS:
-   Cu/(Cu+Zn) contrast.
+   feature's mean height has the survey's sign and exceeds 2σ/√n_eff. Wire AFM (`corrai/workflow/afm_checks.py`):
+   an SE spot is confirmed when its relief beats 95 % of the same shape elsewhere in the scan (unsigned); a boundary
+   scan when the phase-height step exceeds 3 standard errors. FIRE: stiffness contrast; brass EDS:
+   Cu/(Cu+Zn) contrast. Wire EDS: a map is confirmed when the measured crop holds both Nb-rich and Cu-rich
+   phases (each ≥ 20 %); a point spectrum, simulated from the exported element maps where the beam really
+   lands (`corrai/workflow/eds_maps.py`), when it hits a pure phase (≥ 90 % within 0.45 µm), the same as at
+   the planned spot.
 5. **Display:** `report/pipeline/<field>.png` (plan on the survey image, outcome per step, position error
    with stage coordinates vs after registration) and `report/pipeline/summary.md`.
 
@@ -277,11 +285,18 @@ Results (`report/pipeline/summary.md`):
 | brass | 24 | 7 | 8.6 → 0.7 µm | 0.6 µm | 2 of 4 targeted features |
 | polymer fine | 32 | 9 | 5.0 → 0.7 µm | 0.3 µm | 1 of 1 |
 | polymer broad | 11 | 1 | 2.4 µm (one scan) | 0.7 µm | – |
+| wire10 (SE only) | 22 (13 SE-spot + 3 boundary-step AFM scans, 3 EDS maps, 3 EDS points) | 6 (the EDS steps) | 1.8 → 0.6 µm | 0.05 µm | – (no AFM step reachable); EDS: 2 of 3 maps hold both phases, 3 of 3 points in the planned phase |
 
 Most steps cannot be simulated: they lie outside the existing AFM/FIRE/EDS scans, are EDS point spectra,
 or the crop has too few pixels to register (EDS maps at 0.44 µm/pixel). The AFM confirmations are few
 because few planned scans fall inside the existing AFM; they are a check of the loop, not a statistic.
-The wire has no plan yet: suggestions for SE-only fields come with the SE featurisation (composition side).
+On the wire every EDS step is simulable (the 60 µm EDS map covers the field). No AFM step is: the existing AFM is
+one 20 µm scan whose stage coordinates are ≈ 19.5 µm off, so no planned box overlaps it. With the AFM offset taken as
+known, 2 scans fall inside it: both SE-dark spots are confirmed (−132 and −64 nm), and the SE-bright spot is not
+(+38 nm, within the texture). The full check against the registered AFM is in
+`corrai/composition/README.md` (*AFM recommendations without BSD*). The EDS map that misses the Cu phase is the
+boundary between two SE phases that are both Nb-rich (the rim and the core of the filament bundles), the known extra
+phase of the SE-only method (`corrai/composition/README.md`, *Fields without BSD*).
 
 ## Decisions and open questions
 

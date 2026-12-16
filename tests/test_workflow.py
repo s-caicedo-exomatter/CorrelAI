@@ -69,3 +69,80 @@ def test_simulated_scan_is_registered_close_to_truth(data_root):
                              "scan_box_um": [x0 + 5, min(y0, y1) + 5, 3.0, 3.0], "suggested_pixel_um": 0.01},
                        reg, CONFIGS["brass"])
     assert not hr.simulable and hr.category == "needs finer pixels"
+
+
+def test_eds_phase_map_and_map_score():
+    """Two element maps give phase a / phase b / mixed; a crop over a boundary holds both phases."""
+    from corrai.workflow.eds_maps import phase_map, score_map_phases
+    a = np.zeros((60, 60), np.float32)
+    a[:, 30:] = 1.0
+    b = 1.0 - a
+    ph = phase_map(a, b, pitch_um=0.06)
+    assert (ph[:, :25] == 0).all() and (ph[:, 35:] == 1).all() and (ph[:, 29:31] == -1).any()
+    cha, chb = _channel(60, 60), _channel(60, 60)
+    cha.data[:], chb.data[:] = a, b
+    sc = score_map_phases({"a": cha, "b": chb}, ("a", "b"), ("A", "B"))
+    assert sc["both_phases"] and sc["A_fraction"] > 0.4 and sc["B_fraction"] > 0.4
+    chb.data[:] = 0.0
+    cha.data[:] = 1.0
+    assert not score_map_phases({"a": cha, "b": chb}, ("a", "b"), ("A", "B"))["both_phases"]
+
+
+@requires_data
+def test_wire_eds_point_is_simulated_from_the_element_maps(data_root):
+    """Wire: a point in the middle of a Cu-rich region lands in pure Cu, even with the ~1.7 µm stage offset."""
+    from corrai.loaders.catalog import load_sample
+    from corrai.registration.transforms import load_results
+    from corrai.workflow.eds_maps import simulate_point
+
+    reg_path = REPO / "report" / "registration" / "wire_wire10.json"
+    if not reg_path.exists():
+        pytest.skip("run scripts/run_registration.py first")
+    fld = load_sample(data_root, "wire")["wire10"]
+    reg = load_results(reg_path)
+    # the first point of the wire plan: deepest point of the Cu matrix (2.3 µm from any filament)
+    x = simulate_point(fld, {"step": 1, "action": "EDS point spectrum", "members": [],
+                             "position_um": [-29.21, -36.78]}, reg, ("Nb", "Cu"))
+    assert x.simulable and x.group == "EDS" and not x.aimed_with_correction
+    assert 1.0 < x.aim_error_um < 2.5                       # stage coordinates only: lands ~1.7 µm off
+    assert x.score["planned_spot"]["phase"] == "Cu" and x.score["outcome"] == "confirmed"
+
+
+def test_se_relief_candidates_and_boundary_scan():
+    """A dark spot inside a phase becomes an AFM candidate; two touching phases get one step scan."""
+    from corrai.composition.se_relief import boundary_step_scans, se_relief_candidates
+    from corrai.features.schema import Grid
+    rng = np.random.default_rng(0)
+    lab = np.zeros((300, 300), np.int32)
+    lab[:, 150:] = 1
+    img = np.where(lab == 1, 2.0, 1.0) + rng.normal(0, 0.02, lab.shape)
+    yy, xx = np.ogrid[:300, :300]
+    img[(yy - 80) ** 2 + (xx - 60) ** 2 < 36] -= 0.5          # dark spot in phase 0, far from the boundary
+    g = Grid((300, 300), (0.06, 0.06), (0.0, 0.0), "t")
+    feats, cl = se_relief_candidates(img, lab, g, prefix="t")
+    assert feats and feats[0].kind == "se_dark_spot" and cl[80, 60] == 1
+    assert abs(feats[0].centroid_px[0] - 80) < 2 and abs(feats[0].centroid_px[1] - 60) < 2
+    assert feats[0].recommendations[0]["action"] == "AFM topography scan"
+    steps = boundary_step_scans(lab, g, prefix="t", box_um=6.0)
+    assert len(steps) == 1 and (steps[0].properties["phase_a"], steps[0].properties["phase_b"]) == (0, 1)
+    x0, y0, w, h = steps[0].recommendations[0]["scan_box_um"]
+    assert x0 < 150 * 0.06 < x0 + w                            # the box straddles the boundary
+
+
+def test_afm_checks_phase_step_and_relief():
+    from corrai.workflow.afm_checks import phase_step, relief_vs_texture, fit_phase_plane
+    rng = np.random.default_rng(1)
+    lab = np.zeros((200, 200), np.int32)
+    lab[:, 100:] = 1
+    yy, xx = np.mgrid[:200, :200]
+    z = 0.001 * xx + 0.1 * (lab == 1) + rng.normal(0, 0.005, lab.shape)      # µm: plane + 100 nm step
+    pit = (yy - 50) ** 2 + (xx - 40) ** 2 < 25
+    z[pit] -= 0.08
+    r = phase_step(z, lab, 0, 1, 0.06)
+    assert r["measured"] and r["significant"] and abs(r["step_nm"] - 100) < 5
+    res, _ = fit_phase_plane(z, lab)
+    v = relief_vs_texture(res, pit, 0.06)
+    assert v["measured"] and v["confirmed"] and v["relief_nm"] < -60
+    flat = (yy - 150) ** 2 + (xx - 40) ** 2 < 25                              # same shape, no relief
+    assert not relief_vs_texture(res, flat, 0.06, exclude=pit | flat)["confirmed"]
+    assert not phase_step(z[:, :95], lab[:, :95], 0, 1, 0.06)["measured"]  # one phase only
