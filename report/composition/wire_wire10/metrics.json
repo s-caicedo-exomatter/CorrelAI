@@ -15,11 +15,14 @@
     "k_max": 5,
     "near_relief_um": 1.0,
     "seed": 0,
+    "relief_features": "bsd",
     "eds_resolution_um": 0.9,
     "eds_cluster_um": 5.0,
     "eds_boundary_box_um": 10.0,
     "eds_cluster_min": 3,
-    "eds_max_map_um": 20.0
+    "eds_max_map_um": 20.0,
+    "se_only_method": "texture+split",
+    "se_only_pitch_um": 0.06
   },
   "wire": {
     "elements": [
@@ -71,6 +74,45 @@
         "Cu": -0.338,
         "Ta": 1.0
       }
+    }
+  },
+  "se_only": {
+    "method": "texture+split",
+    "se_channel": "se_60um_4000px",
+    "working_pitch_um": 0.06,
+    "n_phases": 3,
+    "separation_D": 2.03625292432245,
+    "phase_fractions": [
+      0.456554,
+      0.249511,
+      0.293935
+    ],
+    "mean_se_by_phase": [
+      0.9150464240587097,
+      0.9806852813452475,
+      0.9968389925766099
+    ],
+    "split_tree": [
+      {
+        "phase": 0,
+        "sub_phases": 1,
+        "D": 0.0
+      },
+      {
+        "phase": 1,
+        "sub_phases": 2,
+        "D": 2.4674877738382057
+      }
+    ]
+  },
+  "features": {
+    "n": 24,
+    "by_kind": {
+      "phase": 24
+    },
+    "recommendations": {
+      "EDS map": 3,
+      "EDS point spectrum": 3
     }
   }
 }

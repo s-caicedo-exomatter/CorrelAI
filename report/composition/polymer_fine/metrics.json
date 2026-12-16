@@ -15,11 +15,14 @@
     "k_max": 5,
     "near_relief_um": 1.0,
     "seed": 0,
+    "relief_features": "bsd",
     "eds_resolution_um": 0.9,
     "eds_cluster_um": 5.0,
     "eds_boundary_box_um": 10.0,
     "eds_cluster_min": 3,
-    "eds_max_map_um": 20.0
+    "eds_max_map_um": 20.0,
+    "se_only_method": "texture+split",
+    "se_only_pitch_um": 0.06
   },
   "eds": {
     "cube_sum_over_cumulative": 1.0,
@@ -380,6 +383,7 @@
     }
   },
   "relief": {
+    "features": "bsd",
     "labels": {
       "sigma_nm": 3.738037109375,
       "trace_retrace_sigma_nm": 4.697612285614014,

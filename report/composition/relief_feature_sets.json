@@ -1,0 +1,381 @@
+{
+  "rows": {
+    "bsd": {
+      "brass/main": {
+        "relief_model": {
+          "balanced_accuracy": 0.5864279034629635,
+          "recall_raised": 0.097148329431794,
+          "recall_pit": 0.6791556443340712,
+          "auc_relief_vs_flat": 0.9147004246915248
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 28379,
+          "afm_relief_share_of_contrast": 0.5629867155290884,
+          "composition_purity": 0.7298045166473266,
+          "relief_leakage": 0.18945984853226513,
+          "composition_kept": 0.6592485083051121,
+          "sign_correct": 0.9054054054054054
+        },
+        "full_field_fractions": {
+          "compositional": 0.020850830966350424,
+          "raised": 0.0032352664083531613,
+          "pit": 0.025879124513657675
+        },
+        "phases_relief_mask": {
+          "n_phases": 2,
+          "masked_fraction": 0.08635695772705497,
+          "scores_vs_eds": {
+            "EDS area": 0.9246891440527623,
+            "AFM area": 0.9502426566802196,
+            "AFM area, near relief": 0.8634126170404828,
+            "AFM area, far from relief": 0.9957699079682432
+          }
+        },
+        "phases_no_mask_n": 2,
+        "composition_objects": {
+          "n": 28,
+          "flagged_relief": 1,
+          "afm_covered": 19,
+          "afm_flat_fraction": 1.0,
+          "flagged_relief_afm_not_flat": 0.0
+        },
+        "eds_recommendations": {
+          "EDS map": 6,
+          "EDS point spectrum": 6
+        }
+      },
+      "polymer/broad": {
+        "relief_model": {
+          "balanced_accuracy": 0.6754538550879551,
+          "recall_raised": 0.7269923247973603,
+          "recall_pit": 0.3372564404341572,
+          "auc_relief_vs_flat": 0.9195908181398406
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 37043,
+          "afm_relief_share_of_contrast": 0.26247874092271145,
+          "composition_purity": 0.9063643013899049,
+          "relief_leakage": 0.22379923891802941,
+          "composition_kept": 0.7709736456808199,
+          "sign_correct": 0.9960249105604876
+        },
+        "full_field_fractions": {
+          "compositional": 0.156207,
+          "raised": 0.052336,
+          "pit": 0.003534
+        },
+        "phases_relief_mask": {
+          "n_phases": 1,
+          "masked_fraction": 0.183401,
+          "scores_vs_eds": null
+        },
+        "phases_no_mask_n": 1,
+        "composition_objects": {
+          "n": 0,
+          "flagged_relief": 0,
+          "afm_covered": null,
+          "afm_flat_fraction": null,
+          "flagged_relief_afm_not_flat": null
+        },
+        "eds_recommendations": {
+          "EDS map": 0,
+          "EDS point spectrum": 0
+        }
+      },
+      "polymer/fine": {
+        "relief_model": {
+          "balanced_accuracy": 0.6767711478176816,
+          "recall_raised": 0.643956763838847,
+          "recall_pit": 0.4144072301967039,
+          "auc_relief_vs_flat": 0.9142101749659073
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 20671,
+          "afm_relief_share_of_contrast": 0.29432538338735426,
+          "composition_purity": 0.9050467604684472,
+          "relief_leakage": 0.18523997370151216,
+          "composition_kept": 0.7364091314183863,
+          "sign_correct": 0.9885011095420617
+        },
+        "full_field_fractions": {
+          "compositional": 0.052158613149834804,
+          "raised": 0.052158613149834804,
+          "pit": 0.02932345635344904
+        },
+        "phases_relief_mask": {
+          "n_phases": 1,
+          "masked_fraction": 0.20328866451763306,
+          "scores_vs_eds": null
+        },
+        "phases_no_mask_n": 1,
+        "composition_objects": {
+          "n": 78,
+          "flagged_relief": 33,
+          "afm_covered": 22,
+          "afm_flat_fraction": 0.5,
+          "flagged_relief_afm_not_flat": 0.75
+        },
+        "eds_recommendations": {
+          "EDS map": 8,
+          "EDS point spectrum": 0
+        }
+      }
+    },
+    "se": {
+      "brass/main": {
+        "relief_model": {
+          "balanced_accuracy": 0.6046272054424545,
+          "recall_raised": 0.031602468610342625,
+          "recall_pit": 0.8054310856772661,
+          "auc_relief_vs_flat": 0.8921368150013098
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 28379,
+          "afm_relief_share_of_contrast": 0.5629867155290884,
+          "composition_purity": 0.7716476373031086,
+          "relief_leakage": 0.1714965262564937,
+          "composition_kept": 0.7465731333655862,
+          "sign_correct": 0.9747676966079928
+        },
+        "full_field_fractions": {
+          "compositional": 0.02072655183542236,
+          "raised": 0.003280367705867378,
+          "pit": 0.025958302347071523
+        },
+        "phases_relief_mask": {
+          "n_phases": 2,
+          "masked_fraction": 0.1257504354780838,
+          "scores_vs_eds": {
+            "EDS area": 0.9043275652269482,
+            "AFM area": 0.9269980728575793,
+            "AFM area, near relief": 0.8107776096287063,
+            "AFM area, far from relief": 0.9903667889311506
+          }
+        },
+        "phases_no_mask_n": 2,
+        "composition_objects": {
+          "n": 28,
+          "flagged_relief": 1,
+          "afm_covered": 19,
+          "afm_flat_fraction": 1.0,
+          "flagged_relief_afm_not_flat": 0.0
+        },
+        "eds_recommendations": {
+          "EDS map": 6,
+          "EDS point spectrum": 6
+        }
+      },
+      "polymer/broad": {
+        "relief_model": {
+          "balanced_accuracy": 0.5562590383969129,
+          "recall_raised": 0.45728426942113193,
+          "recall_pit": 0.2415326271740552,
+          "auc_relief_vs_flat": 0.8528640972980313
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 37043,
+          "afm_relief_share_of_contrast": 0.26247874092271145,
+          "composition_purity": 0.8541203497850897,
+          "relief_leakage": 0.4049161781343207,
+          "composition_kept": 0.8437408491947291,
+          "sign_correct": 0.9681991012789491
+        },
+        "full_field_fractions": {
+          "compositional": 0.150917,
+          "raised": 0.050777,
+          "pit": 0.010383
+        },
+        "phases_relief_mask": {
+          "n_phases": 1,
+          "masked_fraction": 0.182119,
+          "scores_vs_eds": null
+        },
+        "phases_no_mask_n": 1,
+        "composition_objects": {
+          "n": 0,
+          "flagged_relief": 0,
+          "afm_covered": null,
+          "afm_flat_fraction": null,
+          "flagged_relief_afm_not_flat": null
+        },
+        "eds_recommendations": {
+          "EDS map": 0,
+          "EDS point spectrum": 0
+        }
+      },
+      "polymer/fine": {
+        "relief_model": {
+          "balanced_accuracy": 0.609182011614935,
+          "recall_raised": 0.49492302653128073,
+          "recall_pit": 0.35353535353535354,
+          "auc_relief_vs_flat": 0.8915459380616586
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 20671,
+          "afm_relief_share_of_contrast": 0.29432538338735426,
+          "composition_purity": 0.8627800770657914,
+          "relief_leakage": 0.3160749506903353,
+          "composition_kept": 0.8288887365462398,
+          "sign_correct": 0.9180485460225907
+        },
+        "full_field_fractions": {
+          "compositional": 0.06442478516362934,
+          "raised": 0.04560298881805831,
+          "pit": 0.023612908671430982
+        },
+        "phases_relief_mask": {
+          "n_phases": 1,
+          "masked_fraction": 0.18018219892762688,
+          "scores_vs_eds": null
+        },
+        "phases_no_mask_n": 1,
+        "composition_objects": {
+          "n": 78,
+          "flagged_relief": 21,
+          "afm_covered": 22,
+          "afm_flat_fraction": 0.5,
+          "flagged_relief_afm_not_flat": 1.0
+        },
+        "eds_recommendations": {
+          "EDS map": 8,
+          "EDS point spectrum": 0
+        }
+      }
+    },
+    "bsd+se": {
+      "brass/main": {
+        "relief_model": {
+          "balanced_accuracy": 0.6351411927178886,
+          "recall_raised": 0.07480314960629922,
+          "recall_pit": 0.8401446849862333,
+          "auc_relief_vs_flat": 0.9377030827536985
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 28379,
+          "afm_relief_share_of_contrast": 0.5629867155290884,
+          "composition_purity": 0.8164562472790596,
+          "relief_leakage": 0.1319396632659448,
+          "composition_kept": 0.756087727785841,
+          "sign_correct": 0.9824789097988319
+        },
+        "full_field_fractions": {
+          "compositional": 0.020192352022642857,
+          "raised": 0.0032703451953086634,
+          "pit": 0.02650252467040974
+        },
+        "phases_relief_mask": {
+          "n_phases": 2,
+          "masked_fraction": 0.09355512481032399,
+          "scores_vs_eds": {
+            "EDS area": 0.914167104115738,
+            "AFM area": 0.9369206437667429,
+            "AFM area, near relief": 0.8360057810259764,
+            "AFM area, far from relief": 0.9936807200041384
+          }
+        },
+        "phases_no_mask_n": 2,
+        "composition_objects": {
+          "n": 28,
+          "flagged_relief": 0,
+          "afm_covered": 19,
+          "afm_flat_fraction": 1.0,
+          "flagged_relief_afm_not_flat": null
+        },
+        "eds_recommendations": {
+          "EDS map": 6,
+          "EDS point spectrum": 6
+        }
+      },
+      "polymer/broad": {
+        "relief_model": {
+          "balanced_accuracy": 0.6859529976701504,
+          "recall_raised": 0.7787820098988595,
+          "recall_pit": 0.3069177455211194,
+          "auc_relief_vs_flat": 0.9211054939545322
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 37043,
+          "afm_relief_share_of_contrast": 0.26247874092271145,
+          "composition_purity": 0.9372993463041039,
+          "relief_leakage": 0.16671809112413863,
+          "composition_kept": 0.8869692532942899,
+          "sign_correct": 0.9937052579609973
+        },
+        "full_field_fractions": {
+          "compositional": 0.148411,
+          "raised": 0.055694,
+          "pit": 0.007972
+        },
+        "phases_relief_mask": {
+          "n_phases": 1,
+          "masked_fraction": 0.186165,
+          "scores_vs_eds": null
+        },
+        "phases_no_mask_n": 1,
+        "composition_objects": {
+          "n": 0,
+          "flagged_relief": 0,
+          "afm_covered": null,
+          "afm_flat_fraction": null,
+          "flagged_relief_afm_not_flat": null
+        },
+        "eds_recommendations": {
+          "EDS map": 0,
+          "EDS point spectrum": 0
+        }
+      },
+      "polymer/fine": {
+        "relief_model": {
+          "balanced_accuracy": 0.6719088495600571,
+          "recall_raised": 0.6354405502784147,
+          "recall_pit": 0.4024455077086656,
+          "auc_relief_vs_flat": 0.9122151323030009
+        },
+        "separation_vs_afm": {
+          "contrast_px_labelled": 20671,
+          "afm_relief_share_of_contrast": 0.29432538338735426,
+          "composition_purity": 0.9010164190774043,
+          "relief_leakage": 0.20808678500986194,
+          "composition_kept": 0.790018509631864,
+          "sign_correct": 0.9885844748858448
+        },
+        "full_field_fractions": {
+          "compositional": 0.058091232103668095,
+          "raised": 0.04759660602747655,
+          "pit": 0.027952844521974003
+        },
+        "phases_relief_mask": {
+          "n_phases": 1,
+          "masked_fraction": 0.1761758724084986,
+          "scores_vs_eds": null
+        },
+        "phases_no_mask_n": 1,
+        "composition_objects": {
+          "n": 78,
+          "flagged_relief": 27,
+          "afm_covered": 22,
+          "afm_flat_fraction": 0.5,
+          "flagged_relief_afm_not_flat": 1.0
+        },
+        "eds_recommendations": {
+          "EDS map": 8,
+          "EDS point spectrum": 0
+        }
+      }
+    }
+  },
+  "map_changes_vs_bsd": {
+    "brass/main": {
+      "SE-only": 0.3100539811066127,
+      "BSD+SE": 0.21761133603238866
+    },
+    "polymer/broad": {
+      "SE-only": 0.22442351412796363,
+      "BSD+SE": 0.08808174852345038
+    },
+    "polymer/fine": {
+      "SE-only": 0.2563895146426377,
+      "BSD+SE": 0.12978701617857874
+    }
+  }
+}

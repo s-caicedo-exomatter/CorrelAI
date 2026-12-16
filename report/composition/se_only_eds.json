@@ -1,0 +1,862 @@
+{
+  "wire/wire10": [
+    {
+      "field": "wire/wire10",
+      "method": "EDS reference",
+      "n_phases": 2,
+      "afm_height_nm_by_phase": {
+        "0": -105.2,
+        "1": 38.7
+      },
+      "mixed_band_fraction": 0.1472318212275737
+    },
+    {
+      "field": "wire/wire10",
+      "method": "contrast",
+      "seconds": 4.1,
+      "n_phases": 2,
+      "separation_D": 3.96,
+      "phase_fractions": [
+        0.296,
+        0.704
+      ],
+      "purity": 0.886,
+      "ari": 0.596,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.862,
+      "boundary_recall": 0.649,
+      "boundary_f1": 0.741,
+      "afm_height_nm_by_phase": {
+        "0": -114.0,
+        "1": 23.5
+      },
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 100.40039999999999,
+        "maps_two_phase": "1/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/2",
+        "ref_phases_in_maps": "2/2"
+      }
+    },
+    {
+      "field": "wire/wire10",
+      "method": "texture",
+      "seconds": 3.2,
+      "n_phases": 2,
+      "separation_D": 2.04,
+      "phase_fractions": [
+        0.457,
+        0.543
+      ],
+      "purity": 0.904,
+      "ari": 0.654,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.925,
+      "boundary_recall": 0.796,
+      "boundary_f1": 0.856,
+      "afm_height_nm_by_phase": {
+        "0": -84.0,
+        "1": 35.5
+      },
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 100.40039999999999,
+        "maps_two_phase": "1/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/2",
+        "ref_phases_in_maps": "2/2"
+      },
+      "k_table": [
+        {
+          "k": 1,
+          "bic": 5226.62,
+          "passes": true
+        },
+        {
+          "k": 2,
+          "bic": 4759.57,
+          "passes": true,
+          "min_D": 2.04,
+          "min_area_frac": 0.46,
+          "min_coherence": 0.92,
+          "failing": []
+        },
+        {
+          "k": 3,
+          "bic": 4749.26,
+          "passes": false,
+          "min_D": 1.83,
+          "min_area_frac": 0.27,
+          "min_coherence": 0.74,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 4,
+          "bic": 4557.48,
+          "passes": false,
+          "min_D": 1.7,
+          "min_area_frac": 0.05,
+          "min_coherence": 0.71,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 5,
+          "bic": 4598.5,
+          "passes": false,
+          "min_D": 1.53,
+          "min_area_frac": 0.05,
+          "min_coherence": 0.47,
+          "failing": [
+            "separation",
+            "coherence"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "wire/wire10",
+      "method": "watershed",
+      "seconds": 1.9,
+      "n_phases": 2,
+      "separation_D": 3.08,
+      "phase_fractions": [
+        0.389,
+        0.611
+      ],
+      "purity": 0.931,
+      "ari": 0.744,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.951,
+      "boundary_recall": 0.942,
+      "boundary_f1": 0.947,
+      "afm_height_nm_by_phase": {
+        "0": -101.3,
+        "1": 32.2
+      },
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 100.40039999999999,
+        "maps_two_phase": "1/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/2",
+        "ref_phases_in_maps": "2/2"
+      },
+      "plan_objects": {
+        "n_maps": 24,
+        "map_area_um2": 7168.471039999999,
+        "maps_two_phase": "23/24",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "2/2"
+      }
+    },
+    {
+      "field": "wire/wire10",
+      "method": "superpixel",
+      "seconds": 5.2,
+      "n_phases": 2,
+      "separation_D": 4.21,
+      "phase_fractions": [
+        0.558,
+        0.442
+      ],
+      "purity": 0.846,
+      "ari": 0.479,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.815,
+      "boundary_recall": 0.822,
+      "boundary_f1": 0.819,
+      "afm_height_nm_by_phase": {
+        "0": -67.4,
+        "1": 40.0
+      },
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 100.40039999999999,
+        "maps_two_phase": "0/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/2",
+        "ref_phases_in_maps": "2/2"
+      },
+      "k_table": [
+        {
+          "k": 1,
+          "bic": 2582.54,
+          "passes": true
+        },
+        {
+          "k": 2,
+          "bic": 2058.75,
+          "passes": true,
+          "min_D": 4.21,
+          "min_area_frac": 0.44,
+          "failing": []
+        },
+        {
+          "k": 3,
+          "bic": 1858.65,
+          "passes": false,
+          "min_D": 1.91,
+          "min_area_frac": 0.28,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 4,
+          "bic": 1865.03,
+          "passes": true,
+          "min_D": 2.17,
+          "min_area_frac": 0.17,
+          "failing": []
+        },
+        {
+          "k": 5,
+          "bic": 1886.66,
+          "passes": true,
+          "min_D": 2.06,
+          "min_area_frac": 0.12,
+          "failing": []
+        }
+      ]
+    },
+    {
+      "field": "wire/wire10",
+      "method": "contrast+split",
+      "seconds": 11.9,
+      "n_phases": 2,
+      "separation_D": 3.96,
+      "phase_fractions": [
+        0.296,
+        0.704
+      ],
+      "purity": 0.886,
+      "ari": 0.596,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.862,
+      "boundary_recall": 0.649,
+      "boundary_f1": 0.741,
+      "afm_height_nm_by_phase": {
+        "0": -114.0,
+        "1": 23.5
+      },
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 100.40039999999999,
+        "maps_two_phase": "1/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/2",
+        "ref_phases_in_maps": "2/2"
+      }
+    },
+    {
+      "field": "wire/wire10",
+      "method": "texture+split",
+      "seconds": 8.4,
+      "n_phases": 3,
+      "separation_D": 2.04,
+      "phase_fractions": [
+        0.457,
+        0.25,
+        0.294
+      ],
+      "purity": 0.904,
+      "ari": 0.428,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.707,
+      "boundary_recall": 0.809,
+      "boundary_f1": 0.755,
+      "afm_height_nm_by_phase": {
+        "0": -84.0,
+        "1": 36.0,
+        "2": 35.2
+      },
+      "plan_phases": {
+        "n_maps": 3,
+        "map_area_um2": 301.2012,
+        "maps_two_phase": "2/3",
+        "n_points": 3,
+        "points_pure": "2/3",
+        "ref_phases_by_points": "2/2",
+        "ref_phases_in_maps": "2/2"
+      }
+    }
+  ],
+  "wire/wire11": [
+    {
+      "field": "wire/wire11",
+      "method": "EDS reference",
+      "n_phases": 3,
+      "afm_height_nm_by_phase": null,
+      "mixed_band_fraction": 0.0
+    },
+    {
+      "field": "wire/wire11",
+      "method": "contrast",
+      "seconds": 2.5,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.359,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/3",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/3",
+        "ref_phases_in_maps": "0/3"
+      }
+    },
+    {
+      "field": "wire/wire11",
+      "method": "texture",
+      "seconds": 7.2,
+      "n_phases": 2,
+      "separation_D": 2.62,
+      "phase_fractions": [
+        0.597,
+        0.403
+      ],
+      "purity": 0.665,
+      "ari": 0.533,
+      "ref_phases_recovered": "2/3",
+      "boundary_precision": 0.052,
+      "boundary_recall": 0.015,
+      "boundary_f1": 0.023,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 96.03999999999998,
+        "maps_two_phase": "0/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/3",
+        "ref_phases_in_maps": "1/3"
+      },
+      "k_table": [
+        {
+          "k": 1,
+          "bic": -3578.9,
+          "passes": true
+        },
+        {
+          "k": 2,
+          "bic": -208927.03,
+          "passes": true,
+          "min_D": 2.62,
+          "min_area_frac": 0.4,
+          "min_coherence": 1.0,
+          "failing": []
+        },
+        {
+          "k": 3,
+          "bic": -214482.07,
+          "passes": false,
+          "min_D": 1.39,
+          "min_area_frac": 0.18,
+          "min_coherence": 0.88,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 4,
+          "bic": -224358.85,
+          "passes": false,
+          "min_D": 1.24,
+          "min_area_frac": 0.13,
+          "min_coherence": 0.83,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 5,
+          "bic": -225541.5,
+          "passes": false,
+          "min_D": 1.18,
+          "min_area_frac": 0.07,
+          "min_coherence": 0.77,
+          "failing": [
+            "separation"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "wire/wire11",
+      "method": "watershed",
+      "seconds": 19.7,
+      "n_phases": 2,
+      "separation_D": 2.9,
+      "phase_fractions": [
+        0.901,
+        0.099
+      ],
+      "purity": 0.438,
+      "ari": 0.026,
+      "ref_phases_recovered": "2/3",
+      "boundary_precision": 0.005,
+      "boundary_recall": 0.008,
+      "boundary_f1": 0.007,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 96.03999999999998,
+        "maps_two_phase": "0/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/3",
+        "ref_phases_in_maps": "1/3"
+      },
+      "plan_objects": {
+        "n_maps": 870,
+        "map_area_um2": 177667.83799999996,
+        "maps_two_phase": "6/870",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/3",
+        "ref_phases_in_maps": "3/3"
+      }
+    },
+    {
+      "field": "wire/wire11",
+      "method": "superpixel",
+      "seconds": 79.9,
+      "n_phases": 2,
+      "separation_D": 2.4,
+      "phase_fractions": [
+        0.609,
+        0.391
+      ],
+      "purity": 0.677,
+      "ari": 0.552,
+      "ref_phases_recovered": "2/3",
+      "boundary_precision": 0.141,
+      "boundary_recall": 0.054,
+      "boundary_f1": 0.078,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 1,
+        "map_area_um2": 96.03999999999998,
+        "maps_two_phase": "0/1",
+        "n_points": 2,
+        "points_pure": "2/2",
+        "ref_phases_by_points": "2/3",
+        "ref_phases_in_maps": "3/3"
+      },
+      "k_table": [
+        {
+          "k": 1,
+          "bic": 59223.91,
+          "passes": true
+        },
+        {
+          "k": 2,
+          "bic": -34912.36,
+          "passes": true,
+          "min_D": 2.4,
+          "min_area_frac": 0.39,
+          "failing": []
+        },
+        {
+          "k": 3,
+          "bic": -36919.64,
+          "passes": false,
+          "min_D": 1.79,
+          "min_area_frac": 0.09,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 4,
+          "bic": -37218.91,
+          "passes": false,
+          "min_D": 1.71,
+          "min_area_frac": 0.04,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 5,
+          "bic": -37260.43,
+          "passes": false,
+          "min_D": 1.84,
+          "min_area_frac": 0.02,
+          "failing": [
+            "separation"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "wire/wire11",
+      "method": "contrast+split",
+      "seconds": 4.7,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.359,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/3",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/3",
+        "ref_phases_in_maps": "0/3"
+      }
+    },
+    {
+      "field": "wire/wire11",
+      "method": "texture+split",
+      "seconds": 17.8,
+      "n_phases": 4,
+      "separation_D": 2.31,
+      "phase_fractions": [
+        0.202,
+        0.112,
+        0.284,
+        0.403
+      ],
+      "purity": 0.917,
+      "ari": 0.705,
+      "ref_phases_recovered": "3/3",
+      "boundary_precision": 0.148,
+      "boundary_recall": 0.209,
+      "boundary_f1": 0.174,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 6,
+        "map_area_um2": 576.2399999999999,
+        "maps_two_phase": "2/6",
+        "n_points": 4,
+        "points_pure": "3/4",
+        "ref_phases_by_points": "3/3",
+        "ref_phases_in_maps": "2/3"
+      }
+    }
+  ],
+  "brass/main": [
+    {
+      "field": "brass/main",
+      "method": "EDS reference",
+      "n_phases": 2,
+      "afm_height_nm_by_phase": null,
+      "mixed_band_fraction": 0.0
+    },
+    {
+      "field": "brass/main",
+      "method": "contrast",
+      "seconds": 3.2,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.512,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/2",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "0/2"
+      }
+    },
+    {
+      "field": "brass/main",
+      "method": "texture",
+      "seconds": 5.2,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.512,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/2",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "0/2"
+      },
+      "k_table": [
+        {
+          "k": 1,
+          "bic": 2426.77,
+          "passes": true
+        },
+        {
+          "k": 2,
+          "bic": 1117.97,
+          "passes": false,
+          "min_D": 1.23,
+          "min_area_frac": 0.18,
+          "min_coherence": 0.95,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 3,
+          "bic": 977.64,
+          "passes": false,
+          "min_D": 1.45,
+          "min_area_frac": 0.11,
+          "min_coherence": 0.91,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 4,
+          "bic": 1008.11,
+          "passes": false,
+          "min_D": 1.75,
+          "min_area_frac": 0.04,
+          "min_coherence": 0.9,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 5,
+          "bic": 1038.8,
+          "passes": false,
+          "min_D": 1.67,
+          "min_area_frac": 0.03,
+          "min_coherence": 0.89,
+          "failing": [
+            "separation"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "brass/main",
+      "method": "watershed",
+      "seconds": 0.5,
+      "n_phases": 2,
+      "separation_D": 3.14,
+      "phase_fractions": [
+        0.02,
+        0.98
+      ],
+      "purity": 0.512,
+      "ari": -0.0,
+      "ref_phases_recovered": "1/2",
+      "boundary_precision": 0.085,
+      "boundary_recall": 0.017,
+      "boundary_f1": 0.028,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 1,
+        "points_pure": "1/1",
+        "ref_phases_by_points": "1/2",
+        "ref_phases_in_maps": "0/2"
+      },
+      "plan_objects": {
+        "n_maps": 4,
+        "map_area_um2": 2173.0716220231757,
+        "maps_two_phase": "3/4",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "2/2"
+      }
+    },
+    {
+      "field": "brass/main",
+      "method": "superpixel",
+      "seconds": 0.7,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.512,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/2",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "0/2"
+      },
+      "k_table": [
+        {
+          "k": 1,
+          "bic": 1857.11,
+          "passes": true
+        },
+        {
+          "k": 2,
+          "bic": 1068.81,
+          "passes": false,
+          "min_D": 1.15,
+          "min_area_frac": 0.12,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 3,
+          "bic": 1024.69,
+          "passes": false,
+          "min_D": 1.55,
+          "min_area_frac": 0.01,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 4,
+          "bic": 990.34,
+          "passes": false,
+          "min_D": 1.35,
+          "min_area_frac": 0.01,
+          "failing": [
+            "separation"
+          ]
+        },
+        {
+          "k": 5,
+          "bic": 987.0,
+          "passes": false,
+          "min_D": 1.35,
+          "min_area_frac": 0.0,
+          "failing": [
+            "separation",
+            "area"
+          ]
+        }
+      ]
+    },
+    {
+      "field": "brass/main",
+      "method": "contrast+split",
+      "seconds": 6.3,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.512,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/2",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "0/2"
+      }
+    },
+    {
+      "field": "brass/main",
+      "method": "texture+split",
+      "seconds": 9.4,
+      "n_phases": 1,
+      "separation_D": 0.0,
+      "phase_fractions": [
+        1.0
+      ],
+      "purity": 0.512,
+      "ari": 0.0,
+      "ref_phases_recovered": "1/2",
+      "boundary_precision": NaN,
+      "boundary_recall": 0.0,
+      "boundary_f1": 0.0,
+      "afm_height_nm_by_phase": null,
+      "plan_phases": {
+        "n_maps": 0,
+        "map_area_um2": 0.0,
+        "maps_two_phase": "0/0",
+        "n_points": 0,
+        "points_pure": "0/0",
+        "ref_phases_by_points": "0/2",
+        "ref_phases_in_maps": "0/2"
+      }
+    },
+    {
+      "field": "brass/main",
+      "method": "BSD (baseline)",
+      "seconds": 0.0,
+      "n_phases": 2,
+      "separation_D": NaN,
+      "phase_fractions": [
+        0.496,
+        0.504
+      ],
+      "purity": 0.896,
+      "ari": 0.627,
+      "ref_phases_recovered": "2/2",
+      "boundary_precision": 0.445,
+      "boundary_recall": 0.483,
+      "boundary_f1": 0.463,
+      "afm_height_nm_by_phase": null
+    }
+  ]
+}

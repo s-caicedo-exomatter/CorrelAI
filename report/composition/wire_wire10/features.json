@@ -1,0 +1,1106 @@
+{
+  "sample": "wire",
+  "field": "wire10",
+  "source": "composition:se-only",
+  "grid": {
+    "name": "wire-wire10-se",
+    "pitch_um": [
+      0.06,
+      0.06
+    ],
+    "origin_um": [
+      -34.72765974074602,
+      -66.77881318449974
+    ],
+    "note": "SE grid area-averaged to the working pitch (bbox_px / centroid_px refer to it)"
+  },
+  "features": [
+    {
+      "id": "wire-wire10-texture+split-P01",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        476.4191011598321,
+        507.33389686948874
+      ],
+      "centroid_um": [
+        -4.287625928576698,
+        -38.193667114909815
+      ],
+      "bbox_px": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "area_um2": 2120.8932,
+      "properties": {
+        "phase_index": 0,
+        "n_phases": 3,
+        "brightness_rank": "1 of 3 (1 = darkest)",
+        "mean_se": 0.9354589886464916,
+        "se_rel_to_field": -0.02911132029331087,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 51.965422084304315,
+        "interior_depth_um": 5.462966227243218,
+        "largest_region_of_phase": true
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 0,
+          "mean_bsd": 0.9354589886464916,
+          "verdict": "darkest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 59.8973551083999,
+      "recommendations": [
+        {
+          "action": "EDS point spectrum",
+          "priority": 59.8973551083999,
+          "position_um": [
+            -29.20765974074602,
+            -36.77881318449974
+          ],
+          "scan_box_um": null,
+          "why": "composition of SE phase 1 of 3: the point of this phase farthest from any other (2.3 µm from the edge)"
+        },
+        {
+          "action": "EDS map",
+          "priority": 36.592928620971975,
+          "position_um": [
+            14.38234025925398,
+            -12.80881318449974
+          ],
+          "scan_box_um": [
+            9.37234025925398,
+            -17.81881318449974,
+            10.02,
+            10.02
+          ],
+          "why": "boundary between SE phases 1 and 2 of 3: the box holds 50% / 50% of them"
+        },
+        {
+          "action": "EDS map",
+          "priority": 35.658977980479875,
+          "position_um": [
+            -10.99765974074602,
+            -50.90881318449974
+          ],
+          "scan_box_um": [
+            -16.00765974074602,
+            -55.91881318449974,
+            10.02,
+            10.02
+          ],
+          "why": "boundary between SE phases 1 and 3 of 3: the box holds 50% / 50% of them"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P02",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        801.1803289995516,
+        785.0388660895954
+      ],
+      "centroid_um": [
+        12.374672224629705,
+        -18.707993444526643
+      ],
+      "bbox_px": [
+        694,
+        687,
+        896,
+        907
+      ],
+      "area_um2": 104.3892,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9861547042528132,
+        "se_rel_to_field": 0.0235044512040834,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 11.5287665204595,
+        "interior_depth_um": 4.582051942088828,
+        "largest_region_of_phase": true
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9861547042528132,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 13.288502133544046,
+      "recommendations": [
+        {
+          "action": "EDS point spectrum",
+          "priority": 13.288502133544046,
+          "position_um": [
+            -2.3276597407460216,
+            -61.19881318449974
+          ],
+          "scan_box_um": null,
+          "why": "composition of SE phase 2 of 3: the point of this phase farthest from any other (3.1 µm from the edge)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P03",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        558.7008022322985,
+        727.3730031391699
+      ],
+      "centroid_um": [
+        8.914720447604175,
+        -33.256765050561825
+      ],
+      "bbox_px": [
+        450,
+        634,
+        667,
+        821
+      ],
+      "area_um2": 103.212,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9826777617896707,
+        "se_rel_to_field": 0.019895822586017742,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 11.46357709841067,
+        "interior_depth_um": 4.376711093960852,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9826777617896707,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 13.213362284676165,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P04",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        225.04316457270804,
+        124.55326118505619
+      ],
+      "centroid_um": [
+        -27.25446406964265,
+        -53.276223310137254
+      ],
+      "bbox_px": [
+        130,
+        22,
+        325,
+        222
+      ],
+      "area_um2": 86.8212,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9802475948278289,
+        "se_rel_to_field": 0.017373615175874324,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 10.513999484561548,
+        "interior_depth_um": 3.1799999999999997,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9802475948278289,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 12.11884240475611,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P05",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        81.99581023318804,
+        528.3760633120319
+      ],
+      "centroid_um": [
+        -3.025095942024109,
+        -61.85906457050846
+      ],
+      "bbox_px": [
+        0,
+        430,
+        183,
+        623
+      ],
+      "area_um2": 85.06439999999999,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9805031573375785,
+        "se_rel_to_field": 0.017638856892170596,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 10.407082104469522,
+        "interior_depth_um": 3.54,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9805031573375785,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.995605297738242,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P06",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        930.8309835302088,
+        398.0545323680088
+      ],
+      "centroid_um": [
+        -10.844387798665494,
+        -10.928954172687213
+      ],
+      "bbox_px": [
+        835,
+        298,
+        1000,
+        500
+      ],
+      "area_um2": 85.02839999999999,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9736722783464689,
+        "se_rel_to_field": 0.010549264333430619,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 10.404879687221726,
+        "interior_depth_um": 3.7589892258425,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9736722783464689,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.993066706446248,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P07",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        734.3691147104504,
+        564.2412247614822
+      ],
+      "centroid_um": [
+        -0.8731862550570924,
+        -22.71666630187272
+      ],
+      "bbox_px": [
+        639,
+        469,
+        834,
+        656
+      ],
+      "area_um2": 81.126,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.977839899763108,
+        "se_rel_to_field": 0.014874730766301969,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 10.163308088717217,
+        "interior_depth_um": 3.6496575181789317,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.977839899763108,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.714621939919493,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P08",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        76.01918946680362,
+        281.0176487066953
+      ],
+      "centroid_um": [
+        -17.866600818344303,
+        -62.21766181649152
+      ],
+      "bbox_px": [
+        0,
+        164,
+        156,
+        385
+      ],
+      "area_um2": 77.1048,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.9858405043676531,
+        "se_rel_to_field": 0.023178351273066333,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 9.90822287036862,
+        "interior_depth_um": 3.6913412196652855,
+        "largest_region_of_phase": true
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.9858405043676531,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.420600852559856,
+      "recommendations": [
+        {
+          "action": "EDS point spectrum",
+          "priority": 11.420600852559856,
+          "position_um": [
+            -30.94765974074602,
+            -27.658813184499742
+          ],
+          "scan_box_um": null,
+          "why": "composition of SE phase 3 of 3: the point of this phase farthest from any other (1.9 µm from the edge)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P09",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        520.9877384196185,
+        463.8702903316734
+      ],
+      "centroid_um": [
+        -6.895442320845618,
+        -35.51954887932263
+      ],
+      "bbox_px": [
+        433,
+        372,
+        612,
+        563
+      ],
+      "area_um2": 76.6296,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9867662780098905,
+        "se_rel_to_field": 0.024139187782339144,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 9.877643292670454,
+        "interior_depth_um": 3.5678564993564414,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9867662780098905,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.38535364872727,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P10",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        109.0452824764004,
+        783.1141405913077
+      ],
+      "centroid_um": [
+        12.259188694732437,
+        -60.23609623591572
+      ],
+      "bbox_px": [
+        0,
+        694,
+        209,
+        879
+      ],
+      "area_um2": 75.1284,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9831842804274584,
+        "se_rel_to_field": 0.020421525174220134,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 9.780411535957022,
+        "interior_depth_um": 3.225523213371747,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9831842804274584,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.27328056577935,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P11",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        912.7623930768846,
+        157.74438497323797
+      ],
+      "centroid_um": [
+        -25.262996642351744,
+        -12.01306959988667
+      ],
+      "bbox_px": [
+        836,
+        39,
+        1000,
+        251
+      ],
+      "area_um2": 71.9676,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.984780530895481,
+        "se_rel_to_field": 0.02207823223266847,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 9.572460198908235,
+        "interior_depth_um": 3.436277055186325,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.984780530895481,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 11.033587812773886,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P12",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        250.17291272559947,
+        347.0019428396135
+      ],
+      "centroid_um": [
+        -13.907543170369213,
+        -51.768438420963776
+      ],
+      "bbox_px": [
+        162,
+        267,
+        341,
+        449
+      ],
+      "area_um2": 70.41239999999999,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.9854300267128258,
+        "se_rel_to_field": 0.022752327136058348,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 9.468466196787638,
+        "interior_depth_um": 3.5959977753052073,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.9854300267128258,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 10.913720304259169,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P13",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        329.89629913081507,
+        645.7965888591265
+      ],
+      "centroid_um": [
+        4.020135590801566,
+        -46.98503523665084
+      ],
+      "bbox_px": [
+        226,
+        557,
+        410,
+        728
+      ],
+      "area_um2": 65.8548,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9813881949301259,
+        "se_rel_to_field": 0.018557414509498438,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 9.15690644107633,
+        "interior_depth_um": 3.224406922210657,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9813881949301259,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 10.554604481144109,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P14",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        692.3022846032325,
+        291.0330538340017
+      ],
+      "centroid_um": [
+        -17.26567651070592,
+        -25.24067610830579
+      ],
+      "bbox_px": [
+        605,
+        217,
+        762,
+        389
+      ],
+      "area_um2": 59.248799999999996,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9831033943908205,
+        "se_rel_to_field": 0.02033757564968597,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 8.685500281394544,
+        "interior_depth_um": 3.1182687504447077,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9831033943908205,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 10.011243511210306,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P15",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        579.6121294851794,
+        946.2821762870515
+      ],
+      "centroid_um": [
+        22.049270836477064,
+        -32.002085415388976
+      ],
+      "bbox_px": [
+        497,
+        879,
+        696,
+        1000
+      ],
+      "area_um2": 55.3824,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9884645075412583,
+        "se_rel_to_field": 0.025901736271968012,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 8.3973246788689,
+        "interior_depth_um": 3.36,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9884645075412583,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 9.679081167372265,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P16",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        450.1718331919337,
+        259.7645369705671
+      ],
+      "centroid_um": [
+        -19.141787522511994,
+        -39.768503192983715
+      ],
+      "bbox_px": [
+        360,
+        169,
+        551,
+        331
+      ],
+      "area_um2": 55.1628,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.985383586557413,
+        "se_rel_to_field": 0.02270412810037503,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 8.380659780608973,
+        "interior_depth_um": 3.0840233462151354,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.985383586557413,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 9.65987256117061,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P17",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        346.73842485261974,
+        886.476386036961
+      ],
+      "centroid_um": [
+        18.46092342147164,
+        -45.97450769334256
+      ],
+      "bbox_px": [
+        250,
+        777,
+        425,
+        988
+      ],
+      "area_um2": 54.349199999999996,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.99739768310937,
+        "se_rel_to_field": 0.03517324805193511,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 8.318626729498103,
+        "interior_depth_um": 1.6938713056191723,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.99739768310937,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 9.58837086750944,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P18",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        622.7151247044467,
+        94.7028449393639
+      ],
+      "centroid_um": [
+        -29.045489044384187,
+        -29.41590570223294
+      ],
+      "bbox_px": [
+        543,
+        0,
+        728,
+        172
+      ],
+      "area_um2": 47.1996,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.9818836198536922,
+        "se_rel_to_field": 0.019071603218755673,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 7.7521866086725355,
+        "interior_depth_um": 2.1807338214463496,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.9818836198536922,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 8.935470078794753,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 12.35455149305195,
+          "position_um": [
+            -29.717659740746022,
+            -27.62881318449974
+          ],
+          "scan_box_um": [
+            -34.72765974074602,
+            -32.63881318449974,
+            10.02,
+            10.02
+          ],
+          "why": "boundary between SE phases 2 and 3 of 3: the box holds 41% / 41% of them"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P19",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        682.6669540004701,
+        49.9026722043727
+      ],
+      "centroid_um": [
+        -31.73349940848366,
+        -25.818795944471532
+      ],
+      "bbox_px": [
+        601,
+        0,
+        758,
+        111
+      ],
+      "area_um2": 45.9396,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.9944871789805039,
+        "se_rel_to_field": 0.03215251112466011,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 7.648013819895691,
+        "interior_depth_um": 3.0023990407672327,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.9944871789805039,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 8.815396493865984,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P20",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        968.1288948291705,
+        643.1244674630357
+      ],
+      "centroid_um": [
+        3.8598083070361184,
+        -8.691079494749516
+      ],
+      "bbox_px": [
+        916,
+        546,
+        1000,
+        751
+      ],
+      "area_um2": 43.0956,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.976301951033241,
+        "se_rel_to_field": 0.01327853357335207,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 7.407497696529421,
+        "interior_depth_um": 1.958979326077741,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.976301951033241,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 8.538168308801044,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P21",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        741.4621024472407,
+        389.488160110968
+      ],
+      "centroid_um": [
+        -11.358370134087941,
+        -22.2910870376653
+      ],
+      "bbox_px": [
+        619,
+        326,
+        860,
+        452
+      ],
+      "area_um2": 36.3348,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.9912847970031392,
+        "se_rel_to_field": 0.028828841730645705,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 6.801683924591262,
+        "interior_depth_um": 1.5143315356948754,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.9912847970031392,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 7.839883927150671,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P22",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        972.7246727089628,
+        894.7921450151057
+      ],
+      "centroid_um": [
+        18.95986896016032,
+        -8.415332821961975
+      ],
+      "bbox_px": [
+        932,
+        800,
+        1000,
+        1000
+      ],
+      "area_um2": 35.748,
+      "properties": {
+        "phase_index": 1,
+        "n_phases": 3,
+        "brightness_rank": "2 of 3 (1 = darkest)",
+        "mean_se": 0.979653916773789,
+        "se_rel_to_field": 0.01675745208475732,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 6.746537426353803,
+        "interior_depth_um": 1.9368014869882768,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 1,
+          "mean_bsd": 0.979653916773789,
+          "verdict": "intermediate phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 7.776319940649126,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P23",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        809.5963993453355,
+        525.2969994544462
+      ],
+      "centroid_um": [
+        -3.209839773479249,
+        -18.20302922377961
+      ],
+      "bbox_px": [
+        739,
+        445,
+        869,
+        652
+      ],
+      "area_um2": 32.994,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.9929530245138672,
+        "se_rel_to_field": 0.030560251899342195,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 6.481455510839519,
+        "interior_depth_um": 1.5047923444781344,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.9929530245138672,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 7.470776273542655,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "wire-wire10-texture+split-P24",
+      "kind": "phase",
+      "source": "composition:se-texture+split",
+      "centroid_px": [
+        469.8918132060091,
+        172.23768487248165
+      ],
+      "centroid_um": [
+        -24.393398648397124,
+        -38.58530439213919
+      ],
+      "bbox_px": [
+        384,
+        121,
+        591,
+        242
+      ],
+      "area_um2": 30.9132,
+      "properties": {
+        "phase_index": 2,
+        "n_phases": 3,
+        "brightness_rank": "3 of 3 (1 = darkest)",
+        "mean_se": 0.9972211967155923,
+        "se_rel_to_field": 0.034990077390344654,
+        "separation_D": 2.03625292432245,
+        "eq_diameter_um": 6.2737475797410776,
+        "interior_depth_um": 1.5976232346833217,
+        "largest_region_of_phase": false
+      },
+      "evidence": {
+        "se_phase": {
+          "phase_index": 2,
+          "mean_bsd": 0.9972211967155923,
+          "verdict": "brightest phase"
+        }
+      },
+      "confidence": 0.6387288382965273,
+      "score": 7.23136407964859,
+      "recommendations": [],
+      "flags": []
+    }
+  ]
+}

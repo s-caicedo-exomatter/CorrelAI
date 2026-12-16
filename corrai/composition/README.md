@@ -12,7 +12,17 @@ The package builds on `corrai.loaders` and the registration results **without ch
 ```bash
 python scripts/run_composition.py                      # ≈ 5 min → report/composition/
 python scripts/experiments/composition_studies.py      # ≈ 8 min → report/composition/studies.{json,md}
+python scripts/experiments/relief_feature_sets.py      # ≈ 12 min → report/composition/relief_feature_sets.{json,md,png}
+python scripts/experiments/se_only_eds.py              # ≈ 3.5 min → report/composition/se_only_eds.{json,md,png}
 ```
+
+The relief classifier's input features are a setting; see [Relief classifier input features](#relief-classifier-input-features-bsd-se-bsdse). Choices: `bsd`, `se`, `bsd+se`.
+
+- By default it is BSD-only.
+- With the optional `--material SAMPLE=TYPE` (same types as `run_features.py`), the set is chosen per sample: `metal` → `bsd+se`, `polymer` → `bsd`, `nanostructure` → `bsd` (not tested on our data). Example: `python scripts/run_composition.py --material brass=metal --material polymer=polymer`. The material is also written to `metrics.json`.
+- `--relief-features bsd|se|bsd+se` sets it for every sample and overrides `--material` (in code: `CompositionConfig(relief_features=...)`, or `pipeline.relief_features_for(material)`).
+
+`--material` has to be given to both scripts: `run_composition.py` uses it to choose the relief classifier input, `run_features.py` to choose how composition contrast is confirmed (EDS or FIRE).
 
 The pipeline needs the registration results in `report/registration/` (from `scripts/run_registration.py`). It writes, like the height pipeline:
 
@@ -20,10 +30,12 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 |---|---|
 | `report/composition/summary.md`, `summary.json` | One row per field with the key numbers. |
 | `<sample>_<field>/metrics.json` | All metrics of the field, per stage, plus the configuration. |
-| `<sample>_<field>/*.png` | One figure per stage: `eds`, `bsd_vs_eds`, `contrast`, `relief`, `phases` (BSD fields) or `wire`. |
+| `<sample>_<field>/*.png` | One figure per stage: `eds`, `bsd_vs_eds`, `contrast`, `relief`, `phases` (BSD fields), or `wire` and `se_phases` (SE image, SE phase map, EDS plan; fields without BSD). |
 | `<sample>_<field>/features.json` | Compositional objects and phase regions as `Feature` objects (`corrai/features/schema.py`), for ranking, queries and the measurement plan. |
 | `<sample>_<field>/maps.npz` | Maps on the reference grid: BSD sum, object classes, P(relief) in %, contrast type, phase maps, relief masks, EDS Cu fraction on the BSD grid (reference, for checks). Not versioned (regenerate with the script). |
 | `studies.md`, `studies.json` | The comparisons behind the choices (feature sets, transfer, brass crop, mask variants, sensitivity). |
+| `se_only_eds.{md,json,png}` | SE-only phase methods for fields without BSD, scored against EDS (wire10, wire11, brass). |
+| `relief_feature_sets.{md,json,png}` | Effect of the relief classifier's input features (BSD-only, SE-only, BSD+SE) on the whole workflow. |
 
 **Pipeline stages** (`pipeline.run_sample`), per field:
 
@@ -35,6 +47,7 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 6. **Phases:** automatic number of phases without and with the relief mask; scored against EDS on brass.
 7. **Features:** compositional objects and phase regions as `Feature` objects from BSD only, with EDS recommendations; AFM/EDS used only for the validation (`features.py`).
 8. **Wire:** exported EDS maps only (no cube, no BSD quadrants).
+9. **SE only** (only for samples with no BSD image in any field, i.e. the wire: wire10, wire11; a sample with BSD keeps the BSD path, and its SE-only fields such as the brass survey are not analysed): phases from the SE image alone with `texture+split` (`CompositionConfig.se_only_method`; SE area-averaged to `se_only_pitch_um` = 0.06 µm), then the EDS plan with the same rules as step 7, written to `features.json`. `run_features.py` merges it into the wire's combined plan like the BSD features. See [Fields without BSD](#fields-without-bsd-se-only-phases-and-eds-plan-wire).
 
 ## Modules
 
@@ -45,6 +58,8 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 | `maps.py` | Element maps from the EDS cube (`element_map`, `element_maps_from_cube`): a peak window of ±0.6 FWHM, a linear background from side windows, normalisation by live time, and Poisson σ per pixel. Also the sum spectrum over a mask (`sum_spectrum`) and peak finding (`find_peaks`). |
 | `bsd_contrast.py` | The four BSD quadrants combined: the sum, which is the instrument's BSD composition map, and the opposite-detector differences d1 = (NE−SW)/(NE+SW) and d2 = (NW−SE)/(NW+SE), which carry the directional shading from relief. It removes the gradient crosstalk (`remove_gradient_crosstalk`), sorts objects into compositional and topographic (`classify_objects`, `analyse_bsd_contrast`), and checks the objects against AFM height (`object_heights`). |
 | `bsd_classifier.py` | A learned classifier that labels each pixel flat, raised or pit from multi-scale BSD features. Its training labels come from AFM (`afm_relief_labels`), and it is evaluated with spatially blocked cross-validation (`spatial_cv`). `contrast_map` combines its output with the BSD contrast into four classes: no contrast, compositional, raised and pit. |
+| `se_only.py` | Phases and EDS plan from the SE image alone, for fields without BSD (the wire): `se_phases(method, …)` with `contrast`, `texture`, `watershed`, `superpixel`, `contrast+split`, `texture+split`; `se_eds_plan` applies the same EDS rules as the BSD path. The pipeline uses `texture+split` (`pipeline.se_only_stage`); the methods are compared in `scripts/experiments/se_only_eds.py`. `plot_se_only` draws the figure. |
+| `se_features.py` | Multi-scale SE features for the same classifier (`se_features`): brightness, local contrast, signed gradient (slope direction to the SE detector), gradient magnitude, Hessian, local std; `stack_features` combines them with the BSD features. The pipeline picks the set with `relief_features` (`pipeline.RELIEF_FEATURE_SETS`). |
 | `phases.py` | Phase maps from BSD brightness: a relief mask (`relief_mask`), smoothing that skips masked pixels (`masked_smooth`), and brightness thresholds (`phase_map_by_contrast`). `choose_n_phases` picks the number of phases automatically. |
 | `pipeline.py` | The stages above (`run_sample`, one function per stage) and the AFM pair on the BSD grid (`afm_on_grid`). |
 | `plots.py` | The report figures, one per stage, and the EDS plan figure used by `run_features.py` (`plot_eds_plan`). |
@@ -99,7 +114,7 @@ pm = phase_map_by_contrast(bc.total, bc.valid, pitch_um=0.04, n_phases="auto")
 print(pm.info["n_phases_choice"].summary())
 ```
 
-Run the tests with `python -m pytest tests/test_composition.py` (24 tests; the real-data tests are skipped when `Data/` is missing).
+Run the tests with `python -m pytest tests/test_composition.py` (31 tests; the real-data tests are skipped when `Data/` is missing).
 
 ## Findings
 
@@ -141,6 +156,76 @@ The instrument's BSD composition map is exactly the mean of the four quadrants: 
 
 - **It does not transfer between materials.** The model learns each sample's appearance, for example "dark = raised" on the polymer but "dark inclusion = pit" on brass, rather than the shading physics alone. Treat it as a per-material tool that needs a little AFM for training.
 - **Its relief-vs-flat output is still useful as a mask.** The brass-trained model still separates relief from flat on the polymer (ROC AUC 0.77–0.83, vs 0.91–0.92 with each field's own CV), and the polymer-trained model is a usable relief mask on brass (AUC 0.87).
+
+### Relief classifier input features: BSD, SE, BSD+SE
+
+The SE image adds relief information that BSD mixes with composition: the SE yield depends on the surface tilt and rises at edges, and only weakly on atomic number. Three classifiers, same model, AFM labels and folds, different inputs (44 BSD features, 36 SE features, 80 together). Full pipeline per feature set in `relief_feature_sets.md`; within-field and transfer comparison in the sandbox notebook.
+
+**The relief model itself** (spatial CV, balanced accuracy):
+
+| Field | BSD-only | SE-only | BSD+SE |
+|---|---|---|---|
+| brass/main | 0.59 | 0.60 | **0.64** (pits found 0.68 → 0.84) |
+| polymer/fine | **0.68** | 0.61 | 0.67 |
+| polymer/broad | 0.68 | 0.56 | **0.69** |
+
+Transfer: SE does not fix the transfer between materials (polymer → brass stays at chance for all three), and adding SE makes the transfer between the two polymer fields worse (broad → fine 0.64 → 0.55), because their SE images differ.
+
+**In the workflow: separating relief from composition.** On the AFM pixels with BSD contrast (out-of-fold, against AFM):
+
+| Field | Features | Composition purity | Relief leakage | Composition kept | Sign correct |
+|---|---|---|---|---|---|
+| brass/main | BSD-only | 0.73 | 0.19 | 0.66 | 0.91 |
+| | SE-only | 0.77 | 0.17 | 0.75 | 0.97 |
+| | **BSD+SE** | **0.82** | **0.13** | **0.76** | **0.98** |
+| polymer/fine | **BSD-only** | **0.91** | **0.19** | 0.74 | 0.99 |
+| | SE-only | 0.86 | 0.32 | 0.83 | 0.92 |
+| | BSD+SE | 0.90 | 0.21 | 0.79 | 0.99 |
+| polymer/broad | BSD-only | 0.91 | 0.22 | 0.77 | 1.00 |
+| | SE-only | 0.85 | 0.40 | 0.84 | 0.97 |
+| | **BSD+SE** | **0.94** | **0.17** | **0.89** | 0.99 |
+
+*Purity*: share of pixels called compositional that AFM sees as flat. *Leakage*: share of AFM-relief contrast pixels wrongly called compositional. *Kept*: share of AFM-flat contrast pixels called compositional. *Sign correct*: raised vs pit right.
+
+- **BSD+SE separates best on brass and on polymer broad**: purer composition, less relief leaking in, more composition kept. On polymer fine it is a trade-off (keeps more composition, leaks a little more relief).
+- **SE-only lets too much relief through on the polymer** (leakage 0.32–0.40): it calls bumps compositional.
+- **Phase maps do not change**: with the relief mask, the brass phase map vs EDS (whole EDS area) is 0.92 / 0.90 / 0.91 (BSD / SE / BSD+SE); the default phase map uses no mask (0.96 on the same area, 0.991 on the AFM area) and does not depend on the relief model.
+- **The EDS plan does not change**: recommendations come from BSD object size and grouping, not from the relief model.
+- **Relief flags on compositional objects** (polymer fine): BSD-only flags 33 objects, of which AFM confirms 75 % as relief where it covers them; BSD+SE flags 27, SE-only 21, all confirmed where covered (few objects).
+- **Outside the AFM the maps differ**: 9–22 % of contrast pixels change type with BSD+SE vs BSD-only, 22–31 % with SE-only. This cannot be checked without AFM.
+
+**Recommendation:** keep BSD-only as the default (best on polymer fine, transfers best between fields); use `bsd+se` for brass-like samples (metal, scratches, sharp edges) and when the model is trained on the same field it is applied to. Do not use SE-only. This is what `--material` does: `metal` selects `bsd+se`, every other material and no material keep `bsd`. One CV split and one seed: differences of 0.01–0.02 are within the noise.
+
+### Fields without BSD: SE-only phases and EDS plan (wire)
+
+The wire has SE, AFM and EDS but no BSD, so the BSD path gives it no phase map and no EDS plan. `se_only.py` finds phases in the SE image alone and plans EDS with the same rules: one map across each phase boundary, one point per phase, and objects grouped within 5 µm into maps of at most 20 µm. `scripts/experiments/se_only_eds.py` scores the methods against EDS, which no method uses.
+
+Fields:
+
+- wire10: 60 µm, Nb filaments vs Cu matrix.
+- wire11: 700 µm overview with filament core, Cu stabiliser and mount.
+- brass: BSD ignored, to test SE-only where BSD exists.
+
+Purity = each found phase mapped to its majority EDS phase; bF1 = boundary F1 within 0.5 µm; "plan OK" = every boundary map holds 2 EDS phases and every point is pure:
+
+| field | contrast | texture | watershed | superpixel | texture+split | BSD |
+|---|---|---|---|---|---|---|
+| wire10 (2 EDS phases) | k=2, purity 0.89, bF1 0.74, plan OK | k=2, 0.90, 0.86, plan OK | **k=2, 0.93, 0.95, plan OK** | k=2, 0.85, 0.82, map not 2-phase | k=3 (boundary band), 0.90, 0.76 | – |
+| wire11 (3 EDS phases) | k=1 (no plan) | k=2 (mount vs wire), 0.67 | k=2, 0.44; 870 object maps | k=2, 0.68; 85 s | **k=4, 0.92, all 3 phases sampled by pure points** | – |
+| brass (2 EDS phases) | k=1 | k=1 | pit only | k=1 | k=1 | k=2, 0.90 |
+
+- **wire10:** every method finds the filament bundles. Watershed traces the boundaries best. Contrast, texture and watershed give the same plan: 1 boundary map and 2 pure points, one in each EDS phase. Watershed's object plan (24 maps, 7200 µm² for a 3600 µm² field, overlapping) is not worth it on a repetitive microstructure. The SE phases are also AFM phases: the Nb filaments stand ≈ 140 nm above the Cu matrix (polishing relief). So SE sees composition here through relief and texture, not through atomic number.
+- **wire11:** the core (SE 1.00 × median) and the Cu stabiliser (0.88) separate cleanly in SE. But the bright, broad, charging mount (1.3–4.8) dominates every one-level fit. Only recursive splitting of the texture mixture recovers all three phases. It also splits the Cu ring into two sub-phases, which gives 6 boundary maps, of which 2 cross a real EDS boundary. Watershed segments the mount texture into 870 maps.
+- **brass:** without BSD no method sees α/β; watershed only finds the pit. SE-only is a fallback for samples whose phases differ in relief or texture. It does not replace BSD where the contrast is atomic number alone.
+- **Points** sit at the spot of each phase farthest from any other phase. For **boundary maps**, phase islands smaller than a quarter of the box are merged first, so a speck cannot attract a map.
+- **In the pipeline:** `texture+split` for the fields of samples without any BSD image (`pipeline.BSD_MODALITIES`), because it is the only method that handles both the fine field and the overview.
+  - wire10: 3 phases, 3 boundary maps and 3 points.
+  - wire11: 4 phases, 6 boundary maps (10 µm, bunched at the top of the Cu ring) and 4 points.
+  - Change it with `CompositionConfig(se_only_method=...)`.
+- **Limits:**
+  - The superpixel size (2 µm) was chosen on wire10; with 1–3 µm it finds 1–4 phases.
+  - The texture mixture can turn a boundary band into an extra phase. Fitting it on phase interiors (as `choose_n_phases` does) made this worse (3 phases on wire10, 7 on wire11), so it was not kept.
+  - One field per scale.
 
 ### Phase maps from BSD brightness (brass, scored against the EDS phases)
 

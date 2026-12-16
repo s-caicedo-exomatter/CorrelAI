@@ -194,12 +194,287 @@
       "step": 9
     }
   ],
-  "queries": {},
+  "queries": {
+    "Strongest compositional objects (composition features) and what to measure": []
+  },
   "composition": {
-    "n_features": 0,
+    "n_features": 24,
     "evidence_maps": []
   },
-  "measurement_plan_combined": null,
+  "measurement_plan_combined": [
+    {
+      "action": "EDS point spectrum",
+      "priority": 1.0,
+      "position_um": [
+        -29.20765974074602,
+        -36.77881318449974
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 1 of 3: the point of this phase farthest from any other (2.3 \u00b5m from the edge)",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "est_time_min": 1.0,
+      "step": 1
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.610927286434393,
+      "position_um": [
+        14.38234025925398,
+        -12.80881318449974
+      ],
+      "scan_box_um": [
+        9.37234025925398,
+        -17.81881318449974,
+        10.02,
+        10.02
+      ],
+      "why": "boundary between SE phases 1 and 2 of 3: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 2
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.5953347675526849,
+      "position_um": [
+        -10.99765974074602,
+        -50.90881318449974
+      ],
+      "scan_box_um": [
+        -16.00765974074602,
+        -55.91881318449974,
+        10.02,
+        10.02
+      ],
+      "why": "boundary between SE phases 1 and 3 of 3: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire10-texture+split-P01"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 3
+    },
+    {
+      "action": "high-resolution AFM",
+      "scan_box_um": [
+        -4.586060876985562,
+        -23.865060298920813,
+        2.2189072543618025,
+        2.2189072543618025
+      ],
+      "suggested_pixel_um": 0.0122,
+      "priority": 0.251704678515144,
+      "members": [
+        "wire-wire10-T004",
+        "wire-wire10-T010"
+      ],
+      "why": "feature 353 nm wide < 10 AFM pixels (40 nm)",
+      "pixels": 182,
+      "est_time_min": 6.1,
+      "step": 4
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.22185457286878582,
+      "position_um": [
+        -2.3276597407460216,
+        -61.19881318449974
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 2 of 3: the point of this phase farthest from any other (3.1 \u00b5m from the edge)",
+      "members": [
+        "wire-wire10-texture+split-P02"
+      ],
+      "est_time_min": 1.0,
+      "step": 5
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.2062620539870778,
+      "position_um": [
+        -29.717659740746022,
+        -27.62881318449974
+      ],
+      "scan_box_um": [
+        -34.72765974074602,
+        -32.63881318449974,
+        10.02,
+        10.02
+      ],
+      "why": "boundary between SE phases 2 and 3 of 3: the box holds 41% / 41% of them",
+      "members": [
+        "wire-wire10-texture+split-P18"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 6
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.1906695351053698,
+      "position_um": [
+        -30.94765974074602,
+        -27.658813184499742
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 3 of 3: the point of this phase farthest from any other (1.9 \u00b5m from the edge)",
+      "members": [
+        "wire-wire10-texture+split-P08"
+      ],
+      "est_time_min": 1.0,
+      "step": 7
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.14622006093780823,
+      "scan_box_um": [
+        6.9453370481067545,
+        -19.098700960859347,
+        1.6800000000000002,
+        1.6800000000000002
+      ],
+      "suggested_pixel_um": 0.0161,
+      "why": "feature 321 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T005"
+      ],
+      "pixels": 105,
+      "est_time_min": 3.5,
+      "step": 8
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.13025914810373684,
+      "scan_box_um": [
+        -8.711863399821578,
+        -21.233352696581633,
+        1.56,
+        1.56
+      ],
+      "suggested_pixel_um": 0.0153,
+      "why": "feature 307 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T006"
+      ],
+      "pixels": 102,
+      "est_time_min": 3.4,
+      "step": 9
+    },
+    {
+      "action": "high-resolution AFM",
+      "scan_box_um": [
+        -8.222038838418069,
+        -22.257282521143036,
+        1.2266666666666666,
+        1.2266666666666666
+      ],
+      "suggested_pixel_um": 0.0071,
+      "priority": 0.10785604562411781,
+      "members": [
+        "wire-wire10-T013",
+        "wire-wire10-T014"
+      ],
+      "why": "feature 162 nm wide < 10 AFM pixels (40 nm)",
+      "pixels": 173,
+      "est_time_min": 5.8,
+      "step": 10
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.09712315796590712,
+      "scan_box_um": [
+        5.445247983287356,
+        -16.18177864517404,
+        1.0,
+        1.0
+      ],
+      "suggested_pixel_um": 0.0129,
+      "why": "feature 258 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T007"
+      ],
+      "pixels": 78,
+      "est_time_min": 2.6,
+      "step": 11
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.09530255645305646,
+      "scan_box_um": [
+        -8.803978232357464,
+        -26.17170676356728,
+        1.6800000000000002,
+        1.6800000000000002
+      ],
+      "suggested_pixel_um": 0.0089,
+      "why": "feature 177 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T008"
+      ],
+      "pixels": 189,
+      "est_time_min": 6.3,
+      "step": 12
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.08982231044059676,
+      "scan_box_um": [
+        1.2512944949152636,
+        -28.646786067242328,
+        1.2000000000000002,
+        1.2000000000000002
+      ],
+      "suggested_pixel_um": 0.0102,
+      "why": "feature 205 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T009"
+      ],
+      "pixels": 118,
+      "est_time_min": 3.9,
+      "step": 13
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.0691915395386691,
+      "scan_box_um": [
+        4.9335167171374845,
+        -14.557282521143037,
+        1.0,
+        1.0
+      ],
+      "suggested_pixel_um": 0.0095,
+      "why": "feature 190 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T011"
+      ],
+      "pixels": 106,
+      "est_time_min": 3.5,
+      "step": 14
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 0.058414865457919164,
+      "scan_box_um": [
+        4.531294494915263,
+        -15.55061585447637,
+        1.0,
+        1.0
+      ],
+      "suggested_pixel_um": 0.0074,
+      "why": "feature 148 nm wide < 10 AFM pixels (40 nm)",
+      "members": [
+        "wire-wire10-T012"
+      ],
+      "pixels": 136,
+      "est_time_min": 4.5,
+      "step": 15
+    }
+  ],
   "features": [
     {
       "id": "wire-wire10-T001",

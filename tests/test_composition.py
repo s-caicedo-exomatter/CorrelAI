@@ -477,3 +477,85 @@ def test_points_inside_maps_keep_contrast_representatives():
     assert maps["M"]["covers"] == ["b"] and maps["N"]["covers"] == ["e"]
     assert sorted(next(p for p in out if p["members"] == ["a"])["represents"]) == ["b", "e"]
     assert [p["step"] for p in out] == list(range(1, len(out) + 1))
+
+
+def test_se_features_shape_names_and_edges():
+    """SE features: one per family and scale, NaN outside valid, gradient peaks on a step edge."""
+    from corrai.composition.se_features import SE_FEATURE_GROUP, se_features, select_by_family, stack_features
+    se = np.full((80, 80), 100.0); se[:, 40:] = 120.0                 # vertical step edge at col 40
+    valid = np.ones_like(se, bool); valid[:5] = False
+    F, names = se_features(se, valid, pitch_um=0.04, scales_um=(0.08, 0.16))
+    assert F.shape == (80, 80, len(SE_FEATURE_GROUP) * 2) and len(names) == F.shape[-1]
+    assert np.isnan(F[:5]).all() and np.isfinite(F[5:]).all()
+    g = F[40, :, names.index("|gradE|@0.08")]
+    assert abs(int(np.argmax(g)) - 39.5) <= 1.5                       # edge found
+    assert F[40, 39, names.index("gx@0.08")] > 0                       # brighter to the right
+    G, gn = stack_features((F, names), (F[..., :2], ["S@0.08", "d1@0.08"]))
+    assert G.shape[-1] == F.shape[-1] + 2 and select_by_family(gn, ["S", "d1"]) == [len(names), len(names) + 1]
+
+
+def test_relief_feature_sets_option():
+    """The pipeline's relief classifier accepts BSD-only, SE-only and BSD+SE inputs."""
+    import pytest
+    from corrai.composition.bsd_contrast import bsd_contrast
+    from corrai.composition.pipeline import RELIEF_FEATURE_SETS, CompositionConfig, relief_features
+    fld, _ = _quadrant_field()
+    bc = bsd_contrast(fld, 2.0)
+    se = np.random.default_rng(0).normal(100, 1, bc.total.shape)
+    n = {w: len(relief_features(bc, se, 0.1, w)[1]) for w in RELIEF_FEATURE_SETS}
+    assert n["bsd+se"] == n["bsd"] + n["se"] and CompositionConfig().relief_features == "bsd"
+    with pytest.raises(ValueError):
+        relief_features(bc, None, 0.1, "se")
+    with pytest.raises(ValueError):
+        relief_features(bc, se, 0.1, "sem")
+
+
+def test_relief_features_from_material():
+    """Default BSD-only; a described material picks BSD+SE (metal) or BSD-only; an explicit choice wins."""
+    import pytest
+    from corrai.composition.pipeline import RELIEF_FEATURES_BY_MATERIAL, relief_features_for
+    from corrai.features.recommend import MATERIALS
+    assert set(RELIEF_FEATURES_BY_MATERIAL) == set(MATERIALS)
+    assert relief_features_for(None) == "bsd"
+    assert relief_features_for("metal") == "bsd+se" and relief_features_for("polymer") == "bsd"
+    assert relief_features_for("metal", "bsd") == "bsd" and relief_features_for(None, "se") == "se"
+    with pytest.raises(ValueError):
+        relief_features_for("ceramic")
+
+
+def test_se_only_phases_and_plan():
+    """SE-only methods find a smooth bright disk in a rough darker matrix and plan EDS from it."""
+    from corrai.composition.se_only import SE_ONLY_METHODS, se_eds_plan, se_phases
+    from corrai.features.schema import Grid
+    rng = np.random.default_rng(0)
+    H = W = 300
+    yy, xx = np.mgrid[:H, :W]
+    disk = (yy - 150) ** 2 + (xx - 150) ** 2 < 80 ** 2
+    se = np.where(disk, 1.1 + 0.02 * rng.normal(size=(H, W)), 0.85 + 0.15 * rng.normal(size=(H, W))).astype(np.float32)
+    grid = Grid((H, W), (0.06, 0.06), (0.0, 0.0), "synthetic")
+    valid = np.ones((H, W), bool)
+    for m in ("contrast", "watershed"):
+        assert m in SE_ONLY_METHODS
+        ph = se_phases(m, se, valid, grid)
+        assert ph.n_phases == 2, m
+        assert np.mean((ph.labels == 1) == disk) > 0.95, m
+        plan = se_eds_plan(ph, grid, prefix="t")
+        acts = [r["action"] for f in plan["phases"] for r in f.recommendations]
+        assert acts.count("EDS point spectrum") == 2 and acts.count("EDS map") == 1, m
+        assert all("BSD" not in r["why"] for f in plan["phases"] for r in f.recommendations)
+    # texture: disk and matrix separate, but the boundary band may come out as an extra phase
+    ph = se_phases("texture", se, valid, grid)
+    assert ph.n_phases >= 2 and np.mean(ph.labels[disk] > 0) > 0.95 and np.mean(ph.labels[~disk] == 0) > 0.8
+
+
+def test_se_only_config():
+    """Fields without BSD use texture+split by default; an unknown method is rejected."""
+    import pytest
+    from types import SimpleNamespace
+    from corrai.composition.pipeline import CompositionConfig, se_only_stage
+    from corrai.composition.se_only import SE_ONLY_METHODS
+    assert CompositionConfig().se_only_method == "texture+split" in SE_ONLY_METHODS
+    from corrai.composition.pipeline import BSD_MODALITIES
+    assert set(BSD_MODALITIES) == {"BSD_Q", "BSD_COMP", "BSD_HEIGHT"}
+    with pytest.raises(ValueError):
+        se_only_stage("x", "y", SimpleNamespace(), CompositionConfig(se_only_method="kmeans"))
