@@ -1,4 +1,16 @@
-"""Detect and rank topographic features, then build a measurement plan.
+"""Detect and rank features, validate them, and build a measurement plan.
+
+Two modes are run for every field:
+
+* **survey** (the challenge workflow): features are detected from the fast
+  channels only, i.e. SE and BSD (raw instrument SfS height + BSD composition;
+  the wire, which has no BSD, uses SE watershed objects). AFM and EDS/FIRE are
+  attached *afterwards* as evidence and ground truth: precision/recall against
+  AFM, physical-expectation checks for objects, and an optional AFM gain to
+  convert relative relief into nm. Outputs ``survey_<sample>_<field>.*`` and
+  ``survey_summary.md``.
+* **calibrated** (after AFM is registered): the earlier mode below, kept for
+  comparison. Outputs ``<sample>_<field>.*`` and ``summary.md``.
 
     python scripts/run_features.py --data Data --reg report/registration --out report/features
 
@@ -32,14 +44,21 @@ import matplotlib.patches as mpatches  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from corrai.features.recommend import InstrumentTiming, measurement_plan, query, recommend, roughness_advice  # noqa: E402
+from corrai.features.recommend import (MATERIALS, InstrumentTiming, describe_materials, measurement_plan,  # noqa: E402
+                                      query, recommend, roughness_advice)
 from corrai.features.schema import Grid  # noqa: E402
+from corrai.features.objects import detect_objects, downsample_to  # noqa: E402
 from corrai.features.topography import detect_relief_features  # noqa: E402
+from corrai.features.validate import attach_map_evidence, validate_objects, validate_relief  # noqa: E402
+from corrai.height_from_bsd.integrate import remove_plane  # noqa: E402
+from corrai.height_from_bsd.sfs_calibration import afm_on_reference  # noqa: E402
 from corrai.height_from_bsd.sfs_calibration import calibrate_sfs  # noqa: E402
 from corrai.loaders import load_sample  # noqa: E402
 from corrai.registration.transforms import load_results, warp_to_reference  # noqa: E402
 
-KIND_COLORS = {"pit": "#1f77b4", "protrusion": "#d62728", "groove": "#17becf", "ridge": "#ff7f0e"}
+KIND_COLORS = {"pit": "#1f77b4", "protrusion": "#d62728", "groove": "#17becf", "ridge": "#ff7f0e",
+               "object": "#2ca02c"}
+MATERIAL: dict[str, str | None] = {}  # filled from --material (optional, described by the user)
 
 
 def grid_of(ch, status="registered", name="") -> Grid:
@@ -92,7 +111,7 @@ def wire_inputs(fld, reg):
                 relative_scale=False), abs(afm.pixel_size_um[1]), {"height_source": afm.key + " (AFM itself)"}
 
 
-def plot(feats, maps, plan, grid, title, out, n_show=15):
+def plot(feats, maps, plan, grid, title, out, n_show=15, units="nm"):
     rel = maps["relief"] * 1e3
     fig, ax = plt.subplots(1, 3, figsize=(20, 7))
     lo, hi = np.nanpercentile(rel, [1, 99])
@@ -104,9 +123,9 @@ def plot(feats, maps, plan, grid, title, out, n_show=15):
         ax[0].text(c1, r0, f.id.split("-")[-1], color="k", fontsize=7,
                    bbox=dict(fc="w", ec="none", alpha=0.7, pad=0.5))
     ax[0].legend(handles=[mpatches.Patch(color=c, label=k) for k, c in KIND_COLORS.items()], fontsize=8, loc="lower left")
-    ax[0].set_title(f"relief (nm) and top-{n_show} features", fontsize=10)
+    ax[0].set_title(f"relief ({units}) and top-{n_show} features", fontsize=10)
     ax[1].imshow(maps["roughness"] * 1e3, cmap="magma", vmin=0, vmax=np.nanpercentile(maps["roughness"] * 1e3, 99))
-    ax[1].set_title("local roughness Rq (1 µm window, nm)", fontsize=10)
+    ax[1].set_title(f"local roughness Rq (1 µm window, {units})", fontsize=10)
     ax[2].imshow(rel, cmap="gray", vmin=-v, vmax=v)
     W = np.array([[1 / grid.pitch_um[1], 0], [0, 1 / grid.pitch_um[0]]])
     for p in plan[:8]:
@@ -134,12 +153,151 @@ def plot(feats, maps, plan, grid, title, out, n_show=15):
     plt.close(fig)
 
 
+def composition_edges(comp: np.ndarray, valid: np.ndarray, q: float = 0.97) -> np.ndarray:
+    """Pixels on strong BSD-composition gradients (survey-only version of the edge mask)."""
+    c = np.where(valid, comp, np.nanmedian(comp)).astype(np.float32)
+    c = cv2.GaussianBlur(c / max(float(np.nanmedian(c)), 1e-12), (0, 0), 1.5)
+    g = np.hypot(*np.gradient(c))
+    e = g > np.quantile(g[valid], q)
+    return cv2.dilate(e.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+
+
+def survey_bsd_field(s: str, fname: str, fld, reg, out: Path) -> dict:
+    """Survey from SE/BSD only, then validate with AFM and attach EDS/FIRE evidence."""
+    ref = fld[fld.reference]
+    inst = fld.by_modality("BSD_HEIGHT")[0]
+    valid = np.isfinite(inst.data)
+    z = remove_plane(np.where(valid, inst.data, 0), valid)          # raw SfS, relative units
+    comp = fld.by_modality("BSD_COMP")[0].data
+    grid = grid_of(ref, name=f"{s}-{fname}-survey")
+    feats, maps, stats = detect_relief_features(
+        z=z, valid=valid, grid=grid, sigma=None, z_afm=None, composition=comp,
+        edge_mask=composition_edges(comp, valid), extra_evidence=None,
+        height_label="bsd_sfs_height_survey", relative_scale=True)
+    labels = maps["labels"]
+    # ---- after detection: slower channels as evidence / ground truth
+    z_afm, overlap, afm_pitch, akey, notes, res = afm_on_reference(fld, reg)
+    val = validate_relief(feats, labels, z_afm, grid)
+    evid = {}
+    if s == "brass" and "EDS" in reg and reg["EDS"].status == "registered":
+        cube = next(iter(fld.cubes.values()))
+        cu = cv2.GaussianBlur(cube.window_map(7900, 8200).astype(np.float32), (0, 0), 0.7)
+        zn = cv2.GaussianBlur(cube.window_map(8500, 8780).astype(np.float32), (0, 0), 0.7)
+        evid["eds_Cu_fraction"] = warp_to_reference(cu / np.maximum(cu + zn, 1e-6), reg["EDS"].T, ref.shape)
+    if s == "polymer":
+        stiff = [c for c in fld.by_modality("FIRE_STIFFNESS") if c.attrs.get("direction") == "trace"]
+        if stiff and "FIRE" in reg and reg["FIRE"].status == "registered":
+            a = np.log(np.clip(stiff[0].data, 1e-6, None)).astype(np.float32)
+            evid["fire_log_stiffness"] = warp_to_reference(a, reg["FIRE"].T, ref.shape)
+    attach_map_evidence(feats, labels, evid)
+    # ---- optional calibration to nm, only once AFM is available
+    try:
+        sc = calibrate_sfs(fld, reg)
+        g = sc.metrics["gain"]
+        for f in feats:
+            f.properties["relief_nm_if_calibrated"] = g * f.properties["mean_relief_nm"]
+        calib = {"gain": g, "transferable": sc.metrics["gain_transferable"]}
+    except Exception as e:  # pragma: no cover - reported, not fatal
+        calib = {"error": str(e)}
+    for f in feats:
+        f.properties["afm_coverage"] = f.properties.get("afm_coverage", 0.0)
+    recommend(feats, grid, afm_pitch, material=MATERIAL.get(s))
+    plan = measurement_plan(feats, InstrumentTiming())
+    payload = {"sample": s, "field": fname, "mode": "survey (SE/BSD only; AFM/EDS/FIRE used after detection)",
+               "detection_channels": [inst.key, fld.by_modality("BSD_COMP")[0].key],
+               "stats": stats, "validation_vs_afm": val, "afm_key": akey, "calibration_after_afm": calib,
+               "material": MATERIAL.get(s) or "not described", "measurement_plan": plan, "features": [f.to_dict() for f in feats[:150]]}
+    (out / f"survey_{s}_{fname}.json").write_text(json.dumps(payload, indent=2, default=float))
+    title = (f"SURVEY {s}/{fname}: {stats['n_features']} relief features from BSD only "
+             f"(raw SfS, relative units) | vs AFM: precision "
+             f"{_pct(val.get('precision'))} ({val.get('n_confirmed')}/{val.get('n_survey_in_ref')}), recall "
+             f"{_pct(val.get('recall'))} ({val.get('n_ref_found')}/{val.get('n_ref_features')})")
+    plot(feats, maps, plan, grid, title, out / f"survey_{s}_{fname}.png", units="relative SfS units")
+    return {"field": f"{s}/{fname}", "survey_channels": "BSD SfS height + BSD comp", "n_features": stats["n_features"],
+            "precision_vs_afm": _pct(val.get("precision")), "survey_in_afm": val.get("n_survey_in_ref"),
+            "recall_vs_afm": _pct(val.get("recall")), "afm_features": val.get("n_ref_features"),
+            "afm_gain_after": round(calib.get("gain", float("nan")), 2) if "gain" in calib else "-",
+            "plan_steps": len(plan)}
+
+
+def survey_wire(fld, reg, out: Path) -> dict:
+    """Wire: no BSD, so the survey is SE only (watershed objects = filament bundles)."""
+    se = fld[fld.reference]
+    pw = 0.06  # segment at 60 nm (SE is 15 nm) for speed; filaments are ~2-3 µm
+    img = downsample_to(se.data, se.pixel_size_um, pw)
+    M = se.pixel_to_world_matrix()
+    x0 = M[0, 2] - 0.5 * abs(se.pixel_size_um[1]) + 0.5 * pw
+    y0 = M[1, 2] - 0.5 * abs(se.pixel_size_um[0]) + 0.5 * pw
+    grid = Grid(img.shape, (pw, pw), (x0, y0), "wire-wire10-survey", "registered")
+    feats, labels, stats = detect_objects(img, grid, feature_um=1.0, background_um=8.0, min_area_um2=0.5)
+    # evidence after detection, all warped to the survey grid (SE px -> survey px is a pure scale)
+    sx = abs(se.pixel_size_um[1]) / pw
+    S = np.array([[sx, 0, 0.5 * sx - 0.5], [0, sx, 0.5 * sx - 0.5], [0, 0, 1.0]])
+    evid = {}
+    afm = fld["afm_topography_retrace_20um_500px"]
+    z = (afm.data - np.nanmedian(afm.data, axis=1, keepdims=True)).astype(np.float32)
+    if reg["AFM"].status == "registered":
+        evid["afm_height"] = warp_to_reference(z, S @ reg["AFM"].T, img.shape)
+    if reg["EDS"].status == "registered":
+        for el in ("Cu", "Nb", "Sn"):
+            evid[f"eds_{el}"] = warp_to_reference(fld[f"eds_{el}_60um_1000px"].data, S @ reg["EDS"].T, img.shape)
+    attach_map_evidence(feats, labels, evid)
+    checks = validate_objects(feats, labels, evid, {"afm_height": +1, "eds_Nb": +1, "eds_Cu": -1})
+    for f in feats:
+        cov = f.evidence.get("afm_height", {})
+        f.properties["afm_coverage"] = 1.0 if "zscore_vs_ring" in cov else 0.0
+    payload = {"sample": "wire", "field": "wire10", "mode": "survey (SE only; AFM/EDS used after detection)",
+               "detection_channels": [se.key], "stats": stats, "physical_checks": checks,
+               "features": [f.to_dict() for f in feats[:150]]}
+    (out / "survey_wire_wire10.json").write_text(json.dumps(payload, indent=2, default=float))
+    # figure: SE with object outlines + EDS Nb
+    from skimage.segmentation import find_boundaries
+    fig, ax = plt.subplots(1, 2, figsize=(16, 8))
+    lo, hi = np.percentile(img, [1, 99])
+    ax[0].imshow(img, cmap="gray", vmin=lo, vmax=hi)
+    b = find_boundaries(labels, mode="inner")
+    ov = np.zeros((*img.shape, 4))
+    ov[b] = (0.2, 1.0, 0.2, 1.0)
+    ax[0].imshow(ov)
+    ax[0].set_title(f"SE only: {stats['n_objects']} watershed objects (filament bundles)", fontsize=10)
+    if "eds_Nb" in evid:
+        ax[1].imshow(evid["eds_Nb"], cmap="magma")
+        ax[1].imshow(ov)
+        ax[1].set_title("EDS Nb (registered), used only AFTER detection, with the same outlines", fontsize=10)
+    for a in ax:
+        a.axis("off")
+    txt = "; ".join(f"{k}: {_pct(v['fraction_expected'])} of {v['n_objects']} objects as expected "
+                    f"({'+' if v['expected_sign'] > 0 else '-'})" for k, v in checks.items())
+    fig.suptitle("SURVEY wire/wire10 (SE only) | " + txt, fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(out / "survey_wire_wire10.png", dpi=70)
+    plt.close(fig)
+    return {"field": "wire/wire10", "survey_channels": "SE only (watershed objects)", "n_features": stats["n_objects"],
+            "precision_vs_afm": "-", "survey_in_afm": checks.get("afm_height", {}).get("n_objects"),
+            "recall_vs_afm": "-", "afm_features": "-", "afm_gain_after": "-", "plan_steps": "-",
+            "physical_checks": {k: _pct(v["fraction_expected"]) for k, v in checks.items()}}
+
+
+def _pct(v) -> str:
+    return "-" if v is None else f"{100 * v:.0f}%"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--data", default="Data")
     ap.add_argument("--reg", default="report/registration")
     ap.add_argument("--out", default="report/features")
+    ap.add_argument("--material", action="append", default=[], metavar="SAMPLE=TYPE",
+                    help="optional material type per sample, used to choose how composition "
+                         "contrast is confirmed. TYPE is one of: " + ", ".join(MATERIALS)
+                         + ". Example: --material brass=metal --material polymer=polymer. "
+                         "Without it, EDS is recommended by default.")
     args = ap.parse_args()
+    for item in args.material:
+        name, _, kind = item.partition("=")
+        if kind not in MATERIALS:
+            ap.error(f"--material {item}: TYPE must be one of {', '.join(MATERIALS)}\n" + describe_materials())
+        MATERIAL[name] = kind
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -169,7 +327,7 @@ def main() -> None:
         if s == "wire":
             for f in feats:
                 f.properties["afm_coverage"] = 1.0
-        recommend(feats, inp["grid"], afm_pitch)
+        recommend(feats, inp["grid"], afm_pitch, material=MATERIAL.get(s))
         plan = measurement_plan(feats, InstrumentTiming())
         demo = {}
         if s == "brass":
@@ -202,6 +360,25 @@ def main() -> None:
     md = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
     md += ["| " + " | ".join(str(r[h]) for h in hdr) + " |" for r in rows]
     (out / "summary.md").write_text("Top-5 features per field\n\n" + "\n".join(md) + "\n")
+
+    # ---------------- survey mode (SE/BSD only for detection)
+    srows = []
+    for s, fname in jobs:
+        fld = load_sample(args.data, s)[fname]
+        reg = load_results(Path(args.reg) / f"{s}_{fname}.json")
+        row = survey_wire(fld, reg, out) if s == "wire" else survey_bsd_field(s, fname, fld, reg, out)
+        srows.append(row)
+        print("SURVEY", json.dumps(row), flush=True)
+    hdr = ["field", "survey_channels", "n_features", "precision_vs_afm", "survey_in_afm", "recall_vs_afm",
+           "afm_features", "afm_gain_after", "plan_steps"]
+    md = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
+    md += ["| " + " | ".join(str(r.get(h, "-")) for h in hdr) + " |" for r in srows]
+    extra = [f"- {r['field']}: " + ", ".join(f"{k} {v}" for k, v in r["physical_checks"].items())
+             for r in srows if "physical_checks" in r]
+    (out / "survey_summary.md").write_text(
+        "Survey mode: features detected from SE/BSD only; AFM/EDS/FIRE used afterwards for validation.\n\n"
+        + "\n".join(md) + "\n\nPhysical checks for SE-only objects (fraction with the expected contrast "
+        "sign inside objects vs. surrounding matrix):\n" + "\n".join(extra) + "\n")
 
 
 if __name__ == "__main__":

@@ -248,12 +248,23 @@ def register_group(fld: Field, g: FrameGroup, cfg: RegConfig,
     def warped(img, T):
         return warp_to_reference(np.where(mw.mask, img, np.nan), T, rw.img.shape)
 
+    # The intensity proxy's polarity only comes from the search when "intensity" won;
+    # otherwise pick the sign that correlates positively after registration, so the
+    # reported intensity NCC is not negative just because contrast is inverted.
+    intensity_polarity = best["peak"].polarity if best["kind"] == "intensity" else 1
+    if best["kind"] != "intensity":
+        n0 = ncc(a_int, warp_to_reference(np.where(mw.mask, b_int, np.nan), T_w, rw.img.shape), rw.mask)
+        if np.isfinite(n0) and n0 < 0:
+            b_int = -b_int
+            intensity_polarity = -1
+
     def scores(T):
         wi, wg = warped(b_int, T), warped(b_gr, T)
         msk = rw.mask
         ov = np.isfinite(wi) & msk
         return {"ncc_intensity": ncc(a_int, wi, msk), "ncc_gradient": ncc(a_gr, wg, msk),
                 "ncc_best_kind": ncc(a_best, warped(b_best, T), msk), "best_kind": best["kind"],
+                "intensity_polarity": intensity_polarity,
                 "nmi_intensity": normalized_mi(a_int, wi, mask=msk),
                 "overlap_fraction_of_moving": float(ov.sum() / max(mw.mask.sum(), 1))}
 

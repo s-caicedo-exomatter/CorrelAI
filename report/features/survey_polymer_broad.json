@@ -1,0 +1,979 @@
+{
+  "sample": "polymer",
+  "field": "broad",
+  "mode": "survey (SE/BSD only; AFM/EDS/FIRE used after detection)",
+  "detection_channels": [
+    "bsd_height_broad",
+    "bsd_composition_broad"
+  ],
+  "stats": {
+    "relief_noise_sigma_nm": 16.697382554411888,
+    "threshold_nm": 50.092147663235664,
+    "scale_um": 3.0,
+    "n_features": 11,
+    "counts": {
+      "pit": 4,
+      "protrusion": 4,
+      "groove": 1,
+      "ridge": 2
+    },
+    "median_roughness_nm": 3.8635523319244385
+  },
+  "validation_vs_afm": {
+    "precision": 0.6666666666666666,
+    "n_survey_in_ref": 3,
+    "n_confirmed": 2,
+    "recall": 0.29411764705882354,
+    "n_ref_features": 17,
+    "n_ref_found": 5,
+    "ref_noise_sigma_nm": 13.49765993654728,
+    "threshold_k": 3.0,
+    "min_area_um2": 0.05,
+    "note": "precision: survey features inside the reference field confirmed with the same sign; recall: reference relief features (same robust threshold) overlapped by a same-sign survey feature."
+  },
+  "afm_key": "afm_topography_trace",
+  "calibration_after_afm": {
+    "gain": 0.5090257145893642,
+    "transferable": false
+  },
+  "material": "polymer",
+  "measurement_plan": [
+    {
+      "action": "AFM topography scan",
+      "priority": 1853.3390507533768,
+      "scan_box_um": [
+        -712.1945217156593,
+        45.006135883394634,
+        34.39999649047852,
+        34.39999649047852
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "partly outside AFM; BSD relief -169 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-survey-T001"
+      ],
+      "pixels": 688,
+      "est_time_min": 22.9,
+      "step": 1
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1795.006652878877,
+      "scan_box_um": [
+        -725.3644927111327,
+        42.02900330702377,
+        33.71880844116211,
+        33.71880844116211
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "partly outside AFM; BSD relief 168 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-survey-T002"
+      ],
+      "pixels": 675,
+      "est_time_min": 22.5,
+      "step": 2
+    },
+    {
+      "action": "AFM topography scan",
+      "scan_box_um": [
+        -715.4369052100112,
+        61.577995903279884,
+        10.409334714405759,
+        10.409334714405759
+      ],
+      "suggested_pixel_um": 0.012,
+      "priority": 579.8166779176403,
+      "members": [
+        "polymer-broad-survey-T003",
+        "polymer-broad-survey-T005",
+        "polymer-broad-survey-T011"
+      ],
+      "why": "relief estimated from BSD only; BSD height unreliable on this composition edge",
+      "pixels": 868,
+      "est_time_min": 28.9,
+      "step": 3
+    },
+    {
+      "action": "FIRE mechanical map",
+      "priority": 233.8842250857786,
+      "scan_box_um": [
+        -715.4369052100112,
+        61.577995903279884,
+        8.310494201660157,
+        8.310494201660157
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "composition contrast: bsd_composition z=+2.1; polymer: EDS cannot separate hydrocarbons, stiffness can",
+      "members": [
+        "polymer-broad-survey-T003"
+      ],
+      "pixels": 167,
+      "est_time_min": 5.6,
+      "step": 4
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 84.58638904925147,
+      "scan_box_um": [
+        -722.9421368645056,
+        29.0634265891086,
+        16.28039437866211,
+        16.28039437866211
+      ],
+      "suggested_pixel_um": 0.042,
+      "why": "relief estimated from BSD only; BSD relief -57 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-survey-T006"
+      ],
+      "pixels": 388,
+      "est_time_min": 12.9,
+      "step": 5
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 73.74742332222102,
+      "scan_box_um": [
+        -693.283314558089,
+        26.923525896971533,
+        24.045938140869143,
+        24.045938140869143
+      ],
+      "suggested_pixel_um": 0.025,
+      "why": "partly outside AFM; BSD relief 55 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-survey-T007"
+      ],
+      "pixels": 962,
+      "est_time_min": 32.1,
+      "step": 6
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 19.866483411202328,
+      "scan_box_um": [
+        -683.5886408571896,
+        43.88652323897735,
+        4.8023757476806646,
+        4.8023757476806646
+      ],
+      "suggested_pixel_um": 0.0153,
+      "why": "feature 305 nm wide < 10 AFM pixels (44 nm)",
+      "members": [
+        "polymer-broad-survey-T008"
+      ],
+      "pixels": 314,
+      "est_time_min": 10.5,
+      "step": 7
+    },
+    {
+      "action": "high-resolution AFM",
+      "priority": 16.548810452691388,
+      "scan_box_um": [
+        -686.4425095939637,
+        60.84428379797935,
+        2.2479205627441408,
+        2.2479205627441408
+      ],
+      "suggested_pixel_um": 0.0202,
+      "why": "feature 404 nm wide < 10 AFM pixels (44 nm)",
+      "members": [
+        "polymer-broad-survey-T009"
+      ],
+      "pixels": 112,
+      "est_time_min": 3.7,
+      "step": 8
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 15.430260856414638,
+      "scan_box_um": [
+        -716.5434976586951,
+        47.08816132353874,
+        3.0,
+        3.0
+      ],
+      "suggested_pixel_um": 0.011,
+      "why": "relief estimated from BSD only; BSD relief -54 nm needs AFM confirmation",
+      "members": [
+        "polymer-broad-survey-T010"
+      ],
+      "pixels": 273,
+      "est_time_min": 9.1,
+      "step": 9
+    }
+  ],
+  "features": [
+    {
+      "id": "polymer-broad-survey-T001",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        843.1975261690029,
+        590.6773878083234
+      ],
+      "centroid_um": [
+        -694.9945234704201,
+        62.2061341286339
+      ],
+      "bbox_px": [
+        576,
+        284,
+        1000,
+        789
+      ],
+      "area_um2": 128.1104972989593,
+      "properties": {
+        "mean_relief_nm": -169.49285888671875,
+        "extreme_relief_nm": -454.0433349609375,
+        "volume_um3": -21.713815689086914,
+        "length_um": 15.304135546503801,
+        "width_um": 13.60440285838454,
+        "eq_diameter_um": 12.771662039715983,
+        "orientation_deg": -26.332227997818467,
+        "rq_inside_nm": 96.74066162109375,
+        "rq_surroundings_nm": 10.42479133605957,
+        "relief_scale": "relative",
+        "afm_coverage": 0.5540312941432142,
+        "validated": null,
+        "relief_nm_if_calibrated": -86.27622361260627
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -169.49285888671875,
+          "detection_snr": 10.150863647460938,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.29750895500183105,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (55% of feature)"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": 0.12142903357744217,
+          "level_percentile_in_field": 0.4281148308726258,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.966075599193573,
+      "score": 1853.3390507533768,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 1853.3390507533768,
+          "scan_box_um": [
+            -712.1945217156593,
+            45.006135883394634,
+            34.39999649047852,
+            34.39999649047852
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "partly outside AFM; BSD relief -169 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T002",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        745.7875200962741,
+        194.0008743642056
+      ],
+      "centroid_um": [
+        -708.5050884905517,
+        58.888407527604826
+      ],
+      "bbox_px": [
+        505,
+        0,
+        1000,
+        482
+      ],
+      "area_um2": 123.38564258221238,
+      "properties": {
+        "mean_relief_nm": 167.5093536376953,
+        "extreme_relief_nm": 394.1991882324219,
+        "volume_um3": 20.668249130249023,
+        "length_um": 20.244068860587987,
+        "width_um": 13.198611376043845,
+        "eq_diameter_um": 12.533933117271355,
+        "orientation_deg": 83.031570565327,
+        "rq_inside_nm": 76.48932647705078,
+        "rq_surroundings_nm": 23.654420852661133,
+        "relief_scale": "relative",
+        "afm_coverage": 0.16308302699246918,
+        "validated": null,
+        "relief_nm_if_calibrated": 85.26656843583037
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 167.5093536376953,
+          "detection_snr": 10.032072067260742,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.6814178824424744,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (16% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (18% of feature)"
+        }
+      },
+      "confidence": 0.9647053480148315,
+      "score": 1795.006652878877,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 1795.006652878877,
+          "scan_box_um": [
+            -725.3644927111327,
+            42.02900330702377,
+            33.71880844116211,
+            33.71880844116211
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "partly outside AFM; BSD relief 168 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T003",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        946.7550938337802,
+        112.47949061662199
+      ],
+      "centroid_um": [
+        -711.2816581091812,
+        65.73324300410997
+      ],
+      "bbox_px": [
+        878,
+        67,
+        1000,
+        163
+      ],
+      "area_um2": 8.653920006612303,
+      "properties": {
+        "mean_relief_nm": -111.4293212890625,
+        "extreme_relief_nm": -174.50595092773438,
+        "volume_um3": -0.9643003940582275,
+        "length_um": 4.453839554605654,
+        "width_um": 2.5432114529484235,
+        "eq_diameter_um": 3.319414582331283,
+        "orientation_deg": 27.421811001316463,
+        "rq_inside_nm": 32.90096664428711,
+        "rq_surroundings_nm": 39.277889251708984,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -56.72038989537289
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -111.4293212890625,
+          "detection_snr": 6.673460483551025,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 2.0980217456817627,
+          "verdict": "brighter (higher Z)"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (0% of feature)"
+        }
+      },
+      "confidence": 0.8918771147727966,
+      "score": 292.35528135722325,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 438.5329220358349,
+          "scan_box_um": [
+            -715.4369052100112,
+            61.577995903279884,
+            8.310494201660157,
+            8.310494201660157
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "relief estimated from BSD only; BSD height unreliable on this composition edge"
+        },
+        {
+          "action": "FIRE mechanical map",
+          "priority": 233.8842250857786,
+          "scan_box_um": [
+            -715.4369052100112,
+            61.577995903279884,
+            8.310494201660157,
+            8.310494201660157
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "composition contrast: bsd_composition z=+2.1; polymer: EDS cannot separate hydrocarbons, stiffness can"
+        }
+      ],
+      "flags": [
+        "on composition edge: BSD height least reliable here"
+      ]
+    },
+    {
+      "id": "polymer-broad-survey-T004",
+      "kind": "ridge",
+      "source": "topography",
+      "centroid_px": [
+        693.982924727814,
+        986.4307198245476
+      ],
+      "centroid_um": [
+        -681.5154014580901,
+        57.12397396437147
+      ],
+      "bbox_px": [
+        427,
+        963,
+        1000,
+        1000
+      ],
+      "area_um2": 14.810267657428858,
+      "properties": {
+        "mean_relief_nm": 62.08907699584961,
+        "extreme_relief_nm": 103.00865936279297,
+        "volume_um3": 0.9195559024810791,
+        "length_um": 18.393936283103372,
+        "width_um": 1.154984082994201,
+        "eq_diameter_um": 4.342466862228268,
+        "orientation_deg": 0.5264046030946234,
+        "rq_inside_nm": 8.838424682617188,
+        "rq_surroundings_nm": 6.904884338378906,
+        "relief_scale": "relative",
+        "afm_coverage": 0.8930837314952612,
+        "validated": true,
+        "relief_nm_if_calibrated": 31.6049367860064
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 62.08907699584961,
+          "detection_snr": 3.718491792678833,
+          "verdict": "ridge"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.21282659471035004,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": 24.9607153236866,
+          "verdict": "confirms"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.4483819007873535,
+          "level_percentile_in_field": 0.5831357847065981,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.7104702591896057,
+      "score": 169.7628119179055,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T005",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        925.496365767878,
+        198.97397420867526
+      ],
+      "centroid_um": [
+        -708.3357076814461,
+        65.00918342900198
+      ],
+      "bbox_px": [
+        890,
+        160,
+        958,
+        246
+      ],
+      "area_um2": 4.94758295284202,
+      "properties": {
+        "mean_relief_nm": 75.60658264160156,
+        "extreme_relief_nm": 112.68367004394531,
+        "volume_um3": 0.37406986951828003,
+        "length_um": 3.096244760899014,
+        "width_um": 2.083318629806399,
+        "eq_diameter_um": 2.5098721613691857,
+        "orientation_deg": 63.75579586190825,
+        "rq_inside_nm": 16.646509170532227,
+        "rq_surroundings_nm": 21.78497314453125,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": 38.48569475680105
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 75.60658264160156,
+          "detection_snr": 4.528049945831299,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.6869301795959473,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (0% of feature)"
+        }
+      },
+      "confidence": 0.7789463996887207,
+      "score": 130.9977165089393,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 130.9977165089393,
+          "scan_box_um": [
+            -711.2648162935067,
+            62.08007481694143,
+            5.858217224121094,
+            5.858217224121094
+          ],
+          "suggested_pixel_um": 0.05,
+          "why": "relief estimated from BSD only; BSD relief 76 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T006",
+      "kind": "groove",
+      "source": "topography",
+      "centroid_px": [
+        109.11211832061069,
+        9.122375954198473
+      ],
+      "centroid_um": [
+        -714.8019396751746,
+        37.203623778439656
+      ],
+      "bbox_px": [
+        0,
+        0,
+        239,
+        28
+      ],
+      "area_um2": 4.862899821410023,
+      "properties": {
+        "mean_relief_nm": -56.64118194580078,
+        "extreme_relief_nm": -70.26666259765625,
+        "volume_um3": -0.27544039487838745,
+        "length_um": 9.616460805046328,
+        "width_um": 0.8405029551392591,
+        "eq_diameter_um": 2.488299892437566,
+        "orientation_deg": -0.7685370958363086,
+        "rq_inside_nm": 4.517142295837402,
+        "rq_surroundings_nm": 5.657401084899902,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -28.831818115147435
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -56.64118194580078,
+          "detection_snr": 3.392219066619873,
+          "verdict": "groove"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.09091787785291672,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (0% of feature)"
+        }
+      },
+      "confidence": 0.6772055625915527,
+      "score": 84.58638904925147,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 84.58638904925147,
+          "scan_box_um": [
+            -722.9421368645056,
+            29.0634265891086,
+            16.28039437866211,
+            16.28039437866211
+          ],
+          "suggested_pixel_um": 0.042,
+          "why": "relief estimated from BSD only; BSD relief -57 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T007",
+      "kind": "ridge",
+      "source": "topography",
+      "centroid_px": [
+        160.28363228699553,
+        993.9192825112108
+      ],
+      "centroid_um": [
+        -681.2603454876545,
+        38.9464949674061
+      ],
+      "bbox_px": [
+        0,
+        980,
+        353,
+        1000
+      ],
+      "area_um2": 4.1390330541008975,
+      "properties": {
+        "mean_relief_nm": 54.606502532958984,
+        "extreme_relief_nm": 65.95951080322266,
+        "volume_um3": 0.22601813077926636,
+        "length_um": 13.485503326000934,
+        "width_um": 0.4984233648217924,
+        "eq_diameter_um": 2.2956438228626013,
+        "orientation_deg": 0.3703705857234613,
+        "rq_inside_nm": 3.190638780593872,
+        "rq_surroundings_nm": 5.681005477905273,
+        "relief_scale": "relative",
+        "afm_coverage": 0.29091928251121074,
+        "validated": null,
+        "relief_nm_if_calibrated": 27.796113973065374
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 54.606502532958984,
+          "detection_snr": 3.2703628540039062,
+          "verdict": "ridge"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.0465768426656723,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (29% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (31% of feature)"
+        }
+      },
+      "confidence": 0.6638241410255432,
+      "score": 73.74742332222102,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 73.74742332222102,
+          "scan_box_um": [
+            -693.283314558089,
+            26.923525896971533,
+            24.045938140869143,
+            24.045938140869143
+          ],
+          "suggested_pixel_um": 0.025,
+          "why": "partly outside AFM; BSD relief 55 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T008",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        375.8251748251748,
+        996.0594405594405
+      ],
+      "centroid_um": [
+        -681.1874529833493,
+        46.28771111281768
+      ],
+      "bbox_px": [
+        355,
+        990,
+        402,
+        1000
+      ],
+      "area_um2": 0.3317722683500159,
+      "properties": {
+        "mean_relief_nm": 52.890777587890625,
+        "extreme_relief_nm": 60.5816535949707,
+        "volume_um3": 0.017547693103551865,
+        "length_um": 1.669334505436279,
+        "width_um": 0.3054422784986876,
+        "eq_diameter_um": 0.6499427451012332,
+        "orientation_deg": 2.0366091172846996,
+        "rq_inside_nm": 2.1185407638549805,
+        "rq_surroundings_nm": 4.726309299468994,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": false,
+        "relief_nm_if_calibrated": 26.922765856863155
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 52.890777587890625,
+          "detection_snr": 3.1676089763641357,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.049491845071315765,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": -2.6490259915590286,
+          "verdict": "does not confirm"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.5409396290779114,
+          "level_percentile_in_field": 0.42394820443989534,
+          "verdict": "no local contrast"
+        }
+      },
+      "confidence": 0.65211021900177,
+      "score": 19.866483411202328,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 19.866483411202328,
+          "scan_box_um": [
+            -683.5886408571896,
+            43.88652323897735,
+            4.8023757476806646,
+            4.8023757476806646
+          ],
+          "suggested_pixel_um": 0.0153,
+          "why": "feature 305 nm wide < 10 AFM pixels (44 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T009",
+      "kind": "protrusion",
+      "source": "topography",
+      "centroid_px": [
+        836.2129629629629,
+        874.7685185185185
+      ],
+      "centroid_um": [
+        -685.3185493125916,
+        61.96824407935142
+      ],
+      "bbox_px": [
+        826,
+        867,
+        848,
+        883
+      ],
+      "area_um2": 0.25056926560700504,
+      "properties": {
+        "mean_relief_nm": 51.480918884277344,
+        "extreme_relief_nm": 56.15233612060547,
+        "volume_um3": 0.01289953663945198,
+        "length_um": 0.8487648725397193,
+        "width_um": 0.4039496703025431,
+        "eq_diameter_um": 0.5648315657486639,
+        "orientation_deg": 34.49119441593845,
+        "rq_inside_nm": 1.3450437784194946,
+        "rq_surroundings_nm": 6.969028949737549,
+        "relief_scale": "relative",
+        "afm_coverage": 1.0,
+        "validated": true,
+        "relief_nm_if_calibrated": 26.205111522786368
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": 51.480918884277344,
+          "detection_snr": 3.0831730365753174,
+          "verdict": "protrusion"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": -0.2496098279953003,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "relief_nm": 78.7401869893074,
+          "verdict": "confirms"
+        },
+        "fire_log_stiffness": {
+          "zscore_vs_ring": -0.15620964765548706,
+          "level_percentile_in_field": 0.32404573150124083,
+          "verdict": "no local contrast, sits below 68% of the field"
+        }
+      },
+      "confidence": 0.6421797275543213,
+      "score": 16.548810452691388,
+      "recommendations": [
+        {
+          "action": "high-resolution AFM",
+          "priority": 16.548810452691388,
+          "scan_box_um": [
+            -686.4425095939637,
+            60.84428379797935,
+            2.2479205627441408,
+            2.2479205627441408
+          ],
+          "suggested_pixel_um": 0.0202,
+          "why": "feature 404 nm wide < 10 AFM pixels (44 nm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T010",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        443.36746987951807,
+        2.0301204819277108
+      ],
+      "centroid_um": [
+        -715.0434976586951,
+        48.58816132353874
+      ],
+      "bbox_px": [
+        426,
+        0,
+        461,
+        6
+      ],
+      "area_um2": 0.19256712079056867,
+      "properties": {
+        "mean_relief_nm": -53.54866409301758,
+        "extreme_relief_nm": -59.756168365478516,
+        "volume_um3": -0.010311712510883808,
+        "length_um": 1.2651544262434127,
+        "width_um": 0.21203917304175698,
+        "eq_diameter_um": 0.49516065393601777,
+        "orientation_deg": 0.803801751374765,
+        "rq_inside_nm": 2.3522074222564697,
+        "rq_surroundings_nm": 8.10667610168457,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -27.2576470052541
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -53.54866409301758,
+          "detection_snr": 3.2070095539093018,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.08821370452642441,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (0% of feature)"
+        }
+      },
+      "confidence": 0.6566494107246399,
+      "score": 15.430260856414638,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 15.430260856414638,
+          "scan_box_um": [
+            -716.5434976586951,
+            47.08816132353874,
+            3.0,
+            3.0
+          ],
+          "suggested_pixel_um": 0.011,
+          "why": "relief estimated from BSD only; BSD relief -54 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-broad-survey-T011",
+      "kind": "pit",
+      "source": "topography",
+      "centroid_px": [
+        878.7283950617284,
+        252.06172839506172
+      ],
+      "centroid_um": [
+        -706.5275704956055,
+        63.41629429221153
+      ],
+      "bbox_px": [
+        873,
+        247,
+        885,
+        259
+      ],
+      "area_um2": 0.09396347460262688,
+      "properties": {
+        "mean_relief_nm": -51.971107482910156,
+        "extreme_relief_nm": -55.18602752685547,
+        "volume_um3": -0.004883385729044676,
+        "length_um": 0.5640156610969049,
+        "width_um": 0.24894100096398575,
+        "eq_diameter_um": 0.3458872816753786,
+        "orientation_deg": 54.35755099022033,
+        "rq_inside_nm": 1.4674149751663208,
+        "rq_surroundings_nm": 15.549598693847656,
+        "relief_scale": "relative",
+        "afm_coverage": 0.0,
+        "validated": null,
+        "relief_nm_if_calibrated": -26.454630124488993
+      },
+      "evidence": {
+        "bsd_sfs_height_survey": {
+          "relief_nm": -51.971107482910156,
+          "detection_snr": 3.11253023147583,
+          "verdict": "pit"
+        },
+        "bsd_composition": {
+          "zscore_vs_ring": 0.3771841824054718,
+          "verdict": "no clear contrast"
+        },
+        "afm": {
+          "verdict": "not covered (0% of feature)"
+        },
+        "fire_log_stiffness": {
+          "verdict": "not covered (0% of feature)"
+        }
+      },
+      "confidence": 0.6456641554832458,
+      "score": 10.286039372866048,
+      "recommendations": [
+        {
+          "action": "AFM topography scan",
+          "priority": 10.286039372866048,
+          "scan_box_um": [
+            -708.0275704956055,
+            61.91629429221153,
+            3.0,
+            3.0
+          ],
+          "suggested_pixel_um": 0.012,
+          "why": "relief estimated from BSD only; BSD relief -52 nm needs AFM confirmation"
+        }
+      ],
+      "flags": []
+    }
+  ]
+}
