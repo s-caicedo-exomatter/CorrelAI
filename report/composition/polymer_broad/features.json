@@ -1,0 +1,10 @@
+{
+  "sample": "polymer",
+  "field": "broad",
+  "source": "composition",
+  "grid": {
+    "name": "polymer-broad",
+    "note": "reference (SE) grid of the field"
+  },
+  "features": []
+}

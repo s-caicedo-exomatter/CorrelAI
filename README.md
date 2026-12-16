@@ -15,7 +15,8 @@ The data can be downloaded from the following [link](https://www.dropbox.com/scl
 
 The loader searches for `data/Brass`, `data/Polymer` and `data/Superconducting_Wire` below the folder
 you pass (default `Data/`), so the dataset folder names above are not hard-coded. Per-channel height
-maps (`report/height/*/maps.npz`) are not versioned; `python scripts/run_height.py` regenerates them.
+maps (`report/height/*/maps.npz`, `report/composition/*/maps.npz`) are not versioned; `python scripts/run_height.py`
+and `python scripts/run_composition.py` regenerate them.
 
 ## Layout
 
@@ -28,10 +29,12 @@ corrai/
   height_from_bsd/    4-quadrant BSD -> slopes -> height, AFM calibration & comparison
   uncertainty/        noise model (Immerkær), delta method, Monte Carlo propagation
   features/           feature schema, topographic detection, ranking, measurement plan, queries
+  composition/        EDS maps, BSD vs EDS, compositional vs topographic contrast, phase maps (see its README)
 scripts/
   run_registration.py   all samples -> report/registration/
   run_height.py         all BSD fields -> report/height/
-  experiments/          calibration_variants.py (how defaults were chosen)
+  run_composition.py    all fields -> report/composition/
+  experiments/          calibration_variants.py, composition_studies.py (how defaults were chosen)
 report/               generated JSON + figures (deterministic, shareable)
 tests/                pytest; synthetic tests + real-data tests (skipped without data)
 ```
@@ -45,6 +48,7 @@ python -m pytest -q
 python scripts/run_registration.py   # ~2 min on 2 CPU cores
 python scripts/run_height.py         # ~4 min
 python scripts/run_features.py       # ~2 min
+python scripts/run_composition.py    # ~5 min
 ```
 
 ## Using the loader

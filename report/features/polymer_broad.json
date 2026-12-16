@@ -12,8 +12,8 @@
     "registration_status": "registered"
   },
   "stats": {
-    "relief_noise_sigma_nm": 8.49938951432705,
-    "threshold_nm": 25.498168542981148,
+    "relief_noise_sigma_nm": 8.499382995069027,
+    "threshold_nm": 25.49814898520708,
     "scale_um": 3.0,
     "n_features": 11,
     "counts": {
@@ -22,7 +22,7 @@
       "groove": 1,
       "ridge": 2
     },
-    "median_roughness_nm": 1.9666457176208496,
+    "median_roughness_nm": 1.9666486978530884,
     "height_vs_evidence_correlation": {
       "fire_log_stiffness": -0.069
     }
@@ -30,7 +30,7 @@
   "measurement_plan": [
     {
       "action": "AFM topography scan",
-      "priority": 457.32015830782836,
+      "priority": 457.32014731540136,
       "scan_box_um": [
         -712.1945217156593,
         45.006135883394634,
@@ -48,7 +48,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 409.3803641938186,
+      "priority": 409.38035666367017,
       "scan_box_um": [
         -725.3644927111327,
         42.02900330702377,
@@ -66,7 +66,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 113.24943279768993,
+      "priority": 113.24944793473236,
       "scan_box_um": [
         -715.4369052100112,
         61.577995903279884,
@@ -84,7 +84,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 60.3996974921013,
+      "priority": 60.3997055651906,
       "position_um": [
         -711.2816581091812,
         65.73324300410997
@@ -123,7 +123,7 @@
     },
     {
       "action": "high-resolution AFM",
-      "priority": 0.6067533418353334,
+      "priority": 0.6067536066564027,
       "scan_box_um": [
         -683.5886408571896,
         43.88652323897735,
@@ -141,6 +141,11 @@
     }
   ],
   "queries": {},
+  "composition": {
+    "n_features": 0,
+    "evidence_maps": []
+  },
+  "measurement_plan_combined": null,
   "features": [
     {
       "id": "polymer-broad-T001",
@@ -163,24 +168,24 @@
       "area_um2": 128.1104972989593,
       "properties": {
         "mean_relief_nm": -86.2762222290039,
-        "extreme_relief_nm": -231.1197052001953,
+        "extreme_relief_nm": -231.11972045898438,
         "volume_um3": -11.052889823913574,
-        "length_um": 15.304135546503801,
+        "length_um": 15.304135546503813,
         "width_um": 13.60440285838454,
         "eq_diameter_um": 12.771662039715983,
-        "orientation_deg": -26.332227997818467,
+        "orientation_deg": -26.332227997818148,
         "rq_inside_nm": 49.24348068237305,
-        "rq_surroundings_nm": 5.30648946762085,
+        "rq_surroundings_nm": 5.3064866065979,
         "relief_scale": "relative",
         "afm_coverage": 0.5540312941432142
       },
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": -86.2762222290039,
-          "detection_snr": 10.150873184204102,
+          "detection_snr": 10.150880813598633,
           "verdict": "pit",
-          "sigma_nm": 88.98881530761719,
-          "snr_vs_sigma": 0.9695175953378369
+          "sigma_nm": 88.98882293701172,
+          "snr_vs_sigma": 0.9695175122169235
         },
         "afm": {
           "verdict": "not covered (55% of feature)"
@@ -190,18 +195,18 @@
           "verdict": "no clear contrast"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": 0.12142903357744217,
-          "level_zscore_in_field": -0.18382112681865692,
-          "level_percentile_in_field": 0.4281148308726258,
+          "zscore_vs_ring": 0.1214335486292839,
+          "level_zscore_in_field": -0.18386614322662354,
+          "level_percentile_in_field": 0.42810758876411004,
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.4683137037101083,
-      "score": 457.32015830782836,
+      "confidence": 0.4683136924534337,
+      "score": 457.32014731540136,
       "recommendations": [
         {
           "action": "AFM topography scan",
-          "priority": 457.32015830782836,
+          "priority": 457.32014731540136,
           "scan_box_um": [
             -712.1945217156593,
             45.006135883394634,
@@ -237,22 +242,22 @@
         "mean_relief_nm": 85.26656341552734,
         "extreme_relief_nm": 200.65750122070312,
         "volume_um3": 10.520669937133789,
-        "length_um": 20.244068860587987,
-        "width_um": 13.198611376043845,
+        "length_um": 20.24406886058799,
+        "width_um": 13.198611376043846,
         "eq_diameter_um": 12.533933117271355,
-        "orientation_deg": 83.031570565327,
+        "orientation_deg": 83.03157056532704,
         "rq_inside_nm": 38.93503189086914,
-        "rq_surroundings_nm": 12.0407075881958,
+        "rq_surroundings_nm": 12.04071044921875,
         "relief_scale": "relative",
         "afm_coverage": 0.16308302699246918
       },
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": 85.26656341552734,
-          "detection_snr": 10.03208065032959,
+          "detection_snr": 10.032088279724121,
           "verdict": "protrusion",
-          "sigma_nm": 95.15411376953125,
-          "snr_vs_sigma": 0.8960890920811672
+          "sigma_nm": 95.15412139892578,
+          "snr_vs_sigma": 0.8960890202333363
         },
         "afm": {
           "verdict": "not covered (16% of feature)"
@@ -262,18 +267,18 @@
           "verdict": "no clear contrast"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -0.4057757258415222,
-          "level_zscore_in_field": -1.1874375343322754,
+          "zscore_vs_ring": -0.40577593445777893,
+          "level_zscore_in_field": -1.1874624490737915,
           "level_percentile_in_field": 0.1316060099844536,
           "verdict": "no local contrast, sits below 87% of the field"
         }
       },
-      "confidence": 0.43223102312530043,
-      "score": 409.3803641938186,
+      "confidence": 0.43223101517483664,
+      "score": 409.38035666367017,
       "recommendations": [
         {
           "action": "AFM topography scan",
-          "priority": 409.3803641938186,
+          "priority": 409.38035666367017,
           "scan_box_um": [
             -725.3644927111327,
             42.02900330702377,
@@ -306,26 +311,26 @@
       ],
       "area_um2": 14.810267657428858,
       "properties": {
-        "mean_relief_nm": 31.604938507080078,
-        "extreme_relief_nm": 52.434051513671875,
-        "volume_um3": 0.4680776000022888,
-        "length_um": 18.393936283103372,
+        "mean_relief_nm": 31.604934692382812,
+        "extreme_relief_nm": 52.43404769897461,
+        "volume_um3": 0.46807757019996643,
+        "length_um": 18.39393628310337,
         "width_um": 1.154984082994201,
         "eq_diameter_um": 4.342466862228268,
-        "orientation_deg": 0.5264046030946234,
+        "orientation_deg": 0.5264046030946254,
         "rq_inside_nm": 4.4989848136901855,
-        "rq_surroundings_nm": 3.5147504806518555,
+        "rq_surroundings_nm": 3.514758586883545,
         "relief_scale": "relative",
-        "rq_afm_inside_nm": 26.4825496673584,
+        "rq_afm_inside_nm": 26.4825439453125,
         "afm_coverage": 0.8930837314952612
       },
       "evidence": {
         "height_sfs_afm_scaled": {
-          "relief_nm": 31.604938507080078,
-          "detection_snr": 3.7184951305389404,
+          "relief_nm": 31.604934692382812,
+          "detection_snr": 3.7184975147247314,
           "verdict": "ridge",
           "sigma_nm": 48.846588134765625,
-          "snr_vs_sigma": 0.6470244844918015
+          "snr_vs_sigma": 0.6470244063963314
         },
         "afm": {
           "relief_nm": 24.96071434020996,
@@ -336,14 +341,14 @@
           "verdict": "no clear contrast"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -0.4483819007873535,
-          "level_zscore_in_field": 0.20433728396892548,
-          "level_percentile_in_field": 0.5831357847065981,
+          "zscore_vs_ring": -0.4483819901943207,
+          "level_zscore_in_field": 0.20433437824249268,
+          "level_percentile_in_field": 0.5831345776885122,
           "verdict": "no local contrast"
         }
       },
       "confidence": 0.9,
-      "score": 109.46591530285342,
+      "score": 109.4659020903826,
       "recommendations": [],
       "flags": []
     },
@@ -368,12 +373,12 @@
       "area_um2": 8.653920006612303,
       "properties": {
         "mean_relief_nm": -56.720375061035156,
-        "extreme_relief_nm": -88.82799530029297,
+        "extreme_relief_nm": -88.8280029296875,
         "volume_um3": -0.49085360765457153,
-        "length_um": 4.453839554605654,
-        "width_um": 2.5432114529484235,
+        "length_um": 4.453839554605653,
+        "width_um": 2.5432114529484227,
         "eq_diameter_um": 3.319414582331283,
-        "orientation_deg": 27.421811001316463,
+        "orientation_deg": 27.421811001316478,
         "rq_inside_nm": 16.747434616088867,
         "rq_surroundings_nm": 19.993453979492188,
         "relief_scale": "relative",
@@ -382,7 +387,7 @@
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": -56.720375061035156,
-          "detection_snr": 6.673464775085449,
+          "detection_snr": 6.6734700202941895,
           "verdict": "pit",
           "sigma_nm": 55.90040588378906,
           "snr_vs_sigma": 1.0146683939818026
@@ -401,12 +406,12 @@
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.4524798505562425,
-      "score": 75.49962186512663,
+      "confidence": 0.4524799110351917,
+      "score": 75.49963195648824,
       "recommendations": [
         {
           "action": "AFM topography scan",
-          "priority": 113.24943279768993,
+          "priority": 113.24944793473236,
           "scan_box_um": [
             -715.4369052100112,
             61.577995903279884,
@@ -418,7 +423,7 @@
         },
         {
           "action": "EDS map",
-          "priority": 60.3996974921013,
+          "priority": 60.3997055651906,
           "position_um": [
             -711.2816581091812,
             65.73324300410997
@@ -457,24 +462,24 @@
       "area_um2": 4.94758295284202,
       "properties": {
         "mean_relief_nm": 38.4857063293457,
-        "extreme_relief_nm": 57.358890533447266,
+        "extreme_relief_nm": 57.358882904052734,
         "volume_um3": 0.19041123986244202,
         "length_um": 3.096244760899014,
-        "width_um": 2.083318629806399,
+        "width_um": 2.0833186298063993,
         "eq_diameter_um": 2.5098721613691857,
-        "orientation_deg": 63.75579586190825,
+        "orientation_deg": 63.75579586190826,
         "rq_inside_nm": 8.473502159118652,
-        "rq_surroundings_nm": 11.08911418914795,
+        "rq_surroundings_nm": 11.089115142822266,
         "relief_scale": "relative",
         "afm_coverage": 0.0
       },
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": 38.4857063293457,
-          "detection_snr": 4.528055191040039,
+          "detection_snr": 4.528059005737305,
           "verdict": "protrusion",
-          "sigma_nm": 86.60901641845703,
-          "snr_vs_sigma": 0.4443614293389448
+          "sigma_nm": 86.6090316772461,
+          "snr_vs_sigma": 0.4443613510512976
         },
         "afm": {
           "verdict": "not covered (0% of feature)"
@@ -490,8 +495,8 @@
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.1730669472300679,
-      "score": 14.81528931774647,
+      "confidence": 0.17306698295411463,
+      "score": 14.815292375881466,
       "recommendations": [],
       "flags": []
     },
@@ -516,28 +521,28 @@
       "area_um2": 0.25056926560700504,
       "properties": {
         "mean_relief_nm": 26.205108642578125,
-        "extreme_relief_nm": 28.58298110961914,
+        "extreme_relief_nm": 28.582977294921875,
         "volume_um3": 0.006566195283085108,
-        "length_um": 0.8487648725397193,
-        "width_um": 0.4039496703025431,
+        "length_um": 0.8487648725397194,
+        "width_um": 0.40394967030254336,
         "eq_diameter_um": 0.5648315657486639,
-        "orientation_deg": 34.49119441593845,
-        "rq_inside_nm": 0.6846619844436646,
-        "rq_surroundings_nm": 3.547407865524292,
+        "orientation_deg": 34.491194415938445,
+        "rq_inside_nm": 0.684662401676178,
+        "rq_surroundings_nm": 3.5474181175231934,
         "relief_scale": "relative",
-        "rq_afm_inside_nm": 4.6654839515686035,
+        "rq_afm_inside_nm": 4.665430545806885,
         "afm_coverage": 1.0
       },
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": 26.205108642578125,
-          "detection_snr": 3.0831754207611084,
+          "detection_snr": 3.0831778049468994,
           "verdict": "protrusion",
           "sigma_nm": 37.72745895385742,
           "snr_vs_sigma": 0.6945898125455067
         },
         "afm": {
-          "relief_nm": 78.74018859863281,
+          "relief_nm": 78.74021911621094,
           "verdict": "confirms"
         },
         "bsd_composition": {
@@ -545,8 +550,8 @@
           "verdict": "no clear contrast"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -0.15620964765548706,
-          "level_zscore_in_field": -0.4683978259563446,
+          "zscore_vs_ring": -0.15619102120399475,
+          "level_zscore_in_field": -0.46841415762901306,
           "level_percentile_in_field": 0.32404573150124083,
           "verdict": "no local contrast, sits below 68% of the field"
         }
@@ -589,7 +594,7 @@
       ],
       "area_um2": 4.862899821410023,
       "properties": {
-        "mean_relief_nm": -28.831811904907227,
+        "mean_relief_nm": -28.83181381225586,
         "extreme_relief_nm": -35.76752471923828,
         "volume_um3": -0.1402062177658081,
         "length_um": 9.616460805046328,
@@ -597,17 +602,17 @@
         "eq_diameter_um": 2.488299892437566,
         "orientation_deg": -0.7685370958363086,
         "rq_inside_nm": 2.2993407249450684,
-        "rq_surroundings_nm": 2.8797552585601807,
+        "rq_surroundings_nm": 2.879760503768921,
         "relief_scale": "relative",
         "afm_coverage": 0.0
       },
       "evidence": {
         "height_sfs_afm_scaled": {
-          "relief_nm": -28.831811904907227,
-          "detection_snr": 3.392221450805664,
+          "relief_nm": -28.83181381225586,
+          "detection_snr": 3.3922243118286133,
           "verdict": "groove",
-          "sigma_nm": 86.7451171875,
-          "snr_vs_sigma": 0.33237388846437455
+          "sigma_nm": 86.74512481689453,
+          "snr_vs_sigma": 0.3323738812194384
         },
         "afm": {
           "verdict": "not covered (0% of feature)"
@@ -623,8 +628,8 @@
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.13544117212295534,
-      "score": 8.611331360880563,
+      "confidence": 0.13544123172760011,
+      "score": 8.611335720212734,
       "recommendations": [],
       "flags": []
     },
@@ -648,25 +653,25 @@
       ],
       "area_um2": 4.1390330541008975,
       "properties": {
-        "mean_relief_nm": 27.79610824584961,
-        "extreme_relief_nm": 33.57506561279297,
-        "volume_um3": 0.11504901200532913,
+        "mean_relief_nm": 27.796112060546875,
+        "extreme_relief_nm": 33.5750732421875,
+        "volume_um3": 0.11504903435707092,
         "length_um": 13.485503326000934,
         "width_um": 0.4984233648217924,
         "eq_diameter_um": 2.2956438228626013,
-        "orientation_deg": 0.3703705857234613,
-        "rq_inside_nm": 1.6241165399551392,
-        "rq_surroundings_nm": 2.891784429550171,
+        "orientation_deg": 0.370370585723461,
+        "rq_inside_nm": 1.6241164207458496,
+        "rq_surroundings_nm": 2.8917744159698486,
         "relief_scale": "relative",
         "afm_coverage": 0.29091928251121074
       },
       "evidence": {
         "height_sfs_afm_scaled": {
-          "relief_nm": 27.79610824584961,
-          "detection_snr": 3.2703652381896973,
+          "relief_nm": 27.796112060546875,
+          "detection_snr": 3.2703680992126465,
           "verdict": "ridge",
-          "sigma_nm": 83.05817413330078,
-          "snr_vs_sigma": 0.33465831070689556
+          "sigma_nm": 83.05819702148438,
+          "snr_vs_sigma": 0.33465826441376945
         },
         "afm": {
           "verdict": "not covered (29% of feature)"
@@ -676,14 +681,14 @@
           "verdict": "no clear contrast"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": 0.013592069037258625,
-          "level_zscore_in_field": 0.17513936758041382,
+          "zscore_vs_ring": 0.013600475154817104,
+          "level_zscore_in_field": 0.1751146912574768,
           "level_percentile_in_field": 0.5711090564981025,
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.13276488780975343,
-      "score": 7.507868794843582,
+      "confidence": 0.13276495933532714,
+      "score": 7.507873869992022,
       "recommendations": [],
       "flags": []
     },
@@ -708,13 +713,13 @@
       "area_um2": 0.19256712079056867,
       "properties": {
         "mean_relief_nm": -27.257654190063477,
-        "extreme_relief_nm": -30.41742706298828,
+        "extreme_relief_nm": -30.417423248291016,
         "volume_um3": -0.005248928442597389,
         "length_um": 1.2651544262434127,
-        "width_um": 0.21203917304175698,
+        "width_um": 0.212039173041757,
         "eq_diameter_um": 0.49516065393601777,
-        "orientation_deg": 0.803801751374765,
-        "rq_inside_nm": 1.197333574295044,
+        "orientation_deg": 0.8038017513747645,
+        "rq_inside_nm": 1.1973339319229126,
         "rq_surroundings_nm": 4.126507759094238,
         "relief_scale": "relative",
         "afm_coverage": 0.0
@@ -722,10 +727,10 @@
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": -27.257654190063477,
-          "detection_snr": 3.2070133686065674,
+          "detection_snr": 3.2070157527923584,
           "verdict": "pit",
-          "sigma_nm": 58.93021774291992,
-          "snr_vs_sigma": 0.4625412094856599
+          "sigma_nm": 58.93022537231445,
+          "snr_vs_sigma": 0.46254114960281795
         },
         "afm": {
           "verdict": "not covered (0% of feature)"
@@ -741,8 +746,8 @@
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.1518638028159261,
-      "score": 1.8164933688398468,
+      "confidence": 0.151863838294099,
+      "score": 1.8164937932060525,
       "recommendations": [],
       "flags": []
     },
@@ -767,10 +772,10 @@
       "area_um2": 0.09396347460262688,
       "properties": {
         "mean_relief_nm": -26.454627990722656,
-        "extreme_relief_nm": -28.091102600097656,
+        "extreme_relief_nm": -28.091110229492188,
         "volume_um3": -0.0024857688695192337,
-        "length_um": 0.5640156610969049,
-        "width_um": 0.24894100096398575,
+        "length_um": 0.5640156610969048,
+        "width_um": 0.24894100096398578,
         "eq_diameter_um": 0.3458872816753786,
         "orientation_deg": 54.35755099022033,
         "rq_inside_nm": 0.7469520568847656,
@@ -781,7 +786,7 @@
       "evidence": {
         "height_sfs_afm_scaled": {
           "relief_nm": -26.454627990722656,
-          "detection_snr": 3.112532615661621,
+          "detection_snr": 3.112534999847412,
           "verdict": "pit",
           "sigma_nm": 48.54718780517578,
           "snr_vs_sigma": 0.5449260644486237
@@ -800,8 +805,8 @@
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.17591969480182595,
-      "score": 1.4265784380793414,
+      "confidence": 0.17591975976207497,
+      "score": 1.426578964858851,
       "recommendations": [],
       "flags": []
     },
@@ -825,29 +830,29 @@
       ],
       "area_um2": 0.3317722683500159,
       "properties": {
-        "mean_relief_nm": 26.92276382446289,
+        "mean_relief_nm": 26.922765731811523,
         "extreme_relief_nm": 30.837617874145508,
         "volume_um3": 0.00893222726881504,
-        "length_um": 1.669334505436279,
+        "length_um": 1.6693345054362791,
         "width_um": 0.3054422784986876,
         "eq_diameter_um": 0.6499427451012332,
-        "orientation_deg": 2.0366091172846996,
-        "rq_inside_nm": 1.0783921480178833,
+        "orientation_deg": 2.0366091172847,
+        "rq_inside_nm": 1.078391671180725,
         "rq_surroundings_nm": 2.4058070182800293,
         "relief_scale": "relative",
-        "rq_afm_inside_nm": 1.3321973085403442,
+        "rq_afm_inside_nm": 1.3321974277496338,
         "afm_coverage": 1.0
       },
       "evidence": {
         "height_sfs_afm_scaled": {
-          "relief_nm": 26.92276382446289,
-          "detection_snr": 3.167611598968506,
+          "relief_nm": 26.922765731811523,
+          "detection_snr": 3.167614221572876,
           "verdict": "protrusion",
           "sigma_nm": 71.6636962890625,
-          "snr_vs_sigma": 0.3756820429114806
+          "snr_vs_sigma": 0.3756820695267507
         },
         "afm": {
-          "relief_nm": -2.6490259170532227,
+          "relief_nm": -2.649028778076172,
           "verdict": "does not confirm"
         },
         "bsd_composition": {
@@ -855,18 +860,18 @@
           "verdict": "no clear contrast"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -0.5409396290779114,
-          "level_zscore_in_field": -0.19475629925727844,
-          "level_percentile_in_field": 0.42394820443989534,
+          "zscore_vs_ring": -0.5409391522407532,
+          "level_zscore_in_field": -0.19479075074195862,
+          "level_percentile_in_field": 0.42394216934946555,
           "verdict": "no local contrast"
         }
       },
-      "confidence": 0.03912663459777832,
-      "score": 0.6067533418353334,
+      "confidence": 0.03912664890289307,
+      "score": 0.6067536066564027,
       "recommendations": [
         {
           "action": "high-resolution AFM",
-          "priority": 0.6067533418353334,
+          "priority": 0.6067536066564027,
           "scan_box_um": [
             -683.5886408571896,
             43.88652323897735,

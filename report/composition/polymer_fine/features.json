@@ -1,0 +1,4803 @@
+{
+  "sample": "polymer",
+  "field": "fine",
+  "source": "composition",
+  "grid": {
+    "name": "polymer-fine",
+    "note": "reference (SE) grid of the field"
+  },
+  "features": [
+    {
+      "id": "polymer-fine-C005",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        71.57468643101483,
+        179.98593690611935
+      ],
+      "centroid_um": [
+        -527.3805414475529,
+        -76.01703728464746
+      ],
+      "bbox_px": [
+        46,
+        149,
+        100,
+        210
+      ],
+      "area_um2": 4.2096,
+      "properties": {
+        "S_rel": -0.02441133825940678,
+        "S_contrast_sigma": -6.029119635615428,
+        "d_peak_sigma": 3.0537194388372737,
+        "dipole_z": 5.8267866449876005,
+        "eq_diameter_um": 2.3151304903864793,
+        "width_um": 2.3151304903864793,
+        "bsd_class": "compositional",
+        "bsd_object_label": 15,
+        "p_relief": 0.2752741575241089,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -6.029119635615428,
+          "S_rel": -0.02441133825940678,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.0537194388372737,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.7247260808944702,
+          "p_raised": 0.2628467082977295,
+          "p_pit": 0.012427451089024544,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7536399544519286,
+      "score": 9.322625353428093,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 45.92846858598923,
+          "position_um": [
+            -521.8999789237977,
+            -68.60002474188805
+          ],
+          "scan_box_um": [
+            -531.8999789237977,
+            -78.60002474188805,
+            20.0,
+            20.0
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "14 compositional objects within 5 µm of each other: one map instead of 14 measurements (part of a group of 61, split to keep maps ≤ 20 µm)"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C069",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        865.2415611814346,
+        150.61181434599155
+      ],
+      "centroid_um": [
+        -528.5555063499579,
+        -44.270362294630665
+      ],
+      "bbox_px": [
+        849,
+        134,
+        883,
+        169
+      ],
+      "area_um2": 1.5168000000000001,
+      "properties": {
+        "S_rel": 0.03758264987879323,
+        "S_contrast_sigma": 9.36006902288239,
+        "d_peak_sigma": 2.559239927529047,
+        "dipole_z": 0.28561311560886793,
+        "eq_diameter_um": 1.3896941179462101,
+        "width_um": 1.3896941179462101,
+        "bsd_class": "compositional",
+        "bsd_object_label": 175,
+        "p_relief": 0.9510270953178406,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 9.36006902288239,
+          "S_rel": 0.03758264987879323,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.559239927529047,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.04897304251790047,
+          "p_raised": 0.031100548803806305,
+          "p_pit": 0.9199265241622925,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 8.069400136752437,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 61.23696853305102,
+          "position_um": [
+            -520.7199789237976,
+            -49.360024741888054
+          ],
+          "scan_box_um": [
+            -530.7199789237976,
+            -59.360024741888054,
+            20.0,
+            20.0
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "16 compositional objects within 5 µm of each other: one map instead of 16 measurements (part of a group of 61, split to keep maps ≤ 20 µm)"
+        }
+      ],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C035",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        443.92300098716686,
+        49.77097729516288
+      ],
+      "centroid_um": [
+        -532.5891398319911,
+        -61.12310470240138
+      ],
+      "bbox_px": [
+        427,
+        32,
+        462,
+        68
+      ],
+      "area_um2": 1.6208,
+      "properties": {
+        "S_rel": 0.03341465327345494,
+        "S_contrast_sigma": 8.337793971414156,
+        "d_peak_sigma": 2.397103172944534,
+        "dipole_z": 0.1401392405822595,
+        "eq_diameter_um": 1.4365467810366468,
+        "width_um": 1.4365467810366468,
+        "bsd_class": "compositional",
+        "bsd_object_label": 87,
+        "p_relief": 0.7975021600723267,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 8.337793971414156,
+          "S_rel": 0.03341465327345494,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.397103172944534,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.20249809324741364,
+          "p_raised": 0.06044713407754898,
+          "p_pit": 0.7370550036430359,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 7.430429422929549,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 30.74191488008264,
+          "position_um": [
+            -529.9199789237977,
+            -55.900024741888046
+          ],
+          "scan_box_um": [
+            -536.9999789237977,
+            -62.980024741888045,
+            14.16,
+            14.16
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "9 compositional objects within 5 µm of each other: one map instead of 9 measurements"
+        }
+      ],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C031",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        398.40996602491504,
+        983.3556058890147
+      ],
+      "centroid_um": [
+        -495.245754688237,
+        -62.94362610089145
+      ],
+      "bbox_px": [
+        382,
+        968,
+        417,
+        998
+      ],
+      "area_um2": 1.4128,
+      "properties": {
+        "S_rel": 0.03509793907163061,
+        "S_contrast_sigma": 8.755975871594867,
+        "d_peak_sigma": 2.4092106164422744,
+        "dipole_z": 0.6681937757058511,
+        "eq_diameter_um": 1.3412057369403987,
+        "width_um": 1.3412057369403987,
+        "bsd_class": "compositional",
+        "bsd_object_label": 80,
+        "p_relief": 0.8621640801429749,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 8.755975871594867,
+          "S_rel": 0.03509793907163061,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.4092106164422744,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.13783550262451172,
+          "p_raised": 0.07832533866167068,
+          "p_pit": 0.7838387489318848,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 7.285224497015628,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 67.15719168586197,
+          "position_um": [
+            -503.3399789237976,
+            -70.10002474188805
+          ],
+          "scan_box_um": [
+            -513.3399789237976,
+            -80.10002474188805,
+            20.0,
+            20.0
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "22 compositional objects within 5 µm of each other: one map instead of 22 measurements (part of a group of 61, split to keep maps ≤ 20 µm)"
+        }
+      ],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C073",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        950.6218836565097,
+        73.34903047091413
+      ],
+      "centroid_um": [
+        -531.6460177049611,
+        -40.85514939562766
+      ],
+      "bbox_px": [
+        935,
+        59,
+        967,
+        88
+      ],
+      "area_um2": 1.1552,
+      "properties": {
+        "S_rel": 0.034983796703270675,
+        "S_contrast_sigma": 8.71814233992058,
+        "d_peak_sigma": 2.193378715611711,
+        "dipole_z": -0.20632771832262067,
+        "eq_diameter_um": 1.2127845324203554,
+        "width_um": 1.2127845324203554,
+        "bsd_class": "compositional",
+        "bsd_object_label": 190,
+        "p_relief": 0.9240294694900513,
+        "eds_group": "polymer-fine-C073",
+        "eds_group_size": 2
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 8.71814233992058,
+          "S_rel": 0.034983796703270675,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.193378715611711,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.07596977055072784,
+          "p_raised": 0.04172079265117645,
+          "p_pit": 0.8823086619377136,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 6.559195652253471,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 9.358528428405506,
+          "position_um": [
+            -529.6399789237976,
+            -40.22002474188805
+          ],
+          "scan_box_um": [
+            -532.7359789237976,
+            -43.31602474188804,
+            6.192,
+            6.192
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "2 compositional objects within 5 µm of each other: one map instead of 2 measurements (part of a group of 61, split to keep maps ≤ 20 µm)"
+        }
+      ],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C051",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        630.5239263803682,
+        926.1803680981595
+      ],
+      "centroid_um": [
+        -497.5327641998712,
+        -53.659067686673325
+      ],
+      "bbox_px": [
+        614,
+        911,
+        648,
+        942
+      ],
+      "area_um2": 1.304,
+      "properties": {
+        "S_rel": 0.03272877895163484,
+        "S_contrast_sigma": 8.161207886565089,
+        "d_peak_sigma": 3.114341014393105,
+        "dipole_z": 0.36688879712293604,
+        "eq_diameter_um": 1.2885279843040476,
+        "width_um": 1.2885279843040476,
+        "bsd_class": "compositional",
+        "bsd_object_label": 130,
+        "p_relief": 0.8399239182472229,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 8.161207886565089,
+          "S_rel": 0.03272877895163484,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.114341014393105,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.1600761115550995,
+          "p_raised": 0.03391587734222412,
+          "p_pit": 0.8060080409049988,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 6.523659367304071,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 24.197816611420706,
+          "position_um": [
+            -497.61997892379765,
+            -52.84002474188805
+          ],
+          "scan_box_um": [
+            -505.25197892379765,
+            -60.47202474188805,
+            15.264,
+            15.264
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "7 compositional objects within 5 µm of each other: one map instead of 7 measurements (part of a group of 61, split to keep maps ≤ 20 µm)"
+        }
+      ],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C065",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        802.6470588235294,
+        682.9984101748807
+      ],
+      "centroid_um": [
+        -507.2600425168024,
+        -46.77414238894687
+      ],
+      "bbox_px": [
+        783,
+        663,
+        823,
+        705
+      ],
+      "area_um2": 2.0128,
+      "properties": {
+        "S_rel": -0.024447008587732966,
+        "S_contrast_sigma": -6.030052152241202,
+        "d_peak_sigma": 2.7128034844119235,
+        "dipole_z": 6.06197376818661,
+        "eq_diameter_um": 1.6008674384979338,
+        "width_um": 1.6008674384979338,
+        "bsd_class": "compositional",
+        "bsd_object_label": 161,
+        "p_relief": 0.4542674124240875,
+        "eds_group": "polymer-fine-C065",
+        "eds_group_size": 6
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -6.030052152241202,
+          "S_rel": -0.024447008587732966,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.7128034844119235,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.5457330942153931,
+          "p_raised": 0.4346008002758026,
+          "p_pit": 0.01966661959886551,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7537565190301503,
+      "score": 6.4484073064171215,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 21.521468971433144,
+          "position_um": [
+            -508.49997892379764,
+            -49.28002474188805
+          ],
+          "scan_box_um": [
+            -514.4039789237977,
+            -55.18402474188805,
+            11.808,
+            11.808
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "6 compositional objects within 5 µm of each other: one map instead of 6 measurements"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C042",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        532.9879879879879,
+        889.0195195195195
+      ],
+      "centroid_um": [
+        -499.01919814301687,
+        -57.56050522236853
+      ],
+      "bbox_px": [
+        519,
+        875,
+        548,
+        904
+      ],
+      "area_um2": 1.0656,
+      "properties": {
+        "S_rel": 0.03214478660183695,
+        "S_contrast_sigma": 8.017985174327068,
+        "d_peak_sigma": 2.6989308414899744,
+        "dipole_z": -0.6196181631257525,
+        "eq_diameter_um": 1.164802154389229,
+        "width_um": 1.164802154389229,
+        "bsd_class": "compositional",
+        "bsd_object_label": 107,
+        "p_relief": 0.844302237033844,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 8.017985174327068,
+          "S_rel": 0.03214478660183695,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.6989308414899744,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.1556978076696396,
+          "p_raised": 0.016092034056782722,
+          "p_pit": 0.828210175037384,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 5.7937585822945,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C070",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        911.1974448315912,
+        493.99767711962835
+      ],
+      "centroid_um": [
+        -514.8200718390125,
+        -42.4321269486244
+      ],
+      "bbox_px": [
+        893,
+        478,
+        928,
+        512
+      ],
+      "area_um2": 1.3776000000000002,
+      "properties": {
+        "S_rel": -0.025035243495165727,
+        "S_contrast_sigma": -6.175169501433178,
+        "d_peak_sigma": 3.9607321557429858,
+        "dipole_z": 8.464970257437331,
+        "eq_diameter_um": 1.3243922367739704,
+        "width_um": 1.3243922367739704,
+        "bsd_class": "compositional",
+        "bsd_object_label": 182,
+        "p_relief": 0.44990721344947815,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -6.175169501433178,
+          "S_rel": -0.025035243495165727,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.9607321557429858,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.5500931143760681,
+          "p_raised": 0.44691476225852966,
+          "p_pit": 0.0029924376867711544,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7718961876791472,
+      "score": 5.594603929568988,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C060",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        708.3228621291448,
+        107.17102966841186
+      ],
+      "centroid_um": [
+        -530.2931377370611,
+        -50.547110256722256
+      ],
+      "bbox_px": [
+        695,
+        94,
+        722,
+        122
+      ],
+      "area_um2": 0.9168000000000001,
+      "properties": {
+        "S_rel": 0.032910604916380315,
+        "S_contrast_sigma": 8.19992952931154,
+        "d_peak_sigma": 2.758519511591945,
+        "dipole_z": 1.4228389896367004,
+        "eq_diameter_um": 1.0804193697880455,
+        "width_um": 1.0804193697880455,
+        "bsd_class": "compositional",
+        "bsd_object_label": 145,
+        "p_relief": 0.9571810960769653,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 8.19992952931154,
+          "S_rel": 0.032910604916380315,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.758519511591945,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.04281877353787422,
+          "p_raised": 0.01223818864673376,
+          "p_pit": 0.9449428915977478,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7,
+      "score": 5.495984033468667,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C058",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        692.2796460176991,
+        657.0371681415929
+      ],
+      "centroid_um": [
+        -508.2984921981339,
+        -51.18883890118009
+      ],
+      "bbox_px": [
+        679,
+        644,
+        706,
+        672
+      ],
+      "area_um2": 0.904,
+      "properties": {
+        "S_rel": 0.03151815824129267,
+        "S_contrast_sigma": 7.858865273897271,
+        "d_peak_sigma": 2.9228385846426885,
+        "dipole_z": -1.7079426605372519,
+        "eq_diameter_um": 1.0728506645570888,
+        "width_um": 1.0728506645570888,
+        "bsd_class": "compositional",
+        "bsd_object_label": 141,
+        "p_relief": 0.9281886219978333,
+        "eds_group": "polymer-fine-C065",
+        "eds_group_size": 6
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.858865273897271,
+          "S_rel": 0.03151815824129267,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.9228385846426885,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.07181164622306824,
+          "p_raised": 0.010041027329862118,
+          "p_pit": 0.918147623538971,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6876507114660112,
+      "score": 5.138211248381933,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C048",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        595.3811074918567,
+        496.9109663409338
+      ],
+      "centroid_um": [
+        -514.7035402701603,
+        -55.06478044221378
+      ],
+      "bbox_px": [
+        579,
+        481,
+        613,
+        515
+      ],
+      "area_um2": 1.4736,
+      "properties": {
+        "S_rel": -0.023345701508882155,
+        "S_contrast_sigma": -5.758127343795081,
+        "d_peak_sigma": 3.3481785538709485,
+        "dipole_z": 5.745502894581961,
+        "eq_diameter_um": 1.3697612175564526,
+        "width_um": 1.3697612175564526,
+        "bsd_class": "compositional",
+        "bsd_object_label": 121,
+        "p_relief": 0.07201512902975082,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.758127343795081,
+          "S_rel": -0.023345701508882155,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.3481785538709485,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9279844760894775,
+          "p_raised": 0.06974085420370102,
+          "p_pit": 0.0022742736618965864,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": 5.070941925048828,
+          "h_extreme_nm": 15.093087196350098,
+          "h_sigma_nm": 1.2175960186080037,
+          "verdict": "raised"
+        }
+      },
+      "confidence": 0.7197659179743852,
+      "score": 5.0310930538095535,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C064",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        790.679769894535,
+        917.065196548418
+      ],
+      "centroid_um": [
+        -497.8973710618609,
+        -47.25283394610665
+      ],
+      "bbox_px": [
+        773,
+        899,
+        810,
+        936
+      ],
+      "area_um2": 1.6688,
+      "properties": {
+        "S_rel": -0.02228373369161807,
+        "S_contrast_sigma": -5.493218612819073,
+        "d_peak_sigma": 3.2773320661460277,
+        "dipole_z": 6.475180580993934,
+        "eq_diameter_um": 1.45766325063577,
+        "width_um": 1.45766325063577,
+        "bsd_class": "compositional",
+        "bsd_object_label": 160,
+        "p_relief": 0.3386552035808563,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.493218612819073,
+          "S_rel": -0.02228373369161807,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.2773320661460277,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.6613449454307556,
+          "p_raised": 0.3336935043334961,
+          "p_pit": 0.004961697850376368,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6866523266023842,
+      "score": 4.872657932785134,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C077",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        954.6916996047431,
+        269.1877470355731
+      ],
+      "centroid_um": [
+        -523.8124690423747,
+        -40.69235675769833
+      ],
+      "bbox_px": [
+        943,
+        257,
+        968,
+        282
+      ],
+      "area_um2": 0.8096,
+      "properties": {
+        "S_rel": 0.031542426221720765,
+        "S_contrast_sigma": 7.8628321700196135,
+        "d_peak_sigma": 2.879897580654617,
+        "dipole_z": 0.46453473526366074,
+        "eq_diameter_um": 1.0152904684953896,
+        "width_um": 1.0152904684953896,
+        "bsd_class": "compositional",
+        "bsd_object_label": 195,
+        "p_relief": 0.864309549331665,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.8628321700196135,
+          "S_rel": 0.031542426221720765,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.879897580654617,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.1356900930404663,
+          "p_raised": 0.0319194458425045,
+          "p_pit": 0.8323901295661926,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6879978148767162,
+      "score": 4.867447932239831,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C004",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        58.5388198757764,
+        860.1242236024844
+      ],
+      "centroid_um": [
+        -500.17500997969825,
+        -76.538471946857
+      ],
+      "bbox_px": [
+        45,
+        846,
+        73,
+        875
+      ],
+      "area_um2": 1.0304,
+      "properties": {
+        "S_rel": 0.029507308379587593,
+        "S_contrast_sigma": 7.366851739917135,
+        "d_peak_sigma": 2.7487279306015564,
+        "dipole_z": 0.37856061269061536,
+        "eq_diameter_um": 1.1454021245375405,
+        "width_um": 1.1454021245375405,
+        "bsd_class": "compositional",
+        "bsd_object_label": 14,
+        "p_relief": 0.7654833793640137,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.366851739917135,
+          "S_rel": 0.029507308379587593,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.7487279306015564,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.23451629281044006,
+          "p_raised": 0.03774391859769821,
+          "p_pit": 0.7277394533157349,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6445995272427493,
+      "score": 4.820308536697419,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C029",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        368.84890965732086,
+        742.2211838006231
+      ],
+      "centroid_um": [
+        -504.8911315717727,
+        -64.12606835559521
+      ],
+      "bbox_px": [
+        355,
+        728,
+        383,
+        758
+      ],
+      "area_um2": 1.0272000000000001,
+      "properties": {
+        "S_rel": 0.02930462650250676,
+        "S_contrast_sigma": 7.321824508558303,
+        "d_peak_sigma": 2.9087359492054743,
+        "dipole_z": -0.21185302277208942,
+        "eq_diameter_um": 1.1436221667806021,
+        "width_um": 1.1436221667806021,
+        "bsd_class": "compositional",
+        "bsd_object_label": 73,
+        "p_relief": 0.8762363791465759,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.321824508558303,
+          "S_rel": 0.02930462650250676,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.9087359492054743,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.12376384437084198,
+          "p_raised": 0.0003129627730231732,
+          "p_pit": 0.8759233951568604,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -27.136470794677734,
+          "h_extreme_nm": -58.434295654296875,
+          "h_sigma_nm": 3.415467323608912,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.6406596444988515,
+      "score": 4.754164328927102,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C011",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        155.8320726172466,
+        613.1497730711044
+      ],
+      "centroid_um": [
+        -510.05398800095344,
+        -72.64674183719819
+      ],
+      "bbox_px": [
+        141,
+        600,
+        173,
+        628
+      ],
+      "area_um2": 1.0576,
+      "properties": {
+        "S_rel": 0.028534369257119607,
+        "S_contrast_sigma": 7.132508831674851,
+        "d_peak_sigma": 2.4391090938627764,
+        "dipole_z": 1.6979423838362522,
+        "eq_diameter_um": 1.1604215365598436,
+        "width_um": 1.1604215365598436,
+        "bsd_class": "compositional",
+        "bsd_object_label": 34,
+        "p_relief": 0.939037561416626,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.132508831674851,
+          "S_rel": 0.028534369257119607,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.4391090938627764,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.06096254289150238,
+          "p_raised": 0.05031561106443405,
+          "p_pit": 0.8887219429016113,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -28.7454776763916,
+          "h_extreme_nm": -50.19623947143555,
+          "h_sigma_nm": 1.9356577413725498,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.6240945227715494,
+      "score": 4.577764113539571,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C067",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        844.7377892030848,
+        630.1735218508998
+      ],
+      "centroid_um": [
+        -509.37303804976165,
+        -45.090513173764656
+      ],
+      "bbox_px": [
+        829,
+        616,
+        862,
+        646
+      ],
+      "area_um2": 1.2448000000000001,
+      "properties": {
+        "S_rel": -0.02292601143762163,
+        "S_contrast_sigma": -5.654869629804545,
+        "d_peak_sigma": 4.162995597300822,
+        "dipole_z": 7.110563403168026,
+        "eq_diameter_um": 1.2589394684758797,
+        "width_um": 1.2589394684758797,
+        "bsd_class": "compositional",
+        "bsd_object_label": 169,
+        "p_relief": 0.30190256237983704,
+        "eds_group": "polymer-fine-C065",
+        "eds_group_size": 6
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.654869629804545,
+          "S_rel": -0.02292601143762163,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.162995597300822,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.6980973482131958,
+          "p_raised": 0.29907068610191345,
+          "p_pit": 0.002831887686625123,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7068587037255681,
+      "score": 4.459693341726144,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C044",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        557.5668571428571,
+        543.056
+      ],
+      "centroid_um": [
+        -512.8577389237976,
+        -56.57735045617376
+      ],
+      "bbox_px": [
+        540,
+        528,
+        577,
+        559
+      ],
+      "area_um2": 1.4000000000000001,
+      "properties": {
+        "S_rel": -0.022234617742407536,
+        "S_contrast_sigma": -5.482487270697065,
+        "d_peak_sigma": 3.5309409932593154,
+        "dipole_z": 6.178690427605461,
+        "eq_diameter_um": 1.335116235624909,
+        "width_um": 1.335116235624909,
+        "bsd_class": "compositional",
+        "bsd_object_label": 113,
+        "p_relief": 0.28677186369895935,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.482487270697065,
+          "S_rel": -0.022234617742407536,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.5309409932593154,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.7132283449172974,
+          "p_raised": 0.19871224462985992,
+          "p_pit": 0.08805961161851883,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -2.3415651321411133,
+          "h_extreme_nm": -14.486806869506836,
+          "h_sigma_nm": 0.9971324298117981,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.6853109088371331,
+      "score": 4.445588853334616,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C063",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        778.7191011235955,
+        458.15842696629215
+      ],
+      "centroid_um": [
+        -516.2536418451459,
+        -47.73126069694423
+      ],
+      "bbox_px": [
+        762,
+        442,
+        796,
+        475
+      ],
+      "area_um2": 1.4240000000000002,
+      "properties": {
+        "S_rel": -0.022093123242548085,
+        "S_contrast_sigma": -5.445971103779826,
+        "d_peak_sigma": 2.470746941201591,
+        "dipole_z": 4.731294792052229,
+        "eq_diameter_um": 1.3465114599225927,
+        "width_um": 1.3465114599225927,
+        "bsd_class": "compositional",
+        "bsd_object_label": 157,
+        "p_relief": 0.04627847298979759,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.445971103779826,
+          "S_rel": -0.022093123242548085,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.470746941201591,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.953721821308136,
+          "p_raised": 0.0416429340839386,
+          "p_pit": 0.004635539371520281,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6807463879724782,
+      "score": 4.4240056501769445,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C021",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        274.0556768558952,
+        472.31113537117903
+      ],
+      "centroid_um": [
+        -515.6875335089504,
+        -67.91779766765224
+      ],
+      "bbox_px": [
+        258,
+        455,
+        291,
+        491
+      ],
+      "area_um2": 1.4656,
+      "properties": {
+        "S_rel": -0.021551254035449663,
+        "S_contrast_sigma": -5.317431827934955,
+        "d_peak_sigma": 2.9349270681839736,
+        "dipole_z": 5.3179046595081205,
+        "eq_diameter_um": 1.3660380217123733,
+        "width_um": 1.3660380217123733,
+        "bsd_class": "compositional",
+        "bsd_object_label": 57,
+        "p_relief": 0.2408779263496399,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.317431827934955,
+          "S_rel": -0.021551254035449663,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.9349270681839736,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.7591222524642944,
+          "p_raised": 0.23234859108924866,
+          "p_pit": 0.008529340848326683,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -4.55465030670166,
+          "h_extreme_nm": -13.524876594543457,
+          "h_sigma_nm": 0.8567118404042672,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.6646789784918694,
+      "score": 4.278796212041144,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C018",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        256.2581227436823,
+        953.7617328519856
+      ],
+      "centroid_um": [
+        -496.4295096097182,
+        -68.62969983214076
+      ],
+      "bbox_px": [
+        242,
+        942,
+        271,
+        966
+      ],
+      "area_um2": 0.8864000000000001,
+      "properties": {
+        "S_rel": 0.028214677824893286,
+        "S_contrast_sigma": 7.0409445801345045,
+        "d_peak_sigma": 2.641803668343493,
+        "dipole_z": -0.0075017887061685825,
+        "eq_diameter_um": 1.062355652525673,
+        "width_um": 1.062355652525673,
+        "bsd_class": "compositional",
+        "bsd_object_label": 51,
+        "p_relief": 0.8269867897033691,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.0409445801345045,
+          "S_rel": 0.028214677824893286,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.641803668343493,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.1730133444070816,
+          "p_raised": 0.010321185924112797,
+          "p_pit": 0.8166655898094177,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6160826507617692,
+      "score": 4.083991021550721,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C066",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        813.4934143870314,
+        399.1489361702128
+      ],
+      "centroid_um": [
+        -518.6140214769891,
+        -46.34028816640679
+      ],
+      "bbox_px": [
+        796,
+        383,
+        832,
+        417
+      ],
+      "area_um2": 1.5792000000000002,
+      "properties": {
+        "S_rel": -0.020662043291602816,
+        "S_contrast_sigma": -5.0935538284930315,
+        "d_peak_sigma": 2.4676644369766887,
+        "dipole_z": 5.116265690469879,
+        "eq_diameter_um": 1.4179914982276054,
+        "width_um": 1.4179914982276054,
+        "bsd_class": "compositional",
+        "bsd_object_label": 164,
+        "p_relief": 0.012962808832526207,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.0935538284930315,
+          "S_rel": -0.020662043291602816,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.4676644369766887,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9870355129241943,
+          "p_raised": 0.005378460045903921,
+          "p_pit": 0.007584349252283573,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6366942285616289,
+      "score": 4.07540131195084,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C027",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        333.9671497584541,
+        438.2743961352657
+      ],
+      "centroid_um": [
+        -517.049003078387,
+        -65.52133875154989
+      ],
+      "bbox_px": [
+        317,
+        421,
+        353,
+        457
+      ],
+      "area_um2": 1.6560000000000001,
+      "properties": {
+        "S_rel": -0.020274535419995687,
+        "S_contrast_sigma": -4.999917317784297,
+        "d_peak_sigma": 2.466325424399763,
+        "dipole_z": 3.2460156419041706,
+        "eq_diameter_um": 1.4520622183919771,
+        "width_um": 1.4520622183919771,
+        "bsd_class": "compositional",
+        "bsd_object_label": 68,
+        "p_relief": 0.04490342736244202,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.999917317784297,
+          "S_rel": -0.020274535419995687,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.466325424399763,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9550988078117371,
+          "p_raised": 0.03900110721588135,
+          "p_pit": 0.005902322009205818,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -7.97425651550293,
+          "h_extreme_nm": -19.741191864013672,
+          "h_sigma_nm": 0.8662179358388162,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.6249896647230371,
+      "score": 4.021293986438647,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C036",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        446.24,
+        471.8912820512821
+      ],
+      "centroid_um": [
+        -515.7043276417463,
+        -61.03042474188805
+      ],
+      "bbox_px": [
+        429,
+        455,
+        464,
+        490
+      ],
+      "area_um2": 1.56,
+      "properties": {
+        "S_rel": -0.020424294807449006,
+        "S_contrast_sigma": -5.037440010583324,
+        "d_peak_sigma": 2.6407561994448185,
+        "dipole_z": 4.745427538013606,
+        "eq_diameter_um": 1.4093451279891855,
+        "width_um": 1.4093451279891855,
+        "bsd_class": "compositional",
+        "bsd_object_label": 88,
+        "p_relief": 0.055702246725559235,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.037440010583324,
+          "S_rel": -0.020424294807449006,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.6407561994448185,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.944299042224884,
+          "p_raised": 0.012538127601146698,
+          "p_pit": 0.04316411912441254,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": 2.0909509658813477,
+          "h_extreme_nm": 8.178817749023438,
+          "h_sigma_nm": 0.7877558285818189,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.6296800013229155,
+      "score": 3.961795795621599,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C075",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        954.3412017167382,
+        843.7929184549356
+      ],
+      "centroid_um": [
+        -500.8282621856002,
+        -40.70637667321852
+      ],
+      "bbox_px": [
+        937,
+        826,
+        972,
+        861
+      ],
+      "area_um2": 1.4912,
+      "properties": {
+        "S_rel": -0.0205159000627535,
+        "S_contrast_sigma": -5.056904444914968,
+        "d_peak_sigma": 3.267039832392422,
+        "dipole_z": 4.943190594472343,
+        "eq_diameter_um": 1.3779168367898966,
+        "width_um": 1.3779168367898966,
+        "bsd_class": "compositional",
+        "bsd_object_label": 192,
+        "p_relief": 0.22122925519943237,
+        "eds_group": "polymer-fine-C075",
+        "eds_group_size": 2
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.056904444914968,
+          "S_rel": -0.0205159000627535,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.267039832392422,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.7787705659866333,
+          "p_raised": 0.2165715992450714,
+          "p_pit": 0.004657663404941559,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.632113055614371,
+      "score": 3.9034395229224237,
+      "recommendations": [
+        {
+          "action": "EDS map",
+          "priority": 6.35455190858573,
+          "position_um": [
+            -498.4199789237976,
+            -41.24002474188805
+          ],
+          "scan_box_um": [
+            -502.1639789237976,
+            -44.98402474188805,
+            7.4879999999999995,
+            7.4879999999999995
+          ],
+          "suggested_pixel_um": 0.45,
+          "why": "2 compositional objects within 5 µm of each other: one map instead of 2 measurements"
+        }
+      ],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C074",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        947.3695652173913,
+        230.09782608695653
+      ],
+      "centroid_um": [
+        -525.3760658803194,
+        -40.9852421331924
+      ],
+      "bbox_px": [
+        937,
+        220,
+        959,
+        241
+      ],
+      "area_um2": 0.5888,
+      "properties": {
+        "S_rel": 0.03011004015052343,
+        "S_contrast_sigma": 7.499831571122837,
+        "d_peak_sigma": 2.5496203600566467,
+        "dipole_z": -0.9279070065036792,
+        "eq_diameter_um": 0.8658426207689616,
+        "width_um": 0.8658426207689616,
+        "bsd_class": "compositional",
+        "bsd_object_label": 191,
+        "p_relief": 0.8627597689628601,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.499831571122837,
+          "S_rel": 0.03011004015052343,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.5496203600566467,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.13723988831043243,
+          "p_raised": 0.00662097055464983,
+          "p_pit": 0.8561388254165649,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6562352624732483,
+      "score": 3.7765476976445678,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C019",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        261.1267123287671,
+        580.2237442922375
+      ],
+      "centroid_um": [
+        -511.3710291521081,
+        -68.43495624873736
+      ],
+      "bbox_px": [
+        245,
+        564,
+        279,
+        597
+      ],
+      "area_um2": 1.4016,
+      "properties": {
+        "S_rel": -0.020140150317146444,
+        "S_contrast_sigma": -4.968315365466379,
+        "d_peak_sigma": 2.395870500992946,
+        "dipole_z": 3.858966097973334,
+        "eq_diameter_um": 1.3358789413344325,
+        "width_um": 1.3358789413344325,
+        "bsd_class": "compositional",
+        "bsd_object_label": 52,
+        "p_relief": 0.052203841507434845,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.968315365466379,
+          "S_rel": -0.020140150317146444,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.395870500992946,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9477958083152771,
+          "p_raised": 0.03626701980829239,
+          "p_pit": 0.015936823561787605,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -0.6932790279388428,
+          "h_extreme_nm": -9.99072551727295,
+          "h_sigma_nm": 0.8354141195534881,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.6210394206832974,
+      "score": 3.652921735540936,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C017",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        230.87605633802818,
+        688.0422535211268
+      ],
+      "centroid_um": [
+        -507.05828878295256,
+        -69.64498248836692
+      ],
+      "bbox_px": [
+        221,
+        678,
+        242,
+        700
+      ],
+      "area_um2": 0.5680000000000001,
+      "properties": {
+        "S_rel": 0.02450598922933378,
+        "S_contrast_sigma": 6.1266934387441,
+        "d_peak_sigma": 2.205325136870568,
+        "dipole_z": 1.3903364691821354,
+        "eq_diameter_um": 0.8504117011245627,
+        "width_um": 0.8504117011245627,
+        "bsd_class": "compositional",
+        "bsd_object_label": 50,
+        "p_relief": 0.6686607003211975,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.1266934387441,
+          "S_rel": 0.02450598922933378,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.205325136870568,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.33133912086486816,
+          "p_raised": 0.0029546304140239954,
+          "p_pit": 0.6657060980796814,
+          "verdict": "pit?"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -22.66175651550293,
+          "h_extreme_nm": -50.560508728027344,
+          "h_sigma_nm": 3.5989995746918497,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.7658366798430125,
+      "score": 3.5361972415964718,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C072",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        933.0302457466919,
+        167.82986767485824
+      ],
+      "centroid_um": [
+        -527.8667842168034,
+        -41.558814912020374
+      ],
+      "bbox_px": [
+        919,
+        152,
+        949,
+        182
+      ],
+      "area_um2": 0.8464,
+      "properties": {
+        "S_rel": 0.02624100971975496,
+        "S_contrast_sigma": 6.539132220658134,
+        "d_peak_sigma": 3.6931835389052106,
+        "dipole_z": 3.5269119318597877,
+        "eq_diameter_um": 1.0381088337278717,
+        "width_um": 1.0381088337278717,
+        "bsd_class": "compositional",
+        "bsd_object_label": 186,
+        "p_relief": 0.8483974933624268,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.539132220658134,
+          "S_rel": 0.02624100971975496,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.6931835389052106,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.15160249173641205,
+          "p_raised": 0.007375709712505341,
+          "p_pit": 0.8410217761993408,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5721740693075866,
+      "score": 3.442200141039575,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C006",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        57.28328611898017,
+        757.2889518413598
+      ],
+      "centroid_um": [
+        -504.2884208501432,
+        -76.58869329712884
+      ],
+      "bbox_px": [
+        47,
+        747,
+        68,
+        769
+      ],
+      "area_um2": 0.5648000000000001,
+      "properties": {
+        "S_rel": 0.02406216882151102,
+        "S_contrast_sigma": 6.016449250985855,
+        "d_peak_sigma": 2.5948472753165106,
+        "dipole_z": 3.646863879088793,
+        "eq_diameter_um": 0.8480127916879674,
+        "width_um": 0.8480127916879674,
+        "bsd_class": "compositional",
+        "bsd_object_label": 16,
+        "p_relief": 0.6780669093132019,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.016449250985855,
+          "S_rel": 0.02406216882151102,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.5948472753165106,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.32193249464035034,
+          "p_raised": 0.017450207844376564,
+          "p_pit": 0.6606166958808899,
+          "verdict": "pit?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7520561563732319,
+      "score": 3.40046158157331,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C003",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        59.58288770053476,
+        259.82754010695186
+      ],
+      "centroid_um": [
+        -524.1868773195196,
+        -76.49670923386665
+      ],
+      "bbox_px": [
+        45,
+        244,
+        75,
+        276
+      ],
+      "area_um2": 1.1968,
+      "properties": {
+        "S_rel": -0.020047932773278432,
+        "S_contrast_sigma": -4.950730766237486,
+        "d_peak_sigma": 2.293320218254583,
+        "dipole_z": 3.164501565143335,
+        "eq_diameter_um": 1.2344282430093063,
+        "width_um": 1.2344282430093063,
+        "bsd_class": "compositional",
+        "bsd_object_label": 13,
+        "p_relief": 0.008312728255987167,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.950730766237486,
+          "S_rel": -0.020047932773278432,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.293320218254583,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9916876554489136,
+          "p_raised": 0.006243064068257809,
+          "p_pit": 0.002069663954898715,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6188413457796857,
+      "score": 3.3516558687449454,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C013",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        192.57631578947368,
+        987.1552631578948
+      ],
+      "centroid_um": [
+        -495.0937683974818,
+        -71.17697211030911
+      ],
+      "bbox_px": [
+        182,
+        976,
+        205,
+        998
+      ],
+      "area_um2": 0.608,
+      "properties": {
+        "S_rel": 0.028032139087841523,
+        "S_contrast_sigma": 6.990914323069136,
+        "d_peak_sigma": 2.5288825642059254,
+        "dipole_z": 3.0145389374546734,
+        "eq_diameter_um": 0.8798463747717433,
+        "width_um": 0.8798463747717433,
+        "bsd_class": "compositional",
+        "bsd_object_label": 42,
+        "p_relief": 0.9732898473739624,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.990914323069136,
+          "S_rel": 0.028032139087841523,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.5288825642059254,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.0267106331884861,
+          "p_raised": 0.009339861571788788,
+          "p_pit": 0.963949978351593,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6117050032685494,
+      "score": 3.3344775824184043,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C002",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        14.529661016949152,
+        616.9978813559322
+      ],
+      "centroid_um": [
+        -509.9000636695603,
+        -78.29883830121008
+      ],
+      "bbox_px": [
+        5,
+        604,
+        27,
+        631
+      ],
+      "area_um2": 0.7552,
+      "properties": {
+        "S_rel": 0.026442326451762144,
+        "S_contrast_sigma": 6.62027596895173,
+        "d_peak_sigma": 4.776474664873472,
+        "dipole_z": 3.8568902356682506,
+        "eq_diameter_um": 0.9805868162401506,
+        "width_um": 0.9805868162401506,
+        "bsd_class": "compositional",
+        "bsd_object_label": 5,
+        "p_relief": 0.7718835473060608,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.62027596895173,
+          "S_rel": 0.026442326451762144,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.776474664873472,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.22811660170555115,
+          "p_raised": 0.019724290817975998,
+          "p_pit": 0.7521592378616333,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5792741472832763,
+      "score": 3.332661702491603,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C039",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        516.4017216642754,
+        24.36441893830703
+      ],
+      "centroid_um": [
+        -533.6054021662653,
+        -58.22395587531703
+      ],
+      "bbox_px": [
+        501,
+        11,
+        535,
+        40
+      ],
+      "area_um2": 1.1152,
+      "properties": {
+        "S_rel": -0.02034626876274459,
+        "S_contrast_sigma": -5.0194557613719555,
+        "d_peak_sigma": 3.6857174377913915,
+        "dipole_z": 5.839892912639069,
+        "eq_diameter_um": 1.1916025932703627,
+        "width_um": 1.1916025932703627,
+        "bsd_class": "compositional",
+        "bsd_object_label": 103,
+        "p_relief": 0.3817313313484192,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.0194557613719555,
+          "S_rel": -0.02034626876274459,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.6857174377913915,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.618269145488739,
+          "p_raised": 0.3232066035270691,
+          "p_pit": 0.05852473899722099,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6274319701714944,
+      "score": 3.3258270045237537,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C061",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        721.8663522012579,
+        439.8380503144654
+      ],
+      "centroid_um": [
+        -516.986456911219,
+        -50.00537065383773
+      ],
+      "bbox_px": [
+        708,
+        426,
+        737,
+        455
+      ],
+      "area_um2": 1.0176,
+      "properties": {
+        "S_rel": -0.020584768940750786,
+        "S_contrast_sigma": -5.0764872940562356,
+        "d_peak_sigma": 3.3954498470442793,
+        "dipole_z": 6.916911813311873,
+        "eq_diameter_um": 1.1382655932261598,
+        "width_um": 1.1382655932261598,
+        "bsd_class": "compositional",
+        "bsd_object_label": 150,
+        "p_relief": 0.12788839638233185,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.0764872940562356,
+          "S_rel": -0.020584768940750786,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.3954498470442793,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.872111976146698,
+          "p_raised": 0.1255958080291748,
+          "p_pit": 0.0022925895173102617,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6345609117570294,
+      "score": 3.2495645568097373,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C057",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        681.4900849858357,
+        608.0254957507082
+      ],
+      "centroid_um": [
+        -510.2589590937693,
+        -51.62042134245462
+      ],
+      "bbox_px": [
+        666,
+        594,
+        697,
+        624
+      ],
+      "area_um2": 1.1296000000000002,
+      "properties": {
+        "S_rel": -0.019641355270807792,
+        "S_contrast_sigma": -4.841507906212233,
+        "d_peak_sigma": 2.7794513035188633,
+        "dipole_z": 6.5176683459008435,
+        "eq_diameter_um": 1.1992711910709937,
+        "width_um": 1.1992711910709937,
+        "bsd_class": "compositional",
+        "bsd_object_label": 140,
+        "p_relief": 0.1410871297121048,
+        "eds_group": "polymer-fine-C065",
+        "eds_group_size": 6
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.841507906212233,
+          "S_rel": -0.019641355270807792,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.7794513035188633,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.8589129447937012,
+          "p_raised": 0.13918939232826233,
+          "p_pit": 0.0018977345898747444,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.36827195467422097,
+          "verdict": "not covered (37% of the object)"
+        }
+      },
+      "confidence": 0.6051884882765292,
+      "score": 3.1141078239319073,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C055",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        636.4559748427673,
+        207.92138364779873
+      ],
+      "centroid_um": [
+        -526.2631235778857,
+        -53.421785748177356
+      ],
+      "bbox_px": [
+        628,
+        198,
+        647,
+        219
+      ],
+      "area_um2": 0.5088,
+      "properties": {
+        "S_rel": 0.028032646527595517,
+        "S_contrast_sigma": 6.9884276120670705,
+        "d_peak_sigma": 2.4963239224601175,
+        "dipole_z": 2.707622912811831,
+        "eq_diameter_um": 0.8048753197615459,
+        "width_um": 0.8048753197615459,
+        "bsd_class": "compositional",
+        "bsd_object_label": 134,
+        "p_relief": 0.9123369455337524,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.9884276120670705,
+          "S_rel": 0.028032646527595517,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.4963239224601175,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.08766337484121323,
+          "p_raised": 0.0022508229594677687,
+          "p_pit": 0.9100860953330994,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6114874160558686,
+      "score": 3.0481795585698497,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C056",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        667.1808346213293,
+        418.1808346213292
+      ],
+      "centroid_um": [
+        -517.8527455389444,
+        -52.19279135703488
+      ],
+      "bbox_px": [
+        653,
+        405,
+        682,
+        432
+      ],
+      "area_um2": 1.0352000000000001,
+      "properties": {
+        "S_rel": -0.019581523012946023,
+        "S_contrast_sigma": -4.830258499298126,
+        "d_peak_sigma": 2.7768098243680353,
+        "dipole_z": 6.862011893313545,
+        "eq_diameter_um": 1.1480668868623642,
+        "width_um": 1.1480668868623642,
+        "bsd_class": "compositional",
+        "bsd_object_label": 137,
+        "p_relief": 0.1271888166666031,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.830258499298126,
+          "S_rel": -0.019581523012946023,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.7768098243680353,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.8728107213973999,
+          "p_raised": 0.05444300174713135,
+          "p_pit": 0.07274581491947174,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.9319938176197836,
+          "h_mean_nm": 3.9893550872802734,
+          "h_extreme_nm": 14.129507064819336,
+          "h_sigma_nm": 1.8801259671801396,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.6037823124122658,
+      "score": 2.967309803329159,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C015",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        222.7058823529412,
+        170.06753812636165
+      ],
+      "centroid_um": [
+        -527.7772773987432,
+        -69.9717894477704
+      ],
+      "bbox_px": [
+        209,
+        160,
+        237,
+        183
+      ],
+      "area_um2": 0.7344,
+      "properties": {
+        "S_rel": -0.0212541217584028,
+        "S_contrast_sigma": -5.250897506778496,
+        "d_peak_sigma": 3.483045670214817,
+        "dipole_z": 6.292409982238068,
+        "eq_diameter_um": 0.9669886874485676,
+        "width_um": 0.9669886874485676,
+        "bsd_class": "compositional",
+        "bsd_object_label": 47,
+        "p_relief": 0.5026650428771973,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.250897506778496,
+          "S_rel": -0.0212541217584028,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.483045670214817,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.4973345994949341,
+          "p_raised": 0.5003890991210938,
+          "p_pit": 0.0022759377025067806,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.656362188347312,
+      "score": 2.953543895380551,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C049",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        614.7457364341085,
+        389.49922480620154
+      ],
+      "centroid_um": [
+        -519.0000099315496,
+        -54.290195284523705
+      ],
+      "bbox_px": [
+        600,
+        376,
+        630,
+        404
+      ],
+      "area_um2": 1.032,
+      "properties": {
+        "S_rel": -0.019194733539896203,
+        "S_contrast_sigma": -4.733483996134404,
+        "d_peak_sigma": 2.7847991103672367,
+        "dipole_z": 6.629043701228265,
+        "eq_diameter_um": 1.1462910669488304,
+        "width_um": 1.1462910669488304,
+        "bsd_class": "compositional",
+        "bsd_object_label": 126,
+        "p_relief": 0.10882528126239777,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.733483996134404,
+          "S_rel": -0.019194733539896203,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.7847991103672367,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.8911750912666321,
+          "p_raised": 0.0043562292121350765,
+          "p_pit": 0.10446905344724655,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -7.2597808837890625,
+          "h_extreme_nm": -20.975955963134766,
+          "h_sigma_nm": 2.2826200000349353,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.5916854995168005,
+      "score": 2.8451927139533955,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C054",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        636.0793650793651,
+        126.23015873015873
+      ],
+      "centroid_um": [
+        -529.5307725745913,
+        -53.436850138713446
+      ],
+      "bbox_px": [
+        625,
+        112,
+        649,
+        141
+      ],
+      "area_um2": 0.8064,
+      "properties": {
+        "S_rel": -0.024222236981416123,
+        "S_contrast_sigma": -5.975892178690261,
+        "d_peak_sigma": 4.805894472088966,
+        "dipole_z": 10.209313228666899,
+        "eq_diameter_um": 1.0132819789547405,
+        "width_um": 1.0132819789547405,
+        "bsd_class": "compositional",
+        "bsd_object_label": 133,
+        "p_relief": 0.7861683368682861,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.975892178690261,
+          "S_rel": -0.024222236981416123,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.805894472088966,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.21383148431777954,
+          "p_raised": 0.7802029848098755,
+          "p_pit": 0.005965322721749544,
+          "verdict": "raised (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5228905656353978,
+      "score": 2.8060074427241415,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C078",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        991.0639269406392,
+        178.17808219178082
+      ],
+      "centroid_um": [
+        -527.4528556361264,
+        -39.23746766426248
+      ],
+      "bbox_px": [
+        984,
+        170,
+        998,
+        188
+      ],
+      "area_um2": 0.3504,
+      "properties": {
+        "S_rel": 0.029501127375626268,
+        "S_contrast_sigma": 7.35160583317828,
+        "d_peak_sigma": 2.544910322178321,
+        "dipole_z": 0.44707115808432285,
+        "eq_diameter_um": 0.6679394706672163,
+        "width_um": 0.6679394706672163,
+        "bsd_class": "compositional",
+        "bsd_object_label": 199,
+        "p_relief": 0.9130509495735168,
+        "eds_group": "polymer-fine-C073",
+        "eds_group_size": 2
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 7.35160583317828,
+          "S_rel": 0.029501127375626268,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.544910322178321,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.08694871515035629,
+          "p_raised": 0.032221172004938126,
+          "p_pit": 0.8808297514915466,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6432655104030995,
+      "score": 2.7993327761520366,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C032",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        397.7331240188383,
+        609.4065934065934
+      ],
+      "centroid_um": [
+        -510.2037151875339,
+        -62.97069978113452
+      ],
+      "bbox_px": [
+        383,
+        597,
+        413,
+        622
+      ],
+      "area_um2": 1.0192,
+      "properties": {
+        "S_rel": -0.01893598944829722,
+        "S_contrast_sigma": -4.672159926601321,
+        "d_peak_sigma": 3.433808037209662,
+        "dipole_z": 5.568895218198707,
+        "eq_diameter_um": 1.1391601046359014,
+        "width_um": 1.1391601046359014,
+        "bsd_class": "compositional",
+        "bsd_object_label": 81,
+        "p_relief": 0.1266920417547226,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.672159926601321,
+          "S_rel": -0.01893598944829722,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.433808037209662,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.8733080625534058,
+          "p_raised": 0.045873209834098816,
+          "p_pit": 0.08081883192062378,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -6.954473495483398,
+          "h_extreme_nm": -16.067882537841797,
+          "h_sigma_nm": 1.4666207358540613,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.5840199908251651,
+      "score": 2.7547051487995295,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C030",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        381.98395721925135,
+        276.1965240641711
+      ],
+      "centroid_um": [
+        -523.5321179612308,
+        -63.600666453117995
+      ],
+      "bbox_px": [
+        367,
+        261,
+        398,
+        293
+      ],
+      "area_um2": 1.1968,
+      "properties": {
+        "S_rel": -0.018062649754379434,
+        "S_contrast_sigma": -4.454839147242224,
+        "d_peak_sigma": 2.2235283437597544,
+        "dipole_z": 1.8761165780569786,
+        "eq_diameter_um": 1.2344282430093063,
+        "width_um": 1.2344282430093063,
+        "bsd_class": "compositional",
+        "bsd_object_label": 75,
+        "p_relief": 0.0038223208393901587,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.454839147242224,
+          "S_rel": -0.018062649754379434,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.2235283437597544,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9961773157119751,
+          "p_raised": 0.0012896114494651556,
+          "p_pit": 0.002532709389925003,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.556854893405278,
+      "score": 2.7138438662568385,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C062",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        722.9331259720062,
+        369.83203732503887
+      ],
+      "centroid_um": [
+        -519.786697430796,
+        -49.9626997030078
+      ],
+      "bbox_px": [
+        709,
+        356,
+        737,
+        385
+      ],
+      "area_um2": 1.0288000000000002,
+      "properties": {
+        "S_rel": -0.01843956545754788,
+        "S_contrast_sigma": -4.545041628471916,
+        "d_peak_sigma": 2.5332936392926038,
+        "dipole_z": 4.338994750950528,
+        "eq_diameter_um": 1.1445124916852307,
+        "width_um": 1.1445124916852307,
+        "bsd_class": "compositional",
+        "bsd_object_label": 151,
+        "p_relief": 0.0871383398771286,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.545041628471916,
+          "S_rel": -0.01843956545754788,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.5332936392926038,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9128614664077759,
+          "p_raised": 0.012390066869556904,
+          "p_pit": 0.07474827021360397,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5681302035589895,
+      "score": 2.6190948188915404,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C022",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        270.43824701195217,
+        869.8525896414343
+      ],
+      "centroid_um": [
+        -499.7858753381403,
+        -68.06249486140996
+      ],
+      "bbox_px": [
+        262,
+        862,
+        280,
+        879
+      ],
+      "area_um2": 0.4016,
+      "properties": {
+        "S_rel": 0.02298511955196303,
+        "S_contrast_sigma": 5.74199332598406,
+        "d_peak_sigma": 1.5735427043778907,
+        "dipole_z": -0.5248063410585577,
+        "eq_diameter_um": 0.7150755213022199,
+        "width_um": 0.7150755213022199,
+        "bsd_class": "compositional",
+        "bsd_object_label": 58,
+        "p_relief": 0.5986847877502441,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.74199332598406,
+          "S_rel": 0.02298511955196303,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 1.5735427043778907,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.4013153314590454,
+          "p_raised": 0.0023742825724184513,
+          "p_pit": 0.5963104963302612,
+          "verdict": "pit?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.7177491657480075,
+      "score": 2.6117537793294354,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C009",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        129.37265415549598,
+        987.8847184986595
+      ],
+      "centroid_um": [
+        -495.06459018385124,
+        -73.70511857566821
+      ],
+      "bbox_px": [
+        118,
+        978,
+        141,
+        998
+      ],
+      "area_um2": 0.5968,
+      "properties": {
+        "S_rel": 0.024533636428216266,
+        "S_contrast_sigma": 6.134360797667136,
+        "d_peak_sigma": 1.633209687343482,
+        "dipole_z": -0.8025115240874587,
+        "eq_diameter_um": 0.8717048584801769,
+        "width_um": 0.8717048584801769,
+        "bsd_class": "compositional",
+        "bsd_object_label": 28,
+        "p_relief": 0.8948763012886047,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.134360797667136,
+          "S_rel": 0.024533636428216266,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 1.633209687343482,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.10512390732765198,
+          "p_raised": 0.014981350861489773,
+          "p_pit": 0.8798949718475342,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5367565697958744,
+      "score": 2.543671897078196,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C023",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        283.8408408408408,
+        795.2912912912913
+      ],
+      "centroid_um": [
+        -502.768327272146,
+        -67.52639110825442
+      ],
+      "bbox_px": [
+        274,
+        786,
+        295,
+        806
+      ],
+      "area_um2": 0.5328,
+      "properties": {
+        "S_rel": 0.02511702094882362,
+        "S_contrast_sigma": 6.274623139664602,
+        "d_peak_sigma": 2.1169084025419007,
+        "dipole_z": -0.8317660831255808,
+        "eq_diameter_um": 0.8236395021093238,
+        "width_um": 0.8236395021093238,
+        "bsd_class": "compositional",
+        "bsd_object_label": 60,
+        "p_relief": 0.7324926257133484,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.274623139664602,
+          "S_rel": 0.02511702094882362,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.1169084025419007,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.2675074338912964,
+          "p_raised": 0.00012526278442237526,
+          "p_pit": 0.7323673367500305,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -20.867271423339844,
+          "h_extreme_nm": -59.56433868408203,
+          "h_sigma_nm": 6.424494566721957,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.5490295247206526,
+      "score": 2.5145799861449665,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C037",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        454.231884057971,
+        387.42028985507244
+      ],
+      "centroid_um": [
+        -519.0831673295947,
+        -60.71074937956921
+      ],
+      "bbox_px": [
+        440,
+        374,
+        469,
+        402
+      ],
+      "area_um2": 0.9936,
+      "properties": {
+        "S_rel": -0.01818020742344517,
+        "S_contrast_sigma": -4.483406720063574,
+        "d_peak_sigma": 2.3957647099315635,
+        "dipole_z": 4.5786014356845985,
+        "eq_diameter_um": 1.1247625578978249,
+        "width_um": 1.1247625578978249,
+        "bsd_class": "compositional",
+        "bsd_object_label": 89,
+        "p_relief": 0.057645034044981,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.483406720063574,
+          "S_rel": -0.01818020742344517,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.3957647099315635,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9423552751541138,
+          "p_raised": 0.002749969018623233,
+          "p_pit": 0.0548950657248497,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -4.313582420349121,
+          "h_extreme_nm": -18.266986846923828,
+          "h_sigma_nm": 1.825243422562931,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.5604258400079467,
+      "score": 2.504563696930849,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C071",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        923.3476874003189,
+        967.4003189792663
+      ],
+      "centroid_um": [
+        -495.88396616462694,
+        -41.94611724587529
+      ],
+      "bbox_px": [
+        910,
+        954,
+        938,
+        982
+      ],
+      "area_um2": 1.0032,
+      "properties": {
+        "S_rel": -0.017949186304274778,
+        "S_contrast_sigma": -4.424658172639773,
+        "d_peak_sigma": 2.324713234851341,
+        "dipole_z": 1.8956192534744054,
+        "eq_diameter_um": 1.1301831317438407,
+        "width_um": 1.1301831317438407,
+        "bsd_class": "compositional",
+        "bsd_object_label": 185,
+        "p_relief": 0.042570002377033234,
+        "eds_group": "polymer-fine-C075",
+        "eds_group_size": 2
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.424658172639773,
+          "S_rel": -0.017949186304274778,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.324713234851341,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9574300050735474,
+          "p_raised": 0.024255653843283653,
+          "p_pit": 0.01831434667110443,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5530822715799716,
+      "score": 2.451112385663306,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C045",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        576.9919191919192,
+        217.90707070707072
+      ],
+      "centroid_um": [
+        -525.8636960955148,
+        -55.80034797421128
+      ],
+      "bbox_px": [
+        565,
+        206,
+        590,
+        231
+      ],
+      "area_um2": 0.792,
+      "properties": {
+        "S_rel": -0.018844784963620187,
+        "S_contrast_sigma": -4.6498831405411485,
+        "d_peak_sigma": 3.469683297425302,
+        "dipole_z": 5.835323562620635,
+        "eq_diameter_um": 1.0041940646260805,
+        "width_um": 1.0041940646260805,
+        "bsd_class": "compositional",
+        "bsd_object_label": 115,
+        "p_relief": 0.05406587943434715,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.6498831405411485,
+          "S_rel": -0.018844784963620187,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.469683297425302,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9459344148635864,
+          "p_raised": 0.05248825252056122,
+          "p_pit": 0.0015776267973706126,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5812353925676436,
+      "score": 2.405230380242138,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C008",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        106.31025641025641,
+        503.6923076923077
+      ],
+      "centroid_um": [
+        -514.4322866161053,
+        -74.62761448547779
+      ],
+      "bbox_px": [
+        96,
+        493,
+        118,
+        515
+      ],
+      "area_um2": 0.624,
+      "properties": {
+        "S_rel": 0.02347284937344707,
+        "S_contrast_sigma": 5.8716279388179355,
+        "d_peak_sigma": 2.0340132746624495,
+        "dipole_z": 0.8750447242399169,
+        "eq_diameter_um": 0.8913481227414694,
+        "width_um": 0.8913481227414694,
+        "bsd_class": "compositional",
+        "bsd_object_label": 24,
+        "p_relief": 0.7627662420272827,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.8716279388179355,
+          "S_rel": 0.02347284937344707,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.0340132746624495,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.2372339516878128,
+          "p_raised": 0.006364624015986919,
+          "p_pit": 0.7564015984535217,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5137674446465693,
+      "score": 2.382963577868046,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C040",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        525.4613368283093,
+        970.2149410222805
+      ],
+      "centroid_um": [
+        -495.7713812829064,
+        -57.86157126875568
+      ],
+      "bbox_px": [
+        506,
+        956,
+        544,
+        987
+      ],
+      "area_um2": 1.2208,
+      "properties": {
+        "S_rel": -0.016847815902854446,
+        "S_contrast_sigma": -4.152156091996743,
+        "d_peak_sigma": 4.558053493467828,
+        "dipole_z": 1.1275548237849267,
+        "eq_diameter_um": 1.246744094115824,
+        "width_um": 1.246744094115824,
+        "bsd_class": "compositional",
+        "bsd_object_label": 105,
+        "p_relief": 0.37186145782470703,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.152156091996743,
+          "S_rel": -0.016847815902854446,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.558053493467828,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.628138542175293,
+          "p_raised": 0.35234230756759644,
+          "p_pit": 0.0195191390812397,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5190195114995929,
+      "score": 2.3811108636705582,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C020",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        267.4427001569859,
+        314.2072213500785
+      ],
+      "centroid_um": [
+        -522.0116900697944,
+        -68.18231673560861
+      ],
+      "bbox_px": [
+        254,
+        301,
+        282,
+        329
+      ],
+      "area_um2": 1.0192,
+      "properties": {
+        "S_rel": -0.01748374218607973,
+        "S_contrast_sigma": -4.313377855297334,
+        "d_peak_sigma": 3.3048970950126098,
+        "dipole_z": 3.3660026898425093,
+        "eq_diameter_um": 1.1391601046359014,
+        "width_um": 1.1391601046359014,
+        "bsd_class": "compositional",
+        "bsd_object_label": 53,
+        "p_relief": 0.052765537053346634,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.313377855297334,
+          "S_rel": -0.01748374218607973,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.3048970950126098,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9472343921661377,
+          "p_raised": 0.0014906638534739614,
+          "p_pit": 0.051274873316287994,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -0.5277588367462158,
+          "h_extreme_nm": -8.7677583694458,
+          "h_sigma_nm": 1.4896362266323075,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.5391722319121668,
+      "score": 2.3478736900447226,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C043",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        533.0109289617486,
+        161.8879781420765
+      ],
+      "centroid_um": [
+        -528.1044597981146,
+        -57.55958758341811
+      ],
+      "bbox_px": [
+        523,
+        152,
+        545,
+        174
+      ],
+      "area_um2": 0.5856,
+      "properties": {
+        "S_rel": -0.01972230834353994,
+        "S_contrast_sigma": -4.866123384762442,
+        "d_peak_sigma": 3.0893501430928345,
+        "dipole_z": 4.712305847277285,
+        "eq_diameter_um": 0.8634865820595659,
+        "width_um": 0.8634865820595659,
+        "bsd_class": "compositional",
+        "bsd_object_label": 109,
+        "p_relief": 0.6391834616661072,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.866123384762442,
+          "S_rel": -0.01972230834353994,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.0893501430928345,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.36081624031066895,
+          "p_raised": 0.636987030506134,
+          "p_pit": 0.0021964283660054207,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6082654230953053,
+      "score": 2.2650447167760794,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C041",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        520.6194029850747,
+        439.6231343283582
+      ],
+      "centroid_um": [
+        -516.9950535506633,
+        -58.05524862248507
+      ],
+      "bbox_px": [
+        508,
+        427,
+        534,
+        453
+      ],
+      "area_um2": 0.8576,
+      "properties": {
+        "S_rel": -0.017475412764473952,
+        "S_contrast_sigma": -4.309381355472586,
+        "d_peak_sigma": 2.3093188493373513,
+        "dipole_z": 1.8801897778325591,
+        "eq_diameter_um": 1.0449546562243146,
+        "width_um": 1.0449546562243146,
+        "bsd_class": "compositional",
+        "bsd_object_label": 106,
+        "p_relief": 0.018208976835012436,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.309381355472586,
+          "S_rel": -0.017475412764473952,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.3093188493373513,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9817907810211182,
+          "p_raised": 0.0024541113525629044,
+          "p_pit": 0.01575486548244953,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -0.944556713104248,
+          "h_extreme_nm": -10.460780143737793,
+          "h_sigma_nm": 1.3510480607338946,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.5386726694340732,
+      "score": 2.1497217767158365,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C024",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        290.3890909090909,
+        222.61818181818182
+      ],
+      "centroid_um": [
+        -525.6752516510703,
+        -67.26446110552442
+      ],
+      "bbox_px": [
+        278,
+        210,
+        304,
+        237
+      ],
+      "area_um2": 0.88,
+      "properties": {
+        "S_rel": -0.01724780526216052,
+        "S_contrast_sigma": -4.253104717199647,
+        "d_peak_sigma": 2.3580376939687664,
+        "dipole_z": 1.208383920531596,
+        "eq_diameter_um": 1.0585134856802454,
+        "width_um": 1.0585134856802454,
+        "bsd_class": "compositional",
+        "bsd_object_label": 61,
+        "p_relief": 0.027288736775517464,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.253104717199647,
+          "S_rel": -0.01724780526216052,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.3580376939687664,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9727107882499695,
+          "p_raised": 0.004936149809509516,
+          "p_pit": 0.022352587431669235,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5316380896499558,
+      "score": 2.1211115099273767,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C047",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        586.6041666666666,
+        172.82916666666668
+      ],
+      "centroid_um": [
+        -527.6668122571309,
+        -55.41585807522138
+      ],
+      "bbox_px": [
+        578,
+        165,
+        596,
+        182
+      ],
+      "area_um2": 0.384,
+      "properties": {
+        "S_rel": 0.02501622889768762,
+        "S_contrast_sigma": 6.242591933661803,
+        "d_peak_sigma": 2.869317924952424,
+        "dipole_z": 4.010537631651757,
+        "eq_diameter_um": 0.6992309955789306,
+        "width_um": 0.6992309955789306,
+        "bsd_class": "compositional",
+        "bsd_object_label": 120,
+        "p_relief": 0.9163009524345398,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.242591933661803,
+          "S_rel": 0.02501622889768762,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.869317924952424,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.08369855582714081,
+          "p_raised": 0.0005663582705892622,
+          "p_pit": 0.915734589099884,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5462267941954078,
+      "score": 2.1130197625455525,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C059",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        703.9652173913043,
+        863.2939130434783
+      ],
+      "centroid_um": [
+        -500.0482224020585,
+        -50.72141604623587
+      ],
+      "bbox_px": [
+        690,
+        850,
+        718,
+        877
+      ],
+      "area_um2": 0.92,
+      "properties": {
+        "S_rel": -0.016853122700584144,
+        "S_contrast_sigma": -4.153029401217706,
+        "d_peak_sigma": 2.8321069495435904,
+        "dipole_z": 6.151117891344766,
+        "eq_diameter_um": 1.082303275961202,
+        "width_um": 1.082303275961202,
+        "bsd_class": "compositional",
+        "bsd_object_label": 144,
+        "p_relief": 0.12857510149478912,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.153029401217706,
+          "S_rel": -0.016853122700584144,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.8321069495435904,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.8714251518249512,
+          "p_raised": 0.03688693419098854,
+          "p_pit": 0.09168817102909088,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5191286751522133,
+      "score": 2.0679209738778126,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C028",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        340.39384615384614,
+        129.07692307692307
+      ],
+      "centroid_um": [
+        -529.4169020007207,
+        -65.2642708957342
+      ],
+      "bbox_px": [
+        331,
+        119,
+        351,
+        140
+      ],
+      "area_um2": 0.52,
+      "properties": {
+        "S_rel": 0.022880534539502895,
+        "S_contrast_sigma": 5.723520615683001,
+        "d_peak_sigma": 2.43943608441614,
+        "dipole_z": 0.9910112107316738,
+        "eq_diameter_um": 0.8136857890256438,
+        "width_um": 0.8136857890256438,
+        "bsd_class": "compositional",
+        "bsd_object_label": 69,
+        "p_relief": 0.8528804183006287,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.723520615683001,
+          "S_rel": 0.022880534539502895,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.43943608441614,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.14711898565292358,
+          "p_raised": 0.008621817454695702,
+          "p_pit": 0.8442586064338684,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5008080538722626,
+      "score": 2.0669797777927,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C007",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        82.28048780487805,
+        924.8252032520326
+      ],
+      "centroid_um": [
+        -497.5869707937163,
+        -75.58880522969292
+      ],
+      "bbox_px": [
+        73,
+        917,
+        92,
+        934
+      ],
+      "area_um2": 0.3936,
+      "properties": {
+        "S_rel": 0.020421923130999442,
+        "S_contrast_sigma": 5.108326075993398,
+        "d_peak_sigma": 2.866382703867524,
+        "dipole_z": 1.7915545409705467,
+        "eq_diameter_um": 0.7079174279587698,
+        "width_um": 0.7079174279587698,
+        "bsd_class": "compositional",
+        "bsd_object_label": 20,
+        "p_relief": 0.5914219617843628,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.108326075993398,
+          "S_rel": 0.020421923130999442,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.866382703867524,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.4085775315761566,
+          "p_raised": 0.00466943858191371,
+          "p_pit": 0.5867525339126587,
+          "verdict": "pit?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6385407594991748,
+      "score": 2.0464200435816244,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C014",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        209.18686868686868,
+        809.459595959596
+      ],
+      "centroid_um": [
+        -502.20159508541377,
+        -70.5125499944133
+      ],
+      "bbox_px": [
+        202,
+        800,
+        219,
+        819
+      ],
+      "area_um2": 0.3168,
+      "properties": {
+        "S_rel": 0.02143831736594559,
+        "S_contrast_sigma": 5.35098762461164,
+        "d_peak_sigma": 3.2380992449458916,
+        "dipole_z": 1.9156114893806286,
+        "eq_diameter_um": 0.6351080914081473,
+        "width_um": 0.6351080914081473,
+        "bsd_class": "compositional",
+        "bsd_object_label": 46,
+        "p_relief": 0.23038649559020996,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.35098762461164,
+          "S_rel": 0.02143831736594559,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.2380992449458916,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.7696138024330139,
+          "p_raised": 0.0007399275782518089,
+          "p_pit": 0.22964656352996826,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -6.850740909576416,
+          "h_extreme_nm": -35.4693717956543,
+          "h_sigma_nm": 6.649026524350834,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.668873453076455,
+      "score": 2.0145149403007694,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C010",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        130.50202429149797,
+        906.6761133603239
+      ],
+      "centroid_um": [
+        -498.3129343893847,
+        -73.65994377022813
+      ],
+      "bbox_px": [
+        122,
+        899,
+        140,
+        916
+      ],
+      "area_um2": 0.3952,
+      "properties": {
+        "S_rel": 0.020213610178105412,
+        "S_contrast_sigma": 5.058236611523218,
+        "d_peak_sigma": 2.641618465290579,
+        "dipole_z": 0.674875438833201,
+        "eq_diameter_um": 0.7093548252315878,
+        "width_um": 0.7093548252315878,
+        "bsd_class": "compositional",
+        "bsd_object_label": 29,
+        "p_relief": 0.590484082698822,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.058236611523218,
+          "S_rel": 0.020213610178105412,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.641618465290579,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.4095160961151123,
+          "p_raised": 0.003229839028790593,
+          "p_pit": 0.5872542262077332,
+          "verdict": "pit?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.6322795764404022,
+      "score": 2.010558723620409,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C033",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        397.90258449304173,
+        419.68986083499004
+      ],
+      "centroid_um": [
+        -517.792384490398,
+        -62.96392136216638
+      ],
+      "bbox_px": [
+        385,
+        408,
+        412,
+        432
+      ],
+      "area_um2": 0.8048000000000001,
+      "properties": {
+        "S_rel": -0.016997422972710785,
+        "S_contrast_sigma": -4.192787173548352,
+        "d_peak_sigma": 2.522823896381458,
+        "dipole_z": 2.5291154126287245,
+        "eq_diameter_um": 1.0122762397699845,
+        "width_um": 1.0122762397699845,
+        "bsd_class": "compositional",
+        "bsd_object_label": 82,
+        "p_relief": 0.01873411238193512,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.192787173548352,
+          "S_rel": -0.016997422972710785,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.522823896381458,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9812666773796082,
+          "p_raised": 0.0023378939367830753,
+          "p_pit": 0.01639621891081333,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -5.870644569396973,
+          "h_extreme_nm": -16.446231842041016,
+          "h_sigma_nm": 1.6358598655397913,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.524098396693544,
+      "score": 1.9713313707128237,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C016",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        222.44214876033058,
+        864.7809917355372
+      ],
+      "centroid_um": [
+        -499.9887392543761,
+        -69.98233879147483
+      ],
+      "bbox_px": [
+        214,
+        856,
+        232,
+        874
+      ],
+      "area_um2": 0.38720000000000004,
+      "properties": {
+        "S_rel": 0.02385118186540991,
+        "S_contrast_sigma": 5.955732057352085,
+        "d_peak_sigma": 2.6924022964837824,
+        "dipole_z": 2.038599353111788,
+        "eq_diameter_um": 0.7021384135065216,
+        "width_um": 0.7021384135065216,
+        "bsd_class": "compositional",
+        "bsd_object_label": 49,
+        "p_relief": 0.8308200836181641,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.955732057352085,
+          "S_rel": 0.02385118186540991,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.6924022964837824,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.16917969286441803,
+          "p_raised": 0.0033404105342924595,
+          "p_pit": 0.8274796605110168,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5211265550183074,
+      "score": 1.9312834968982129,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C012",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        192.2811059907834,
+        439.8640552995392
+      ],
+      "centroid_um": [
+        -516.985416711816,
+        -71.18878050225672
+      ],
+      "bbox_px": [
+        180,
+        429,
+        205,
+        453
+      ],
+      "area_um2": 0.6944,
+      "properties": {
+        "S_rel": -0.017445765358313214,
+        "S_contrast_sigma": -4.304585555682888,
+        "d_peak_sigma": 2.877624309353795,
+        "dipole_z": 4.5598573733850305,
+        "eq_diameter_um": 0.9402858819870141,
+        "width_um": 0.9402858819870141,
+        "bsd_class": "compositional",
+        "bsd_object_label": 40,
+        "p_relief": 0.021545395255088806,
+        "eds_group": "polymer-fine-C005",
+        "eds_group_size": 14
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.304585555682888,
+          "S_rel": -0.017445765358313214,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.877624309353795,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9784553647041321,
+          "p_raised": 0.016233032569289207,
+          "p_pit": 0.005312363617122173,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -8.042089462280273,
+          "h_extreme_nm": -18.673463821411133,
+          "h_sigma_nm": 1.7945526296307717,
+          "verdict": "pit"
+        }
+      },
+      "confidence": 0.538073194460361,
+      "score": 1.9300899848008928,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C025",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        311.70175438596493,
+        576.828947368421
+      ],
+      "centroid_um": [
+        -511.5068210290608,
+        -66.41195456644945
+      ],
+      "bbox_px": [
+        302,
+        569,
+        320,
+        586
+      ],
+      "area_um2": 0.3648,
+      "properties": {
+        "S_rel": -0.02030827280296099,
+        "S_contrast_sigma": -5.019322544711131,
+        "d_peak_sigma": 4.444242095722783,
+        "dipole_z": 7.127810400989903,
+        "eq_diameter_um": 0.6815260713423863,
+        "width_um": 0.6815260713423863,
+        "bsd_class": "compositional",
+        "bsd_object_label": 65,
+        "p_relief": 0.40199142694473267,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -5.019322544711131,
+          "S_rel": -0.02030827280296099,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.444242095722783,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.5980086922645569,
+          "p_raised": 0.3822201192378998,
+          "p_pit": 0.01977129653096199,
+          "verdict": "raised?"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": 4.563631057739258,
+          "h_extreme_nm": 30.3593807220459,
+          "h_sigma_nm": 5.567534774963966,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.6274153180888914,
+      "score": 1.902074998278675,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C050",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        615.4641909814324,
+        446.40583554376656
+      ],
+      "centroid_um": [
+        -516.723745502047,
+        -54.26145710263076
+      ],
+      "bbox_px": [
+        606,
+        436,
+        627,
+        458
+      ],
+      "area_um2": 0.6032000000000001,
+      "properties": {
+        "S_rel": -0.01784128741178226,
+        "S_contrast_sigma": -4.403062271734928,
+        "d_peak_sigma": 2.5275787237221348,
+        "dipole_z": 2.1069974895139767,
+        "eq_diameter_um": 0.8763664150252737,
+        "width_um": 0.8763664150252737,
+        "bsd_class": "compositional",
+        "bsd_object_label": 128,
+        "p_relief": 0.12236987799406052,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.403062271734928,
+          "S_rel": -0.01784128741178226,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.5275787237221348,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.8776295781135559,
+          "p_raised": 0.10591647028923035,
+          "p_pit": 0.01645340584218502,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -0.4865279197692871,
+          "h_extreme_nm": -15.242995262145996,
+          "h_sigma_nm": 3.0289875071155254,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.550382783966866,
+      "score": 1.8821331099251297,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C046",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        584.3028169014085,
+        4.528169014084507
+      ],
+      "centroid_um": [
+        -534.3988521632342,
+        -55.50791206583171
+      ],
+      "bbox_px": [
+        572,
+        2,
+        598,
+        9
+      ],
+      "area_um2": 0.2272,
+      "properties": {
+        "S_rel": 0.02670957765957893,
+        "S_contrast_sigma": 6.664030241107123,
+        "d_peak_sigma": 2.048032788551435,
+        "dipole_z": 0.7865978892838169,
+        "eq_diameter_um": 0.5378475848823986,
+        "width_um": 0.5378475848823986,
+        "bsd_class": "compositional",
+        "bsd_object_label": 117,
+        "p_relief": 0.9576507210731506,
+        "eds_group": "polymer-fine-C035",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 6.664030241107123,
+          "S_rel": 0.02670957765957893,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.048032788551435,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.042349331080913544,
+          "p_raised": 0.08358689397573471,
+          "p_pit": 0.8740638494491577,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5831026460968732,
+      "score": 1.8521925583029144,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C076",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        949.816,
+        407.4
+      ],
+      "centroid_um": [
+        -518.2839789237976,
+        -40.88738474188805
+      ],
+      "bbox_px": [
+        938,
+        395,
+        963,
+        421
+      ],
+      "area_um2": 0.8,
+      "properties": {
+        "S_rel": -0.016282869606852768,
+        "S_contrast_sigma": -4.009836292682092,
+        "d_peak_sigma": 3.0387875113916127,
+        "dipole_z": 5.1682602394756545,
+        "eq_diameter_um": 1.009253008808064,
+        "width_um": 1.009253008808064,
+        "bsd_class": "compositional",
+        "bsd_object_label": 193,
+        "p_relief": 0.024689646437764168,
+        "eds_group": "polymer-fine-C069",
+        "eds_group_size": 16
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -4.009836292682092,
+          "S_rel": -0.016282869606852768,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.0387875113916127,
+          "verdict": "relief dipole detected"
+        },
+        "relief_classifier": {
+          "p_flat": 0.9753104448318481,
+          "p_raised": 0.01933925226330757,
+          "p_pit": 0.005350393708795309,
+          "verdict": "flat (contrast is compositional)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5012295365852615,
+      "score": 1.797663046908865,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C068",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        853.9024390243902,
+        702.0341463414634
+      ],
+      "centroid_um": [
+        -506.4986130701391,
+        -44.72392718091244
+      ],
+      "bbox_px": [
+        846,
+        694,
+        863,
+        710
+      ],
+      "area_um2": 0.328,
+      "properties": {
+        "S_rel": 0.023628065601032366,
+        "S_contrast_sigma": 5.8953997118495876,
+        "d_peak_sigma": 3.045538355017696,
+        "dipole_z": 0.9163869450617821,
+        "eq_diameter_um": 0.6462372402400943,
+        "width_um": 0.6462372402400943,
+        "bsd_class": "compositional",
+        "bsd_object_label": 173,
+        "p_relief": 0.8138070702552795,
+        "eds_group": "polymer-fine-C065",
+        "eds_group_size": 6
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.8953997118495876,
+          "S_rel": 0.023628065601032366,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.045538355017696,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.18619275093078613,
+          "p_raised": 0.0009116160799749196,
+          "p_pit": 0.8128954768180847,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5158474747868389,
+      "score": 1.7416925197185187,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C034",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        425.53478260869565,
+        902.3782608695652
+      ],
+      "centroid_um": [
+        -498.484848489015,
+        -61.85863343754022
+      ],
+      "bbox_px": [
+        417,
+        895,
+        435,
+        911
+      ],
+      "area_um2": 0.368,
+      "properties": {
+        "S_rel": 0.0218103085950474,
+        "S_contrast_sigma": 5.447406883346495,
+        "d_peak_sigma": 2.9667627585466723,
+        "dipole_z": 1.2323337764890145,
+        "eq_diameter_um": 0.6845086942198323,
+        "width_um": 0.6845086942198323,
+        "bsd_class": "compositional",
+        "bsd_object_label": 86,
+        "p_relief": 0.8664791584014893,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.447406883346495,
+          "S_rel": 0.0218103085950474,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.9667627585466723,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.13352081179618835,
+          "p_raised": 0.0027860826812684536,
+          "p_pit": 0.8636930584907532,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.47664810229281823,
+      "score": 1.5751125537534196,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C053",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        625.1081081081081,
+        878.0324324324324
+      ],
+      "centroid_um": [
+        -499.4586816265003,
+        -53.87570041756372
+      ],
+      "bbox_px": [
+        618,
+        871,
+        633,
+        886
+      ],
+      "area_um2": 0.29600000000000004,
+      "properties": {
+        "S_rel": 0.02305544596666187,
+        "S_contrast_sigma": 5.750578399681667,
+        "d_peak_sigma": 2.70835036768267,
+        "dipole_z": -0.3937198163825207,
+        "eq_diameter_um": 0.6139046385568432,
+        "width_um": 0.6139046385568432,
+        "bsd_class": "compositional",
+        "bsd_object_label": 132,
+        "p_relief": 0.7248934507369995,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.750578399681667,
+          "S_rel": 0.02305544596666187,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.70835036768267,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.2751065194606781,
+          "p_raised": 0.002151121385395527,
+          "p_pit": 0.7227423191070557,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.5031756099721458,
+      "score": 1.5742618315789014,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C026",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        314.31413612565444,
+        944.9162303664922
+      ],
+      "centroid_um": [
+        -496.78332970913794,
+        -66.30745929686188
+      ],
+      "bbox_px": [
+        307,
+        938,
+        323,
+        953
+      ],
+      "area_um2": 0.30560000000000004,
+      "properties": {
+        "S_rel": 0.0220276822270995,
+        "S_contrast_sigma": 5.499539003282657,
+        "d_peak_sigma": 2.2265036830133864,
+        "dipole_z": -0.8083392646265175,
+        "eq_diameter_um": 0.6237804139848139,
+        "width_um": 0.6237804139848139,
+        "bsd_class": "compositional",
+        "bsd_object_label": 66,
+        "p_relief": 0.7067874670028687,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.499539003282657,
+          "S_rel": 0.0220276822270995,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.2265036830133864,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.293212890625,
+          "p_raised": 0.009469235315918922,
+          "p_pit": 0.6973182559013367,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.4812096627872325,
+      "score": 1.4629763343810915,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C001",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        5.428571428571429,
+        943.4464285714286
+      ],
+      "centroid_um": [
+        -496.8421217809405,
+        -78.66288188474519
+      ],
+      "bbox_px": [
+        4,
+        936,
+        9,
+        954
+      ],
+      "area_um2": 0.0896,
+      "properties": {
+        "S_rel": 0.02081659571774641,
+        "S_contrast_sigma": 5.199031820163984,
+        "d_peak_sigma": 4.455986002664136,
+        "dipole_z": -0.25781306148332495,
+        "eq_diameter_um": 0.3377606596515802,
+        "width_um": 0.3377606596515802,
+        "bsd_class": "compositional",
+        "bsd_object_label": 2,
+        "p_relief": 0.4163683354854584,
+        "eds_group": "polymer-fine-C031",
+        "eds_group_size": 22
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.199031820163984,
+          "S_rel": 0.02081659571774641,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.455986002664136,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.5836315751075745,
+          "p_raised": 0.0017880559898912907,
+          "p_pit": 0.4145802855491638,
+          "verdict": "pit?"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.649878977520498,
+      "score": 1.0113674423444736,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "polymer-fine-C038",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        499.4390243902439,
+        994.7439024390244
+      ],
+      "centroid_um": [
+        -494.79022282623663,
+        -58.902463766278295
+      ],
+      "bbox_px": [
+        492,
+        991,
+        508,
+        998
+      ],
+      "area_um2": 0.1312,
+      "properties": {
+        "S_rel": 0.022340673977248038,
+        "S_contrast_sigma": 5.573252222272461,
+        "d_peak_sigma": 3.372407729529266,
+        "dipole_z": 1.601297470436657,
+        "eq_diameter_um": 0.4087163175960233,
+        "width_um": 0.4087163175960233,
+        "bsd_class": "compositional",
+        "bsd_object_label": 101,
+        "p_relief": 0.8446348905563354,
+        "eds_group": "polymer-fine-C051",
+        "eds_group_size": 7
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 5.573252222272461,
+          "S_rel": 0.022340673977248038,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 3.372407729529266,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.1553650051355362,
+          "p_raised": 0.0010592601029202342,
+          "p_pit": 0.843575656414032,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 0.0,
+          "verdict": "not covered (0% of the object)"
+        }
+      },
+      "confidence": 0.4876595694488403,
+      "score": 0.9844470599097288,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    },
+    {
+      "id": "polymer-fine-C052",
+      "kind": "compositional_bright",
+      "source": "composition",
+      "centroid_px": [
+        621.3174603174604,
+        678.1587301587301
+      ],
+      "centroid_um": [
+        -507.4536297174484,
+        -54.027326329189634
+      ],
+      "bbox_px": [
+        617,
+        674,
+        627,
+        683
+      ],
+      "area_um2": 0.1008,
+      "properties": {
+        "S_rel": 0.018953841766116142,
+        "S_contrast_sigma": 4.721731326279404,
+        "d_peak_sigma": 2.134843559611922,
+        "dipole_z": -0.8572234759701325,
+        "eq_diameter_um": 0.3582492792865108,
+        "width_um": 0.3582492792865108,
+        "bsd_class": "compositional",
+        "bsd_object_label": 131,
+        "p_relief": 0.703050971031189,
+        "eds_group": "polymer-fine-C065",
+        "eds_group_size": 6
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": 4.721731326279404,
+          "S_rel": 0.018953841766116142,
+          "verdict": "brighter (higher mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 2.134843559611922,
+          "verdict": "no relief dipole"
+        },
+        "relief_classifier": {
+          "p_flat": 0.2969491183757782,
+          "p_raised": 0.00011623332829913124,
+          "p_pit": 0.702934741973877,
+          "verdict": "pit (contrast may be partly shading)"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": -0.7743160724639893,
+          "h_extreme_nm": -6.0707502365112305,
+          "h_sigma_nm": 10.483404557305704,
+          "verdict": "flat within noise"
+        }
+      },
+      "confidence": 0.4131514910494478,
+      "score": 0.6193567312575216,
+      "recommendations": [],
+      "flags": [
+        "relief classifier sees relief here: BSD contrast may be partly topographic"
+      ]
+    }
+  ]
+}

@@ -306,3 +306,174 @@ def test_auto_phase_map_with_relief_mask():
     assert np.mean(pm.labels[ok] == phase[ok]) > 0.95
     un = phase_map_by_contrast(S, valid, 0.03, relief=None, smooth_um=0.3, n_phases="auto").info["n_phases_choice"]
     assert un.n_phases == 2 and un.table[2]["passes"]             # documented behaviour, see docstring
+
+
+# ------------------------------------------------------------------ pipeline
+
+def test_relief_scores_perfect_and_flat_only():
+    from corrai.composition.bsd_classifier import ReliefLabels, relief_scores
+    lab = np.array([[0, 1, 2, -1]], np.int8)
+    rl = ReliefLabels(lab, np.zeros(lab.shape), 1.0, np.ones(lab.shape, bool))
+    perfect = np.eye(3)[np.clip(lab, 0, 2)].astype(float)
+    s = relief_scores(perfect, rl)
+    assert s["balanced_accuracy"] == 1.0 and s["relief_found"] == 1.0 and s["flat_kept"] == 1.0
+    flat = np.zeros(lab.shape + (3,)); flat[..., 0] = 1
+    s = relief_scores(flat, rl)
+    assert abs(s["balanced_accuracy"] - 1 / 3) < 1e-9 and s["relief_found"] == 0.0
+
+
+def test_phase_stage_scores_against_reference():
+    from types import SimpleNamespace
+    from corrai.composition.pipeline import CompositionConfig, phase_stage
+    S, valid, relief, truth3 = _phase_scene(2)
+    # reference: 1 = darker phase, 0 = brighter (as for brass Cu-rich / Zn-rich)
+    truth = np.where(truth3 == 1, 1, 0)
+    P = relief.astype(float)                              # a perfect relief detector
+    cfg = CompositionConfig(phase_scales_um=(0.6,))
+    m, arr = phase_stage(SimpleNamespace(total=S, valid=valid), 0.05, P, cfg, truth=truth,
+                         afm_area=np.ones_like(valid), afm_relief=relief)
+    for nm in ("no mask", "relief model"):
+        assert m[nm]["n_phases"] == 2
+        assert m[nm]["scores_vs_reference"]["AFM area, far from relief"] > 0.95
+    assert m["relief model"]["masked_fraction"] > 0.05 and arr["relief model"].relief.any()
+
+
+@requires_data
+def test_afm_pair_finds_trace_and_retrace(data_root):
+    from corrai.composition.pipeline import afm_pair
+    from corrai.loaders import load_sample
+    assert afm_pair(load_sample(data_root, "brass").fields["main"]) == ("afm_height_trace_processed", "afm_height_retrace_processed")
+    pol = load_sample(data_root, "polymer").fields
+    assert afm_pair(pol["fine"]) == ("afm_topography_trace_processed", "afm_topography_retrace_processed")
+    assert afm_pair(pol["broad"]) == ("afm_topography_trace", "afm_topography_retrace")
+    assert afm_pair(load_sample(data_root, "wire").fields["wire10"]) is None      # retrace only
+
+
+def test_composition_features_feed_the_feature_tools():
+    """Compositional objects and phase regions become Feature records that the topography-side
+    tools (query, measurement_plan) accept, and survive a JSON round trip."""
+    import json
+    from corrai.composition.bsd_contrast import analyse_bsd_contrast
+    from corrai.composition.features import feature_from_dict, object_features, phase_features
+    from corrai.features.recommend import measurement_plan, query
+    from corrai.features.schema import Grid
+    fld, disk = _quadrant_field()
+    _, ob = analyse_bsd_contrast(fld, smooth_px=2.0)
+    grid = Grid((200, 200), (0.1, 0.1), (0.0, 0.0), "syn")
+    P = np.zeros((200, 200, 3)); P[..., 0] = 1                    # classifier: all flat
+    feats = object_features(ob, grid, prefix="syn", p_relief=P, eds_resolution_um=0.9)
+    bright = [f for f in feats if f.kind == "compositional_bright"]
+    assert len(bright) >= 1
+    f = min(bright, key=lambda f: (f.centroid_px[0] - 100) ** 2 + (f.centroid_px[1] - 60) ** 2)
+    assert abs(f.centroid_px[1] - 60) < 3 and f.source == "composition" and f.confidence > 0.5
+    assert f.evidence["relief_classifier"]["verdict"].startswith("flat")
+    # AFM / EDS are evidence only: the recommendations do not change when they are given
+    afm_area = np.ones((200, 200), bool)
+    eds = {"eds_X": np.random.default_rng(0).normal(size=(200, 200))}
+    with_ref = object_features(ob, grid, prefix="syn", p_relief=P, eds_resolution_um=0.9, afm_area=afm_area, eds_maps=eds)
+    assert [g.recommendations for g in with_ref] == [g.recommendations for g in feats]
+    assert all("afm" in g.evidence and "eds_X" in g.evidence for g in with_ref)
+    assert not any("afm" in g.evidence for g in feats)
+    # no topographic object is converted (the bump at col 140)
+    assert not any(abs(g.centroid_px[1] - 140) < 8 and abs(g.centroid_px[0] - 100) < 8 for g in feats)
+    # phase regions: two halves
+    labels = np.zeros((200, 200), np.int8); labels[:, 100:] = 1
+    S = np.where(labels == 1, 1.01, 1.0)
+    ph = phase_features(labels, S, grid, prefix="syn", n_phases=2, separation_D=4.0, map_box_um=6.0)
+    assert sorted(p.properties["phase_index"] for p in ph) == [0, 1] and all(p.kind == "phase" for p in ph)
+    recs = [r for p in ph for r in p.recommendations]
+    points = [r for r in recs if r["action"] == "EDS point spectrum"]
+    maps = [r for r in recs if r["action"] == "EDS map"]
+    assert len(points) == 2 and len(maps) == 1                              # one point per phase, one boundary map
+    x0, _, side, _ = maps[0]["scan_box_um"]
+    assert x0 < 10.0 < x0 + side                                            # the map straddles the boundary (col 100 = 10 µm)
+    assert all(abs(r["position_um"][0] - 10.0) > 3 for r in points)         # points deep inside each phase
+    allf = feats + ph
+    back = [feature_from_dict(json.loads(json.dumps(x.to_dict()))) for x in allf]
+    assert [b.id for b in back] == [x.id for x in allf]
+    assert query(back, kind="phase", top=5) and measurement_plan(back)
+    assert phase_features(labels, S, grid, prefix="syn", n_phases=1, separation_D=0.0) == []
+
+
+def test_composition_recommendations_points_maps_clusters():
+    """Isolated small objects → point spectrum, large → map, a tight group → one map for the group."""
+    from types import SimpleNamespace
+    from corrai.composition.features import object_features
+    from corrai.features.schema import Grid
+    labels = np.zeros((300, 300), np.int32)
+    rows = []
+
+    def add(lab, r, c, rad):
+        yy, xx = np.mgrid[:300, :300]
+        labels[(yy - r) ** 2 + (xx - c) ** 2 <= rad ** 2] = lab
+        rows.append({"label": lab, "class": "compositional", "S_rel": -0.03, "S_contrast": -8.0, "d_peak": 1.0,
+                     "dipole": 0.1, "relief_detected": False})
+    add(1, 40, 40, 2)                      # isolated, 0.4 µm → point
+    add(2, 40, 250, 8)                     # 1.6 µm → map, and it takes in object 3, 4 µm away
+    add(3, 80, 250, 2)
+    for i, c in enumerate((150, 160, 170, 180)):
+        add(10 + i, 220, c, 2)             # four small objects 1 µm apart → one group map
+    ob = SimpleNamespace(labels=labels, table=rows)
+    grid = Grid((300, 300), (0.1, 0.1), (0.0, 0.0), "syn")
+    feats = object_features(ob, grid, prefix="syn", eds_resolution_um=0.9, cluster_um=5.0, cluster_min=3)
+    by = {f.properties["bsd_object_label"]: f for f in feats}
+    assert [r["action"] for r in by[1].recommendations] == ["EDS point spectrum"]
+    assert [r["action"] for r in by[2].recommendations] == ["EDS map"] and by[3].recommendations == []
+    assert by[3].properties["eds_group"] == by[2].id
+    group = [by[k] for k in (10, 11, 12, 13)]
+    recs = [r for f in group for r in f.recommendations]
+    assert len(recs) == 1 and recs[0]["action"] == "EDS map" and recs[0]["why"].startswith("4 compositional objects")
+    assert all(f.properties["eds_group_size"] == 4 for f in group)
+
+
+def test_composition_group_maps_are_capped():
+    """A chain of objects longer than max_map_um is split into maps that each fit in the cap."""
+    from types import SimpleNamespace
+    from corrai.composition.features import object_features
+    from corrai.features.schema import Grid
+    labels = np.zeros((100, 600), np.int32)
+    yy, xx = np.mgrid[:100, :600]
+    rows = []
+    for i, c in enumerate(range(20, 590, 20)):        # 29 objects, 2 µm apart, a 57 µm chain
+        labels[(yy - 50) ** 2 + (xx - c) ** 2 <= 4] = i + 1
+        rows.append({"label": i + 1, "class": "compositional", "S_rel": 0.03, "S_contrast": 8.0, "d_peak": 1.0,
+                     "dipole": 0.1, "relief_detected": False})
+    grid = Grid((100, 600), (0.1, 0.1), (0.0, 0.0), "syn")
+    feats = object_features(SimpleNamespace(labels=labels, table=rows), grid, prefix="syn",
+                            cluster_um=5.0, cluster_min=3, max_map_um=20.0)
+    maps = [r for f in feats for r in f.recommendations if r["action"] == "EDS map"]
+    assert len(maps) >= 3 and all(r["scan_box_um"][2] <= 20.0 + 1e-9 for r in maps)
+    covered = sum(f.properties.get("eds_group_size", 0) > 0 for f in feats)
+    points = sum(r["action"] == "EDS point spectrum" for f in feats for r in f.recommendations)
+    assert covered + points == len(feats)                 # every object is measured once
+
+
+def test_points_inside_maps_keep_contrast_representatives():
+    """Points inside any EDS map are dropped unless their BSD contrast differs by ≥ 2σ from the points
+    kept so far, in any map; points outside every map stay."""
+    import importlib.util
+    from pathlib import Path
+    from corrai.features.schema import Feature
+    path = Path(__file__).resolve().parents[1] / "scripts" / "run_features.py"
+    spec = importlib.util.spec_from_file_location("run_features_mod", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    def feat(i, z, kind="pit"):
+        return Feature(id=i, kind=kind, source="t", centroid_px=(0, 0), centroid_um=(0, 0), bbox_px=(0, 0, 1, 1),
+                       area_um2=1.0, evidence={"bsd_composition": {"zscore_vs_ring": z}})
+    zs = {"a": -5.0, "b": -4.5, "c": -2.5, "d": 3.0, "e": -4.8, "out": -4.0}
+    feats = {k: feat(k, v) for k, v in zs.items()}
+    feats["ph"] = Feature(id="ph", kind="phase", source="t", centroid_px=(0, 0), centroid_um=(0, 0), bbox_px=(0, 0, 1, 1), area_um2=1.0)
+    plan = [{"action": "EDS map", "priority": 1.0, "scan_box_um": [0, 0, 10, 10], "members": ["M"]},
+            {"action": "EDS map", "priority": 0.8, "scan_box_um": [20, 20, 10, 10], "members": ["N"]}]
+    for k, xy in (("a", (1, 1)), ("b", (2, 2)), ("c", (3, 3)), ("d", (4, 4)), ("e", (25, 25)), ("out", (50, 50)), ("ph", (5, 5))):
+        plan.append({"action": "EDS point spectrum", "priority": 0.5, "position_um": list(xy), "members": [k]})
+    out = mod.points_inside_maps(plan, feats, min_contrast_diff=2.0)
+    kept = {p["members"][0] for p in out if p["action"] == "EDS point spectrum"}
+    # b (same map) and e (other map) are within 2σ of a; c, d differ enough; out is not in a map
+    assert kept == {"a", "c", "d", "out", "ph"}       # the phase point is always kept
+    maps = {p["members"][0]: p for p in out if p["action"] == "EDS map"}
+    assert maps["M"]["covers"] == ["b"] and maps["N"]["covers"] == ["e"]
+    assert sorted(next(p for p in out if p["members"] == ["a"])["represents"]) == ["b", "e"]
+    assert [p["step"] for p in out] == list(range(1, len(out) + 1))

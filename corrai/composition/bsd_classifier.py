@@ -253,6 +253,19 @@ def spatial_cv(F: np.ndarray, rl: ReliefLabels, n_blocks: int = 4, buffer_um: fl
     return CVResult(oof, fold_map, C, rec, prec, float(np.mean(list(rec.values()))), n_blocks)
 
 
+def relief_scores(P: np.ndarray, rl: ReliefLabels) -> dict:
+    """Scores of a probability map against relief labels: balanced accuracy and recall per class
+    (argmax), plus relief vs flat with P(raised) + P(pit) > 0.5 (``relief_found``, ``flat_kept``)."""
+    lab = rl.labels >= 0
+    y = rl.labels[lab]
+    pred = np.argmax(np.nan_to_num(P, nan=-1), -1)[lab]
+    rec = [float(np.mean(pred[y == c] == c)) if (y == c).any() else float("nan") for c in range(len(CLASSES))]
+    yt = y > 0
+    yp = (np.nan_to_num(P[..., 1] + P[..., 2]) > 0.5)[lab]
+    return {"balanced_accuracy": float(np.nanmean(rec)), **{f"recall_{c}": r for c, r in zip(CLASSES, rec)},
+            "relief_found": float(np.mean(yp[yt])), "flat_kept": float(np.mean(~yp[~yt]))}
+
+
 # ------------------------------------------------------------------ contrast map
 
 def contrast_map(bc: BSDContrast, proba: np.ndarray, s_thresh: float = 4.0, d_thresh: float = 5.0,

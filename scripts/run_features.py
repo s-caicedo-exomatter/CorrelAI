@@ -7,17 +7,30 @@ Height product per field (team decision, 15 Dec):
   on the SE grid; polymer heights are flagged relative (gain not transferable);
 * wire: no BSD, so the 20 µm AFM topography itself, on its own grid (positions nominal).
 
-Extra evidence (to be replaced/extended by the composition module):
+Extra evidence:
 * brass: Cu and Zn Kα maps recomputed from the EDS cube, warped to SE;
 * polymer: FIRE stiffness (log) warped to SE;
-* wire: EDS Cu / Nb / Sn maps warped to the AFM grid.
+* wire: EDS Cu / Nb / Sn maps warped to the AFM grid;
+* from the composition pipeline (``report/composition/<sample>_<field>/maps.npz``, if present):
+  ``bsd_phase`` (automatic BSD phase map, only with ≥ 2 phases). It comes from the BSD images
+  only; EDS maps from the composition pipeline are used there for validation, not passed here.
 
-Writes ``<sample>_<field>.json`` (stats, all features, plan, demo queries),
+Composition features (``report/composition/<sample>_<field>/features.json``, if present) are
+loaded next to the relief features: ``measurement_plan_combined`` merges both, with each
+source's priorities divided by its top score (the two scores have different units). EDS point
+spectra that fall inside a planned EDS map are dropped, except one representative per distinct
+BSD contrast level (≥ ``--rep-contrast-sigma`` apart), compared across all maps of the field.
+The EDS steps of that plan are drawn on the BSD sum in ``<sample>_<field>_eds.png``.
+
+Run ``scripts/run_composition.py`` first to include the composition side.
+
+Writes ``<sample>_<field>.json`` (stats, all features, plan, combined plan, demo queries),
 ``<sample>_<field>.png`` and ``summary.md``.
 """
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -34,6 +47,7 @@ import numpy as np  # noqa: E402
 
 from corrai.features.recommend import InstrumentTiming, measurement_plan, query, recommend, roughness_advice  # noqa: E402
 from corrai.features.schema import Grid  # noqa: E402
+from corrai.composition.features import feature_from_dict  # noqa: E402
 from corrai.features.topography import detect_relief_features  # noqa: E402
 from corrai.height_from_bsd.sfs_calibration import calibrate_sfs  # noqa: E402
 from corrai.loaders import load_sample  # noqa: E402
@@ -92,6 +106,110 @@ def wire_inputs(fld, reg):
                 relative_scale=False), abs(afm.pixel_size_um[1]), {"height_source": afm.key + " (AFM itself)"}
 
 
+def composition_evidence(comp_dir: Path, s: str, fname: str, shape) -> dict[str, np.ndarray]:
+    """BSD phase map from ``run_composition.py`` on the SE grid, as extra evidence (BSD-derived only)."""
+    p = comp_dir / f"{s}_{fname}" / "maps.npz"
+    if not p.exists():
+        return {}
+    d = np.load(p)
+    out = {}
+    if "phases_no_mask" in d and d["phases_no_mask"].shape == tuple(shape):
+        ph = d["phases_no_mask"].astype(np.float32)
+        if len(np.unique(ph[ph >= 0])) >= 2:
+            out["bsd_phase"] = np.where(ph >= 0, ph, np.nan)
+    return out
+
+
+def composition_features(comp_dir: Path, s: str, fname: str) -> list:
+    p = comp_dir / f"{s}_{fname}" / "features.json"
+    if not p.exists():
+        return []
+    return [feature_from_dict(d) for d in json.loads(p.read_text())["features"]]
+
+
+def eds_plan_figure(comp_dir: Path, s: str, fname: str, comp_feats, feats, plan, grid, path: Path) -> None:
+    """EDS part of the combined plan on the BSD sum (needs ``maps.npz`` from ``run_composition.py``)."""
+    from corrai.composition.plots import plot_eds_plan
+    p = comp_dir / f"{s}_{fname}" / "maps.npz"
+    if not p.exists():
+        return
+    d = np.load(p)
+    n_map = sum(x["action"] == "EDS map" for x in plan)
+    n_pt = sum(x["action"] == "EDS point spectrum" for x in plan)
+    title = (f"{s}/{fname}: EDS plan from BSD ({len(comp_feats)} composition features + relief features): "
+             f"{n_map} maps, {n_pt} point spectra"
+             + ("; positions NOMINAL" if grid.registration_status != "registered" else ""))
+    plot_eds_plan(d["S"].astype(np.float32), d["valid"], d["contrast_type"] if "contrast_type" in d else None,
+                  d["phases_no_mask"] if "phases_no_mask" in d else None, comp_feats, feats, plan, grid, title, path)
+
+
+def _bsd_contrast(f) -> float | None:
+    """BSD contrast of a feature in noise units (``bsd_composition.zscore_vs_ring``), None if missing."""
+    z = (f.evidence.get("bsd_composition") or {}).get("zscore_vs_ring")
+    return float(z) if z is not None and np.isfinite(z) else None
+
+
+def points_inside_maps(plan: list[dict], feats_by_id: dict, min_contrast_diff: float = 2.0) -> list[dict]:
+    """Drop EDS point spectra that fall inside a planned EDS map, keeping representatives.
+
+    A map already measures every spot inside it, so a separate point spectrum there adds counts
+    but no new location. All points inside any map are compared together: taken in order of |BSD
+    contrast|, a point is kept as a representative only if its contrast differs by at least
+    ``min_contrast_diff`` σ from every representative already kept, in any map. That leaves one
+    spot per distinct contrast level in the whole field, measured with the better counting
+    statistics of a point spectrum. Dropped points are listed on their map (``covers``) and on the
+    representative with the closest contrast (``represents``). Points outside every map, and the
+    point spectrum of each BSD phase (kind ``phase``), are always kept.
+    """
+    def inside(xy, b):
+        return b[0] <= xy[0] <= b[0] + b[2] and b[1] <= xy[1] <= b[1] + b[3]
+
+    maps = [p for p in plan if p["action"] == "EDS map" and p.get("scan_box_um")]
+    host, z = {}, {}
+    for p in plan:
+        if p["action"] != "EDS point spectrum" or p.get("position_um") is None:
+            continue
+        f = feats_by_id.get(p["members"][0])
+        if f is not None and f.kind == "phase":
+            continue                                     # one point per phase is always kept
+        hosts = [m for m in maps if inside(p["position_um"], m["scan_box_um"])]
+        if hosts:
+            host[id(p)] = max(hosts, key=lambda m: m["priority"])
+            z[id(p)] = _bsd_contrast(f) if f is not None else None
+    pts = sorted((p for p in plan if id(p) in host), key=lambda p: -abs(z[id(p)]) if z[id(p)] is not None else 0)
+    kept = []
+    for p in pts:
+        zp = z[id(p)]
+        if zp is not None and all(abs(zp - z[id(k)]) >= min_contrast_diff for k in kept):
+            kept.append(p)
+            p["representative_in_map"] = host[id(p)]["members"][0]
+            p["represents"] = []
+    drop = set()
+    for p in pts:
+        if p in kept:
+            continue
+        drop.add(id(p))
+        host[id(p)].setdefault("covers", []).extend(p["members"])
+        if kept and z[id(p)] is not None:
+            min(kept, key=lambda k: abs(z[id(k)] - z[id(p)]))["represents"].extend(p["members"])
+    out = [p for p in plan if id(p) not in drop]
+    for i, p in enumerate(out, 1):
+        p["step"] = i
+    return out
+
+
+def combined_plan(sources: list[list], min_contrast_diff: float = 2.0) -> list[dict]:
+    """Measurement plan over several feature lists, each source's priorities scaled to its top score;
+    point spectra inside a planned EDS map are reduced to representatives (:func:`points_inside_maps`)."""
+    scaled = []
+    for feats in sources:
+        top = max((f.score for f in feats), default=0.0) or 1.0
+        scaled += [dataclasses.replace(f, recommendations=[dict(r, priority=r["priority"] / top) for r in f.recommendations])
+                   for f in feats]
+    plan = measurement_plan(scaled, InstrumentTiming())
+    return points_inside_maps(plan, {f.id: f for f in scaled}, min_contrast_diff)
+
+
 def plot(feats, maps, plan, grid, title, out, n_show=15):
     rel = maps["relief"] * 1e3
     fig, ax = plt.subplots(1, 3, figsize=(20, 7))
@@ -139,7 +257,11 @@ def main() -> None:
     ap.add_argument("--data", default="Data")
     ap.add_argument("--reg", default="report/registration")
     ap.add_argument("--out", default="report/features")
+    ap.add_argument("--composition", default="report/composition", help="composition report (maps.npz, features.json)")
+    ap.add_argument("--rep-contrast-sigma", type=float, default=2.0,
+                    help="EDS points inside a map are kept only if their BSD contrast differs by this many σ")
     args = ap.parse_args()
+    comp_dir = Path(args.composition)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -151,6 +273,7 @@ def main() -> None:
             inp, afm_pitch, info = wire_inputs(fld, reg)
         else:
             inp, afm_pitch, info = bsd_field_inputs(s, fname, fld, reg)
+            inp["extra_evidence"].update(composition_evidence(comp_dir, s, fname, inp["z"].shape))
         feats, maps, stats = detect_relief_features(**inp)
         # global consistency: does the height correlate with each evidence map at all?
         cons = {}
@@ -171,6 +294,8 @@ def main() -> None:
                 f.properties["afm_coverage"] = 1.0
         recommend(feats, inp["grid"], afm_pitch)
         plan = measurement_plan(feats, InstrumentTiming())
+        comp_feats = composition_features(comp_dir, s, fname)
+        plan_combined = combined_plan([feats, comp_feats], args.rep_contrast_sigma) if comp_feats else None
         demo = {}
         if s == "brass":
             q = query(feats, min_abs_relief_nm=15, evidence={"eds_Cu_fraction": 0.6}, min_confidence=0.3)
@@ -179,9 +304,23 @@ def main() -> None:
                  "Cu_fraction_percentile": round(f.evidence["eds_Cu_fraction"]["level_percentile_in_field"], 2),
                  "where_to_measure_roughness": roughness_advice(f, afm_pitch),
                  "recommendations": f.recommendations} for f in q]
+        if "bsd_phase" in inp["extra_evidence"]:
+            q = query(feats, kind=["pit", "groove"], evidence={"bsd_phase": 0.6}, min_confidence=0.3)
+            demo["Pits and grooves in the brighter BSD phase (composition map from run_composition.py)"] = [
+                {"id": f.id, "kind": f.kind, "relief_nm": round(f.properties["mean_relief_nm"], 1),
+                 "bsd_phase_percentile": round(f.evidence["bsd_phase"]["level_percentile_in_field"], 2)} for f in q]
+        if comp_feats:
+            q = query(comp_feats, kind=["compositional_bright", "compositional_dark"], min_confidence=0.5, top=5)
+            demo["Strongest compositional objects (composition features) and what to measure"] = [
+                {"id": f.id, "kind": f.kind, "S_rel": round(f.properties["S_rel"], 4),
+                 "evidence": {k: v["verdict"] for k, v in f.evidence.items()},
+                 "recommendations": [r["action"] for r in f.recommendations]} for f in q]
         payload = {"sample": s, "field": fname, **info, "grid": {"name": inp["grid"].name,
                    "pitch_um": inp["grid"].pitch_um, "registration_status": inp["grid"].registration_status},
                    "stats": stats, "measurement_plan": plan, "queries": demo,
+                   "composition": {"n_features": len(comp_feats),
+                                   "evidence_maps": sorted(k for k in inp["extra_evidence"] if k == "bsd_phase")},
+                   "measurement_plan_combined": plan_combined,
                    "features": [f.to_dict() for f in feats[:150]]}
         (out / f"{s}_{fname}.json").write_text(json.dumps(payload, indent=2, default=float))
         title = (f"{s}/{fname}: {stats['n_features']} relief features ({info['height_source']}); "
@@ -189,6 +328,8 @@ def main() -> None:
                  + ("; heights RELATIVE" if inp["relative_scale"] else "")
                  + ("; positions NOMINAL" if inp["grid"].registration_status != "registered" else ""))
         plot(feats, maps, plan, inp["grid"], title, out / f"{s}_{fname}.png")
+        if plan_combined:
+            eds_plan_figure(comp_dir, s, fname, comp_feats, feats, plan_combined, inp["grid"], out / f"{s}_{fname}_eds.png")
         for f in feats[:5]:
             rows.append({"field": f"{s}/{fname}", "id": f.id, "kind": f.kind,
                          "relief_nm": round(f.properties["mean_relief_nm"], 1),
@@ -196,6 +337,8 @@ def main() -> None:
                          "evidence": "; ".join(f"{k}: {v['verdict']}" for k, v in f.evidence.items()),
                          "top_recommendation": f.recommendations[0]["action"] if f.recommendations else "-",
                          "flags": "; ".join(f.flags)})
+        print(f"{s}/{fname}: composition features {len(comp_feats)}, combined plan steps "
+              f"{len(plan_combined) if plan_combined else '-'}", flush=True)
         print(f"{s}/{fname}: {stats['counts']} | plan steps {len(plan)} | "
               f"AFM time {sum(p['est_time_min'] for p in plan if 'AFM' in p['action']):.0f} min", flush=True)
     hdr = list(rows[0])
