@@ -23,8 +23,8 @@
     "extra": {}
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.14.4",
+    "numpy": "2.5.5",
     "skimage": "0.26.0",
     "SimpleITK": "2.5.8"
   },

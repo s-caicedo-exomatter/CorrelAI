@@ -26,11 +26,11 @@
     "sample": "polymer",
     "field": "broad",
     "gain": 0.509,
-    "gain_std": 0.321,
+    "gain_std": 0.322,
     "gain_transferable": false,
     "cv_half_gains": [
       0.46,
-      1.11
+      1.1
     ],
     "afm_rms_nm": 56.7,
     "raw_sfs_rmse_nm": 60.5,
@@ -40,12 +40,12 @@
       0.87
     ],
     "our_bsd_model_rmse_cv_nm": 33.2,
-    "sigma_model_edges_nm": 58.9,
-    "sigma_model_off_nm": 37.3,
+    "sigma_model_edges_nm": 58.8,
+    "sigma_model_off_nm": 37.2,
     "coverage_2sigma_cv": 0.945,
     "notes": [
       "AFM not processed in export: rows median-aligned before use",
-      "gain not transferable across the overlap (CV-half gains 0.46 vs 1.11): absolute scale unreliable"
+      "gain not transferable across the overlap (CV-half gains 0.46 vs 1.10): absolute scale unreliable"
     ]
   },
   {
