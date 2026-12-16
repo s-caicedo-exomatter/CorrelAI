@@ -1,0 +1,661 @@
+{
+  "1_feature_sets_cv": {
+    "polymer fine": {
+      "all": {
+        "balanced_accuracy": 0.677,
+        "recall_flat": 0.972,
+        "recall_raised": 0.644,
+        "recall_pit": 0.414,
+        "relief_found": 0.569,
+        "flat_kept": 0.972
+      },
+      "sum only": {
+        "balanced_accuracy": 0.62,
+        "recall_flat": 0.959,
+        "recall_raised": 0.554,
+        "recall_pit": 0.347,
+        "relief_found": 0.509,
+        "flat_kept": 0.958
+      },
+      "differences only": {
+        "balanced_accuracy": 0.488,
+        "recall_flat": 0.964,
+        "recall_raised": 0.489,
+        "recall_pit": 0.012,
+        "relief_found": 0.357,
+        "flat_kept": 0.963
+      }
+    },
+    "polymer broad": {
+      "all": {
+        "balanced_accuracy": 0.675,
+        "recall_flat": 0.962,
+        "recall_raised": 0.727,
+        "recall_pit": 0.337,
+        "relief_found": 0.591,
+        "flat_kept": 0.962
+      },
+      "sum only": {
+        "balanced_accuracy": 0.72,
+        "recall_flat": 0.956,
+        "recall_raised": 0.742,
+        "recall_pit": 0.463,
+        "relief_found": 0.646,
+        "flat_kept": 0.956
+      },
+      "differences only": {
+        "balanced_accuracy": 0.402,
+        "recall_flat": 0.916,
+        "recall_raised": 0.247,
+        "recall_pit": 0.042,
+        "relief_found": 0.433,
+        "flat_kept": 0.916
+      }
+    },
+    "brass": {
+      "all": {
+        "balanced_accuracy": 0.586,
+        "recall_flat": 0.983,
+        "recall_raised": 0.097,
+        "recall_pit": 0.679,
+        "relief_found": 0.574,
+        "flat_kept": 0.983,
+        "without inclusion": {
+          "balanced_accuracy": 0.41,
+          "recall_flat": 0.989,
+          "recall_raised": 0.1,
+          "recall_pit": 0.141,
+          "relief_found": 0.226,
+          "flat_kept": 0.989
+        }
+      },
+      "sum only": {
+        "balanced_accuracy": 0.582,
+        "recall_flat": 0.98,
+        "recall_raised": 0.147,
+        "recall_pit": 0.619,
+        "relief_found": 0.551,
+        "flat_kept": 0.98,
+        "without inclusion": {
+          "balanced_accuracy": 0.379,
+          "recall_flat": 0.985,
+          "recall_raised": 0.151,
+          "recall_pit": 0.002,
+          "relief_found": 0.199,
+          "flat_kept": 0.985
+        }
+      },
+      "differences only": {
+        "balanced_accuracy": 0.546,
+        "recall_flat": 0.956,
+        "recall_raised": 0.019,
+        "recall_pit": 0.664,
+        "relief_found": 0.52,
+        "flat_kept": 0.955,
+        "without inclusion": {
+          "balanced_accuracy": 0.363,
+          "recall_flat": 0.962,
+          "recall_raised": 0.018,
+          "recall_pit": 0.109,
+          "relief_found": 0.161,
+          "flat_kept": 0.962
+        }
+      }
+    }
+  },
+  "2_transfer": {
+    "polymer fields": {
+      "fine -> broad, all": {
+        "balanced_accuracy": 0.567,
+        "recall_flat": 0.944,
+        "recall_raised": 0.325,
+        "recall_pit": 0.433,
+        "relief_found": 0.377,
+        "flat_kept": 0.943
+      },
+      "fine -> broad, sum only": {
+        "balanced_accuracy": 0.762,
+        "recall_flat": 0.907,
+        "recall_raised": 0.728,
+        "recall_pit": 0.65,
+        "relief_found": 0.714,
+        "flat_kept": 0.906
+      },
+      "fine -> broad, differences only": {
+        "balanced_accuracy": 0.385,
+        "recall_flat": 0.967,
+        "recall_raised": 0.137,
+        "recall_pit": 0.05,
+        "relief_found": 0.178,
+        "flat_kept": 0.966
+      },
+      "broad -> fine, all": {
+        "balanced_accuracy": 0.639,
+        "recall_flat": 0.934,
+        "recall_raised": 0.629,
+        "recall_pit": 0.354,
+        "relief_found": 0.571,
+        "flat_kept": 0.934
+      },
+      "broad -> fine, sum only": {
+        "balanced_accuracy": 0.68,
+        "recall_flat": 0.925,
+        "recall_raised": 0.739,
+        "recall_pit": 0.378,
+        "relief_found": 0.66,
+        "flat_kept": 0.924
+      },
+      "broad -> fine, differences only": {
+        "balanced_accuracy": 0.543,
+        "recall_flat": 0.886,
+        "recall_raised": 0.557,
+        "recall_pit": 0.186,
+        "relief_found": 0.498,
+        "flat_kept": 0.884
+      }
+    },
+    "polymer -> brass": {
+      "all": {
+        "balanced_accuracy": 0.363,
+        "recall_flat": 0.969,
+        "recall_raised": 0.073,
+        "recall_pit": 0.046,
+        "relief_found": 0.364,
+        "flat_kept": 0.968,
+        "without inclusion": {
+          "balanced_accuracy": 0.344,
+          "recall_flat": 0.973,
+          "recall_raised": 0.058,
+          "recall_pit": 0.0,
+          "relief_found": 0.17,
+          "flat_kept": 0.972
+        }
+      },
+      "sum only": {
+        "balanced_accuracy": 0.393,
+        "recall_flat": 0.958,
+        "recall_raised": 0.13,
+        "recall_pit": 0.092,
+        "relief_found": 0.348,
+        "flat_kept": 0.956,
+        "without inclusion": {
+          "balanced_accuracy": 0.372,
+          "recall_flat": 0.963,
+          "recall_raised": 0.117,
+          "recall_pit": 0.035,
+          "relief_found": 0.213,
+          "flat_kept": 0.961
+        }
+      },
+      "differences only": {
+        "balanced_accuracy": 0.355,
+        "recall_flat": 0.868,
+        "recall_raised": 0.187,
+        "recall_pit": 0.011,
+        "relief_found": 0.642,
+        "flat_kept": 0.859,
+        "without inclusion": {
+          "balanced_accuracy": 0.369,
+          "recall_flat": 0.874,
+          "recall_raised": 0.167,
+          "recall_pit": 0.067,
+          "relief_found": 0.384,
+          "flat_kept": 0.865
+        }
+      }
+    },
+    "brass -> polymer": {
+      "brass -> fine, all": {
+        "balanced_accuracy": 0.386,
+        "recall_flat": 0.945,
+        "recall_raised": 0.194,
+        "recall_pit": 0.018,
+        "relief_found": 0.371,
+        "flat_kept": 0.944
+      },
+      "brass -> broad, all": {
+        "balanced_accuracy": 0.317,
+        "recall_flat": 0.87,
+        "recall_raised": 0.073,
+        "recall_pit": 0.008,
+        "relief_found": 0.544,
+        "flat_kept": 0.868
+      },
+      "brass -> fine, sum only": {
+        "balanced_accuracy": 0.358,
+        "recall_flat": 0.878,
+        "recall_raised": 0.058,
+        "recall_pit": 0.138,
+        "relief_found": 0.551,
+        "flat_kept": 0.875
+      },
+      "brass -> broad, sum only": {
+        "balanced_accuracy": 0.361,
+        "recall_flat": 0.836,
+        "recall_raised": 0.015,
+        "recall_pit": 0.232,
+        "relief_found": 0.584,
+        "flat_kept": 0.836
+      },
+      "brass -> fine, differences only": {
+        "balanced_accuracy": 0.344,
+        "recall_flat": 0.966,
+        "recall_raised": 0.018,
+        "recall_pit": 0.047,
+        "relief_found": 0.16,
+        "flat_kept": 0.965
+      },
+      "brass -> broad, differences only": {
+        "balanced_accuracy": 0.333,
+        "recall_flat": 0.965,
+        "recall_raised": 0.011,
+        "recall_pit": 0.023,
+        "relief_found": 0.118,
+        "flat_kept": 0.964
+      },
+      "brass without inclusion -> fine, all": {
+        "balanced_accuracy": 0.443,
+        "recall_flat": 0.933,
+        "recall_raised": 0.395,
+        "recall_pit": 0.001,
+        "relief_found": 0.376,
+        "flat_kept": 0.932
+      },
+      "brass without inclusion -> broad, all": {
+        "balanced_accuracy": 0.468,
+        "recall_flat": 0.886,
+        "recall_raised": 0.518,
+        "recall_pit": 0.0,
+        "relief_found": 0.402,
+        "flat_kept": 0.886
+      }
+    },
+    "brass + polymer training (brass CV)": {
+      "balanced_accuracy": 0.523,
+      "recall_flat": 0.982,
+      "recall_raised": 0.031,
+      "recall_pit": 0.556,
+      "relief_found": 0.531,
+      "flat_kept": 0.981,
+      "without inclusion": {
+        "balanced_accuracy": 0.353,
+        "recall_flat": 0.988,
+        "recall_raised": 0.032,
+        "recall_pit": 0.04,
+        "relief_found": 0.116,
+        "flat_kept": 0.987
+      }
+    },
+    "roc_auc_relief_vs_flat": {
+      "polymer fine": {
+        "|d|": 0.793,
+        "|S - median|": 0.855,
+        "own spatial CV": 0.914,
+        "brass model": 0.828,
+        "brass_noinc model": 0.819
+      },
+      "polymer broad": {
+        "|d|": 0.735,
+        "|S - median|": 0.795,
+        "own spatial CV": 0.92,
+        "brass model": 0.768,
+        "brass_noinc model": 0.757
+      },
+      "brass": {
+        "|d|": 0.825,
+        "|S - median|": 0.828,
+        "own spatial CV": 0.915,
+        "polymer model": 0.867
+      }
+    }
+  },
+  "3_brass_crop": {
+    "pixels": 427779,
+    "cu_rich_fraction": 0.3520556175034305,
+    "relief_labels": {
+      "flat": 406398,
+      "raised": 1135,
+      "pit": 1662
+    },
+    "relief": {
+      "brass model with inclusion (out-of-fold)": {
+        "balanced_accuracy": 0.509,
+        "recall_flat": 0.994,
+        "recall_raised": 0.352,
+        "recall_pit": 0.181,
+        "relief_found": 0.314,
+        "flat_kept": 0.994
+      },
+      "crop-only CV, all": {
+        "balanced_accuracy": 0.332,
+        "recall_flat": 0.997,
+        "recall_raised": 0.0,
+        "recall_pit": 0.0,
+        "relief_found": 0.013,
+        "flat_kept": 0.997
+      },
+      "crop-only CV, sum only": {
+        "balanced_accuracy": 0.356,
+        "recall_flat": 0.994,
+        "recall_raised": 0.0,
+        "recall_pit": 0.076,
+        "relief_found": 0.224,
+        "flat_kept": 0.993
+      },
+      "crop-only CV, differences only": {
+        "balanced_accuracy": 0.331,
+        "recall_flat": 0.994,
+        "recall_raised": 0.0,
+        "recall_pit": 0.0,
+        "relief_found": 0.017,
+        "flat_kept": 0.993
+      },
+      "predicted relief fraction by phase (AFM)": {
+        "Cu-rich": [
+          0.0215,
+          0.0134
+        ],
+        "Zn-rich": [
+          0.0022,
+          0.0028
+        ]
+      }
+    },
+    "phase": {
+      "learned, all": 0.995,
+      "learned, sum only": 0.996,
+      "learned, differences only": 0.713,
+      "Otsu threshold, 0.3 um": 0.946,
+      "Otsu threshold, 0.6 um": 0.995,
+      "Otsu threshold, 1.0 um": 0.997
+    }
+  },
+  "4_brass_phase_masks": {
+    "eval_pixels": 497090,
+    "near": 129231,
+    "far": 367859,
+    "by_mask": {
+      "none": {
+        "masked_fraction": 0.0,
+        "Otsu, 2 phases": {
+          "all": 0.53,
+          "near relief": 0.575,
+          "far": 0.5
+        },
+        "GMM, 3 phases": {
+          "all": 0.936,
+          "near relief": 0.796,
+          "far": 0.996
+        },
+        "auto": {
+          "k": 2,
+          "n_bic": 2,
+          "all": 0.991,
+          "near relief": 0.947,
+          "far": 0.995
+        }
+      },
+      "AFM relief (best case)": {
+        "masked_fraction": 0.052,
+        "Otsu, 2 phases": {
+          "all": 0.515,
+          "near relief": 0.538,
+          "far": 0.5
+        },
+        "GMM, 3 phases": {
+          "all": 0.945,
+          "near relief": 0.826,
+          "far": 0.996
+        },
+        "auto": {
+          "k": 2,
+          "n_bic": 2,
+          "all": 0.969,
+          "near relief": 0.897,
+          "far": 0.994
+        }
+      },
+      "brass model (out-of-fold)": {
+        "masked_fraction": 0.0614,
+        "Otsu, 2 phases": {
+          "all": 0.956,
+          "near relief": 0.874,
+          "far": 0.996
+        },
+        "GMM, 3 phases": {
+          "all": 0.954,
+          "near relief": 0.87,
+          "far": 0.996
+        },
+        "auto": {
+          "k": 2,
+          "n_bic": 2,
+          "all": 0.956,
+          "near relief": 0.874,
+          "far": 0.996
+        }
+      },
+      "polymer model (transfer)": {
+        "masked_fraction": 0.1355,
+        "Otsu, 2 phases": {
+          "all": 0.926,
+          "near relief": 0.836,
+          "far": 0.983
+        },
+        "GMM, 3 phases": {
+          "all": 0.917,
+          "near relief": 0.805,
+          "far": 0.988
+        },
+        "auto": {
+          "k": 2,
+          "n_bic": 2,
+          "all": 0.925,
+          "near relief": 0.836,
+          "far": 0.983
+        }
+      },
+      "|S - median| > 3 sigma": {
+        "masked_fraction": 0.1245,
+        "Otsu, 2 phases": {
+          "all": 0.883,
+          "near relief": 0.734,
+          "far": 0.981
+        },
+        "GMM, 3 phases": {
+          "all": 0.5,
+          "near relief": 0.5,
+          "far": 0.5
+        },
+        "auto": {
+          "k": 2,
+          "n_bic": 2,
+          "all": 0.85,
+          "near relief": 0.686,
+          "far": 0.958
+        }
+      }
+    },
+    "smoothing_polymer_mask_otsu": {
+      "0.3": {
+        "all": 0.869,
+        "near relief": 0.744,
+        "far": 0.942
+      },
+      "0.6": {
+        "all": 0.926,
+        "near relief": 0.836,
+        "far": 0.983
+      },
+      "1.0": {
+        "all": 0.969,
+        "near relief": 0.93,
+        "far": 0.992
+      }
+    },
+    "sensitivity": {
+      "none": {
+        "interior_q=1.0": 2,
+        "interior_q=0.7": 2,
+        "interior_q=0.3": 2,
+        "smooth_um=1.0": 2,
+        "min_D=1.5": 2,
+        "min_D=3.0": 2,
+        "max_dip=0.3": 2,
+        "max_dip=0.7": 2,
+        "min_coherence=0.3": 2,
+        "min_coherence=0.8": 2,
+        "min_area_frac=0.001, min_area_um2=0.3": 2,
+        "min_area_frac=0.02": 2,
+        "k=2 threshold fitted on all pixels (interior_q=1.0): score": 0.551
+      },
+      "polymer model (transfer)": {
+        "interior_q=1.0": 3,
+        "interior_q=0.7": 2,
+        "interior_q=0.3": 2,
+        "smooth_um=1.0": 2,
+        "min_D=1.5": 2,
+        "min_D=3.0": 2,
+        "max_dip=0.3": 2,
+        "max_dip=0.7": 2,
+        "min_coherence=0.3": 2,
+        "min_coherence=0.8": 2,
+        "min_area_frac=0.001, min_area_um2=0.3": 2,
+        "min_area_frac=0.02": 2,
+        "k=2 threshold fitted on all pixels (interior_q=1.0): score": 0.948
+      }
+    },
+    "inclusion": {
+      "bsd_dark_fraction_of_field": 0.0135,
+      "afm_relief": 0.423,
+      "afm_flat": 0.209,
+      "covered_by_afm_relief_mask": 0.712
+    }
+  },
+  "5_polymer_phase_counts": {
+    "fine": {
+      "no mask": {
+        "0.2": {
+          "k": 1,
+          "n_bic": 3,
+          "k2_D": 0.24,
+          "k2_dip": 0.63
+        },
+        "0.4": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 0.34,
+          "k2_dip": 0.59
+        },
+        "0.6": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 0.87,
+          "k2_dip": 0.14
+        }
+      },
+      "AFM relief (AFM area)": {
+        "0.2": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 1.58,
+          "k2_dip": 0.0
+        },
+        "0.4": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 1.32,
+          "k2_dip": 0.02
+        },
+        "0.6": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 1.82,
+          "k2_dip": 0.19
+        }
+      },
+      "model trained on broad": {
+        "0.2": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 0.31,
+          "k2_dip": 0.87
+        },
+        "0.4": {
+          "k": 1,
+          "n_bic": 1,
+          "k2_D": 0.57,
+          "k2_dip": 0.78
+        },
+        "0.6": {
+          "k": 1,
+          "n_bic": 1,
+          "k2_D": 0.71,
+          "k2_dip": 0.68
+        }
+      }
+    },
+    "broad": {
+      "no mask": {
+        "0.2": {
+          "k": 3,
+          "n_bic": 5,
+          "k2_D": 5.72,
+          "k2_dip": 0.0
+        },
+        "0.4": {
+          "k": 1,
+          "n_bic": 3,
+          "k2_D": 0.88,
+          "k2_dip": 0.0
+        },
+        "0.6": {
+          "k": 1,
+          "n_bic": 4,
+          "k2_D": 0.85,
+          "k2_dip": 0.0
+        }
+      },
+      "AFM relief (AFM area)": {
+        "0.2": {
+          "k": 2,
+          "n_bic": 3,
+          "k2_D": 29.21,
+          "k2_dip": 0.0
+        },
+        "0.4": {
+          "k": 2,
+          "n_bic": 2,
+          "k2_D": 38.65,
+          "k2_dip": 0.0
+        },
+        "0.6": {
+          "k": 1,
+          "n_bic": 2,
+          "k2_D": 58.93,
+          "k2_dip": 1.0
+        }
+      },
+      "model trained on fine": {
+        "0.2": {
+          "k": 1,
+          "n_bic": 5,
+          "k2_D": 1.23,
+          "k2_dip": 0.0
+        },
+        "0.4": {
+          "k": 1,
+          "n_bic": 3,
+          "k2_D": 1.1,
+          "k2_dip": 0.0
+        },
+        "0.6": {
+          "k": 1,
+          "n_bic": 3,
+          "k2_D": 0.9,
+          "k2_dip": 0.0
+        }
+      }
+    }
+  }
+}

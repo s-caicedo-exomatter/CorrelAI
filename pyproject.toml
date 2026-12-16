@@ -7,7 +7,7 @@ name = "corrai"
 version = "0.1.0"
 description = "AI-guided correlative SEM/BSD/EDS/AFM analysis (ML for Microscopy hackathon, challenge 1.22)"
 requires-python = ">=3.10"
-dependencies = ["numpy", "scipy", "scikit-image", "opencv-python-headless", "SimpleITK", "matplotlib", "tifffile"]
+dependencies = ["numpy", "scipy", "scikit-image", "opencv-python-headless", "SimpleITK", "matplotlib", "tifffile", "scikit-learn"]
 
 [tool.setuptools.packages.find]
 include = ["corrai*"]

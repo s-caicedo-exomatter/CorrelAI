@@ -1,0 +1,62 @@
+{
+  "sample": "wire",
+  "field": "wire11",
+  "config": {
+    "smooth_px": 3.0,
+    "relief_p": 0.5,
+    "relief_dilate_um": 0.15,
+    "phase_smooth_um": 0.6,
+    "phase_scales_um": [
+      0.2,
+      0.4,
+      0.6,
+      1.0
+    ],
+    "k_max": 5,
+    "near_relief_um": 1.0,
+    "seed": 0,
+    "eds_resolution_um": 0.9,
+    "eds_cluster_um": 5.0,
+    "eds_boundary_box_um": 10.0,
+    "eds_cluster_min": 3,
+    "eds_max_map_um": 20.0
+  },
+  "wire": {
+    "elements": [
+      "Nb",
+      "Sn",
+      "Cu"
+    ],
+    "exported_map_range": {
+      "Nb": [
+        0.0,
+        1.0
+      ],
+      "Sn": [
+        0.0,
+        1.0
+      ],
+      "Cu": [
+        0.0,
+        1.0
+      ]
+    },
+    "pixel_correlation_smoothed_2px": {
+      "Nb": {
+        "Nb": 1.0,
+        "Sn": 0.851,
+        "Cu": -0.07
+      },
+      "Sn": {
+        "Nb": 0.851,
+        "Sn": 1.0,
+        "Cu": -0.021
+      },
+      "Cu": {
+        "Nb": -0.07,
+        "Sn": -0.021,
+        "Cu": 1.0
+      }
+    }
+  }
+}

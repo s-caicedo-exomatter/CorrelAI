@@ -1,0 +1,499 @@
+{
+  "sample": "polymer",
+  "field": "broad",
+  "config": {
+    "smooth_px": 3.0,
+    "relief_p": 0.5,
+    "relief_dilate_um": 0.15,
+    "phase_smooth_um": 0.6,
+    "phase_scales_um": [
+      0.2,
+      0.4,
+      0.6,
+      1.0
+    ],
+    "k_max": 5,
+    "near_relief_um": 1.0,
+    "seed": 0,
+    "eds_resolution_um": 0.9,
+    "eds_cluster_um": 5.0,
+    "eds_boundary_box_um": 10.0,
+    "eds_cluster_min": 3,
+    "eds_max_map_um": 20.0
+  },
+  "contrast": {
+    "notes": [
+      "quadrant gains (medians) NE 0.1281, NW 0.1345, SE 0.1343, SW 0.1292",
+      "instrument composition = 0.250·NE + 0.250·NW + 0.250·SE + 0.250·SW + -4.7e-11 (rms residual 5.4e-09)",
+      "gradient crosstalk removed: d1 −= 0.381·∂x lnS + 1.483·∂y lnS (R² 0.21); d2 −= -0.332·∂x lnS + -1.402·∂y lnS (R² 0.20)"
+    ],
+    "max_abs_quadrant_mean_minus_composition": 1.4901161193847656e-08,
+    "crosstalk_coefficients": {
+      "d1": {
+        "a_x": 0.3805574628474743,
+        "a_y": 1.4826849023312163,
+        "offset": -0.0011569529132277674,
+        "r2": 0.20868165591457288
+      },
+      "d2": {
+        "a_x": -0.3319367541478574,
+        "a_y": -1.4018200617126435,
+        "offset": 6.264378081230998e-05,
+        "r2": 0.19920771332705156
+      }
+    },
+    "objects_before_crosstalk_removal": {
+      "compositional": 0,
+      "topographic": 14,
+      "weak": 0
+    },
+    "objects": {
+      "compositional": 0,
+      "topographic": 7,
+      "weak": 1
+    },
+    "populations": {
+      "topographic dark": {
+        "n": 7,
+        "S_rel_median": -0.008489393333553252,
+        "d_peak_median": 6.040377888083851,
+        "relief_detected": 3
+      },
+      "weak dark": {
+        "n": 1,
+        "S_rel_median": -0.027223109890318176,
+        "d_peak_median": 3.3700630732837955,
+        "relief_detected": 1
+      }
+    },
+    "afm": {
+      "keys": [
+        "afm_topography_trace",
+        "afm_topography_retrace"
+      ],
+      "group": "FIRE",
+      "registration": "registered",
+      "ncc_gradient": 0.22406411170959473,
+      "trace_retrace_rms_nm": 5.091948509216309,
+      "objects_without_crosstalk_removal": {
+        "topographic bright": {
+          "n": 1,
+          "h_mean_median_nm": 36.824241638183594,
+          "h_extreme_median_nm": 59.13401794433594,
+          "significant_up": 0,
+          "significant_down": 0,
+          "bsd_relief_bump_like": 0,
+          "bsd_relief_pit_like": 0
+        },
+        "topographic dark": {
+          "n": 4,
+          "h_mean_median_nm": 38.79246711730957,
+          "h_extreme_median_nm": 113.84950637817383,
+          "significant_up": 4,
+          "significant_down": 0,
+          "bsd_relief_bump_like": 3,
+          "bsd_relief_pit_like": 0
+        },
+        "relief_sign_agreement": [
+          3,
+          3
+        ]
+      },
+      "objects": {
+        "topographic dark": {
+          "n": 3,
+          "h_mean_median_nm": 58.037109375,
+          "h_extreme_median_nm": 106.70431518554688,
+          "significant_up": 2,
+          "significant_down": 0,
+          "bsd_relief_bump_like": 2,
+          "bsd_relief_pit_like": 0
+        },
+        "weak dark": {
+          "n": 1,
+          "h_mean_median_nm": 25.018505096435547,
+          "h_extreme_median_nm": 55.2476806640625,
+          "significant_up": 1,
+          "significant_down": 0,
+          "bsd_relief_bump_like": 1,
+          "bsd_relief_pit_like": 0
+        },
+        "relief_sign_agreement": [
+          3,
+          3
+        ]
+      },
+      "topographic_raised_over_15nm": [
+        3,
+        3
+      ]
+    }
+  },
+  "relief": {
+    "labels": {
+      "sigma_nm": 6.332311630249023,
+      "trace_retrace_sigma_nm": 3.0214109420776367,
+      "ignored_disagree": 0,
+      "counts": {
+        "flat": 321507,
+        "raised": 13941,
+        "pit": 7647
+      }
+    },
+    "cv": {
+      "balanced_accuracy": 0.6754538550879551,
+      "recall_flat": 0.9621128000323477,
+      "recall_raised": 0.7269923247973603,
+      "recall_pit": 0.3372564404341572,
+      "relief_found": 0.5913470446544377,
+      "flat_kept": 0.9620692551017551
+    },
+    "cv_confusion": [
+      [
+        309326,
+        2916,
+        9265
+      ],
+      [
+        3795,
+        10135,
+        11
+      ],
+      [
+        5041,
+        27,
+        2579
+      ]
+    ],
+    "baseline_fixed_d": {
+      "|d| > 3x(2 sigma)": {
+        "relief_found": 0.2457846952010376,
+        "flat_kept": 0.9733100678989882
+      },
+      "|d| > 5x(2 sigma)": {
+        "relief_found": 0.12743190661478598,
+        "flat_kept": 0.9906378399226144
+      }
+    },
+    "roc_auc_relief_vs_flat": {
+      "|d|": 0.734553357394112,
+      "|S - median|": 0.7948426343447628,
+      "model (out-of-fold)": 0.9195908181398406
+    },
+    "objects": {
+      "model": {
+        "correct": 3,
+        "total": 3,
+        "confusion": {
+          "raised->raised": 3
+        }
+      },
+      "d_peak rule": {
+        "correct": 2,
+        "total": 3,
+        "confusion": {
+          "raised->raised": 2,
+          "raised->flat": 1
+        }
+      }
+    },
+    "contrast_pixels": {
+      "compositional": 156207,
+      "raised": 52336,
+      "pit": 3534,
+      "trained_on": [
+        "broad",
+        "fine"
+      ]
+    }
+  },
+  "phases": {
+    "no mask": {
+      "smooth_um": 0.6,
+      "masked_fraction": 0.0,
+      "coverage": 1.0,
+      "thresholds": [],
+      "n_phases": 1,
+      "n_bic": 4,
+      "n_eff": 128.2128896870528,
+      "table": [
+        {
+          "k": 1,
+          "bic": -505.4233791170189,
+          "min_D": Infinity,
+          "max_dip": 0.0,
+          "min_area_um2": 1160.042896328727,
+          "min_coherence": 1.0,
+          "passes": true,
+          "failing": [],
+          "means": [
+            1.0171728559119702
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        {
+          "k": 2,
+          "bic": -833.3915483762264,
+          "min_D": 0.84503301344871,
+          "max_dip": 0.0,
+          "min_area_um2": 329.55542637513173,
+          "min_coherence": 0.9919343293796417,
+          "passes": false,
+          "failing": [
+            "separation"
+          ],
+          "means": [
+            0.9393329066490372,
+            1.0204954264344401
+          ],
+          "weights": [
+            0.0409372519637933,
+            0.9590627480362067
+          ]
+        },
+        {
+          "k": 3,
+          "bic": -823.9874954654999,
+          "min_D": 0.5566006676189,
+          "max_dip": 0.0095358746770805,
+          "min_area_um2": 82.16235821827475,
+          "min_coherence": 0.994862694645313,
+          "passes": false,
+          "failing": [
+            "separation"
+          ],
+          "means": [
+            0.6596417886056826,
+            0.9941561656061525,
+            1.0205725121783178
+          ],
+          "weights": [
+            0.006040005158017347,
+            0.04616962572647783,
+            0.9477903691155048
+          ]
+        },
+        {
+          "k": 4,
+          "bic": -837.4354709762366,
+          "min_D": 0.3008296929943733,
+          "max_dip": 0.8105181074189883,
+          "min_area_um2": 52.77383148268277,
+          "min_coherence": 0.9204170398483852,
+          "passes": false,
+          "failing": [
+            "separation",
+            "dip"
+          ],
+          "means": [
+            0.6576377394740148,
+            0.7880527682691951,
+            1.0177455582321973,
+            1.0211472695034753
+          ],
+          "weights": [
+            0.005639364270139218,
+            0.004269308660070025,
+            0.2731856084050234,
+            0.7169057186647675
+          ]
+        },
+        {
+          "k": 5,
+          "bic": -822.3514824370413,
+          "min_D": 0.6720678522455956,
+          "max_dip": 0.4252922858601344,
+          "min_area_um2": 51.54186592678167,
+          "min_coherence": 0.9100333016671712,
+          "passes": false,
+          "failing": [
+            "separation"
+          ],
+          "means": [
+            0.6575551209790609,
+            0.7862000254494184,
+            1.0110332491024936,
+            1.0211617239402824,
+            1.0278768462581755
+          ],
+          "weights": [
+            0.005565637998449616,
+            0.004349789611609034,
+            0.16156333270069556,
+            0.72528279220011,
+            0.10323844748913578
+          ]
+        }
+      ],
+      "n_phases_by_scale": {
+        "0.2": [
+          3,
+          5
+        ],
+        "0.4": [
+          1,
+          3
+        ],
+        "0.6": [
+          1,
+          4
+        ],
+        "1.0": [
+          1,
+          3
+        ]
+      }
+    },
+    "relief model": {
+      "smooth_um": 0.6,
+      "masked_fraction": 0.183401,
+      "coverage": 0.967356,
+      "thresholds": [],
+      "n_phases": 1,
+      "n_bic": 3,
+      "n_eff": 104.65966899998246,
+      "table": [
+        {
+          "k": 1,
+          "bic": -442.0991022737192,
+          "min_D": Infinity,
+          "max_dip": 0.0,
+          "min_area_um2": 1122.0955731040217,
+          "min_coherence": 0.9999297052998068,
+          "passes": true,
+          "failing": [],
+          "means": [
+            1.0183714898611858
+          ],
+          "weights": [
+            1.0
+          ]
+        },
+        {
+          "k": 2,
+          "bic": -694.4793323481938,
+          "min_D": 0.8957259709390903,
+          "max_dip": 3.803983144280657e-08,
+          "min_area_um2": 319.45377283390116,
+          "min_coherence": 0.995636108580271,
+          "passes": false,
+          "failing": [
+            "separation"
+          ],
+          "means": [
+            0.9407908312291351,
+            1.0210617198246115
+          ],
+          "weights": [
+            0.033514391213056556,
+            0.9664856087869435
+          ]
+        },
+        {
+          "k": 3,
+          "bic": -709.9376526799756,
+          "min_D": 0.2895919028249378,
+          "max_dip": 0.8602310311779113,
+          "min_area_um2": 232.6384825584519,
+          "min_coherence": 0.9600227866764962,
+          "passes": false,
+          "failing": [
+            "separation",
+            "dip"
+          ],
+          "means": [
+            0.7270128369979714,
+            1.0183447518645081,
+            1.0214802090069106
+          ],
+          "weights": [
+            0.007748294237044491,
+            0.2637890637984774,
+            0.7284626419644781
+          ]
+        },
+        {
+          "k": 4,
+          "bic": -697.0790307073219,
+          "min_D": 0.29625780584583444,
+          "max_dip": 0.8602310311779113,
+          "min_area_um2": 40.4019739933369,
+          "min_coherence": 0.9632169920902705,
+          "passes": false,
+          "failing": [
+            "separation",
+            "dip"
+          ],
+          "means": [
+            0.6621335117852025,
+            0.7912921684718753,
+            1.0182222064957611,
+            1.0214808965067876
+          ],
+          "weights": [
+            0.0043219879832953655,
+            0.003052867056270259,
+            0.2619383800120946,
+            0.7306867649483398
+          ]
+        },
+        {
+          "k": 5,
+          "bic": -683.7536649769609,
+          "min_D": 0.591791276284369,
+          "max_dip": 0.5844138580462573,
+          "min_area_um2": 40.49825755373219,
+          "min_coherence": 0.9634341538801192,
+          "passes": false,
+          "failing": [
+            "separation",
+            "dip"
+          ],
+          "means": [
+            0.6621470626198925,
+            0.7913547401634553,
+            1.0117519858414963,
+            1.0214056967202472,
+            1.0261636102040796
+          ],
+          "weights": [
+            0.004323962923294951,
+            0.003050856951565098,
+            0.14458927918535303,
+            0.7183803672223621,
+            0.12965553371742486
+          ]
+        }
+      ],
+      "n_phases_by_scale": {
+        "0.2": [
+          1,
+          3
+        ],
+        "0.4": [
+          1,
+          3
+        ],
+        "0.6": [
+          1,
+          3
+        ],
+        "1.0": [
+          1,
+          3
+        ]
+      }
+    }
+  },
+  "features": {
+    "n": 0,
+    "by_kind": {},
+    "recommendations": {
+      "EDS map": 0,
+      "EDS point spectrum": 0
+    },
+    "validation": {}
+  }
+}
