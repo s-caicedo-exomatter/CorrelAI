@@ -57,7 +57,7 @@ def _evidence(q: str, field: str) -> list[dict]:
 
 def _fmt_feature(f: dict) -> str:
     x, y = f["position_um"]
-    bits = [f"{f['id']} ({f['kind']}) at ({x:.1f}, {y:.1f}) µm"]
+    bits = [f"{f['id']} ({f['kind']}, confidence {f.get('confidence', 0):.2f}) at ({x:.1f}, {y:.1f}) µm"]
     if "mean_relief_nm" in f:
         rel = "relative" in str(f.get("relief_scale", ""))
         bits.append(f"relief {f['mean_relief_nm']:+.0f}" + (" (relative units)" if rel else " nm"))
@@ -77,6 +77,14 @@ def _fmt_feature(f: dict) -> str:
     return "; ".join(bits)
 
 
+def format_paper(p: dict) -> str:
+    """One line per paper: title (year) · authors · source, linked when a URL or DOI is known."""
+    t = p.get("title", "untitled")
+    t = f"[{t}]({p['url']})" if p.get("url") else t
+    return " · ".join(filter(None, [f"{t}" + (f" ({p['year']})" if p.get("year") else ""),
+                                    p.get("authors"), p.get("source")]))
+
+
 def answer_offline(question: str, report_dir: str = "report") -> Answer:
     """Answer ``question`` with keyword rules and the CorrAI tools (no LLM)."""
     q = " " + question.lower() + " "
@@ -87,6 +95,26 @@ def answer_offline(question: str, report_dir: str = "report") -> Answer:
         calls.append({"tool": name, "input": kw})
         return call_tool(report_dir, name, kw)
 
+    want_papers = bool(re.search(r"\b(papers?|literature|references?|publications?|cite|citations?)\b", q))
+    if want_papers and fld is not None and re.search(r"\b(where|measure|find|feature|region|pit|protrusion|rough)", q):
+        main = answer_offline(re.sub(r"(?i)\bcite\b.*$", "", question).strip() or question, report_dir)
+        m = re.search(r"(?i)\b(?:paper|papers|literature|reference)\s+(?:on|about|for|supporting)\s+(.+?)[.?!]*$", question)
+        topic = m.group(1) if m else ("BSD quadrant topography reconstruction" if "brass" in q or "bsd" in q
+                                      else question)
+        r = call_tool(report_dir, "literature", {"query": topic, "limit": 2})
+        calls = main.tool_calls + [{"tool": "literature", "input": {"query": topic, "limit": 2}}]
+        extra = (r["error"] if "error" in r else "\n".join(f"- {format_paper(p)}" for p in r["papers"]))
+        return Answer(main.text + f"\n\n**Supporting literature (Valency MCP Bond, \"{topic}\"):**\n\n" + extra,
+                      calls, main.feature_ids, main.field, "offline")
+    if want_papers:
+        topic = re.sub(r"\b(find|search|give|show|me|papers?|literature|references?|publications?|on|about|for|"
+                       r"cite|citations?|the|some|any|please)\b", " ", question, flags=re.I)
+        r = run("literature", query=" ".join(topic.split()) or question, limit=5)
+        if "error" in r:
+            return Answer(r["error"], calls, [], fld, "offline")
+        lines = [f"- {format_paper(p)}" for p in r["papers"]] or ["- no paper returned"]
+        return Answer(f"**Papers from Valency MCP Bond** ({r['query']}):\n\n" + "\n".join(lines), calls, [], fld,
+                      "offline")
     if fld is None:
         r = run("list_fields")
         lines = [f"- {x['field']}: {x['material']}; {x['relief_features']} relief and {x['composition_features']} "
@@ -123,7 +151,7 @@ def answer_offline(question: str, report_dir: str = "report") -> Answer:
         txt = f"{fld}: no feature matches ({crit or 'no filter'})." + (f" {r['note']}" if r.get("note") else "")
         return Answer(txt, calls, [], fld, "offline")
     lines = [f"- {_fmt_feature(f)}" for f in r["features"]]
-    txt = f"{fld}: {r['n_found']} feature(s) match ({crit or 'top ranked'}):\n" + "\n".join(lines)
+    txt = f"**{fld}: {r['n_found']} feature(s) match** ({crit or 'top ranked'}):\n\n" + "\n".join(lines)
     if re.search(r"\b(rough\w*|rq)\b", q):
         rr = run("roughness", field=fld, feature_ids=ids[:3])
         adv = []
@@ -134,7 +162,7 @@ def answer_offline(question: str, report_dir: str = "report") -> Answer:
                            f"{a['pixel_um'] * 1e3:.0f} nm pixels ({a['pixels']} lines)")
             elif "rq_afm_inside_nm" in a:
                 adv.append(f"- {a['id']}: {a['action']}, Rq = {a['rq_afm_inside_nm']} nm from the registered AFM")
-        txt += "\nWhere to measure roughness:\n" + "\n".join(adv)
+        txt += "\n\n**Where to measure roughness:**\n\n" + "\n".join(adv)
     return Answer(txt, calls, ids, fld, "offline")
 
 
@@ -149,7 +177,10 @@ def answer(question: str, report_dir: str = "report", use_llm: bool | None = Non
             from .llm import ask
             return ask(question, report_dir, **kw)
         except ImportError:
-            pass
+            a = answer_offline(question, report_dir)
+            a.text = "_(ANTHROPIC_API_KEY is set but the `anthropic` package is missing: `pip install anthropic`. " \
+                     "Offline answer below.)_\n\n" + a.text
+            return a
     return answer_offline(question, report_dir)
 
 

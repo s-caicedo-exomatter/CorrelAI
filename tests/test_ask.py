@@ -86,7 +86,7 @@ def test_describe_tool_reads_the_task4_descriptions():
 
 @needs_reports
 def test_app_views_build(tmp_path):
-    """The app's survey and plan views build from the reports (the live loop is exercised by test_workflow)."""
+    """The app's views build from the reports, one per challenge task (the live loop is exercised by test_workflow)."""
     import importlib
     import sys
     pytest.importorskip("matplotlib")
@@ -95,7 +95,12 @@ def test_app_views_build(tmp_path):
     if not any(data.glob("*Brass*")):
         pytest.skip("no data")
     app = importlib.import_module("app")
-    fig, rows, info = app.plan_view("brass/main")
-    assert rows and "steps" in info
-    fig, rows, info = app.survey_view("brass/main")
-    assert rows and "brass/main" in info
+    assert "Task 1" in app.overview_html() and "What the challenge asks" in app.overview_html()
+    gal, md = app.task1_view("brass/main")
+    assert gal and "Composition" in md
+    gal, md = app.task2_view("brass/main")
+    assert "error vs AFM" in md
+    fig, rows, info = app.task3_field("brass/main")
+    assert rows and "measurements" in info
+    conf, across, findings = app.task4_view("wire")
+    assert "confidence" in conf.lower() or "badge" in conf

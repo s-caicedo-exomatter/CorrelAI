@@ -342,6 +342,26 @@ Where to measure roughness:
 - brass-main-T001: use existing AFM, Rq = 105.91 nm from the registered AFM
 ```
 
+## Literature from Valency MCP Bond — `corrai/ask/bond.py`
+
+CorrAI calls **Valency MCP Bond** (`https://mcp.valency.io/`, Streamable HTTP, bearer token), the MCP server over
+45M+ papers, to back each method with published work. It is exposed to Claude as the `literature` tool: for
+example, the challenge request "find Cu-rich regions with relief, recommend where to measure roughness" runs
+`find_features → literature → roughness`. Papers support methods only: measured numbers always come from CorrAI's
+own tools. The app (tab 3, "Papers behind the methods") and the offline rules ("find papers on …") use it too.
+
+```bash
+pip install mcp
+export VALENCY_TOKEN=...            # https://hub.valency.io/settings/access-tokens (never commit it)
+python scripts/bond_check.py        # lists Bond's tools, then papers for each CorrAI method
+python scripts/ask.py "Cu-rich regions with relief in brass: where to measure roughness? Cite one paper on BSD topography."
+```
+
+The client reads the tool's argument names from the schema Bond advertises (`semantic_search_papers`), and works
+with mcp 1.x and 2.x. `tests/test_bond.py` runs a real MCP round trip against a local fake Bond server (token
+checked), so the tests need neither network nor a real token. Without `VALENCY_TOKEN`, the tool says it is not
+configured and everything else runs as before.
+
 ## Interactive app — `scripts/app.py`
 
 ```bash
@@ -349,13 +369,19 @@ pip install gradio
 python scripts/app.py            # http://127.0.0.1:7860   (add --share for a public link, e.g. in Colab)
 ```
 
-1. **Survey**: the survey image with the features found from SE/BSD alone.
-2. **Plan**: the measurement plan, made before any slow measurement, drawn on the survey.
-3. **Live loop**: runs the loop step by step. Each scan is acquired at the stage position (the existing map stands in
-   for the instrument), registered to the survey, and validated; the figure shows where it was planned, where it
-   really landed and where registration put it. On the wire, the first (alignment) scan lands 19.6 µm off and teaches
-   the loop the offset; the next scans land within a few tens of nm.
-4. **Ask**: questions in plain language, with the cited features circled.
+The app follows the challenge, one tab per task, every number read from the reports:
+
+* **Overview**: the workflow, the key result of each task, a table mapping the challenge's expected outputs to where
+  and how they are answered, and the transfer across the five fields.
+* **1 · Explain the contrast**: composition vs relief per field, with a verdict, the registered evidence (AFM, EDS,
+  FIRE) and the correlations behind it.
+* **2 · Surface geometry**: height from the BSD quadrants and the rescaled SfS vs AFM, cross-validated errors and σ.
+* **3 · Find & recommend**: a request in plain language (the challenge example pre-filled), the cited features with
+  their evidence and confidence, where to measure, and the full plan of a field.
+* **Live loop**: the plan executed step by step (acquired at the stage position, registered, validated); on the wire
+  the alignment scan lands 19.6 µm off and teaches the loop the offset, the next scans land within ~0.03 µm.
+* **4 · Transfer & confidence**: confidence (high / medium / low / untested) per detection method, validating channel
+  and scan scale, counted from the validated targets.
 
 ## Beyond the hackathon: running the loop on an automated microscope
 
