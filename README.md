@@ -35,8 +35,9 @@ corrai/
 scripts/
   run_registration.py   all samples -> report/registration/
   run_height.py         all BSD fields -> report/height/
-  run_composition.py    all fields -> report/composition/
-  run_features.py       relief + composition features, survey mode, measurement plans -> report/features/
+  run_composition.py    composition analysis of all fields -> report/composition/ (metrics, figures, maps)
+  run_features.py       relief + composition features (writes report/composition/*/features.json), survey mode,
+                        measurement plans -> report/features/
   run_pipeline.py       the 5-step measurement loop -> report/pipeline/
   run_descriptions.py   task-4 descriptions from report/pipeline/ -> report/descriptions/ (JSON + Markdown)
   make_colab_notebook.py  builds notebooks/CorrAI_full_pipeline_colab.ipynb (all code inlined) from the repo
@@ -257,8 +258,14 @@ AFM scans on the top-ranked features. Survey and AFM thresholds are both 3σ of 
 
 The workflow of a real session, in five steps, with the existing data standing in for new measurements:
 
-1. **Survey (SE + BSD only):** relief features (SfS), composition features (`run_composition.py`). The wire (no BSD in the
-   sample) uses its SE-only phases and their EDS plan from `run_composition.py`, and AFM scans from the same SE phases
+1. **Survey (SE + BSD only):** relief features (SfS) and composition features, both computed in memory
+   (`corrai.composition.features.build_composition_features`: BSD objects and phases by rule, no relief classifier,
+   no AFM/EDS). The loop reads nothing from `report/composition` or `report/features`.
+   Fields: brass/main, polymer/fine, polymer/broad, wire/wire10 and wire/wire11. Wire11 (700 µm overview) has SE and
+   EDS maps only, recorded in the SE frame: its EDS maps and points are cut out of those maps without registration (no
+   stage offset to recover) and judged against reference phases from k-means (k = 3) on its 8 element maps (filament
+   core, Cu stabiliser, mount): maps must hold two of them, points must land in a pure one. The wire (no BSD in the
+   sample) uses its SE-only phases and their EDS plan from the same function, and AFM scans from the same SE phases
    (`corrai/composition/se_relief.py`): SE spots that stand out from their phase, and one height-step scan across each
    phase boundary, in the box of its EDS map. The SE watershed objects are counted for reference.
 2. **Suggest:** the material-aware plan, made **before any slow measurement** (no AFM/EDS/FIRE used).

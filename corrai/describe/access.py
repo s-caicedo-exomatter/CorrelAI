@@ -73,7 +73,9 @@ def field_to_text(fd: dict, sections: tuple[str, ...] = SECTIONS, max_steps: int
                             if s.get("crop_px") else "")
                          + (f"; lands {s['lands_off_target_um']} µm off target"
                             + (" (aimed with the learned offset)" if s["aimed_with_learned_offset"] else "")
-                            if s["lands_off_target_um"] is not None else "; landing position unknown (no ground truth)")
+                            if s["lands_off_target_um"] is not None else
+                            "; recorded with the survey (same frame): no stage offset, lands on the planned position"
+                            if s.get("shared_frame") else "; landing position unknown (no ground truth)")
                          + (f"; registration error {s['registration_error_um']} µm"
                             if s["registration_error_um"] is not None else "") + f"; {s['result']}")
             else:

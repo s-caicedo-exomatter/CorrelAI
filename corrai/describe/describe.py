@@ -65,6 +65,10 @@ def _result_text(sc: dict) -> str:
         return (f"{sc.get('map')}: contrast vs ring " + ", ".join(f"{k.split('-')[-1]} z={v:+.1f}" for k, v in z.items())
                 if z else f"{sc.get('map')}: no member covered by the registered map")
     if "both_phases" in sc:
+        if "phase_fractions" in sc:          # reference phases (e.g. k-means on all element maps)
+            fr = sc["phase_fractions"]
+            return (", ".join(f"{k} {v:.0%}" for k, v in fr.items())
+                    + f" of the map; two reference phases: {sc['both_phases']}")
         fr = {k.replace("_fraction", ""): v for k, v in sc.items() if k.endswith("_fraction")}
         return (", ".join(f"{k} {v:.0%}" for k, v in fr.items()) + f" of the map; both phases: {sc['both_phases']}")
     if "measured_spot" in sc:
@@ -129,7 +133,8 @@ def describe_field(result: dict) -> dict:
             row.update({"validation_method": sc.get("validation_method"),
                         "measured_channels": sc.get("measured_channels"),
                         "aimed_with_learned_offset": x.get("aimed_with_correction"),
-                        "lands_off_target_um": _round(x.get("aim_error_um"), 2),
+                        "lands_off_target_um": None if x.get("shared_frame") else _round(x.get("aim_error_um"), 2),
+                        "shared_frame": bool(x.get("shared_frame")),
                         "position_from": x.get("position_source"),
                         "registration_error_um": _round(x.get("error_um"), 3),
                         "crop_px": _crop(x.get("crop_px")),
@@ -176,9 +181,10 @@ def describe_field(result: dict) -> dict:
     for g in sorted({x.get("group") for x in steps if x.get("group")}):
         xs = [x for x in steps if x.get("group") == g]
         sim = [x for x in xs if x["simulable"]]
+        aimed = [x for x in sim if not x.get("shared_frame")]          # shared frame: nothing was aimed
         errs = [x["error_um"] for x in sim if x.get("error_um") is not None]
-        aim0 = [x["aim_error_um"] for x in sim if x.get("aim_error_um") is not None and not x["aimed_with_correction"]]
-        aim1 = [x["aim_error_um"] for x in sim if x.get("aim_error_um") is not None and x["aimed_with_correction"]]
+        aim0 = [x["aim_error_um"] for x in aimed if x.get("aim_error_um") is not None and not x["aimed_with_correction"]]
+        aim1 = [x["aim_error_um"] for x in aimed if x.get("aim_error_um") is not None and x["aimed_with_correction"]]
         conf_channels.append({"instrument_group": g, "n_steps": len(xs), "n_simulated": len(sim),
                               "outcomes": dict(Counter(x["score"].get("outcome", "not simulable") for x in xs)),
                               "median_registration_error_um": _round(_median(errs), 3),

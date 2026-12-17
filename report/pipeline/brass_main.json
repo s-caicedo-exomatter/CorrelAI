@@ -24,7 +24,7 @@
     "eds_maps_confirmed": 0,
     "eds_points_simulated": 0,
     "eds_points_confirmed": 0,
-    "runtime_s": 15.8,
+    "runtime_s": 21.9,
     "headline": "brass/main: 24 steps planned from BSD; 7 simulable with existing data; AFM confirms 2/4 targeted features; scans land 8.63 \u00b5m off target with stage coordinates, 0.67 \u00b5m after learning the offset; registration error 0.616 \u00b5m"
   },
   "plan": [
@@ -124,7 +124,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.13690125642186493,
+      "priority": 0.1413003820208601,
       "position_um": [
         537.0287275543213,
         -261.98933348846435
@@ -496,6 +496,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -517,6 +518,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -538,6 +540,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -559,6 +562,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -589,11 +593,12 @@
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 1.1866321139454978,
-      "error_nominal_um": 4.994725600994596,
-      "aim_error_um": 5.085932268941495,
+      "error_um": 1.1866318663770061,
+      "error_nominal_um": 4.9947253440530295,
+      "aim_error_um": 5.085932010500759,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.006,
         "weak_match_error_um": null,
@@ -645,11 +650,12 @@
           "low cross-modal correlation after registration: treat as nominal/uncertain"
         ]
       },
-      "error_um": 2.6132701744074107,
-      "error_nominal_um": 4.994725600994666,
-      "aim_error_um": 1.4562399722368726,
+      "error_um": 2.613270023187057,
+      "error_nominal_um": 4.9947253440531005,
+      "aim_error_um": 1.4562396915737306,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.894,
         "weak_match_error_um": null,
@@ -695,6 +701,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -716,6 +723,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -737,6 +745,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -758,6 +767,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -786,11 +796,12 @@
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.3281862200243874,
-      "error_nominal_um": 12.287636156415342,
-      "aim_error_um": 12.180168768498554,
+      "error_um": 0.328186217805613,
+      "error_nominal_um": 12.287636160259966,
+      "aim_error_um": 12.18016877234562,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.917,
         "weak_match_error_um": null,
@@ -852,11 +863,12 @@
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.6676548859275456,
-      "error_nominal_um": 11.840673981723356,
-      "aim_error_um": 0.6703692489650347,
+      "error_um": 0.6676548882641357,
+      "error_nominal_um": 11.840673982506981,
+      "aim_error_um": 0.6703692513043582,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.004,
         "weak_match_error_um": null,
@@ -910,11 +922,12 @@
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.3240585054825485,
-      "error_nominal_um": 12.329454206662351,
-      "aim_error_um": 0.7733141380182589,
+      "error_um": 0.32405850250017165,
+      "error_nominal_um": 12.329454210751328,
+      "aim_error_um": 0.7733141351144793,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.616,
         "weak_match_error_um": null,
@@ -966,6 +979,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -987,6 +1001,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1008,6 +1023,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1035,11 +1051,12 @@
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.37399222887003425,
-      "error_nominal_um": 12.081595751186125,
-      "aim_error_um": 0.3667644452090599,
+      "error_um": 0.37399222839214014,
+      "error_nominal_um": 12.081595753972792,
+      "aim_error_um": 0.3667644475761369,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.004,
         "weak_match_error_um": null,
@@ -1095,11 +1112,12 @@
           "weak search peak (PSR=5.0)"
         ]
       },
-      "error_um": 0.616017124154439,
-      "error_nominal_um": 12.144804839489966,
-      "aim_error_um": 0.6245484778346722,
+      "error_um": 0.6160171224128644,
+      "error_nominal_um": 12.144804842029748,
+      "aim_error_um": 0.6245484760959517,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.02,
         "weak_match_error_um": null,
@@ -1146,6 +1164,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1167,6 +1186,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1188,6 +1208,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1209,6 +1230,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1230,6 +1252,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1251,6 +1274,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1424,8 +1448,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 9.7991,
         "correction_vs_stage_um": [
-          10.298009478615697,
-          -6.399101697948803
+          10.298009480146094,
+          -6.399101701786811
         ],
         "warnings": []
       },
@@ -1434,8 +1458,8 @@
         "method": "translation (masked NCC)",
         "psr": 5.8102,
         "correction_vs_stage_um": [
-          4.40162791950123,
-          2.3607108013261726
+          4.401627755040443,
+          2.360710564339315
         ],
         "warnings": [
           "MI refinement rejected (improved=True, physical=False); kept translation",
@@ -1469,20 +1493,22 @@
           "BSD_Q",
           "BSD_COMP"
         ],
-        "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
-        "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects whose contrast is compositional (relief classifier input: bsd) and the regions of an automatic BSD phase map (smoothing 0.6 \u00b5m, up to 5 phases) become features. AFM and EDS, where present, are attached as evidence only.",
+        "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
+        "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects with contrast in the sum beyond 4\u03c3 and no strong shading peak (classified compositional by rule) and the regions of an automatic BSD phase map (no relief mask, smoothing 0.6 \u00b5m, up to 5 phases; 2 found, separation D = 3.76) become features. No relief classifier, no AFM or EDS.",
         "params": {
-          "relief_features": "bsd",
+          "relief_mask": null,
           "phase_smooth_um": 0.6,
           "k_max": 5,
-          "features_file": "report/composition/brass_main/features.json"
+          "n_phases": 2,
+          "separation_D": 3.76,
+          "n_features": 33
         }
       },
       {
         "id": "plan.composition",
         "stage": "planning",
         "inputs": [],
-        "code": "corrai.composition.features.object_features / phase_features",
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
         "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
         "params": {
           "cluster_um": 5.0,
@@ -2177,7 +2203,6 @@
             "width_um": 0.3488,
             "bsd_class": "compositional",
             "bsd_object_label": 40,
-            "p_relief": 0.2071,
             "eds_group": "brass-main-C008",
             "eds_group_size": 9
           },
@@ -2190,30 +2215,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 3.194
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.7929,
-              "p_raised": 0.0007,
-              "p_pit": 0.2064
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": 7.639,
-              "h_extreme_nm": 12.4685,
-              "h_sigma_nm": 5.4916
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast",
-              "zscore_vs_ring": -0.1589,
-              "level_zscore_in_field": -0.2986,
-              "level_percentile_in_field": 0.4619,
-              "mean": 0.6508
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2235,8 +2239,7 @@
             "eq_diameter_um": 0.3613,
             "width_um": 0.3613,
             "bsd_class": "compositional",
-            "bsd_object_label": 128,
-            "p_relief": 0.0016
+            "bsd_object_label": 128
           },
           "survey_evidence": {
             "bsd_composition": {
@@ -2247,30 +2250,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 3.2502
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9984,
-              "p_raised": 0.0001,
-              "p_pit": 0.0015
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": -2.92,
-              "h_extreme_nm": -8.3656,
-              "h_sigma_nm": 3.2308
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits below 85% of the field",
-              "zscore_vs_ring": 0.7343,
-              "level_zscore_in_field": -0.8469,
-              "level_percentile_in_field": 0.147,
-              "mean": 0.6253
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2293,7 +2275,6 @@
             "width_um": 0.4447,
             "bsd_class": "compositional",
             "bsd_object_label": 38,
-            "p_relief": 0.0287,
             "eds_group": "brass-main-C007",
             "eds_group_size": 5
           },
@@ -2306,30 +2287,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 3.1847
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9713,
-              "p_raised": 0.0273,
-              "p_pit": 0.0015
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": 10.0886,
-              "h_extreme_nm": 16.1239,
-              "h_sigma_nm": 4.1929
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits above 92% of the field",
-              "zscore_vs_ring": -0.4351,
-              "level_zscore_in_field": 0.7883,
-              "level_percentile_in_field": 0.9207,
-              "mean": 0.7013
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2352,7 +2312,6 @@
             "width_um": 0.3298,
             "bsd_class": "compositional",
             "bsd_object_label": 97,
-            "p_relief": 0.0008,
             "eds_group": "brass-main-C019",
             "eds_group_size": 4
           },
@@ -2365,30 +2324,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 2.8291
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9992,
-              "p_raised": 0.0006,
-              "p_pit": 0.0002
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": -3.5914,
-              "h_extreme_nm": -9.0882,
-              "h_sigma_nm": 3.0629
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits above 66% of the field",
-              "zscore_vs_ring": 0.1996,
-              "level_zscore_in_field": 0.4909,
-              "level_percentile_in_field": 0.6648,
-              "mean": 0.6873
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2410,8 +2348,7 @@
             "eq_diameter_um": 0.2899,
             "width_um": 0.2899,
             "bsd_class": "compositional",
-            "bsd_object_label": 135,
-            "p_relief": 0.0318
+            "bsd_object_label": 135
           },
           "survey_evidence": {
             "bsd_composition": {
@@ -2422,30 +2359,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 4.3687
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9682,
-              "p_raised": 0.0001,
-              "p_pit": 0.0317
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": 1.1356,
-              "h_extreme_nm": 6.1139,
-              "h_sigma_nm": 2.8167
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits below 93% of the field",
-              "zscore_vs_ring": 0.1013,
-              "level_zscore_in_field": -0.9349,
-              "level_percentile_in_field": 0.0704,
-              "mean": 0.6213
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2468,7 +2384,6 @@
             "width_um": 0.2535,
             "bsd_class": "compositional",
             "bsd_object_label": 108,
-            "p_relief": 0.0023,
             "eds_group": "brass-main-C021",
             "eds_group_size": 3
           },
@@ -2481,27 +2396,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 3.41
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9977,
-              "p_raised": 0.002,
-              "p_pit": 0.0003
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits below 98% of the field",
-              "zscore_vs_ring": -0.5011,
-              "level_zscore_in_field": -1.0368,
-              "level_percentile_in_field": 0.0192,
-              "mean": 0.6165
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2524,7 +2421,6 @@
             "width_um": 0.2593,
             "bsd_class": "compositional",
             "bsd_object_label": 123,
-            "p_relief": 0.0019,
             "eds_group": "brass-main-C024",
             "eds_group_size": 3
           },
@@ -2537,30 +2433,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 2.0277
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9981,
-              "p_raised": 0.0018,
-              "p_pit": 0.0
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": -1.4982,
-              "h_extreme_nm": -8.1339,
-              "h_sigma_nm": 4.1838
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits above 72% of the field",
-              "zscore_vs_ring": 0.0068,
-              "level_zscore_in_field": 0.5481,
-              "level_percentile_in_field": 0.7217,
-              "mean": 0.6901
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2582,8 +2457,7 @@
             "eq_diameter_um": 0.2311,
             "width_um": 0.2311,
             "bsd_class": "compositional",
-            "bsd_object_label": 111,
-            "p_relief": 0.0012
+            "bsd_object_label": 111
           },
           "survey_evidence": {
             "bsd_composition": {
@@ -2594,27 +2468,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 2.051
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9988,
-              "p_raised": 0.0009,
-              "p_pit": 0.0003
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast, sits below 92% of the field",
-              "zscore_vs_ring": -0.2309,
-              "level_zscore_in_field": -0.9202,
-              "level_percentile_in_field": 0.0804,
-              "mean": 0.6218
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2636,8 +2492,7 @@
             "eq_diameter_um": 0.1693,
             "width_um": 0.1693,
             "bsd_class": "compositional",
-            "bsd_object_label": 133,
-            "p_relief": 0.0001
+            "bsd_object_label": 133
           },
           "survey_evidence": {
             "bsd_composition": {
@@ -2648,30 +2503,9 @@
             "bsd_shading": {
               "verdict": "relief dipole detected",
               "d_peak_sigma": 2.2531
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.9999,
-              "p_raised": 0.0001,
-              "p_pit": 0.0
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "flat within noise",
-              "coverage": 1.0,
-              "h_mean_nm": -1.3552,
-              "h_extreme_nm": -3.2096,
-              "h_sigma_nm": 2.0806
-            },
-            "eds_Cu_fraction_net": {
-              "verdict": "no local contrast",
-              "zscore_vs_ring": -0.1294,
-              "level_zscore_in_field": -0.5436,
-              "level_percentile_in_field": 0.4158,
-              "mean": 0.6394
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2703,19 +2537,7 @@
               "mean_bsd": 0.9928
             }
           },
-          "reference_evidence": {
-            "eds_Cu_fraction_net": {
-              "verdict": "mean 0.687",
-              "mean": 0.6873,
-              "std": 0.0172,
-              "coverage": 1.0,
-              "level_percentile_in_field": 0.7348
-            },
-            "eds_coverage": {
-              "verdict": "100% inside the EDS map",
-              "fraction": 1.0
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -2747,19 +2569,7 @@
               "mean_bsd": 1.0023
             }
           },
-          "reference_evidence": {
-            "eds_Cu_fraction_net": {
-              "verdict": "mean 0.635",
-              "mean": 0.6351,
-              "std": 0.0199,
-              "coverage": 1.0,
-              "level_percentile_in_field": 0.248
-            },
-            "eds_coverage": {
-              "verdict": "100% inside the EDS map",
-              "fraction": 1.0
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         }
       ]

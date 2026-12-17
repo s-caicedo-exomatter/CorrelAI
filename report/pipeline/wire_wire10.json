@@ -22,7 +22,7 @@
     "eds_maps_confirmed": 2,
     "eds_points_simulated": 3,
     "eds_points_confirmed": 3,
-    "runtime_s": 20.6,
+    "runtime_s": 21.2,
     "headline": "wire/wire10: 22 steps planned from SE; 6 simulable with existing data; EDS maps with both phases 2/3, EDS points in the planned phase 3/3; scans land 1.84 \u00b5m off target with stage coordinates, 0.58 \u00b5m after learning the offset; registration error 0.048 \u00b5m"
   },
   "plan": [
@@ -444,6 +444,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -466,6 +467,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -487,6 +489,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -508,6 +511,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -526,9 +530,10 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 1.685541647604623,
+      "aim_error_um": 1.6855415574888017,
       "aimed_with_correction": false,
       "position_source": "stage coordinates",
+      "shared_frame": false,
       "score": {
         "measured_spot": {
           "inside_map": true,
@@ -582,6 +587,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -603,6 +609,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -624,6 +631,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -645,6 +653,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -666,6 +675,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -687,6 +697,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -708,6 +719,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -729,6 +741,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -750,6 +763,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -771,6 +785,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -792,6 +807,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -813,6 +829,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -840,11 +857,12 @@
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.011066272934597074,
-      "error_nominal_um": 1.9829171842042694,
-      "aim_error_um": 1.9959009447267357,
+      "error_um": 0.0110662398684727,
+      "error_nominal_um": 1.982916074020626,
+      "aim_error_um": 1.9958998383179465,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.994,
         "weak_match_error_um": null,
@@ -893,11 +911,12 @@
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.04777054188512129,
-      "error_nominal_um": 1.501597428065045,
-      "aim_error_um": 0.46985965997418716,
+      "error_um": 0.047769784710820384,
+      "error_nominal_um": 1.5015970024772702,
+      "aim_error_um": 0.4698598807711952,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.0,
         "weak_match_error_um": null,
@@ -936,9 +955,10 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 0.6820941647475105,
+      "aim_error_um": 0.6820945035498452,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "measured_spot": {
           "inside_map": true,
@@ -998,11 +1018,12 @@
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.0960742337439592,
-      "error_nominal_um": 1.791875803036924,
-      "aim_error_um": 0.8410122171858513,
+      "error_um": 0.09607374383250333,
+      "error_nominal_um": 1.791875720680993,
+      "aim_error_um": 0.8410119283339201,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.844,
         "weak_match_error_um": null,
@@ -1041,9 +1062,10 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 0.10149284382375476,
+      "aim_error_um": 0.10149236816473922,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "measured_spot": {
           "inside_map": true,
@@ -1184,8 +1206,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 15.8604,
         "correction_vs_stage_um": [
-          -5.465464057071071,
-          -18.52577843827407
+          -5.50549782386314,
+          -18.489105680732443
         ],
         "warnings": []
       },
@@ -1194,8 +1216,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 10.3065,
         "correction_vs_stage_um": [
-          1.299659802310175,
-          0.274047622474779
+          1.2996596319168825,
+          0.2740485089387918
         ],
         "warnings": []
       }
@@ -1207,7 +1229,7 @@
         "inputs": [
           "SE"
         ],
-        "code": "corrai.composition.pipeline.se_only_stage (scripts/run_composition.py)",
+        "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
         "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE area-averaged to 0.06 \u00b5m, then method 'texture+split': the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them. Result: 3 phases (separation D = 2.04). Phase regions become features.",
         "params": {
           "method": "texture+split",
@@ -1215,7 +1237,6 @@
           "pitch_um": 0.06,
           "n_phases": 3,
           "separation_D": 2.04,
-          "features_file": "report/composition/wire_wire10/features.json",
           "method_summary": "the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them."
         }
       },
@@ -1256,7 +1277,7 @@
         "id": "plan.composition",
         "stage": "planning",
         "inputs": [],
-        "code": "corrai.composition.features.object_features / phase_features",
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
         "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
         "params": {
           "cluster_um": 5.0,
@@ -1307,7 +1328,7 @@
           "EDS_MAP"
         ],
         "code": "corrai.workflow.eds_maps.simulate_point",
-        "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 \u00b5m of where it really lands (full-map registration).",
+        "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 \u00b5m of where it really lands (full-map registration; for maps recorded with the survey, exactly where it was aimed).",
         "params": {
           "radius_um": 0.45,
           "elements": [

@@ -23,16 +23,17 @@ METHODS: dict[str, dict[str, Any]] = {
     },
     "detect.bsd_composition": {
         "stage": "detection", "inputs": ["BSD_Q", "BSD_COMP"],
-        "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
+        "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
         "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector "
-                       "differences (relief shading). Objects whose contrast is compositional (relief classifier "
-                       "input: {relief_features}) and the regions of an automatic BSD phase map (smoothing "
-                       "{phase_smooth_um} µm, up to {k_max} phases) become features. AFM and EDS, where present, are "
-                       "attached as evidence only.",
+                       "differences (relief shading). Objects with contrast in the sum beyond 4σ and no strong "
+                       "shading peak (classified compositional by rule) and the regions of an automatic BSD phase "
+                       "map (no relief mask, smoothing {phase_smooth_um} µm, up to {k_max} phases; {n_phases} "
+                       "found, separation D = {separation_D}) become features. No relief classifier, no AFM or "
+                       "EDS.",
     },
     "detect.se_phases": {
         "stage": "detection", "inputs": ["SE"],
-        "code": "corrai.composition.pipeline.se_only_stage (scripts/run_composition.py)",
+        "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
         "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE "
                        "area-averaged to {pitch_um} µm, then method '{method}': {method_summary} Result: {n_phases} "
                        "phases (separation D = {separation_D}). Phase regions become features.",
@@ -62,7 +63,7 @@ METHODS: dict[str, dict[str, Any]] = {
     },
     "plan.composition": {
         "stage": "planning", "inputs": [],
-        "code": "corrai.composition.features.object_features / phase_features",
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
         "description": "Composition features: objects within {cluster_um} µm of each other share one EDS map "
                        "(≤ {max_map_um} µm; groups of ≥ {cluster_min} objects or containing one ≥ the EDS resolution "
                        "{eds_resolution_um} µm); isolated small objects get an EDS point spectrum; each pair of "
@@ -102,7 +103,8 @@ METHODS: dict[str, dict[str, Any]] = {
         "code": "corrai.workflow.eds_maps.simulate_point",
         "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage "
                        "position (aimed with the learned EDS offset when there is one); the composition is read "
-                       "within {radius_um} µm of where it really lands (full-map registration).",
+                       "within {radius_um} µm of where it really lands (full-map registration; for maps recorded with the "
+                       "survey, exactly where it was aimed).",
     },
     # ------------------------------------------------------------------ validation (scoring a simulated step)
     "validate.afm_relief_sign": {
@@ -134,6 +136,12 @@ METHODS: dict[str, dict[str, Any]] = {
         "code": "corrai.workflow.eds_maps.score_map_phases",
         "description": "The measured crop is split into the two EDS phases ({elements}: smoothed difference, "
                        "±margin); the map is confirmed when both phases fill ≥ 20 % of it.",
+    },
+    "validate.eds_map_reference": {
+        "stage": "validation", "inputs": ["EDS_MAP"],
+        "code": "corrai.workflow.eds_maps.kmeans_reference / score_map_reference",
+        "description": "Reference EDS phases: {reference} ({phases}). The measured crop is confirmed when at least "
+                       "two reference phases each fill ≥ 20 % of it.",
     },
     "validate.eds_point_phase": {
         "stage": "validation", "inputs": ["EDS_MAP"],

@@ -1,11 +1,16 @@
 """The CorrAI measurement loop in five steps, with the existing data standing in for new measurements.
 
 1. **Survey** (SE + BSD only): relief features from the instrument SfS height, composition
-   features from ``run_composition.py`` (BSD-only, if its report exists). Samples without any BSD
-   image (the wire) use the SE-only phases and their EDS plan from ``run_composition.py``
-   (``report/composition/<field>/features.json``) and two kinds of AFM topography scan
-   (``corrai.composition.se_relief``): SE spots that stand out from their phase, and one scan across
-   each SE phase boundary to measure the height step; the SE watershed objects are counted for reference.
+   features (compositional BSD objects and BSD phase regions with their EDS recommendations) built
+   in memory by ``corrai.composition.features.build_composition_features`` from the BSD quadrants,
+   without the relief classifier and without AFM/EDS evidence. Samples without any BSD image (the
+   wire) use the SE-only phases and their EDS plan from the same function, and two kinds of AFM
+   topography scan (``corrai.composition.se_relief``): SE spots that stand out from their phase,
+   and one scan across each SE phase boundary to measure the height step; the SE watershed objects
+   are counted for reference. Nothing is read from ``report/composition`` or ``report/features``.
+   Wire11 (700 µm overview) has SE and EDS maps only, stored in the SE frame: its EDS steps are cut
+   out of those maps without registration (no stage offset) and judged on the EDS phases alone; its
+   reference phases come from k-means (k = 3) on all 8 element maps (``EDS_KMEANS_REFERENCE``).
 2. **Suggest**: the material-aware measurement plan, made *before* any slow measurement
    (no AFM, EDS or FIRE is used for it).
 3. **Measure + register (simulated)**: every plan step the existing AFM / FIRE / EDS data covers is
@@ -22,7 +27,7 @@
 5. **Display**: one figure per field (plan on the survey image, outcome per step, registration
    error with and without registration) and ``report/pipeline/summary.md``.
 
-Run after ``run_registration.py`` (ground truth) and, optionally, ``run_composition.py``::
+Run after ``run_registration.py`` (ground truth for steps 3–5)::
 
     python scripts/run_pipeline.py --material brass=metal --material polymer=polymer --material wire=metal
 """
@@ -54,18 +59,24 @@ from corrai.height_from_bsd.integrate import remove_plane  # noqa: E402
 from corrai.loaders.catalog import load_sample  # noqa: E402
 from corrai.registration.transforms import load_results, warp_to_reference  # noqa: E402
 from corrai.workflow import is_confident, learned_correction, simulate_step  # noqa: E402
-from corrai.workflow.eds_maps import element_keys, score_map_phases, simulate_point  # noqa: E402
-from corrai.composition.pipeline import BSD_MODALITIES, CompositionConfig, se_only_stage  # noqa: E402
+from corrai.workflow.eds_maps import (element_keys, kmeans_reference, score_map_phases,  # noqa: E402
+                                     score_map_reference, simulate_point)
+from corrai.composition.features import build_composition_features  # noqa: E402
+from corrai.composition.pipeline import BSD_MODALITIES  # noqa: E402
 from corrai.composition.se_relief import boundary_step_scans, se_relief_candidates  # noqa: E402
 from corrai.workflow.afm_checks import fit_phase_plane, phase_step, relief_vs_texture  # noqa: E402
 from corrai.describe.record import build_record  # noqa: E402
 from corrai.registration.transforms import frame_groups  # noqa: E402
-from run_features import combined_plan, composition_edges, composition_features, grid_of  # noqa: E402
+from run_features import combined_plan, composition_edges, grid_of  # noqa: E402
 from run_registration import CONFIGS  # noqa: E402
 
-FIELDS = [("brass", "main"), ("polymer", "fine"), ("polymer", "broad"), ("wire", "wire10")]
+FIELDS = [("brass", "main"), ("polymer", "fine"), ("polymer", "broad"), ("wire", "wire10"), ("wire", "wire11")]
 #: element pair that separates the EDS phases of samples without a cube (exported maps only)
 EDS_PHASE_ELEMENTS = {"wire": ("Nb", "Cu")}
+#: fields whose EDS reference phases come from k-means on all element maps (number of clusters): the
+#: wire 700 µm overview, where the Nb filaments are finer than the 0.7 µm pixels (filament core, Cu
+#: stabiliser, mount), as in scripts/experiments/se_only_eds.py
+EDS_KMEANS_REFERENCE = {("wire", "wire11"): 3}
 #: SE-only AFM recommendations (corrai.composition.se_relief); recorded as used
 SE_RELIEF_PARAMS = {"smooth_um": 0.15, "k": 4.0, "min_area_um2": 0.2, "background_um": 1.5, "band_um": 0.4,
                     "top_n": 15, "min_box_um": 6.0}
@@ -82,8 +93,9 @@ OUTCOME_COLORS = {"confirmed": "#2ca02c", "not confirmed": "#d62728", "registere
 
 
 # ------------------------------------------------------------------ step 1: survey
-def survey(s: str, fname: str, fld, comp_dir: Path) -> dict:
-    """Features from SE/BSD only."""
+def survey(s: str, fname: str, fld) -> dict:
+    """Features from SE/BSD only: relief from the instrument SfS height, composition from the BSD
+    quadrants (``build_composition_features``, no relief classifier, no AFM/EDS evidence)."""
     ref = fld[fld.reference]
     h = fld.by_modality("BSD_HEIGHT")[0]
     valid = np.isfinite(h.data)
@@ -94,45 +106,38 @@ def survey(s: str, fname: str, fld, comp_dir: Path) -> dict:
         z=z, valid=valid, grid=grid, sigma=None, z_afm=None, composition=comp,
         edge_mask=composition_edges(comp, valid), extra_evidence=None,
         height_label="bsd_sfs_height_survey", relative_scale=True, **RELIEF_PARAMS)
-    comp_feats = composition_features(comp_dir, s, fname)
+    cf = build_composition_features(fld, s, fname)
+    comp_feats = cf.feats if cf is not None else []
     params = {"detect.bsd_sfs_relief": {**RELIEF_PARAMS, "channel": h.key,
                                         "noise_sigma": round(stats["relief_noise_sigma_nm"] / 1e3, 5),
                                         "n_features": stats["n_features"]}}
     if comp_feats:
-        mp = comp_dir / f"{s}_{fname}" / "metrics.json"
-        ccfg = json.loads(mp.read_text())["config"] if mp.exists() else {}
-        params["detect.bsd_composition"] = {k: ccfg.get(k) for k in ("relief_features", "phase_smooth_um", "k_max")}
-        params["detect.bsd_composition"]["features_file"] = f"{comp_dir}/{s}_{fname}/features.json"
-        params["plan.composition"] = {"cluster_um": ccfg.get("eds_cluster_um"), "max_map_um": ccfg.get("eds_max_map_um"),
-                                      "cluster_min": ccfg.get("eds_cluster_min"),
-                                      "eds_resolution_um": ccfg.get("eds_resolution_um"),
-                                      "boundary_box_um": ccfg.get("eds_boundary_box_um")}
+        params["detect.bsd_composition"] = {**cf.params["phases"], "n_features": len(comp_feats)}
+        params["plan.composition"] = {k: cf.params[k] for k in ("cluster_um", "max_map_um", "cluster_min",
+                                                                "eds_resolution_um", "boundary_box_um")}
     return {"feats": feats, "labels": maps["labels"], "z": np.where(valid, z, np.nan), "grid": grid,
             "stats": stats, "comp_feats": comp_feats, "image": comp, "params": params,
             "method_of": lambda f: "detect.bsd_sfs_relief" if f.source == "topography" else "detect.bsd_composition"}
 
 
-def survey_se(s: str, fname: str, fld, comp_dir: Path) -> dict:
-    """Samples without BSD: EDS plan from the SE-only phases of ``run_composition.py``
-    (``features.json``); AFM plan from the same SE phases (``se_relief``): SE relief candidates and
-    one height-step scan per phase boundary. The SE watershed objects are kept for reference only."""
+def survey_se(s: str, fname: str, fld) -> dict:
+    """Samples without BSD: SE-only phases and their EDS plan (``build_composition_features``);
+    AFM plan from the same SE phases (``se_relief``): SE relief candidates and one height-step scan
+    per phase boundary. The SE watershed objects are kept for reference only."""
     ref = fld[fld.reference]
-    comp = composition_features(comp_dir, s, fname)
-    if not comp:
-        raise FileNotFoundError(f"{comp_dir}/{s}_{fname}/features.json is missing or empty: run run_composition.py first")
-    ccfg = CompositionConfig()
-    m, a = se_only_stage(s, fname, fld, ccfg)
-    img, phases, grid = a["image"], a["phases"].labels, a["grid"]
+    cf = build_composition_features(fld, s, fname)
+    if cf is None or not cf.feats:
+        raise ValueError(f"{s}/{fname}: no SE-only composition features (the SE reference image is missing?)")
+    comp, m = cf.feats, cf.metrics
+    img, phases, grid = cf.image, cf.phase_labels, cf.grid
     cands, cand_labels = se_relief_candidates(img, phases, grid, prefix=f"{s}-{fname}", **SE_RELIEF_PARAMS)
     steps = boundary_step_scans(phases, grid, prefix=f"{s}-{fname}", **SE_STEP_PARAMS)
     params = {"detect.se_phases": {"method": m["method"], "channel": m["se_channel"], "pitch_um": m["working_pitch_um"],
-                                   "n_phases": m["n_phases"], "separation_D": round(m["separation_D"], 2),
-                                   "features_file": f"{comp_dir}/{s}_{fname}/features.json"},
+                                   "n_phases": m["n_phases"], "separation_D": round(m["separation_D"], 2)},
               "detect.se_relief": {**SE_RELIEF_PARAMS, "n_features": len(cands)},
               "detect.se_boundary_steps": {k: SE_STEP_PARAMS[k] for k in ("box_um", "min_share")} | {"n_features": len(steps)},
-              "plan.composition": {"cluster_um": ccfg.eds_cluster_um, "max_map_um": ccfg.eds_max_map_um,
-                                   "cluster_min": ccfg.eds_cluster_min, "eds_resolution_um": ccfg.eds_resolution_um,
-                                   "boundary_box_um": ccfg.eds_boundary_box_um},
+              "plan.composition": {k: cf.params[k] for k in ("cluster_um", "max_map_um", "cluster_min",
+                                                             "eds_resolution_um", "boundary_box_um")},
               "plan.se_afm": {"min_box_um": SE_RELIEF_PARAMS["min_box_um"], "box_um": SE_STEP_PARAMS["box_um"],
                               "step_pixel_um": SE_STEP_PARAMS["pixel_um"]}}
     _, _, ostats = detect_objects(img, grid, feature_um=1.0, background_um=8.0, min_area_um2=0.5)
@@ -354,6 +359,10 @@ def figure(s, fname, fld, sv, plan, sims, summary, path: Path, source: str = "BS
         ax[1].invert_yaxis()
         ax[1].set_xlabel("position error of the simulated scan (µm)")
         ax[1].legend(fontsize=8)
+    elif any(x.shared_frame for x in sims):
+        ax[1].text(0.5, 0.5, "EDS recorded with the survey (same frame):\nno stage offset, no registration error",
+                   ha="center", va="center")
+        ax[1].axis("off")
     else:
         ax[1].text(0.5, 0.5, "no simulable step with ground truth", ha="center", va="center")
         ax[1].axis("off")
@@ -375,14 +384,16 @@ def run_field(s, fname, args, material) -> dict:
     source = "SE" if se_only else "BSD"
     elements = EDS_PHASE_ELEMENTS.get(s)
     eds_keys = element_keys(fld, "EDS", elements) if se_only and elements else None
+    k_ref = EDS_KMEANS_REFERENCE.get((s, fname))
+    eds_ref = kmeans_reference(fld, "EDS", k_ref) if eds_keys and k_ref else None
 
-    sv = (survey_se if se_only else survey)(s, fname, fld, Path(args.composition))   # 1
+    sv = (survey_se if se_only else survey)(s, fname, fld)                            # 1
     plan = suggest(sv, material, args.max_scan_um)                                            # 2
     cfg = CONFIGS[s]
     sims, learned = [], {}                                                  # 3
     for p in plan:          # in plan order; each instrument learns its stage correction from its first good scan
         if eds_keys and p["action"] == "EDS point spectrum":     # exported maps: simulate the spot directly
-            x = simulate_point(fld, p, reg, elements, correction=learned.get("EDS"))
+            x = simulate_point(fld, p, reg, elements, correction=learned.get("EDS"), reference=eds_ref)
         else:
             x = simulate_step(fld, p, reg, cfg, correction=learned.get(_group_of(fld, p)))
         if (x.simulable and x.registration is not None and x.group not in learned
@@ -430,9 +441,15 @@ def run_field(s, fname, args, material) -> dict:
             cu = next((k for k in x.crops if "Cu" in k), None)
             zn = next((k for k in x.crops if "Zn" in k), None)
             if eds_keys:                         # SE-only sample: does the map hold both EDS phases?
-                x.score.update(score_map_phases(x.crops, eds_keys, elements))
-                x.score["validation_method"] = "validate.eds_map_phases"
-                if x.error_um is not None:
+                if eds_ref is not None:          # reference phases from k-means on all element maps
+                    x.score.update(score_map_reference(x.crop_px, eds_ref))
+                    x.score["validation_method"] = "validate.eds_map_reference"
+                else:
+                    x.score.update(score_map_phases(x.crops, eds_keys, elements))
+                    x.score["validation_method"] = "validate.eds_map_phases"
+                if x.shared_frame:               # recorded with the survey: judged on the phases alone
+                    x.score["outcome"] = "confirmed" if x.score["both_phases"] else "not confirmed"
+                elif x.error_um is not None:
                     x.score["outcome"] = "confirmed" if x.score["both_phases"] else "registered"
                 x.score["member_results"] = {m: {"tested": True, "confirmed": bool(x.score["both_phases"])}
                                              for m in x.members}
@@ -455,8 +472,9 @@ def run_field(s, fname, args, material) -> dict:
     n_ok = sum(x.score.get("n_confirmed") or 0 for x in afm)
     errs = [x.error_um for x in sims if x.error_um is not None]
     errs0 = [x.error_nominal_um for x in sims if x.error_nominal_um is not None]
-    aim_first = [x.aim_error_um for x in sims if x.aim_error_um is not None and not x.aimed_with_correction]
-    aim_corr = [x.aim_error_um for x in sims if x.aim_error_um is not None and x.aimed_with_correction]
+    aimed = [x for x in sims if x.aim_error_um is not None and not x.shared_frame]   # shared frame: nothing to aim
+    aim_first = [x.aim_error_um for x in aimed if not x.aimed_with_correction]
+    aim_corr = [x.aim_error_um for x in aimed if x.aimed_with_correction]
     n_sim = sum(x.simulable for x in sims)
     summary = {
         "field": f"{s}/{fname}", "material": material or "not described",
@@ -483,7 +501,8 @@ def run_field(s, fname, args, material) -> dict:
     summary["headline"] = (
         f"{s}/{fname}: {len(plan)} steps planned from {source}; {n_sim} simulable with existing data"
         + (f"; AFM confirms {n_ok}/{n_cov} targeted features" if n_cov else "")
-        + (f"; EDS maps with both phases {summary['eds_maps_confirmed']}/{summary['eds_maps_simulated']}, "
+        + (f"; EDS maps with {'two reference' if eds_ref is not None else 'both'} phases "
+           f"{summary['eds_maps_confirmed']}/{summary['eds_maps_simulated']}, "
            f"EDS points in the planned phase {summary['eds_points_confirmed']}/{summary['eds_points_simulated']}"
            if eds_keys else "")
         + (f"; scans land {summary['aim_error_um_stage_only']} µm off target with stage coordinates, "
@@ -497,11 +516,15 @@ def run_field(s, fname, args, material) -> dict:
     params["simulate.crop_register"] = {"local_radius_um": 2.0}
     if eds_keys:
         params["simulate.eds_point"] = {"radius_um": 0.45, "elements": list(elements)}
+        if eds_ref is not None:
+            params["simulate.eds_point"]["reference"] = eds_ref.method
     for x in sims:
         vm = x.score.get("validation_method")
         if vm and vm not in params:
             params[vm] = {"map": x.score["map"]} if vm == "validate.map_contrast" else \
-                {"elements": "/".join(elements)} if vm == "validate.eds_map_phases" and elements else {}
+                {"elements": "/".join(elements)} if vm == "validate.eds_map_phases" and elements else \
+                {"reference": eds_ref.method, "phases": " / ".join(eds_ref.names)} \
+                if vm == "validate.eds_map_reference" and eds_ref is not None else {}
     record = build_record(sample=s, field=fname, material=material, fld=fld, groups=frame_groups(fld), reg=reg,
                           se_only=se_only, sv=sv, plan=plan, params=params)
     (out / f"{s}_{fname}.json").write_text(json.dumps(
@@ -515,7 +538,6 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="Data")
     ap.add_argument("--reg", default="report/registration")
-    ap.add_argument("--composition", default="report/composition")
     ap.add_argument("--out", default="report/pipeline")
     ap.add_argument("--max-scan-um", type=float, default=10.0,
                     help="largest merged AFM/FIRE scan side (10 µm at 20 nm pixels = 500 lines ≈ 17 min)")

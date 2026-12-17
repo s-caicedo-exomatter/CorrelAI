@@ -6,6 +6,41 @@
     "name": "brass-main",
     "note": "reference (SE) grid of the field"
   },
+  "counts": {
+    "n": 33,
+    "by_kind": {
+      "compositional_dark": 28,
+      "phase": 5
+    },
+    "recommendations": {
+      "EDS map": 6,
+      "EDS point spectrum": 6
+    }
+  },
+  "validation": {
+    "afm": {
+      "n_objects_covered": 19,
+      "afm_flat_fraction": 1.0,
+      "n_flagged_relief": 0,
+      "flagged_relief_afm_not_flat": null
+    },
+    "eds_Cu_fraction_net": {
+      "objects_by_recommendation": {
+        "EDS point spectrum": {
+          "n": 4,
+          "eds_local_contrast_fraction": 0.0
+        },
+        "in EDS map group": {
+          "n": 24,
+          "eds_local_contrast_fraction": 0.0
+        }
+      },
+      "mean_per_bsd_phase": [
+        0.6871805787086487,
+        0.6357486248016357
+      ]
+    }
+  },
   "features": [
     {
       "id": "brass-main-C008",
@@ -35,7 +70,6 @@
         "width_um": 0.3487597176859585,
         "bsd_class": "compositional",
         "bsd_object_label": 40,
-        "p_relief": 0.20710816979408264,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -49,12 +83,6 @@
           "d_peak_sigma": 3.194038027909616,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.792891800403595,
-          "p_raised": 0.0006980787147767842,
-          "p_pit": 0.20641009509563446,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 7.6389923095703125,
@@ -63,8 +91,8 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.15893343091011047,
-          "level_zscore_in_field": -0.2985716164112091,
+          "zscore_vs_ring": -0.15892483294010162,
+          "level_zscore_in_field": -0.29857417941093445,
           "level_percentile_in_field": 0.4618708619559531,
           "mean": 0.6508008241653442,
           "verdict": "no local contrast"
@@ -75,7 +103,7 @@
       "recommendations": [
         {
           "action": "EDS map",
-          "priority": 8.504454822848778,
+          "priority": 8.77773328569506,
           "position_um": [
             537.0287275543213,
             -261.98933348846435
@@ -119,8 +147,7 @@
         "eq_diameter_um": 0.36129398170738874,
         "width_um": 0.36129398170738874,
         "bsd_class": "compositional",
-        "bsd_object_label": 128,
-        "p_relief": 0.001600255025550723
+        "bsd_object_label": 128
       },
       "evidence": {
         "bsd_composition": {
@@ -132,12 +159,6 @@
           "d_peak_sigma": 3.2502176779182492,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9983997344970703,
-          "p_raised": 0.0001405025104759261,
-          "p_pit": 0.0014597525587305427,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -2.919975757598877,
@@ -146,7 +167,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.7343302369117737,
+          "zscore_vs_ring": 0.7343282103538513,
           "level_zscore_in_field": -0.8468986749649048,
           "level_percentile_in_field": 0.1470106860007577,
           "mean": 0.6252610087394714,
@@ -197,7 +218,6 @@
         "width_um": 0.44472214890222245,
         "bsd_class": "compositional",
         "bsd_object_label": 38,
-        "p_relief": 0.028734570369124413,
         "eds_group": "brass-main-C007",
         "eds_group_size": 5
       },
@@ -211,12 +231,6 @@
           "d_peak_sigma": 3.1846719724845984,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9712657332420349,
-          "p_raised": 0.027259038761258125,
-          "p_pit": 0.0014755312586203218,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 10.088634490966797,
@@ -225,7 +239,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.4350520074367523,
+          "zscore_vs_ring": -0.43505218625068665,
           "level_zscore_in_field": 0.7883097529411316,
           "level_percentile_in_field": 0.9207389797485152,
           "mean": 0.7013348340988159,
@@ -282,7 +296,6 @@
         "width_um": 0.2864922036208793,
         "bsd_class": "compositional",
         "bsd_object_label": 25,
-        "p_relief": 0.002072698902338743,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -296,21 +309,15 @@
           "d_peak_sigma": 4.315616185624802,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9979275465011597,
-          "p_raised": 0.0005981229478493333,
-          "p_pit": 0.00147457595448941,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.04607323184609413,
+          "zscore_vs_ring": 0.04607927054166794,
           "level_zscore_in_field": -0.3579537868499756,
           "level_percentile_in_field": 0.45379873195196413,
-          "mean": 0.6483668088912964,
+          "mean": 0.6483668684959412,
           "verdict": "no local contrast"
         }
       },
@@ -347,7 +354,6 @@
         "width_um": 0.32981477278665944,
         "bsd_class": "compositional",
         "bsd_object_label": 97,
-        "p_relief": 0.0008283999050036073,
         "eds_group": "brass-main-C019",
         "eds_group_size": 4
       },
@@ -361,12 +367,6 @@
           "d_peak_sigma": 2.829078153701808,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9991716146469116,
-          "p_raised": 0.0006047660717740655,
-          "p_pit": 0.00022363380412571132,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -3.591414451599121,
@@ -375,7 +375,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.199627086520195,
+          "zscore_vs_ring": 0.1996271163225174,
           "level_zscore_in_field": 0.4908684194087982,
           "level_percentile_in_field": 0.6647660645810491,
           "mean": 0.6872631907463074,
@@ -432,7 +432,6 @@
         "width_um": 0.5224302344039925,
         "bsd_class": "compositional",
         "bsd_object_label": 60,
-        "p_relief": 0.001722069107927382,
         "eds_group": "brass-main-C007",
         "eds_group_size": 5
       },
@@ -446,12 +445,6 @@
           "d_peak_sigma": 3.7586031489598253,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9982782006263733,
-          "p_raised": 0.00030227130628190935,
-          "p_pit": 0.0014197977725416422,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 4.088225364685059,
@@ -460,7 +453,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.20123030245304108,
+          "zscore_vs_ring": -0.2012302726507187,
           "level_zscore_in_field": 0.7076931595802307,
           "level_percentile_in_field": 0.8639549428015323,
           "mean": 0.697555661201477,
@@ -500,7 +493,6 @@
         "width_um": 0.4391279369171418,
         "bsd_class": "compositional",
         "bsd_object_label": 28,
-        "p_relief": 0.30455121397972107,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -514,18 +506,12 @@
           "d_peak_sigma": 4.286107833905533,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.6954489946365356,
-          "p_raised": 0.26164084672927856,
-          "p_pit": 0.0429103747010231,
-          "verdict": "raised?"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.1637239307165146,
+          "zscore_vs_ring": 0.16372425854206085,
           "level_zscore_in_field": 0.7169814705848694,
           "level_percentile_in_field": 0.8713375240790816,
           "mean": 0.6973696947097778,
@@ -565,7 +551,6 @@
         "width_um": 0.34014703730690227,
         "bsd_class": "compositional",
         "bsd_object_label": 51,
-        "p_relief": 0.0010150178568437696,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -579,12 +564,6 @@
           "d_peak_sigma": 3.7885210740951716,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9989847540855408,
-          "p_raised": 0.00029828850529156625,
-          "p_pit": 0.0007167293224483728,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 2.9068832397460938,
@@ -593,7 +572,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.05228550732135773,
+          "zscore_vs_ring": 0.05228555202484131,
           "level_zscore_in_field": 0.2817288637161255,
           "level_percentile_in_field": 0.5461641847589687,
           "mean": 0.6775437593460083,
@@ -633,7 +612,6 @@
         "width_um": 0.29162381518218045,
         "bsd_class": "compositional",
         "bsd_object_label": 26,
-        "p_relief": 0.3257252871990204,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -647,18 +625,12 @@
           "d_peak_sigma": 3.5392324950763703,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.6742746233940125,
-          "p_raised": 0.2981277406215668,
-          "p_pit": 0.02759753353893757,
-          "verdict": "raised?"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.3896293044090271,
+          "zscore_vs_ring": -0.3896287977695465,
           "level_zscore_in_field": -0.8454787731170654,
           "level_percentile_in_field": 0.14854964249704836,
           "mean": 0.6255441904067993,
@@ -667,6 +639,67 @@
       },
       "confidence": 0.680060678319385,
       "score": 0.9562099172149549,
+      "recommendations": [],
+      "flags": []
+    },
+    {
+      "id": "brass-main-C009",
+      "kind": "compositional_dark",
+      "source": "composition",
+      "centroid_px": [
+        179.28846153846155,
+        520.9807692307693
+      ],
+      "centroid_um": [
+        531.3986883957203,
+        -261.42391784711987
+      ],
+      "bbox_px": [
+        175,
+        516,
+        183,
+        526
+      ],
+      "area_um2": 0.040386921330652435,
+      "properties": {
+        "S_rel": -0.028258386142515746,
+        "S_contrast_sigma": -6.021807692281073,
+        "d_peak_sigma": 4.893009159684964,
+        "dipole_z": 10.178111405456137,
+        "eq_diameter_um": 0.22676469153793485,
+        "width_um": 0.22676469153793485,
+        "bsd_class": "compositional",
+        "bsd_object_label": 44,
+        "eds_group": "brass-main-C008",
+        "eds_group_size": 9
+      },
+      "evidence": {
+        "bsd_composition": {
+          "zscore_vs_ring": -6.021807692281073,
+          "S_rel": -0.028258386142515746,
+          "verdict": "darker (lower mean Z or density)"
+        },
+        "bsd_shading": {
+          "d_peak_sigma": 4.893009159684964,
+          "verdict": "relief dipole detected"
+        },
+        "afm": {
+          "coverage": 1.0,
+          "h_mean_nm": 4.823596954345703,
+          "h_extreme_nm": 11.29470443725586,
+          "h_sigma_nm": 4.868319490831384,
+          "verdict": "flat within noise"
+        },
+        "eds_Cu_fraction_net": {
+          "zscore_vs_ring": 0.03877171128988266,
+          "level_zscore_in_field": 0.6427608132362366,
+          "level_percentile_in_field": 0.8140313143319896,
+          "mean": 0.6945706009864807,
+          "verdict": "no local contrast, sits above 81% of the field"
+        }
+      },
+      "confidence": 0.7527259615351342,
+      "score": 0.9109282094876077,
       "recommendations": [],
       "flags": []
     },
@@ -698,7 +731,6 @@
         "width_um": 0.2933144021865131,
         "bsd_class": "compositional",
         "bsd_object_label": 81,
-        "p_relief": 0.019253062084317207,
         "eds_group": "brass-main-C019",
         "eds_group_size": 4
       },
@@ -712,12 +744,6 @@
           "d_peak_sigma": 4.165823986230227,
           "verdict": "relief dipole detected"
         },
-        "relief_classifier": {
-          "p_flat": 0.9807467460632324,
-          "p_raised": 0.0020237865392118692,
-          "p_pit": 0.017229275777935982,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 4.722955703735352,
@@ -726,9 +752,9 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.46590518951416016,
+          "zscore_vs_ring": 0.4659050703048706,
           "level_zscore_in_field": 0.4172808527946472,
-          "level_percentile_in_field": 0.6024911952244741,
+          "level_percentile_in_field": 0.6024906940989462,
           "mean": 0.6840172410011292,
           "verdict": "no local contrast, sits above 60% of the field"
         }
@@ -766,7 +792,6 @@
         "width_um": 0.29998148996982427,
         "bsd_class": "compositional",
         "bsd_object_label": 100,
-        "p_relief": 0.0011410849401727319,
         "eds_group": "brass-main-C019",
         "eds_group_size": 4
       },
@@ -780,12 +805,6 @@
           "d_peak_sigma": 2.0351204270953516,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.998859167098999,
-          "p_raised": 0.0009415667154826224,
-          "p_pit": 0.0001995182246901095,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -2.068924903869629,
@@ -794,7 +813,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.19417066872119904,
+          "zscore_vs_ring": 0.19417037069797516,
           "level_zscore_in_field": 0.5326479077339172,
           "level_percentile_in_field": 0.7062828111939415,
           "mean": 0.6893332004547119,
@@ -834,7 +853,6 @@
         "width_um": 0.251572837786092,
         "bsd_class": "compositional",
         "bsd_object_label": 14,
-        "p_relief": 0.05051117017865181,
         "eds_group": "brass-main-C007",
         "eds_group_size": 5
       },
@@ -848,18 +866,12 @@
           "d_peak_sigma": 4.167344480724161,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9494885802268982,
-          "p_raised": 0.04997672885656357,
-          "p_pit": 0.0005344423116184771,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.3527179956436157,
+          "zscore_vs_ring": 0.352717787027359,
           "level_zscore_in_field": 0.9129126071929932,
           "level_percentile_in_field": 0.9820566993467328,
           "mean": 0.7071008682250977,
@@ -899,7 +911,6 @@
         "width_um": 0.3927679671063874,
         "bsd_class": "compositional",
         "bsd_object_label": 84,
-        "p_relief": 0.11132638901472092,
         "eds_group": "brass-main-C019",
         "eds_group_size": 4
       },
@@ -913,12 +924,6 @@
           "d_peak_sigma": 2.9001767622245906,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.8886736035346985,
-          "p_raised": 0.0006912370445206761,
-          "p_pit": 0.11063515394926071,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -1.1506366729736328,
@@ -927,9 +932,9 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.26393699645996094,
-          "level_zscore_in_field": 0.39759570360183716,
-          "level_percentile_in_field": 0.5897400561661492,
+          "zscore_vs_ring": -0.26393696665763855,
+          "level_zscore_in_field": 0.39759698510169983,
+          "level_percentile_in_field": 0.589741058417205,
           "mean": 0.6837698817253113,
           "verdict": "no local contrast"
         }
@@ -966,8 +971,7 @@
         "eq_diameter_um": 0.2899233702770259,
         "width_um": 0.2899233702770259,
         "bsd_class": "compositional",
-        "bsd_object_label": 135,
-        "p_relief": 0.031799934804439545
+        "bsd_object_label": 135
       },
       "evidence": {
         "bsd_composition": {
@@ -979,12 +983,6 @@
           "d_peak_sigma": 4.36870479902116,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9681999087333679,
-          "p_raised": 0.00011586223263293505,
-          "p_pit": 0.03168407082557678,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 1.1355605125427246,
@@ -993,7 +991,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.10134081542491913,
+          "zscore_vs_ring": 0.10134086012840271,
           "level_zscore_in_field": -0.9349249601364136,
           "level_percentile_in_field": 0.070369048883793,
           "mean": 0.6212624907493591,
@@ -1044,7 +1042,6 @@
         "width_um": 0.2535306325877968,
         "bsd_class": "compositional",
         "bsd_object_label": 108,
-        "p_relief": 0.002292442135512829,
         "eds_group": "brass-main-C021",
         "eds_group_size": 3
       },
@@ -1058,18 +1055,12 @@
           "d_peak_sigma": 3.4099952295323934,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9977077841758728,
-          "p_raised": 0.0019828726071864367,
-          "p_pit": 0.0003095694992225617,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.5010634660720825,
+          "zscore_vs_ring": -0.5010641813278198,
           "level_zscore_in_field": -1.036774754524231,
           "level_percentile_in_field": 0.019217161745279897,
           "mean": 0.6164577007293701,
@@ -1126,7 +1117,6 @@
         "width_um": 0.2495996870252972,
         "bsd_class": "compositional",
         "bsd_object_label": 45,
-        "p_relief": 0.07479719817638397,
         "eds_group": "brass-main-C007",
         "eds_group_size": 5
       },
@@ -1139,12 +1129,6 @@
         "bsd_shading": {
           "d_peak_sigma": 3.8511677623734597,
           "verdict": "no relief dipole"
-        },
-        "relief_classifier": {
-          "p_flat": 0.9252027869224548,
-          "p_raised": 0.04643699526786804,
-          "p_pit": 0.02836020104587078,
-          "verdict": "flat (contrast is compositional)"
         },
         "afm": {
           "coverage": 1.0,
@@ -1165,76 +1149,6 @@
       "score": 0.6450884080511458,
       "recommendations": [],
       "flags": []
-    },
-    {
-      "id": "brass-main-C009",
-      "kind": "compositional_dark",
-      "source": "composition",
-      "centroid_px": [
-        179.28846153846155,
-        520.9807692307693
-      ],
-      "centroid_um": [
-        531.3986883957203,
-        -261.42391784711987
-      ],
-      "bbox_px": [
-        175,
-        516,
-        183,
-        526
-      ],
-      "area_um2": 0.040386921330652435,
-      "properties": {
-        "S_rel": -0.028258386142515746,
-        "S_contrast_sigma": -6.021807692281073,
-        "d_peak_sigma": 4.893009159684964,
-        "dipole_z": 10.178111405456137,
-        "eq_diameter_um": 0.22676469153793485,
-        "width_um": 0.22676469153793485,
-        "bsd_class": "compositional",
-        "bsd_object_label": 44,
-        "p_relief": 0.9310663342475891,
-        "eds_group": "brass-main-C008",
-        "eds_group_size": 9
-      },
-      "evidence": {
-        "bsd_composition": {
-          "zscore_vs_ring": -6.021807692281073,
-          "S_rel": -0.028258386142515746,
-          "verdict": "darker (lower mean Z or density)"
-        },
-        "bsd_shading": {
-          "d_peak_sigma": 4.893009159684964,
-          "verdict": "relief dipole detected"
-        },
-        "relief_classifier": {
-          "p_flat": 0.0689338743686676,
-          "p_raised": 0.005563409999012947,
-          "p_pit": 0.9255028963088989,
-          "verdict": "pit (contrast may be partly shading)"
-        },
-        "afm": {
-          "coverage": 1.0,
-          "h_mean_nm": 4.823596954345703,
-          "h_extreme_nm": 11.29470443725586,
-          "h_sigma_nm": 4.868319490831384,
-          "verdict": "flat within noise"
-        },
-        "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.038771722465753555,
-          "level_zscore_in_field": 0.6427608132362366,
-          "level_percentile_in_field": 0.8140313143319896,
-          "mean": 0.6945706009864807,
-          "verdict": "no local contrast, sits above 81% of the field"
-        }
-      },
-      "confidence": 0.5269081730745939,
-      "score": 0.6376497466413253,
-      "recommendations": [],
-      "flags": [
-        "relief classifier sees relief here: BSD contrast may be partly topographic"
-      ]
     },
     {
       "id": "brass-main-C006",
@@ -1264,7 +1178,6 @@
         "width_um": 0.3415975643023296,
         "bsd_class": "compositional",
         "bsd_object_label": 37,
-        "p_relief": 0.19853538274765015,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -1278,12 +1191,6 @@
           "d_peak_sigma": 2.44310934219341,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.8014644980430603,
-          "p_raised": 0.003630975494161248,
-          "p_pit": 0.1949044018983841,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -3.691801071166992,
@@ -1292,9 +1199,9 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.06550111621618271,
+          "zscore_vs_ring": 0.0655011236667633,
           "level_zscore_in_field": 0.5552638173103333,
-          "level_percentile_in_field": 0.7288114104278209,
+          "level_percentile_in_field": 0.728810909302293,
           "mean": 0.6903470158576965,
           "verdict": "no local contrast, sits above 73% of the field"
         }
@@ -1332,7 +1239,6 @@
         "width_um": 0.2593153456821088,
         "bsd_class": "compositional",
         "bsd_object_label": 123,
-        "p_relief": 0.0018884220626205206,
         "eds_group": "brass-main-C024",
         "eds_group_size": 3
       },
@@ -1346,12 +1252,6 @@
           "d_peak_sigma": 2.0277041862620857,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9981114268302917,
-          "p_raised": 0.0018398648826405406,
-          "p_pit": 4.855713632423431e-05,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -1.498222827911377,
@@ -1360,7 +1260,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.0067819273099303246,
+          "zscore_vs_ring": 0.006781927775591612,
           "level_zscore_in_field": 0.5481489300727844,
           "level_percentile_in_field": 0.7217174774543624,
           "mean": 0.6901451945304871,
@@ -1417,7 +1317,6 @@
         "width_um": 0.255473424467183,
         "bsd_class": "compositional",
         "bsd_object_label": 120,
-        "p_relief": 0.00010134398326044902,
         "eds_group": "brass-main-C024",
         "eds_group_size": 3
       },
@@ -1431,12 +1330,6 @@
           "d_peak_sigma": 2.781267011230322,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9998987913131714,
-          "p_raised": 9.841933933785185e-05,
-          "p_pit": 2.924645059465547e-06,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 0.12264886498451233,
@@ -1445,7 +1338,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.013030252419412136,
+          "zscore_vs_ring": -0.013079216703772545,
           "level_zscore_in_field": 0.45032304525375366,
           "level_percentile_in_field": 0.6270999665248148,
           "mean": 0.6856001615524292,
@@ -1484,8 +1377,7 @@
         "eq_diameter_um": 0.23108440714495826,
         "width_um": 0.23108440714495826,
         "bsd_class": "compositional",
-        "bsd_object_label": 111,
-        "p_relief": 0.0011923438869416714
+        "bsd_object_label": 111
       },
       "evidence": {
         "bsd_composition": {
@@ -1497,20 +1389,14 @@
           "d_peak_sigma": 2.0510256983163813,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9988077878952026,
-          "p_raised": 0.0009164299699477851,
-          "p_pit": 0.0002759139460977167,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.23087984323501587,
+          "zscore_vs_ring": -0.23087961971759796,
           "level_zscore_in_field": -0.9202210307121277,
-          "level_percentile_in_field": 0.08039957745095484,
+          "level_percentile_in_field": 0.08039907632542691,
           "mean": 0.6218270063400269,
           "verdict": "no local contrast, sits below 92% of the field"
         }
@@ -1559,7 +1445,6 @@
         "width_um": 0.251572837786092,
         "bsd_class": "compositional",
         "bsd_object_label": 54,
-        "p_relief": 0.00026013964088633657,
         "eds_group": "brass-main-C007",
         "eds_group_size": 5
       },
@@ -1573,12 +1458,6 @@
           "d_peak_sigma": 1.9540274441622056,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9997398853302002,
-          "p_raised": 0.00014378213381860405,
-          "p_pit": 0.00011635749251581728,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 2.313220977783203,
@@ -1587,7 +1466,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.3817637264728546,
+          "zscore_vs_ring": 0.3817634582519531,
           "level_zscore_in_field": 0.769161581993103,
           "level_percentile_in_field": 0.9091464429107776,
           "mean": 0.7003604173660278,
@@ -1627,7 +1506,6 @@
         "width_um": 0.21786846842489743,
         "bsd_class": "compositional",
         "bsd_object_label": 91,
-        "p_relief": 0.06840619444847107,
         "eds_group": "brass-main-C021",
         "eds_group_size": 3
       },
@@ -1641,12 +1519,6 @@
           "d_peak_sigma": 3.8289745348585495,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9315937757492065,
-          "p_raised": 0.05239338427782059,
-          "p_pit": 0.016012806445360184,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -1.0171329975128174,
@@ -1655,7 +1527,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.23407545685768127,
+          "zscore_vs_ring": -0.2340753823518753,
           "level_zscore_in_field": -0.8514351844787598,
           "level_percentile_in_field": 0.14218133928804094,
           "mean": 0.625255286693573,
@@ -1695,7 +1567,6 @@
         "width_um": 0.1693451490595775,
         "bsd_class": "compositional",
         "bsd_object_label": 126,
-        "p_relief": 2.4939450668171048e-05,
         "eds_group": "brass-main-C024",
         "eds_group_size": 3
       },
@@ -1709,12 +1580,6 @@
           "d_peak_sigma": 3.310422927321481,
           "verdict": "relief dipole detected"
         },
-        "relief_classifier": {
-          "p_flat": 0.9999750852584839,
-          "p_raised": 1.5614436051691882e-05,
-          "p_pit": 9.325013706984464e-06,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": 5.199724197387695,
@@ -1723,9 +1588,9 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.13867716491222382,
-          "level_zscore_in_field": -0.8374847769737244,
-          "level_percentile_in_field": 0.15710986876524674,
+          "zscore_vs_ring": -0.13867726922035217,
+          "level_zscore_in_field": -0.8374860882759094,
+          "level_percentile_in_field": 0.15710886651419087,
           "mean": 0.6257182359695435,
           "verdict": "no local contrast, sits below 84% of the field"
         }
@@ -1763,7 +1628,6 @@
         "width_um": 0.19128222891575408,
         "bsd_class": "compositional",
         "bsd_object_label": 22,
-        "p_relief": 0.39492249488830566,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -1777,20 +1641,14 @@
           "d_peak_sigma": 4.144410071723963,
           "verdict": "relief dipole detected"
         },
-        "relief_classifier": {
-          "p_flat": 0.6050775051116943,
-          "p_raised": 0.38259410858154297,
-          "p_pit": 0.012328394688665867,
-          "verdict": "raised?"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.8869385719299316,
+          "zscore_vs_ring": -0.8869391083717346,
           "level_zscore_in_field": -1.0131605863571167,
-          "level_percentile_in_field": 0.027554387153546866,
+          "level_percentile_in_field": 0.0275548882790748,
           "mean": 0.6175606846809387,
           "verdict": "no local contrast, sits below 97% of the field"
         }
@@ -1828,7 +1686,6 @@
         "width_um": 0.20135651688848602,
         "bsd_class": "compositional",
         "bsd_object_label": 83,
-        "p_relief": 0.0004485000972636044,
         "eds_group": "brass-main-C021",
         "eds_group_size": 3
       },
@@ -1842,18 +1699,12 @@
           "d_peak_sigma": 0.9532628899289902,
           "verdict": "no relief dipole"
         },
-        "relief_classifier": {
-          "p_flat": 0.9995515942573547,
-          "p_raised": 2.1959298464935273e-05,
-          "p_pit": 0.0004265407915227115,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": 0.6415878534317017,
+          "zscore_vs_ring": 0.6415892243385315,
           "level_zscore_in_field": -0.5913072824478149,
           "level_percentile_in_field": 0.3933920585635337,
           "mean": 0.6371818780899048,
@@ -1892,8 +1743,7 @@
         "eq_diameter_um": 0.1693451490595775,
         "width_um": 0.1693451490595775,
         "bsd_class": "compositional",
-        "bsd_object_label": 133,
-        "p_relief": 0.00012072596291545779
+        "bsd_object_label": 133
       },
       "evidence": {
         "bsd_composition": {
@@ -1905,12 +1755,6 @@
           "d_peak_sigma": 2.253109153717078,
           "verdict": "relief dipole detected"
         },
-        "relief_classifier": {
-          "p_flat": 0.9998792409896851,
-          "p_raised": 0.00010761980229290202,
-          "p_pit": 1.3106162441545166e-05,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 1.0,
           "h_mean_nm": -1.35524320602417,
@@ -1919,7 +1763,7 @@
           "verdict": "flat within noise"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.12938155233860016,
+          "zscore_vs_ring": -0.12938140332698822,
           "level_zscore_in_field": -0.5435829162597656,
           "level_percentile_in_field": 0.41576581000928087,
           "mean": 0.639378011226654,
@@ -1970,7 +1814,6 @@
         "width_um": 0.1441064464937017,
         "bsd_class": "compositional",
         "bsd_object_label": 47,
-        "p_relief": 7.060591451590881e-05,
         "eds_group": "brass-main-C008",
         "eds_group_size": 9
       },
@@ -1984,18 +1827,12 @@
           "d_peak_sigma": 4.206206971767397,
           "verdict": "relief dipole detected"
         },
-        "relief_classifier": {
-          "p_flat": 0.9999293684959412,
-          "p_raised": 6.109539390308782e-05,
-          "p_pit": 9.51051879383158e-06,
-          "verdict": "flat (contrast is compositional)"
-        },
         "afm": {
           "coverage": 0.0,
           "verdict": "not covered (0% of the object)"
         },
         "eds_Cu_fraction_net": {
-          "zscore_vs_ring": -0.15212665498256683,
+          "zscore_vs_ring": -0.15212669968605042,
           "level_zscore_in_field": 0.5624350905418396,
           "level_percentile_in_field": 0.7361634230481663,
           "mean": 0.6908062696456909,
@@ -2047,7 +1884,7 @@
           "mean": 0.6872820258140564,
           "std": 0.017154600471258163,
           "coverage": 1.0,
-          "level_percentile_in_field": 0.7348404516544159,
+          "level_percentile_in_field": 0.7348434584075835,
           "verdict": "mean 0.687"
         },
         "eds_coverage": {
@@ -2188,9 +2025,9 @@
         },
         "eds_Cu_fraction_net": {
           "mean": 0.6393621563911438,
-          "std": 0.01550978235900402,
+          "std": 0.015509781427681446,
           "coverage": 1.0,
-          "level_percentile_in_field": 0.3674558057396914,
+          "level_percentile_in_field": 0.3674553046141634,
           "verdict": "mean 0.639"
         },
         "eds_coverage": {
@@ -2240,8 +2077,8 @@
           "verdict": "brightest phase"
         },
         "eds_Cu_fraction_net": {
-          "mean": 0.6356583833694458,
-          "std": 0.01813255064189434,
+          "mean": 0.635658323764801,
+          "std": 0.018132545053958893,
           "coverage": 1.0,
           "level_percentile_in_field": 0.22971343637810523,
           "verdict": "mean 0.636"
@@ -2294,7 +2131,7 @@
         },
         "eds_Cu_fraction_net": {
           "mean": 0.6874229907989502,
-          "std": 0.003991516772657633,
+          "std": 0.00399151723831892,
           "coverage": 1.0,
           "level_percentile_in_field": 0.6834996401918709,
           "verdict": "mean 0.687"

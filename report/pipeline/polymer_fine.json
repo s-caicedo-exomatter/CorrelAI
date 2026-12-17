@@ -23,13 +23,13 @@
     "eds_maps_confirmed": 0,
     "eds_points_simulated": 0,
     "eds_points_confirmed": 0,
-    "runtime_s": 19.2,
+    "runtime_s": 25.8,
     "headline": "polymer/fine: 32 steps planned from BSD; 9 simulable with existing data; AFM confirms 1/1 targeted features; scans land 4.98 \u00b5m off target with stage coordinates, 0.72 \u00b5m after learning the offset; registration error 0.328 \u00b5m"
   },
   "plan": [
     {
       "action": "EDS map",
-      "priority": 7.203678056328532,
+      "priority": 7.395208811567087,
       "position_um": [
         -503.3399789237976,
         -70.10002474188805
@@ -51,7 +51,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 6.568639863934156,
+      "priority": 6.061486097667193,
       "position_um": [
         -520.7199789237976,
         -49.360024741888054
@@ -73,7 +73,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 4.926559509237441,
+      "priority": 4.149615888346172,
       "position_um": [
         -521.8999789237977,
         -68.60002474188805
@@ -95,7 +95,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 3.297559830480402,
+      "priority": 3.512415268705071,
       "position_um": [
         -529.9199789237977,
         -55.900024741888046
@@ -117,7 +117,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 2.595601098838831,
+      "priority": 2.6521562095858213,
       "position_um": [
         -497.61997892379765,
         -52.84002474188805
@@ -159,7 +159,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 2.3085202027902283,
+      "priority": 2.1457365028844637,
       "position_um": [
         -508.49997892379764,
         -49.28002474188805
@@ -173,7 +173,7 @@
       "suggested_pixel_um": 0.45,
       "why": "6 compositional objects within 5 \u00b5m of each other: one map instead of 6 measurements",
       "members": [
-        "polymer-fine-C065"
+        "polymer-fine-C058"
       ],
       "pixels": 32,
       "est_time_min": 8.5,
@@ -238,7 +238,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 1.003851176424698,
+      "priority": 1.1597551577324414,
       "position_um": [
         -529.6399789237976,
         -40.22002474188805
@@ -404,28 +404,6 @@
       "step": 19
     },
     {
-      "action": "EDS map",
-      "priority": 0.6816268666474997,
-      "position_um": [
-        -498.4199789237976,
-        -41.24002474188805
-      ],
-      "scan_box_um": [
-        -502.1639789237976,
-        -44.98402474188805,
-        7.4879999999999995,
-        7.4879999999999995
-      ],
-      "suggested_pixel_um": 0.45,
-      "why": "2 compositional objects within 5 \u00b5m of each other: one map instead of 2 measurements",
-      "members": [
-        "polymer-fine-C075"
-      ],
-      "pixels": 32,
-      "est_time_min": 8.5,
-      "step": 20
-    },
-    {
       "action": "AFM topography scan",
       "priority": 0.6675954201726101,
       "scan_box_um": [
@@ -441,7 +419,7 @@
       ],
       "pixels": 104,
       "est_time_min": 3.5,
-      "step": 21
+      "step": 20
     },
     {
       "action": "AFM topography scan",
@@ -459,7 +437,7 @@
       ],
       "pixels": 64,
       "est_time_min": 2.1,
-      "step": 22
+      "step": 21
     },
     {
       "action": "AFM topography scan",
@@ -477,6 +455,28 @@
       ],
       "pixels": 68,
       "est_time_min": 2.3,
+      "step": 22
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.5512412646078301,
+      "position_um": [
+        -498.4199789237976,
+        -41.24002474188805
+      ],
+      "scan_box_um": [
+        -502.1639789237976,
+        -44.98402474188805,
+        7.4879999999999995,
+        7.4879999999999995
+      ],
+      "suggested_pixel_um": 0.45,
+      "why": "2 compositional objects within 5 \u00b5m of each other: one map instead of 2 measurements",
+      "members": [
+        "polymer-fine-C075"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
       "step": 23
     },
     {
@@ -673,6 +673,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.871,
         "note": "no ground truth: the full EDS map is not registered",
@@ -727,6 +728,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.0,
         "note": "no ground truth: the full EDS map is not registered",
@@ -780,6 +782,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.933,
         "note": "no ground truth: the full EDS map is not registered",
@@ -834,6 +837,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.977,
         "note": "no ground truth: the full EDS map is not registered",
@@ -872,6 +876,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -895,6 +900,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -903,7 +909,7 @@
       "step": 7,
       "action": "EDS map",
       "members": [
-        "polymer-fine-C065"
+        "polymer-fine-C058"
       ],
       "simulable": true,
       "reason": "",
@@ -929,6 +935,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.958,
         "note": "no ground truth: the full EDS map is not registered",
@@ -967,6 +974,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -995,11 +1003,12 @@
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.5019952650802627,
-      "error_nominal_um": 4.899106163187176,
-      "aim_error_um": 4.901894470893549,
+      "error_um": 0.5020133894784091,
+      "error_nominal_um": 4.899065602564246,
+      "aim_error_um": 4.9018539253365745,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.997,
         "weak_match_error_um": null,
@@ -1052,6 +1061,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1073,6 +1083,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1094,6 +1105,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1115,6 +1127,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1136,6 +1149,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1157,6 +1171,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1178,6 +1193,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1199,6 +1215,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1227,11 +1244,12 @@
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.167109694306651,
-      "error_nominal_um": 5.05732111511757,
-      "aim_error_um": 5.051429603460035,
+      "error_um": 0.16699020122518737,
+      "error_nominal_um": 5.057232086524428,
+      "aim_error_um": 5.051341103751643,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.997,
         "weak_match_error_um": null,
@@ -1291,11 +1309,12 @@
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.4881870776159308,
-      "error_nominal_um": 4.850210676777331,
-      "aim_error_um": 0.8718983268814491,
+      "error_um": 0.4882178959721581,
+      "error_nominal_um": 4.850150910771107,
+      "aim_error_um": 0.8719230996013662,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.757,
         "weak_match_error_um": null,
@@ -1327,27 +1346,6 @@
     },
     {
       "step": 20,
-      "action": "EDS map",
-      "members": [
-        "polymer-fine-C075"
-      ],
-      "simulable": false,
-      "reason": "only 6% of the box lies inside the existing EDS scan",
-      "category": "outside the existing scan",
-      "group": "EDS",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": true,
-      "position_source": "",
-      "score": {
-        "outcome": "not simulable"
-      }
-    },
-    {
-      "step": 21,
       "action": "AFM topography scan",
       "members": [
         "polymer-fine-loop-T013"
@@ -1363,12 +1361,13 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
     },
     {
-      "step": 22,
+      "step": 21,
       "action": "AFM topography scan",
       "members": [
         "polymer-fine-loop-T014"
@@ -1384,12 +1383,13 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
     },
     {
-      "step": 23,
+      "step": 22,
       "action": "AFM topography scan",
       "members": [
         "polymer-fine-loop-T015"
@@ -1405,6 +1405,29 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 23,
+      "action": "EDS map",
+      "members": [
+        "polymer-fine-C075"
+      ],
+      "simulable": false,
+      "reason": "only 6% of the box lies inside the existing EDS scan",
+      "category": "outside the existing scan",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": true,
+      "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1426,6 +1449,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1447,6 +1471,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1468,6 +1493,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1489,6 +1515,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1510,6 +1537,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1537,11 +1565,12 @@
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.11018277465421605,
-      "error_nominal_um": 5.0258637121883485,
-      "aim_error_um": 0.5739880440711328,
+      "error_um": 0.11001610089502147,
+      "error_nominal_um": 5.025882182321835,
+      "aim_error_um": 0.5737797362345674,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.687,
         "weak_match_error_um": null,
@@ -1591,6 +1620,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1612,6 +1642,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1633,6 +1664,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -2037,8 +2069,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 15.2407,
         "correction_vs_stage_um": [
-          2.5848618751580057,
-          -4.169851466867049
+          2.5848494562635413,
+          -4.169893212734387
         ],
         "warnings": []
       },
@@ -2063,8 +2095,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 17.0688,
         "correction_vs_stage_um": [
-          2.6697629287035967,
-          -4.254414337845185
+          2.6695414501001165,
+          -4.254242578651553
         ],
         "warnings": []
       },
@@ -2073,8 +2105,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 13.2858,
         "correction_vs_stage_um": [
-          7.373167688672294,
-          3.9642536352608393
+          7.3731714368445935,
+          3.964253763839164
         ],
         "warnings": []
       }
@@ -2105,20 +2137,22 @@
           "BSD_Q",
           "BSD_COMP"
         ],
-        "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
-        "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects whose contrast is compositional (relief classifier input: bsd) and the regions of an automatic BSD phase map (smoothing 0.6 \u00b5m, up to 5 phases) become features. AFM and EDS, where present, are attached as evidence only.",
+        "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
+        "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects with contrast in the sum beyond 4\u03c3 and no strong shading peak (classified compositional by rule) and the regions of an automatic BSD phase map (no relief mask, smoothing 0.6 \u00b5m, up to 5 phases; 1 found, separation D = 0.0) become features. No relief classifier, no AFM or EDS.",
         "params": {
-          "relief_features": "bsd",
+          "relief_mask": null,
           "phase_smooth_um": 0.6,
           "k_max": 5,
-          "features_file": "report/composition/polymer_fine/features.json"
+          "n_phases": 1,
+          "separation_D": 0.0,
+          "n_features": 78
         }
       },
       {
         "id": "plan.composition",
         "stage": "planning",
         "inputs": [],
-        "code": "corrai.composition.features.object_features / phase_features",
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
         "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
         "params": {
           "cluster_um": 5.0,
@@ -2202,8 +2236,8 @@
           "pit": 63
         },
         "detect.bsd_composition": {
-          "compositional_dark": 39,
-          "compositional_bright": 39
+          "compositional_bright": 39,
+          "compositional_dark": 39
         }
       },
       "planned": [
@@ -2808,6 +2842,154 @@
           ]
         },
         {
+          "id": "polymer-fine-C069",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 1.0,
+          "area_um2": 1.5168,
+          "centroid_um": [
+            -528.5555,
+            -44.2704
+          ],
+          "properties": {
+            "S_rel": 0.0376,
+            "S_contrast_sigma": 9.3601,
+            "d_peak_sigma": 2.5592,
+            "dipole_z": 0.2856,
+            "eq_diameter_um": 1.3897,
+            "width_um": 1.3897,
+            "bsd_class": "compositional",
+            "bsd_object_label": 175,
+            "eds_group": "polymer-fine-C069",
+            "eds_group_size": 16
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 9.3601,
+              "S_rel": 0.0376
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.5592
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "polymer-fine-C035",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 1.0,
+          "area_um2": 1.6208,
+          "centroid_um": [
+            -532.5891,
+            -61.1231
+          ],
+          "properties": {
+            "S_rel": 0.0334,
+            "S_contrast_sigma": 8.3378,
+            "d_peak_sigma": 2.3971,
+            "dipole_z": 0.1401,
+            "eq_diameter_um": 1.4365,
+            "width_um": 1.4365,
+            "bsd_class": "compositional",
+            "bsd_object_label": 87,
+            "eds_group": "polymer-fine-C035",
+            "eds_group_size": 9
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.3378,
+              "S_rel": 0.0334
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.3971
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "polymer-fine-C031",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 1.0,
+          "area_um2": 1.4128,
+          "centroid_um": [
+            -495.2458,
+            -62.9436
+          ],
+          "properties": {
+            "S_rel": 0.0351,
+            "S_contrast_sigma": 8.756,
+            "d_peak_sigma": 2.4092,
+            "dipole_z": 0.6682,
+            "eq_diameter_um": 1.3412,
+            "width_um": 1.3412,
+            "bsd_class": "compositional",
+            "bsd_object_label": 80,
+            "eds_group": "polymer-fine-C031",
+            "eds_group_size": 22
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.756,
+              "S_rel": 0.0351
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.4092
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "polymer-fine-C073",
+          "kind": "compositional_bright",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 1.0,
+          "area_um2": 1.1552,
+          "centroid_um": [
+            -531.646,
+            -40.8551
+          ],
+          "properties": {
+            "S_rel": 0.035,
+            "S_contrast_sigma": 8.7181,
+            "d_peak_sigma": 2.1934,
+            "dipole_z": -0.2063,
+            "eq_diameter_um": 1.2128,
+            "width_um": 1.2128,
+            "bsd_class": "compositional",
+            "bsd_object_label": 190,
+            "eds_group": "polymer-fine-C073",
+            "eds_group_size": 2
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 8.7181,
+              "S_rel": 0.035
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.1934
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
           "id": "polymer-fine-C005",
           "kind": "compositional_dark",
           "source": "composition",
@@ -2827,7 +3009,6 @@
             "width_um": 2.3151,
             "bsd_class": "compositional",
             "bsd_object_label": 15,
-            "p_relief": 0.2753,
             "eds_group": "polymer-fine-C005",
             "eds_group_size": 14
           },
@@ -2840,232 +3021,17 @@
             "bsd_shading": {
               "verdict": "relief dipole detected",
               "d_peak_sigma": 3.0537
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.7247,
-              "p_raised": 0.2628,
-              "p_pit": 0.0124
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
+          "reference_evidence": {},
           "flags": []
-        },
-        {
-          "id": "polymer-fine-C069",
-          "kind": "compositional_bright",
-          "source": "composition",
-          "method": "detect.bsd_composition",
-          "confidence": 0.7,
-          "area_um2": 1.5168,
-          "centroid_um": [
-            -528.5555,
-            -44.2704
-          ],
-          "properties": {
-            "S_rel": 0.0376,
-            "S_contrast_sigma": 9.3601,
-            "d_peak_sigma": 2.5592,
-            "dipole_z": 0.2856,
-            "eq_diameter_um": 1.3897,
-            "width_um": 1.3897,
-            "bsd_class": "compositional",
-            "bsd_object_label": 175,
-            "p_relief": 0.951,
-            "eds_group": "polymer-fine-C069",
-            "eds_group_size": 16
-          },
-          "survey_evidence": {
-            "bsd_composition": {
-              "verdict": "brighter (higher mean Z or density)",
-              "zscore_vs_ring": 9.3601,
-              "S_rel": 0.0376
-            },
-            "bsd_shading": {
-              "verdict": "no relief dipole",
-              "d_peak_sigma": 2.5592
-            },
-            "relief_classifier": {
-              "verdict": "pit (contrast may be partly shading)",
-              "p_flat": 0.049,
-              "p_raised": 0.0311,
-              "p_pit": 0.9199
-            }
-          },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
-          "flags": [
-            "relief classifier sees relief here: BSD contrast may be partly topographic"
-          ]
-        },
-        {
-          "id": "polymer-fine-C035",
-          "kind": "compositional_bright",
-          "source": "composition",
-          "method": "detect.bsd_composition",
-          "confidence": 0.7,
-          "area_um2": 1.6208,
-          "centroid_um": [
-            -532.5891,
-            -61.1231
-          ],
-          "properties": {
-            "S_rel": 0.0334,
-            "S_contrast_sigma": 8.3378,
-            "d_peak_sigma": 2.3971,
-            "dipole_z": 0.1401,
-            "eq_diameter_um": 1.4365,
-            "width_um": 1.4365,
-            "bsd_class": "compositional",
-            "bsd_object_label": 87,
-            "p_relief": 0.7975,
-            "eds_group": "polymer-fine-C035",
-            "eds_group_size": 9
-          },
-          "survey_evidence": {
-            "bsd_composition": {
-              "verdict": "brighter (higher mean Z or density)",
-              "zscore_vs_ring": 8.3378,
-              "S_rel": 0.0334
-            },
-            "bsd_shading": {
-              "verdict": "no relief dipole",
-              "d_peak_sigma": 2.3971
-            },
-            "relief_classifier": {
-              "verdict": "pit (contrast may be partly shading)",
-              "p_flat": 0.2025,
-              "p_raised": 0.0604,
-              "p_pit": 0.7371
-            }
-          },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
-          "flags": [
-            "relief classifier sees relief here: BSD contrast may be partly topographic"
-          ]
-        },
-        {
-          "id": "polymer-fine-C031",
-          "kind": "compositional_bright",
-          "source": "composition",
-          "method": "detect.bsd_composition",
-          "confidence": 0.7,
-          "area_um2": 1.4128,
-          "centroid_um": [
-            -495.2458,
-            -62.9436
-          ],
-          "properties": {
-            "S_rel": 0.0351,
-            "S_contrast_sigma": 8.756,
-            "d_peak_sigma": 2.4092,
-            "dipole_z": 0.6682,
-            "eq_diameter_um": 1.3412,
-            "width_um": 1.3412,
-            "bsd_class": "compositional",
-            "bsd_object_label": 80,
-            "p_relief": 0.8622,
-            "eds_group": "polymer-fine-C031",
-            "eds_group_size": 22
-          },
-          "survey_evidence": {
-            "bsd_composition": {
-              "verdict": "brighter (higher mean Z or density)",
-              "zscore_vs_ring": 8.756,
-              "S_rel": 0.0351
-            },
-            "bsd_shading": {
-              "verdict": "no relief dipole",
-              "d_peak_sigma": 2.4092
-            },
-            "relief_classifier": {
-              "verdict": "pit (contrast may be partly shading)",
-              "p_flat": 0.1378,
-              "p_raised": 0.0783,
-              "p_pit": 0.7838
-            }
-          },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
-          "flags": [
-            "relief classifier sees relief here: BSD contrast may be partly topographic"
-          ]
-        },
-        {
-          "id": "polymer-fine-C073",
-          "kind": "compositional_bright",
-          "source": "composition",
-          "method": "detect.bsd_composition",
-          "confidence": 0.7,
-          "area_um2": 1.1552,
-          "centroid_um": [
-            -531.646,
-            -40.8551
-          ],
-          "properties": {
-            "S_rel": 0.035,
-            "S_contrast_sigma": 8.7181,
-            "d_peak_sigma": 2.1934,
-            "dipole_z": -0.2063,
-            "eq_diameter_um": 1.2128,
-            "width_um": 1.2128,
-            "bsd_class": "compositional",
-            "bsd_object_label": 190,
-            "p_relief": 0.924,
-            "eds_group": "polymer-fine-C073",
-            "eds_group_size": 2
-          },
-          "survey_evidence": {
-            "bsd_composition": {
-              "verdict": "brighter (higher mean Z or density)",
-              "zscore_vs_ring": 8.7181,
-              "S_rel": 0.035
-            },
-            "bsd_shading": {
-              "verdict": "no relief dipole",
-              "d_peak_sigma": 2.1934
-            },
-            "relief_classifier": {
-              "verdict": "pit (contrast may be partly shading)",
-              "p_flat": 0.076,
-              "p_raised": 0.0417,
-              "p_pit": 0.8823
-            }
-          },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
-          "flags": [
-            "relief classifier sees relief here: BSD contrast may be partly topographic"
-          ]
         },
         {
           "id": "polymer-fine-C051",
           "kind": "compositional_bright",
           "source": "composition",
           "method": "detect.bsd_composition",
-          "confidence": 0.7,
+          "confidence": 1.0,
           "area_um2": 1.304,
           "centroid_um": [
             -497.5328,
@@ -3080,7 +3046,6 @@
             "width_um": 1.2885,
             "bsd_class": "compositional",
             "bsd_object_label": 130,
-            "p_relief": 0.8399,
             "eds_group": "polymer-fine-C051",
             "eds_group_size": 7
           },
@@ -3093,71 +3058,46 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 3.1143
-            },
-            "relief_classifier": {
-              "verdict": "pit (contrast may be partly shading)",
-              "p_flat": 0.1601,
-              "p_raised": 0.0339,
-              "p_pit": 0.806
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
-          "flags": [
-            "relief classifier sees relief here: BSD contrast may be partly topographic"
-          ]
+          "reference_evidence": {},
+          "flags": []
         },
         {
-          "id": "polymer-fine-C065",
-          "kind": "compositional_dark",
+          "id": "polymer-fine-C058",
+          "kind": "compositional_bright",
           "source": "composition",
           "method": "detect.bsd_composition",
-          "confidence": 0.7538,
-          "area_um2": 2.0128,
+          "confidence": 0.9824,
+          "area_um2": 0.904,
           "centroid_um": [
-            -507.26,
-            -46.7741
+            -508.2985,
+            -51.1888
           ],
           "properties": {
-            "S_rel": -0.0244,
-            "S_contrast_sigma": -6.0301,
-            "d_peak_sigma": 2.7128,
-            "dipole_z": 6.062,
-            "eq_diameter_um": 1.6009,
-            "width_um": 1.6009,
+            "S_rel": 0.0315,
+            "S_contrast_sigma": 7.8589,
+            "d_peak_sigma": 2.9228,
+            "dipole_z": -1.7079,
+            "eq_diameter_um": 1.0729,
+            "width_um": 1.0729,
             "bsd_class": "compositional",
-            "bsd_object_label": 161,
-            "p_relief": 0.4543,
-            "eds_group": "polymer-fine-C065",
+            "bsd_object_label": 141,
+            "eds_group": "polymer-fine-C058",
             "eds_group_size": 6
           },
           "survey_evidence": {
             "bsd_composition": {
-              "verdict": "darker (lower mean Z or density)",
-              "zscore_vs_ring": -6.0301,
-              "S_rel": -0.0244
+              "verdict": "brighter (higher mean Z or density)",
+              "zscore_vs_ring": 7.8589,
+              "S_rel": 0.0315
             },
             "bsd_shading": {
-              "verdict": "relief dipole detected",
-              "d_peak_sigma": 2.7128
-            },
-            "relief_classifier": {
-              "verdict": "raised?",
-              "p_flat": 0.5457,
-              "p_raised": 0.4346,
-              "p_pit": 0.0197
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.9228
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         },
         {
@@ -3180,7 +3120,6 @@
             "width_um": 1.3779,
             "bsd_class": "compositional",
             "bsd_object_label": 192,
-            "p_relief": 0.2212,
             "eds_group": "polymer-fine-C075",
             "eds_group_size": 2
           },
@@ -3193,20 +3132,9 @@
             "bsd_shading": {
               "verdict": "no relief dipole",
               "d_peak_sigma": 3.267
-            },
-            "relief_classifier": {
-              "verdict": "flat (contrast is compositional)",
-              "p_flat": 0.7788,
-              "p_raised": 0.2166,
-              "p_pit": 0.0047
             }
           },
-          "reference_evidence": {
-            "afm": {
-              "verdict": "not covered (0% of the object)",
-              "coverage": 0.0
-            }
-          },
+          "reference_evidence": {},
           "flags": []
         }
       ]

@@ -30,8 +30,8 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 |---|---|
 | `report/composition/summary.md`, `summary.json` | One row per field with the key numbers. |
 | `<sample>_<field>/metrics.json` | All metrics of the field, per stage, plus the configuration. |
-| `<sample>_<field>/*.png` | One figure per stage: `eds`, `bsd_vs_eds`, `contrast`, `relief`, `phases` (BSD fields), or `wire` and `se_phases` (SE image, SE phase map, EDS plan; fields without BSD). |
-| `<sample>_<field>/features.json` | Compositional objects and phase regions as `Feature` objects (`corrai/features/schema.py`), for ranking, queries and the measurement plan. |
+| `<sample>_<field>/*.png` | One figure per stage: `eds`, `bsd_vs_eds`, `contrast`, `relief`, `phases` (BSD fields), or `wire` (fields without BSD). |
+| `<sample>_<field>/features.json`, `se_phases.png` | Written by `scripts/run_features.py`, not by this runner: compositional objects and phase regions as `Feature` objects (`corrai/features/schema.py`) with their EDS recommendations, AFM/EDS evidence and validation; for fields without BSD, the SE image, SE phase map and EDS plan. |
 | `<sample>_<field>/maps.npz` | Maps on the reference grid: BSD sum, object classes, P(relief) in %, contrast type, phase maps, relief masks, EDS Cu fraction on the BSD grid (reference, for checks). Not versioned (regenerate with the script). |
 | `studies.md`, `studies.json` | The comparisons behind the choices (feature sets, transfer, brass crop, mask variants, sensitivity). |
 | `se_only_eds.{md,json,png}` | SE-only phase methods for fields without BSD, scored against EDS (wire10, wire11, brass). |
@@ -45,9 +45,9 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 4. **Contrast** (fields with 4 BSD quadrants): sum and differences, crosstalk removal, object classes, AFM height per object.
 5. **Relief classifier** (per sample, fields with AFM): spatial CV per field, then one model trained on all fields of the sample; contrast-type maps.
 6. **Phases:** automatic number of phases without and with the relief mask; scored against EDS on brass.
-7. **Features:** compositional objects and phase regions as `Feature` objects from BSD only, with EDS recommendations; AFM/EDS used only for the validation (`features.py`).
+7. **Features:** not a stage of `run_sample` any more. Compositional objects and phase regions with their EDS recommendations are built by `features.build_composition_features` from SE/BSD only (see [Composition features](#composition-features-bsd-decides-afmeds-are-evidence)); `scripts/run_features.py` adds the AFM/EDS evidence and the validation, and `scripts/run_pipeline.py` calls it without them.
 8. **Wire:** exported EDS maps only (no cube, no BSD quadrants).
-9. **SE only** (only for samples with no BSD image in any field, i.e. the wire: wire10, wire11; a sample with BSD keeps the BSD path, and its SE-only fields such as the brass survey are not analysed): phases from the SE image alone with `texture+split` (`CompositionConfig.se_only_method`; SE area-averaged to `se_only_pitch_um` = 0.06 µm), then the EDS plan with the same rules as step 7, written to `features.json`. `run_features.py` merges it into the wire's combined plan like the BSD features. See [Fields without BSD](#fields-without-bsd-se-only-phases-and-eds-plan-wire).
+9. **SE only** (only for samples with no BSD image in any field, i.e. the wire: wire10, wire11; a sample with BSD keeps the BSD path, and its SE-only fields such as the brass survey are not analysed): phases from the SE image alone with `texture+split` (`CompositionConfig.se_only_method`; SE area-averaged to `se_only_pitch_um` = 0.06 µm), The EDS plan from these phases (same rules as for BSD) is built by `features.build_composition_features`; `run_features.py` writes it to `features.json` with `se_phases.png` and merges it into the wire's combined plan like the BSD features. See [Fields without BSD](#fields-without-bsd-se-only-phases-and-eds-plan-wire).
 
 ## Modules
 
@@ -64,15 +64,15 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 | `phases.py` | Phase maps from BSD brightness: a relief mask (`relief_mask`), smoothing that skips masked pixels (`masked_smooth`), and brightness thresholds (`phase_map_by_contrast`). `choose_n_phases` picks the number of phases automatically. |
 | `pipeline.py` | The stages above (`run_sample`, one function per stage) and the AFM pair on the BSD grid (`afm_on_grid`). |
 | `plots.py` | The report figures, one per stage, and the EDS plan figure used by `run_features.py` (`plot_eds_plan`). |
-| `features.py` | BSD-only composition features in the shared `Feature` schema: `object_features` (compositional objects) and `phase_features` (phase regions), with EDS point/map recommendations; `validate_features` (check against AFM/EDS); `feature_from_dict` reads `features.json` back. |
+| `features.py` | BSD-only composition features in the shared `Feature` schema: `object_features` (compositional objects) and `phase_features` (phase regions), with EDS point/map recommendations; `validate_features` (check against AFM/EDS); `build_composition_features` (all features of one field from SE/BSD, optional classifier and AFM/EDS evidence); `feature_from_dict` reads `features.json` back. |
 
 ## Composition features: BSD decides, AFM/EDS are evidence
 
-**Detection and recommendations use only the electron images.** The features (position, size, kind, score, confidence) and every recommendation come from the BSD quadrants (sum = composition contrast, opposite-detector differences = relief shading) and from the relief classifier's prediction, which also uses BSD alone (AFM supplied its training labels). Where AFM or EDS exist, they are attached as **evidence** (`afm`, `eds_Cu_fraction_net`, `eds_coverage`) but never change a recommendation, so a new field with only SE/BSD gets the same plan. `validate_features` summarises how the BSD-only features compare with AFM and EDS (`metrics.json` → `features.validation`).
+**Detection and recommendations use only the electron images.** The features (position, size, kind, score, confidence) and every recommendation come from the BSD quadrants (sum = composition contrast, opposite-detector differences = relief shading) by rules (objects: contrast in the sum beyond 4σ, sorted by the shading peak; phases: automatic BSD brightness phases without relief mask). The relief classifier is not used: it is trained on the AFM of the sample it is applied to. `build_composition_features` accepts its prediction (`p_relief`) only for studies such as `scripts/experiments/relief_feature_sets.py`. Where AFM or EDS exist, `run_features.py` attaches them as **evidence** (`afm`, `eds_Cu_fraction_net`, `eds_coverage`), and they never change a recommendation, so a new field with only SE/BSD gets the same plan. `validate_features` summarises how the BSD-only features compare with AFM and EDS (`features.json` → `validation`).
 
 | Kind | What it is | BSD evidence | Reference evidence (if available) |
 |---|---|---|---|
-| `compositional_bright` / `compositional_dark` | BSD objects classed as composition (contrast in the sum, no relief dipole) | `bsd_composition` (contrast vs ring, σ), `bsd_shading` (dipole), `relief_classifier` (predicted P(flat/raised/pit)) | `afm` (coverage, mean/extreme height, verdict), `eds_Cu_fraction_net` (local contrast, level in field) |
+| `compositional_bright` / `compositional_dark` | BSD objects classed as composition (contrast in the sum, no relief dipole) | `bsd_composition` (contrast vs ring, σ), `bsd_shading` (dipole); `relief_classifier` (P(flat/raised/pit)) only in studies | `afm` (coverage, mean/extreme height, verdict), `eds_Cu_fraction_net` (local contrast, level in field) |
 | `phase` | Connected regions of the automatic BSD phase map (≥ 2 phases) | `bsd_phase` (index, mean brightness); confidence from the phase separation D | `eds_Cu_fraction_net` (mean, std), `eds_coverage` |
 
 **Recommendations** (settings in `CompositionConfig`; the EDS resolution, 0.9 µm, is an instrument setting, not EDS data):

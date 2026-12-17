@@ -1,5 +1,5 @@
 | sample | field | afm | afm_rms_nm | bsd_rmse_in_sample_nm | bsd_rmse_cv_nm | bsd_r | bsd_rmse_highpass_nm | afm_rms_highpass_nm | sfs_rmse_nm | sfs_r | sfs_scaled_rmse_cv_nm | sigma_noise_nm | sigma_calib_nm | sigma_model_edges_nm | sigma_model_off_nm | coverage_2sigma_cv | alt_height_domain_rmse_cv_nm | rmse_edges_nm | rmse_off_edges_nm | notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | brass | main | afm_height_trace_processed | 39.1 | 30.2 | 27.6 | 0.651 | 19.3 | 26.5 | 29.3 | 0.865 | 19.2 | 1.8 | 5.11 | 54.3 | 23.5 | 0.959 | 31.7 | 61.5 | 26.4 | [] |
-| polymer | broad | afm_topography_trace | 47.9 | 40.1 | 33.2 | 0.556 | 19.8 | 23.2 | 60.5 | 0.848 | 63.5 | 5.9 | 8.63 | 37.4 | 31.4 | 0.929 | 33.4 | 48.6 | 38.8 | ['AFM not processed in export: rows median-aligned before use'] |
-| polymer | fine | afm_topography_trace_processed | 12.5 | 11.0 | 12.0 | 0.483 | 10.1 | 11.7 | 9.3 | 0.645 | 10.2 | 3.1 | 3.81 | 36.8 | 8.4 | 0.958 | 11.8 | 29.7 | 9.3 | [] |
+| polymer | broad | afm_topography_trace | 47.9 | 40.1 | 33.2 | 0.557 | 19.8 | 23.2 | 60.6 | 0.847 | 63.6 | 5.85 | 8.83 | 37.5 | 31.3 | 0.929 | 33.3 | 48.6 | 38.8 | ['AFM not processed in export: rows median-aligned before use'] |
+| polymer | fine | afm_topography_trace_processed | 12.5 | 11.0 | 12.0 | 0.484 | 10.1 | 11.7 | 9.3 | 0.645 | 10.2 | 3.13 | 3.77 | 36.8 | 8.4 | 0.958 | 11.8 | 29.7 | 9.3 | [] |

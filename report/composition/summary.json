@@ -12,8 +12,7 @@
     "relief_found@flat_kept": "0.57@0.98",
     "auc_model_vs_abs_d": "0.91/0.83",
     "phases_k_no_mask/mask": "2/2",
-    "phase_vs_eds_no_mask/mask": "0.991/0.950",
-    "composition_features": "compositional_dark:28 phase:5"
+    "phase_vs_eds_no_mask/mask": "0.991/0.950"
   },
   {
     "sample": "polymer",
@@ -24,12 +23,11 @@
     "objects_comp/topo/weak": "0/7/1",
     "topographic_raised_afm": "3/3",
     "relief_sign_agree_afm": "3/3",
-    "relief_cv_bal_acc": 0.675,
+    "relief_cv_bal_acc": 0.67,
     "relief_found@flat_kept": "0.59@0.96",
-    "auc_model_vs_abs_d": "0.92/0.73",
+    "auc_model_vs_abs_d": "0.91/0.73",
     "phases_k_no_mask/mask": "1/1",
-    "phase_vs_eds_no_mask/mask": null,
-    "composition_features": "0"
+    "phase_vs_eds_no_mask/mask": null
   },
   {
     "sample": "polymer",
@@ -40,12 +38,11 @@
     "objects_comp/topo/weak": "78/62/59",
     "topographic_raised_afm": "12/13",
     "relief_sign_agree_afm": "11/14",
-    "relief_cv_bal_acc": 0.677,
+    "relief_cv_bal_acc": 0.674,
     "relief_found@flat_kept": "0.57@0.97",
-    "auc_model_vs_abs_d": "0.91/0.79",
+    "auc_model_vs_abs_d": "0.92/0.79",
     "phases_k_no_mask/mask": "1/1",
-    "phase_vs_eds_no_mask/mask": null,
-    "composition_features": "compositional_bright:39 compositional_dark:39"
+    "phase_vs_eds_no_mask/mask": null
   },
   {
     "sample": "wire",
@@ -59,7 +56,6 @@
     "relief_cv_bal_acc": null,
     "relief_found@flat_kept": null,
     "auc_model_vs_abs_d": null,
-    "composition_features": "phase:24",
     "se_only_phases": "texture+split: 3",
     "wire_elements": "Nb,Sn,Cu,Ta"
   },
@@ -75,7 +71,6 @@
     "relief_cv_bal_acc": null,
     "relief_found@flat_kept": null,
     "auc_model_vs_abs_d": null,
-    "composition_features": "phase:223",
     "se_only_phases": "texture+split: 4",
     "wire_elements": "Nb,Sn,Cu"
   }

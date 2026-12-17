@@ -13,17 +13,17 @@
     },
     "afm_features_covered": 0,
     "afm_features_confirmed": 0,
-    "registration_error_um_median": 0.74,
-    "stage_error_um_median": 2.4,
-    "aim_error_um_stage_only": 2.4,
+    "registration_error_um_median": 0.739,
+    "stage_error_um_median": 2.39,
+    "aim_error_um_stage_only": 2.39,
     "aim_error_um_after_learning": null,
     "n_aimed_with_correction": 0,
     "eds_maps_simulated": 0,
     "eds_maps_confirmed": 0,
     "eds_points_simulated": 0,
     "eds_points_confirmed": 0,
-    "runtime_s": 2.4,
-    "headline": "polymer/broad: 11 steps planned from BSD; 1 simulable with existing data; registration error 0.74 \u00b5m"
+    "runtime_s": 8.1,
+    "headline": "polymer/broad: 11 steps planned from BSD; 1 simulable with existing data; registration error 0.739 \u00b5m"
   },
   "plan": [
     {
@@ -244,6 +244,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -265,6 +266,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -286,6 +288,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -307,6 +310,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -328,6 +332,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -350,6 +355,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -371,6 +377,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -392,6 +399,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -413,6 +421,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -443,11 +452,12 @@
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.7398491608393323,
-      "error_nominal_um": 2.3997373076933024,
-      "aim_error_um": 2.401354144053682,
+      "error_um": 0.7385700162972142,
+      "error_nominal_um": 2.391066225717047,
+      "aim_error_um": 2.3926553250866656,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.009,
         "weak_match_error_um": null,
@@ -495,6 +505,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -658,8 +669,8 @@
         "method": "translation (masked NCC) + affine (Mattes MI)",
         "psr": 11.1013,
         "correction_vs_stage_um": [
-          2.144229239946165,
-          -0.8615905132054894
+          2.1597349670912225,
+          -0.8717169795251011
         ],
         "warnings": []
       }

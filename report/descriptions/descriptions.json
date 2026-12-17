@@ -1,7 +1,7 @@
 {
   "schema": "corrai.descriptions/2",
   "task": "Apply feature detection and measurement planning to the datasets. Describe which signals support each conclusion and how confidence changes across channels and scan scales.",
-  "generated": "2026-12-16",
+  "generated": "2026-12-17",
   "how_to_read": {
     "per field": "data (channels; which were used to detect), detection (methods, parameters, what was found), planning (methods; each step with the signals of its targets), validation (how each step was simulated and scored, and the result), confidence (counts of confirmed targets per detection method and per instrument), findings (sentences built from those numbers)",
     "survey vs reference signals": "survey_signals are from the fast channels that chose the target; reference evidence (AFM/EDS/FIRE) is never used to plan",
@@ -39,8 +39,8 @@
         "BSD_Q",
         "BSD_COMP"
       ],
-      "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
-      "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects whose contrast is compositional (relief classifier input: {relief_features}) and the regions of an automatic BSD phase map (smoothing {phase_smooth_um} µm, up to {k_max} phases) become features. AFM and EDS, where present, are attached as evidence only.",
+      "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
+      "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects with contrast in the sum beyond 4σ and no strong shading peak (classified compositional by rule) and the regions of an automatic BSD phase map (no relief mask, smoothing {phase_smooth_um} µm, up to {k_max} phases; {n_phases} found, separation D = {separation_D}) become features. No relief classifier, no AFM or EDS.",
       "params": {}
     },
     "detect.se_phases": {
@@ -49,7 +49,7 @@
       "inputs": [
         "SE"
       ],
-      "code": "corrai.composition.pipeline.se_only_stage (scripts/run_composition.py)",
+      "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
       "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE area-averaged to {pitch_um} µm, then method '{method}': {method_summary} Result: {n_phases} phases (separation D = {separation_D}). Phase regions become features.",
       "params": {}
     },
@@ -85,7 +85,7 @@
       "id": "plan.composition",
       "stage": "planning",
       "inputs": [],
-      "code": "corrai.composition.features.object_features / phase_features",
+      "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
       "description": "Composition features: objects within {cluster_um} µm of each other share one EDS map (≤ {max_map_um} µm; groups of ≥ {cluster_min} objects or containing one ≥ the EDS resolution {eds_resolution_um} µm); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary ({boundary_box_um} µm box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
       "params": {}
     },
@@ -120,7 +120,7 @@
         "EDS_MAP"
       ],
       "code": "corrai.workflow.eds_maps.simulate_point",
-      "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within {radius_um} µm of where it really lands (full-map registration).",
+      "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within {radius_um} µm of where it really lands (full-map registration; for maps recorded with the survey, exactly where it was aimed).",
       "params": {}
     },
     "validate.afm_relief_sign": {
@@ -162,6 +162,16 @@
       ],
       "code": "corrai.workflow.eds_maps.score_map_phases",
       "description": "The measured crop is split into the two EDS phases ({elements}: smoothed difference, ±margin); the map is confirmed when both phases fill ≥ 20 % of it.",
+      "params": {}
+    },
+    "validate.eds_map_reference": {
+      "id": "validate.eds_map_reference",
+      "stage": "validation",
+      "inputs": [
+        "EDS_MAP"
+      ],
+      "code": "corrai.workflow.eds_maps.kmeans_reference / score_map_reference",
+      "description": "Reference EDS phases: {reference} ({phases}). The measured crop is confirmed when at least two reference phases each fill ≥ 20 % of it.",
       "params": {}
     },
     "validate.eds_point_phase": {
@@ -387,13 +397,15 @@
                   "BSD_Q",
                   "BSD_COMP"
                 ],
-                "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
-                "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects whose contrast is compositional (relief classifier input: bsd) and the regions of an automatic BSD phase map (smoothing 0.6 µm, up to 5 phases) become features. AFM and EDS, where present, are attached as evidence only.",
+                "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
+                "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects with contrast in the sum beyond 4σ and no strong shading peak (classified compositional by rule) and the regions of an automatic BSD phase map (no relief mask, smoothing 0.6 µm, up to 5 phases; 2 found, separation D = 3.76) become features. No relief classifier, no AFM or EDS.",
                 "params": {
-                  "relief_features": "bsd",
+                  "relief_mask": null,
                   "phase_smooth_um": 0.6,
                   "k_max": 5,
-                  "features_file": "report/composition/brass_main/features.json"
+                  "n_phases": 2,
+                  "separation_D": 3.76,
+                  "n_features": 33
                 }
               }
             ],
@@ -415,7 +427,7 @@
                 "id": "plan.composition",
                 "stage": "planning",
                 "inputs": [],
-                "code": "corrai.composition.features.object_features / phase_features",
+                "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
                 "description": "Composition features: objects within 5.0 µm of each other share one EDS map (≤ 20.0 µm; groups of ≥ 3 objects or containing one ≥ the EDS resolution 0.9 µm); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 µm box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
                 "params": {
                   "cluster_um": 5.0,
@@ -606,8 +618,7 @@
                     "area_um2": 0.096,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -713,8 +724,7 @@
                     "area_um2": 0.155,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -740,8 +750,7 @@
                     "area_um2": 0.085,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -905,8 +914,7 @@
                     "area_um2": 0.102,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -932,8 +940,7 @@
                     "area_um2": 0.053,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -959,8 +966,7 @@
                     "area_um2": 0.051,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -1040,8 +1046,7 @@
                     "area_um2": 0.066,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -1091,8 +1096,7 @@
                     "area_um2": 0.042,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -1168,8 +1172,7 @@
                     "area_um2": 0.022,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "relief dipole detected",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "relief dipole detected"
                     },
                     "flags": []
                   }
@@ -1275,6 +1278,7 @@
                 ],
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": 5.09,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 1.187,
                 "crop_px": [
@@ -1296,6 +1300,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 1.46,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 2.613,
                 "crop_px": [
@@ -1347,6 +1352,7 @@
                 ],
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": 12.18,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 0.328,
                 "crop_px": [
@@ -1370,6 +1376,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.67,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": 0.668,
                 "crop_px": [
@@ -1393,6 +1400,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.77,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": 0.324,
                 "crop_px": [
@@ -1437,6 +1445,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.37,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 0.374,
                 "crop_px": [
@@ -1460,6 +1469,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.62,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": 0.616,
                 "crop_px": [
@@ -1829,8 +1839,8 @@
                 "method": "translation (masked NCC) + affine (Mattes MI)",
                 "psr": 11.101,
                 "correction_vs_stage_um": [
-                  2.144,
-                  -0.862
+                  2.16,
+                  -0.872
                 ],
                 "warnings": []
               }
@@ -2323,9 +2333,10 @@
                   "fire_stiffness_trace"
                 ],
                 "aimed_with_learned_offset": false,
-                "lands_off_target_um": 2.4,
+                "lands_off_target_um": 2.39,
+                "shared_frame": false,
                 "position_from": "registration",
-                "registration_error_um": 0.74,
+                "registration_error_um": 0.739,
                 "crop_px": [
                   68,
                   69
@@ -2371,8 +2382,8 @@
                   "not simulable": 10,
                   "registered": 1
                 },
-                "median_registration_error_um": 0.74,
-                "median_lands_off_target_um_stage_only": 2.4,
+                "median_registration_error_um": 0.739,
+                "median_lands_off_target_um_stage_only": 2.39,
                 "median_lands_off_target_um_after_learning": null,
                 "full_map_registration": "registered"
               }
@@ -2385,7 +2396,7 @@
             "AFM topography scan: 9 not simulable, 1 registered.",
             "FIRE mechanical map: 1 not simulable.",
             "Targets from detect.bsd_sfs_relief: none of the 12 planned could be tested with the existing data -> confidence untested.",
-            "Scans landed 2.4 µm (median) from their targets with stage coordinates; registration error 0.74 µm."
+            "Scans landed 2.39 µm (median) from their targets with stage coordinates; registration error 0.739 µm."
           ],
           "source": "report/pipeline/polymer_broad.json"
         },
@@ -2806,13 +2817,15 @@
                   "BSD_Q",
                   "BSD_COMP"
                 ],
-                "code": "corrai.composition.pipeline.run_sample (scripts/run_composition.py)",
-                "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects whose contrast is compositional (relief classifier input: bsd) and the regions of an automatic BSD phase map (smoothing 0.6 µm, up to 5 phases) become features. AFM and EDS, where present, are attached as evidence only.",
+                "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
+                "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects with contrast in the sum beyond 4σ and no strong shading peak (classified compositional by rule) and the regions of an automatic BSD phase map (no relief mask, smoothing 0.6 µm, up to 5 phases; 1 found, separation D = 0.0) become features. No relief classifier, no AFM or EDS.",
                 "params": {
-                  "relief_features": "bsd",
+                  "relief_mask": null,
                   "phase_smooth_um": 0.6,
                   "k_max": 5,
-                  "features_file": "report/composition/polymer_fine/features.json"
+                  "n_phases": 1,
+                  "separation_D": 0.0,
+                  "n_features": 78
                 }
               }
             ],
@@ -2822,11 +2835,11 @@
                 "pit": 63
               },
               "detect.bsd_composition": {
-                "compositional_dark": 39,
-                "compositional_bright": 39
+                "compositional_bright": 39,
+                "compositional_dark": 39
               }
             },
-            "text": "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 229 features (166 protrusion, 63 pit); detect.bsd_composition: 78 features (39 compositional_dark, 39 compositional_bright)."
+            "text": "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 229 features (166 protrusion, 63 pit); detect.bsd_composition: 78 features (39 compositional_bright, 39 compositional_dark)."
           },
           "planning": {
             "methods": [
@@ -2834,7 +2847,7 @@
                 "id": "plan.composition",
                 "stage": "planning",
                 "inputs": [],
-                "code": "corrai.composition.features.object_features / phase_features",
+                "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
                 "description": "Composition features: objects within 5.0 µm of each other share one EDS map (≤ 20.0 µm; groups of ≥ 3 objects or containing one ≥ the EDS resolution 0.9 µm); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 µm box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
                 "params": {
                   "cluster_um": 5.0,
@@ -2894,16 +2907,13 @@
                     "id": "polymer-fine-C031",
                     "kind": "compositional_bright",
                     "detected_by": "detect.bsd_composition",
-                    "confidence": 0.7,
+                    "confidence": 1.0,
                     "area_um2": 1.413,
                     "survey_signals": {
                       "bsd_composition": "brighter (higher mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "pit (contrast may be partly shading)"
+                      "bsd_shading": "no relief dipole"
                     },
-                    "flags": [
-                      "relief classifier sees relief here: BSD contrast may be partly topographic"
-                    ]
+                    "flags": []
                   }
                 ]
               },
@@ -2923,16 +2933,13 @@
                     "id": "polymer-fine-C069",
                     "kind": "compositional_bright",
                     "detected_by": "detect.bsd_composition",
-                    "confidence": 0.7,
+                    "confidence": 1.0,
                     "area_um2": 1.517,
                     "survey_signals": {
                       "bsd_composition": "brighter (higher mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "pit (contrast may be partly shading)"
+                      "bsd_shading": "no relief dipole"
                     },
-                    "flags": [
-                      "relief classifier sees relief here: BSD contrast may be partly topographic"
-                    ]
+                    "flags": []
                   }
                 ]
               },
@@ -2956,8 +2963,7 @@
                     "area_um2": 4.21,
                     "survey_signals": {
                       "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "relief dipole detected",
-                      "relief_classifier": "flat (contrast is compositional)"
+                      "bsd_shading": "relief dipole detected"
                     },
                     "flags": []
                   }
@@ -2979,16 +2985,13 @@
                     "id": "polymer-fine-C035",
                     "kind": "compositional_bright",
                     "detected_by": "detect.bsd_composition",
-                    "confidence": 0.7,
+                    "confidence": 1.0,
                     "area_um2": 1.621,
                     "survey_signals": {
                       "bsd_composition": "brighter (higher mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "pit (contrast may be partly shading)"
+                      "bsd_shading": "no relief dipole"
                     },
-                    "flags": [
-                      "relief classifier sees relief here: BSD contrast may be partly topographic"
-                    ]
+                    "flags": []
                   }
                 ]
               },
@@ -3008,16 +3011,13 @@
                     "id": "polymer-fine-C051",
                     "kind": "compositional_bright",
                     "detected_by": "detect.bsd_composition",
-                    "confidence": 0.7,
+                    "confidence": 1.0,
                     "area_um2": 1.304,
                     "survey_signals": {
                       "bsd_composition": "brighter (higher mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "pit (contrast may be partly shading)"
+                      "bsd_shading": "no relief dipole"
                     },
-                    "flags": [
-                      "relief classifier sees relief here: BSD contrast may be partly topographic"
-                    ]
+                    "flags": []
                   }
                 ]
               },
@@ -3090,15 +3090,14 @@
                 "why": "6 compositional objects within 5 µm of each other: one map instead of 6 measurements",
                 "targets": [
                   {
-                    "id": "polymer-fine-C065",
-                    "kind": "compositional_dark",
+                    "id": "polymer-fine-C058",
+                    "kind": "compositional_bright",
                     "detected_by": "detect.bsd_composition",
-                    "confidence": 0.754,
-                    "area_um2": 2.013,
+                    "confidence": 0.982,
+                    "area_um2": 0.904,
                     "survey_signals": {
-                      "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "relief dipole detected",
-                      "relief_classifier": "raised?"
+                      "bsd_composition": "brighter (higher mean Z or density)",
+                      "bsd_shading": "no relief dipole"
                     },
                     "flags": []
                   }
@@ -3246,16 +3245,13 @@
                     "id": "polymer-fine-C073",
                     "kind": "compositional_bright",
                     "detected_by": "detect.bsd_composition",
-                    "confidence": 0.7,
+                    "confidence": 1.0,
                     "area_um2": 1.155,
                     "survey_signals": {
                       "bsd_composition": "brighter (higher mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "pit (contrast may be partly shading)"
+                      "bsd_shading": "no relief dipole"
                     },
-                    "flags": [
-                      "relief classifier sees relief here: BSD contrast may be partly topographic"
-                    ]
+                    "flags": []
                   }
                 ]
               },
@@ -3499,33 +3495,6 @@
               },
               {
                 "step": 20,
-                "action": "EDS map",
-                "box_um": [
-                  -502.16,
-                  -44.98,
-                  7.49,
-                  7.49
-                ],
-                "est_time_min": 8.5,
-                "why": "2 compositional objects within 5 µm of each other: one map instead of 2 measurements",
-                "targets": [
-                  {
-                    "id": "polymer-fine-C075",
-                    "kind": "compositional_dark",
-                    "detected_by": "detect.bsd_composition",
-                    "confidence": 0.632,
-                    "area_um2": 1.491,
-                    "survey_signals": {
-                      "bsd_composition": "darker (lower mean Z or density)",
-                      "bsd_shading": "no relief dipole",
-                      "relief_classifier": "flat (contrast is compositional)"
-                    },
-                    "flags": []
-                  }
-                ]
-              },
-              {
-                "step": 21,
                 "action": "AFM topography scan",
                 "box_um": [
                   -536.14,
@@ -3553,7 +3522,7 @@
                 ]
               },
               {
-                "step": 22,
+                "step": 21,
                 "action": "AFM topography scan",
                 "box_um": [
                   -529.27,
@@ -3581,7 +3550,7 @@
                 ]
               },
               {
-                "step": 23,
+                "step": 22,
                 "action": "AFM topography scan",
                 "box_um": [
                   -514.43,
@@ -3605,6 +3574,32 @@
                     "flags": [
                       "on composition edge: BSD height least reliable here"
                     ]
+                  }
+                ]
+              },
+              {
+                "step": 23,
+                "action": "EDS map",
+                "box_um": [
+                  -502.16,
+                  -44.98,
+                  7.49,
+                  7.49
+                ],
+                "est_time_min": 8.5,
+                "why": "2 compositional objects within 5 µm of each other: one map instead of 2 measurements",
+                "targets": [
+                  {
+                    "id": "polymer-fine-C075",
+                    "kind": "compositional_dark",
+                    "detected_by": "detect.bsd_composition",
+                    "confidence": 0.632,
+                    "area_um2": 1.491,
+                    "survey_signals": {
+                      "bsd_composition": "darker (lower mean Z or density)",
+                      "bsd_shading": "no relief dipole"
+                    },
+                    "flags": []
                   }
                 ]
               },
@@ -3950,6 +3945,7 @@
                 ],
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": null,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": null,
                 "crop_px": [
@@ -3981,6 +3977,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": [
@@ -4012,6 +4009,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": [
@@ -4043,6 +4041,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": [
@@ -4088,6 +4087,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": null,
                 "crop_px": [
@@ -4118,6 +4118,7 @@
                 ],
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": 4.9,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 0.502,
                 "crop_px": [
@@ -4203,6 +4204,7 @@
                 ],
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": 5.05,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 0.167,
                 "crop_px": [
@@ -4226,6 +4228,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.87,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": 0.488,
                 "crop_px": [
@@ -4237,10 +4240,10 @@
               },
               {
                 "step": 20,
-                "action": "EDS map",
+                "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 6% of the box lies inside the existing EDS scan"
+                "reason": "only 0% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 21,
@@ -4258,10 +4261,10 @@
               },
               {
                 "step": 23,
-                "action": "AFM topography scan",
+                "action": "EDS map",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "reason": "only 6% of the box lies inside the existing EDS scan"
               },
               {
                 "step": 24,
@@ -4318,6 +4321,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.57,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": 0.11,
                 "crop_px": [
@@ -4459,7 +4463,7 @@
             ]
           },
           "findings": [
-            "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 229 features (166 protrusion, 63 pit); detect.bsd_composition: 78 features (39 compositional_dark, 39 compositional_bright).",
+            "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 229 features (166 protrusion, 63 pit); detect.bsd_composition: 78 features (39 compositional_bright, 39 compositional_dark).",
             "32 steps (8× EDS map, 12× AFM topography scan, 12× FIRE mechanical map), 141.0 min, planned before any slow measurement.",
             "9 of 32 steps could be simulated with the existing data (not simulable: 22× outside the existing scan, 1× too few pixels to register).",
             "EDS map: 5 no ground truth, 3 not simulable.",
@@ -4632,8 +4636,8 @@
                 "method": "translation (masked NCC) + affine (Mattes MI)",
                 "psr": 15.86,
                 "correction_vs_stage_um": [
-                  -5.465,
-                  -18.526
+                  -5.505,
+                  -18.489
                 ],
                 "warnings": []
               },
@@ -4659,7 +4663,7 @@
                 "inputs": [
                   "SE"
                 ],
-                "code": "corrai.composition.pipeline.se_only_stage (scripts/run_composition.py)",
+                "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
                 "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE area-averaged to 0.06 µm, then method 'texture+split': the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them. Result: 3 phases (separation D = 2.04). Phase regions become features.",
                 "params": {
                   "method": "texture+split",
@@ -4667,7 +4671,6 @@
                   "pitch_um": 0.06,
                   "n_phases": 3,
                   "separation_D": 2.04,
-                  "features_file": "report/composition/wire_wire10/features.json",
                   "method_summary": "the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them."
                 }
               },
@@ -4725,7 +4728,7 @@
                 "id": "plan.composition",
                 "stage": "planning",
                 "inputs": [],
-                "code": "corrai.composition.features.object_features / phase_features",
+                "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
                 "description": "Composition features: objects within 5.0 µm of each other share one EDS map (≤ 20.0 µm; groups of ≥ 3 objects or containing one ≥ the EDS resolution 0.9 µm); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 µm box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
                 "params": {
                   "cluster_um": 5.0,
@@ -5350,7 +5353,7 @@
                   "EDS_MAP"
                 ],
                 "code": "corrai.workflow.eds_maps.simulate_point",
-                "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 µm of where it really lands (full-map registration).",
+                "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 µm of where it really lands (full-map registration; for maps recorded with the survey, exactly where it was aimed).",
                 "params": {
                   "radius_um": 0.45,
                   "elements": [
@@ -5435,6 +5438,7 @@
                 "measured_channels": null,
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": 1.69,
+                "shared_frame": false,
                 "position_from": "stage coordinates",
                 "registration_error_um": null,
                 "crop_px": null,
@@ -5539,6 +5543,7 @@
                 ],
                 "aimed_with_learned_offset": false,
                 "lands_off_target_um": 2.0,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 0.011,
                 "crop_px": [
@@ -5562,6 +5567,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.47,
+                "shared_frame": false,
                 "position_from": "registration",
                 "registration_error_um": 0.048,
                 "crop_px": [
@@ -5580,6 +5586,7 @@
                 "measured_channels": null,
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.68,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": null,
@@ -5600,6 +5607,7 @@
                 ],
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.84,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": 0.096,
                 "crop_px": [
@@ -5618,6 +5626,7 @@
                 "measured_channels": null,
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": 0.1,
+                "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": null,
@@ -5740,6 +5749,1528 @@
             "Scans landed 1.84 µm (median) from their targets with stage coordinates, 0.58 µm after learning the stage offset from the first confidently registered scan; registration error 0.048 µm."
           ],
           "source": "report/pipeline/wire_wire10.json"
+        },
+        "wire11": {
+          "sample": "wire",
+          "field": "wire11",
+          "material": "metal",
+          "data": {
+            "reference_channel": "se_700um_1000px",
+            "survey_channels": [
+              {
+                "key": "eds_Al_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_C_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_Cu_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_N_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_Nb_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_O_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_Si_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "eds_Sn_700um_1000px",
+                "modality": "EDS_MAP",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              },
+              {
+                "key": "se_700um_1000px",
+                "modality": "SE",
+                "pixel_um": 0.7,
+                "size_um": [
+                  674.4,
+                  700.0
+                ]
+              }
+            ],
+            "modalities_used_for_detection": [
+              "SE"
+            ],
+            "measurement_channels": {},
+            "ground_truth_registration": {}
+          },
+          "detection": {
+            "path": "SE",
+            "why_this_path": "no field of the sample has a BSD image (BSD_Q / BSD_COMP / BSD_HEIGHT): detection uses the SE image",
+            "methods": [
+              {
+                "id": "detect.se_phases",
+                "stage": "detection",
+                "inputs": [
+                  "SE"
+                ],
+                "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
+                "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE area-averaged to 0.7 µm, then method 'texture+split': the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them. Result: 4 phases (separation D = 2.31). Phase regions become features.",
+                "params": {
+                  "method": "texture+split",
+                  "channel": "se_700um_1000px",
+                  "pitch_um": 0.7,
+                  "n_phases": 4,
+                  "separation_D": 2.31,
+                  "method_summary": "the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them."
+                }
+              },
+              {
+                "id": "detect.se_relief",
+                "stage": "detection",
+                "inputs": [
+                  "SE"
+                ],
+                "code": "corrai.composition.se_relief.se_relief_candidates",
+                "description": "SE relief candidates (no BSD height exists): SE brightness smoothed at 0.15 µm minus the phase-wise local background (1.5 µm), in robust σ of each phase; spots with |z| > 4.0, ≥ 0.2 µm² and ≥ 0.4 µm from any phase boundary; the top 15 by |z|·√area are kept. The kind only says what SE shows (se_dark_spot / se_bright_spot).",
+                "params": {
+                  "smooth_um": 0.15,
+                  "k": 4.0,
+                  "min_area_um2": 0.2,
+                  "background_um": 1.5,
+                  "band_um": 0.4,
+                  "top_n": 15,
+                  "min_box_um": 6.0,
+                  "n_features": 15
+                }
+              },
+              {
+                "id": "detect.se_boundary_steps",
+                "stage": "detection",
+                "inputs": [
+                  "SE"
+                ],
+                "code": "corrai.composition.se_relief.boundary_step_scans",
+                "description": "One box per pair of touching SE phases, where both fill the most of a 10.0 µm square (each ≥ 30%), after merging phase islands smaller than a quarter of the box.",
+                "params": {
+                  "box_um": 10.0,
+                  "min_share": 0.3,
+                  "n_features": 6
+                }
+              }
+            ],
+            "found": {
+              "detect.se_relief": {
+                "se_bright_spot": 15
+              },
+              "detect.se_boundary_steps": {
+                "phase_boundary": 6
+              },
+              "detect.se_phases": {
+                "phase": 223
+              }
+            },
+            "text": "Survey path: SE (no field of the sample has a BSD image (BSD_Q / BSD_COMP / BSD_HEIGHT): detection uses the SE image). detect.se_relief: 15 features (15 se_bright_spot); detect.se_boundary_steps: 6 features (6 phase_boundary); detect.se_phases: 223 features (223 phase)."
+          },
+          "planning": {
+            "methods": [
+              {
+                "id": "plan.composition",
+                "stage": "planning",
+                "inputs": [],
+                "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
+                "description": "Composition features: objects within 5.0 µm of each other share one EDS map (≤ 20.0 µm; groups of ≥ 3 objects or containing one ≥ the EDS resolution 0.9 µm); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 µm box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
+                "params": {
+                  "cluster_um": 5.0,
+                  "max_map_um": 20.0,
+                  "cluster_min": 3,
+                  "eds_resolution_um": 0.9,
+                  "boundary_box_um": 10.0
+                }
+              },
+              {
+                "id": "plan.se_afm",
+                "stage": "planning",
+                "inputs": [],
+                "code": "corrai.composition.se_relief",
+                "description": "Each SE relief candidate → AFM topography scan (box ≥ 6.0 µm, pixel = width/20 within 0.01–0.05 µm). Each SE phase-boundary box → AFM topography scan (10.0 µm, 0.05 µm pixels) to measure the height step; same box as that pair's EDS map.",
+                "params": {
+                  "min_box_um": 6.0,
+                  "box_um": 10.0,
+                  "step_pixel_um": 0.05
+                }
+              },
+              {
+                "id": "plan.combined",
+                "stage": "planning",
+                "inputs": [],
+                "code": "scripts/run_features.py: combined_plan; corrai.features.recommend.measurement_plan",
+                "description": "Recommendations of all sources in one list: each source's priorities divided by its top score; AFM requests merged into squares ≤ 10.0 µm; EDS point spectra inside a planned EDS map kept only as representatives of distinct contrast levels; sorted by priority. Times: AFM 0.5 lines/s, EDS 0.5 s/pixel.",
+                "params": {
+                  "max_scan_um": 10.0,
+                  "afm_line_hz": 0.5,
+                  "eds_s_per_px": 0.5
+                }
+              }
+            ],
+            "material": "metal",
+            "n_steps_by_action": {
+              "AFM topography scan": 21,
+              "EDS point spectrum": 4,
+              "EDS map": 6
+            },
+            "total_time_min": 177.8,
+            "steps": [
+              {
+                "step": 1,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -223.25,
+                  457.94,
+                  11.2,
+                  11.2
+                ],
+                "est_time_min": 7.5,
+                "why": "SE spot brighter than its phase by 7.9 σ (4.41 µm², eccentricity 0.99), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR01",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.861,
+                    "area_um2": 4.41,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 7.9 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 2,
+                "action": "AFM topography scan",
+                "box_um": [
+                  19.49,
+                  489.51,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "height step between SE phases 1 and 2 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SB01",
+                    "kind": "phase_boundary",
+                    "detected_by": "detect.se_boundary_steps",
+                    "confidence": 1.0,
+                    "area_um2": 96.04,
+                    "survey_signals": {},
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 3,
+                "action": "AFM topography scan",
+                "box_um": [
+                  117.49,
+                  480.41,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "height step between SE phases 1 and 4 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SB02",
+                    "kind": "phase_boundary",
+                    "detected_by": "detect.se_boundary_steps",
+                    "confidence": 1.0,
+                    "area_um2": 96.04,
+                    "survey_signals": {},
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 4,
+                "action": "AFM topography scan",
+                "box_um": [
+                  88.79,
+                  561.61,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "height step between SE phases 2 and 3 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SB03",
+                    "kind": "phase_boundary",
+                    "detected_by": "detect.se_boundary_steps",
+                    "confidence": 1.0,
+                    "area_um2": 96.04,
+                    "survey_signals": {},
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 5,
+                "action": "AFM topography scan",
+                "box_um": [
+                  37.69,
+                  479.71,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "height step between SE phases 2 and 4 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SB04",
+                    "kind": "phase_boundary",
+                    "detected_by": "detect.se_boundary_steps",
+                    "confidence": 1.0,
+                    "area_um2": 96.04,
+                    "survey_signals": {},
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 6,
+                "action": "AFM topography scan",
+                "box_um": [
+                  141.99,
+                  612.71,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "height step between SE phases 3 and 4 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SB05",
+                    "kind": "phase_boundary",
+                    "detected_by": "detect.se_boundary_steps",
+                    "confidence": 1.0,
+                    "area_um2": 96.04,
+                    "survey_signals": {},
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 7,
+                "action": "EDS point spectrum",
+                "position_um": [
+                  -194.71,
+                  1036.91
+                ],
+                "est_time_min": 1.0,
+                "why": "composition of SE phase 4 of 4: the point of this phase farthest from any other (78.4 µm from the edge)",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P01",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 185966.76,
+                    "survey_signals": {
+                      "se_phase": "brightest phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 8,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -261.95,
+                  470.49,
+                  6.0,
+                  6.0
+                ],
+                "est_time_min": 4.0,
+                "why": "SE spot brighter than its phase by 7.6 σ (4.41 µm², eccentricity 0.79), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR02",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.851,
+                    "area_um2": 4.41,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 7.6 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 9,
+                "action": "AFM topography scan",
+                "box_um": [
+                  297.74,
+                  527.31,
+                  8.4,
+                  8.4
+                ],
+                "est_time_min": 5.6,
+                "why": "SE spot brighter than its phase by 9.1 σ (2.94 µm², eccentricity 1.00), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR03",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.897,
+                    "area_um2": 2.94,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 9.1 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 10,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -271.77,
+                  998.06,
+                  8.4,
+                  8.4
+                ],
+                "est_time_min": 5.6,
+                "why": "SE spot brighter than its phase by 6.3 σ (5.88 µm², eccentricity 0.94), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR04",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.795,
+                    "area_um2": 5.88,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 6.3 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 11,
+                "action": "EDS map",
+                "box_um": [
+                  141.99,
+                  612.71,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 8.5,
+                "why": "boundary between SE phases 3 and 4 of 4: the box holds 50% / 50% of them",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P02",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 135170.42,
+                    "survey_signals": {
+                      "se_phase": "intermediate phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 12,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -272.14,
+                  853.35,
+                  11.2,
+                  11.2
+                ],
+                "est_time_min": 7.5,
+                "why": "SE spot brighter than its phase by 6.0 σ (6.37 µm², eccentricity 0.96), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR05",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.779,
+                    "area_um2": 6.37,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 6.0 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 13,
+                "action": "AFM topography scan",
+                "box_um": [
+                  375.09,
+                  920.95,
+                  7.0,
+                  7.0
+                ],
+                "est_time_min": 4.7,
+                "why": "SE spot brighter than its phase by 6.0 σ (5.88 µm², eccentricity 0.64), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR06",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.779,
+                    "area_um2": 5.88,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 6.0 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 14,
+                "action": "AFM topography scan",
+                "box_um": [
+                  376.15,
+                  642.19,
+                  6.0,
+                  6.0
+                ],
+                "est_time_min": 4.0,
+                "why": "SE spot brighter than its phase by 9.3 σ (2.45 µm², eccentricity 0.82), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR07",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.902,
+                    "area_um2": 2.45,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 9.3 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 15,
+                "action": "AFM topography scan",
+                "box_um": [
+                  397.55,
+                  875.11,
+                  8.4,
+                  8.4
+                ],
+                "est_time_min": 5.6,
+                "why": "SE spot brighter than its phase by 5.7 σ (6.37 µm², eccentricity 0.92), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR08",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.758,
+                    "area_um2": 6.37,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 5.7 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 16,
+                "action": "EDS map",
+                "box_um": [
+                  117.49,
+                  480.41,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 8.5,
+                "why": "boundary between SE phases 1 and 4 of 4: the box holds 50% / 50% of them",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P03",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 98752.15,
+                    "survey_signals": {
+                      "se_phase": "darkest phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 17,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -181.76,
+                  460.81,
+                  8.4,
+                  8.4
+                ],
+                "est_time_min": 5.6,
+                "why": "SE spot brighter than its phase by 8.3 σ (2.94 µm², eccentricity 1.00), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR09",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.875,
+                    "area_um2": 2.94,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 8.3 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 18,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -270.83,
+                  594.25,
+                  7.0,
+                  7.0
+                ],
+                "est_time_min": 4.7,
+                "why": "SE spot brighter than its phase by 7.2 σ (3.92 µm², eccentricity 0.94), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR10",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.835,
+                    "area_um2": 3.92,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 7.2 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 19,
+                "action": "AFM topography scan",
+                "box_um": [
+                  411.7,
+                  841.33,
+                  7.0,
+                  7.0
+                ],
+                "est_time_min": 4.7,
+                "why": "SE spot brighter than its phase by 6.4 σ (4.90 µm², eccentricity 0.93), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR11",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.799,
+                    "area_um2": 4.9,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 6.4 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 20,
+                "action": "EDS point spectrum",
+                "position_um": [
+                  -7.81,
+                  837.41
+                ],
+                "est_time_min": 1.0,
+                "why": "composition of SE phase 3 of 4: the point of this phase farthest from any other (35.1 µm from the edge)",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P02",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 135170.42,
+                    "survey_signals": {
+                      "se_phase": "intermediate phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 21,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -198.56,
+                  459.41,
+                  11.2,
+                  11.2
+                ],
+                "est_time_min": 7.5,
+                "why": "SE spot brighter than its phase by 7.1 σ (3.92 µm², eccentricity 1.00), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR12",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.83,
+                    "area_um2": 3.92,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 7.1 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 22,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -222.01,
+                  455.21,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "SE spot brighter than its phase by 7.5 σ (3.43 µm², eccentricity 1.00), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR13",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.846,
+                    "area_um2": 3.43,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 7.5 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 23,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -268.26,
+                  1033.74,
+                  8.4,
+                  8.4
+                ],
+                "est_time_min": 5.6,
+                "why": "SE spot brighter than its phase by 5.5 σ (6.37 µm², eccentricity 0.93), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR14",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.746,
+                    "area_um2": 6.37,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 5.5 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 24,
+                "action": "AFM topography scan",
+                "box_um": [
+                  -271.55,
+                  590.86,
+                  7.0,
+                  7.0
+                ],
+                "est_time_min": 4.7,
+                "why": "SE spot brighter than its phase by 6.5 σ (4.41 µm², eccentricity 0.83), away from phase boundaries: measure its relief",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SR15",
+                    "kind": "se_bright_spot",
+                    "detected_by": "detect.se_relief",
+                    "confidence": 0.805,
+                    "area_um2": 4.41,
+                    "survey_signals": {
+                      "se_residual": "brighter than SE phase 4 around it by 6.5 σ"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 25,
+                "action": "EDS map",
+                "box_um": [
+                  39.79,
+                  555.31,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 8.5,
+                "why": "boundary between SE phases 1 and 3 of 4: the box holds 41% / 40% of them",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P03",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 98752.15,
+                    "survey_signals": {
+                      "se_phase": "darkest phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 26,
+                "action": "EDS point spectrum",
+                "position_um": [
+                  64.29,
+                  1022.21
+                ],
+                "est_time_min": 1.0,
+                "why": "composition of SE phase 1 of 4: the point of this phase farthest from any other (17.3 µm from the edge)",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P03",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 98752.15,
+                    "survey_signals": {
+                      "se_phase": "darkest phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 27,
+                "action": "AFM topography scan",
+                "box_um": [
+                  39.79,
+                  555.31,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 6.5,
+                "why": "height step between SE phases 1 and 3 of 4 (the box holds 41% / 40% of them; same box as their EDS map): measure the height step between the two phases",
+                "targets": [
+                  {
+                    "id": "wire-wire11-SB06",
+                    "kind": "phase_boundary",
+                    "detected_by": "detect.se_boundary_steps",
+                    "confidence": 1.0,
+                    "area_um2": 96.04,
+                    "survey_signals": {},
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 28,
+                "action": "EDS map",
+                "box_um": [
+                  37.69,
+                  479.71,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 8.5,
+                "why": "boundary between SE phases 2 and 4 of 4: the box holds 50% / 50% of them",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P12",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 965.3,
+                    "survey_signals": {
+                      "se_phase": "intermediate phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 29,
+                "action": "EDS map",
+                "box_um": [
+                  88.79,
+                  561.61,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 8.5,
+                "why": "boundary between SE phases 2 and 3 of 4: the box holds 50% / 50% of them",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P05",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 5330.22,
+                    "survey_signals": {
+                      "se_phase": "intermediate phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 30,
+                "action": "EDS map",
+                "box_um": [
+                  19.49,
+                  489.51,
+                  9.8,
+                  9.8
+                ],
+                "est_time_min": 8.5,
+                "why": "boundary between SE phases 1 and 2 of 4: the box holds 50% / 50% of them",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P12",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 965.3,
+                    "survey_signals": {
+                      "se_phase": "intermediate phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              },
+              {
+                "step": 31,
+                "action": "EDS point spectrum",
+                "position_um": [
+                  246.99,
+                  926.31
+                ],
+                "est_time_min": 1.0,
+                "why": "composition of SE phase 2 of 4: the point of this phase farthest from any other (11.4 µm from the edge)",
+                "targets": [
+                  {
+                    "id": "wire-wire11-texture+split-P04",
+                    "kind": "phase",
+                    "detected_by": "detect.se_phases",
+                    "confidence": 0.685,
+                    "area_um2": 14859.25,
+                    "survey_signals": {
+                      "se_phase": "intermediate phase"
+                    },
+                    "flags": []
+                  }
+                ]
+              }
+            ],
+            "text": "31 steps (21× AFM topography scan, 4× EDS point spectrum, 6× EDS map), 177.8 min, planned before any slow measurement."
+          },
+          "validation": {
+            "processing": [
+              {
+                "id": "simulate.crop_register",
+                "stage": "simulation",
+                "inputs": [],
+                "code": "corrai.workflow.simulate.simulate_step",
+                "description": "The planned box is cut out of the existing map of that instrument at the stage position (so the real stage offset is in the crop), then registered to the survey like a new measurement. The first scan of each instrument is aimed with stage coordinates; once one is registered with confidence (PSR ≥ the weak-peak limit), its stage offset is learned and later scans are aimed with it and registered in a ±2 µm window. Ground truth: the registration of the full map. A step is not simulable when the box lies outside the existing scan, needs finer pixels than it has, or the crop is too small to register.",
+                "params": {
+                  "local_radius_um": 2.0
+                }
+              },
+              {
+                "id": "simulate.eds_point",
+                "stage": "simulation",
+                "inputs": [
+                  "EDS_MAP"
+                ],
+                "code": "corrai.workflow.eds_maps.simulate_point",
+                "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 µm of where it really lands (full-map registration; for maps recorded with the survey, exactly where it was aimed).",
+                "params": {
+                  "radius_um": 0.45,
+                  "elements": [
+                    "Nb",
+                    "Cu"
+                  ],
+                  "reference": "k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px"
+                }
+              },
+              {
+                "id": "validate.eds_point_phase",
+                "stage": "validation",
+                "inputs": [
+                  "EDS_MAP"
+                ],
+                "code": "corrai.workflow.eds_maps.simulate_point",
+                "description": "Confirmed when the spot where the beam lands is pure (≥ 90 % one phase within the analysis radius) and in the same phase as the planned spot.",
+                "params": {}
+              },
+              {
+                "id": "validate.eds_map_reference",
+                "stage": "validation",
+                "inputs": [
+                  "EDS_MAP"
+                ],
+                "code": "corrai.workflow.eds_maps.kmeans_reference / score_map_reference",
+                "description": "Reference EDS phases: k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px (Cu / Si+O / Cu+Nb+Sn). The measured crop is confirmed when at least two reference phases each fill ≥ 20 % of it.",
+                "params": {
+                  "reference": "k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px",
+                  "phases": "Cu / Si+O / Cu+Nb+Sn"
+                }
+              }
+            ],
+            "outcomes_by_action": {
+              "AFM topography scan": {
+                "not simulable": 21
+              },
+              "EDS point spectrum": {
+                "confirmed": 4
+              },
+              "EDS map": {
+                "not confirmed": 4,
+                "confirmed": 2
+              }
+            },
+            "not_simulable_reasons": {
+              "no existing data": 21
+            },
+            "steps": [
+              {
+                "step": 1,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 2,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 3,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 4,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 5,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 6,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 7,
+                "action": "EDS point spectrum",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.eds_point_phase",
+                "measured_channels": null,
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": null,
+                "registration_psr": null,
+                "result": "lands 0.00 µm from the planned spot; measured Si+O (purity 1.00); planned spot Si+O"
+              },
+              {
+                "step": 8,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 9,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 10,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 11,
+                "action": "EDS map",
+                "simulable": true,
+                "outcome": "not confirmed",
+                "validation_method": "validate.eds_map_reference",
+                "measured_channels": [
+                  "eds_Al_700um_1000px",
+                  "eds_C_700um_1000px",
+                  "eds_Cu_700um_1000px",
+                  "eds_N_700um_1000px",
+                  "eds_Nb_700um_1000px",
+                  "eds_O_700um_1000px",
+                  "eds_Si_700um_1000px",
+                  "eds_Sn_700um_1000px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": [
+                  14,
+                  14
+                ],
+                "registration_psr": null,
+                "result": "Cu 5%, Si+O 0%, Cu+Nb+Sn 95% of the map; two reference phases: False"
+              },
+              {
+                "step": 12,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 13,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 14,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 15,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 16,
+                "action": "EDS map",
+                "simulable": true,
+                "outcome": "not confirmed",
+                "validation_method": "validate.eds_map_reference",
+                "measured_channels": [
+                  "eds_Al_700um_1000px",
+                  "eds_C_700um_1000px",
+                  "eds_Cu_700um_1000px",
+                  "eds_N_700um_1000px",
+                  "eds_Nb_700um_1000px",
+                  "eds_O_700um_1000px",
+                  "eds_Si_700um_1000px",
+                  "eds_Sn_700um_1000px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": [
+                  14,
+                  14
+                ],
+                "registration_psr": null,
+                "result": "Cu 100%, Si+O 0%, Cu+Nb+Sn 0% of the map; two reference phases: False"
+              },
+              {
+                "step": 17,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 18,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 19,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 20,
+                "action": "EDS point spectrum",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.eds_point_phase",
+                "measured_channels": null,
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": null,
+                "registration_psr": null,
+                "result": "lands 0.00 µm from the planned spot; measured Cu+Nb+Sn (purity 1.00); planned spot Cu+Nb+Sn"
+              },
+              {
+                "step": 21,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 22,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 23,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 24,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 25,
+                "action": "EDS map",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.eds_map_reference",
+                "measured_channels": [
+                  "eds_Al_700um_1000px",
+                  "eds_C_700um_1000px",
+                  "eds_Cu_700um_1000px",
+                  "eds_N_700um_1000px",
+                  "eds_Nb_700um_1000px",
+                  "eds_O_700um_1000px",
+                  "eds_Si_700um_1000px",
+                  "eds_Sn_700um_1000px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": [
+                  14,
+                  14
+                ],
+                "registration_psr": null,
+                "result": "Cu 76%, Si+O 0%, Cu+Nb+Sn 24% of the map; two reference phases: True"
+              },
+              {
+                "step": 26,
+                "action": "EDS point spectrum",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.eds_point_phase",
+                "measured_channels": null,
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": null,
+                "registration_psr": null,
+                "result": "lands 0.00 µm from the planned spot; measured Cu (purity 1.00); planned spot Cu"
+              },
+              {
+                "step": 27,
+                "action": "AFM topography scan",
+                "simulable": false,
+                "outcome": "not simulable",
+                "reason": "no existing data for 'AFM topography scan'"
+              },
+              {
+                "step": 28,
+                "action": "EDS map",
+                "simulable": true,
+                "outcome": "not confirmed",
+                "validation_method": "validate.eds_map_reference",
+                "measured_channels": [
+                  "eds_Al_700um_1000px",
+                  "eds_C_700um_1000px",
+                  "eds_Cu_700um_1000px",
+                  "eds_N_700um_1000px",
+                  "eds_Nb_700um_1000px",
+                  "eds_O_700um_1000px",
+                  "eds_Si_700um_1000px",
+                  "eds_Sn_700um_1000px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": [
+                  14,
+                  14
+                ],
+                "registration_psr": null,
+                "result": "Cu 100%, Si+O 0%, Cu+Nb+Sn 0% of the map; two reference phases: False"
+              },
+              {
+                "step": 29,
+                "action": "EDS map",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.eds_map_reference",
+                "measured_channels": [
+                  "eds_Al_700um_1000px",
+                  "eds_C_700um_1000px",
+                  "eds_Cu_700um_1000px",
+                  "eds_N_700um_1000px",
+                  "eds_Nb_700um_1000px",
+                  "eds_O_700um_1000px",
+                  "eds_Si_700um_1000px",
+                  "eds_Sn_700um_1000px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": [
+                  15,
+                  14
+                ],
+                "registration_psr": null,
+                "result": "Cu 51%, Si+O 0%, Cu+Nb+Sn 49% of the map; two reference phases: True"
+              },
+              {
+                "step": 30,
+                "action": "EDS map",
+                "simulable": true,
+                "outcome": "not confirmed",
+                "validation_method": "validate.eds_map_reference",
+                "measured_channels": [
+                  "eds_Al_700um_1000px",
+                  "eds_C_700um_1000px",
+                  "eds_Cu_700um_1000px",
+                  "eds_N_700um_1000px",
+                  "eds_Nb_700um_1000px",
+                  "eds_O_700um_1000px",
+                  "eds_Si_700um_1000px",
+                  "eds_Sn_700um_1000px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": [
+                  15,
+                  14
+                ],
+                "registration_psr": null,
+                "result": "Cu 100%, Si+O 0%, Cu+Nb+Sn 0% of the map; two reference phases: False"
+              },
+              {
+                "step": 31,
+                "action": "EDS point spectrum",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.eds_point_phase",
+                "measured_channels": null,
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": null,
+                "shared_frame": true,
+                "position_from": "recorded with the survey (shared frame)",
+                "registration_error_um": null,
+                "crop_px": null,
+                "registration_psr": null,
+                "result": "lands 0.00 µm from the planned spot; measured Cu (purity 1.00); planned spot Cu"
+              }
+            ]
+          },
+          "confidence": {
+            "rule": {
+              "high": "≥ 80 % of the tested targets confirmed, with at least 3 tested",
+              "medium": "50–80 % confirmed with at least 3 tested, or all confirmed with 1–2 tested",
+              "low": "< 50 % confirmed with at least 1 tested",
+              "untested": "no target of this kind could be tested with the existing data"
+            },
+            "by_detection_method": [
+              {
+                "method": "detect.se_relief",
+                "inputs": [
+                  "SE"
+                ],
+                "n_features": 15,
+                "n_planned_targets": 15,
+                "checks": [],
+                "level": "untested"
+              },
+              {
+                "method": "detect.se_boundary_steps",
+                "inputs": [
+                  "SE"
+                ],
+                "n_features": 6,
+                "n_planned_targets": 6,
+                "checks": [],
+                "level": "untested"
+              },
+              {
+                "method": "detect.se_phases",
+                "inputs": [
+                  "SE"
+                ],
+                "n_features": 223,
+                "n_planned_targets": 10,
+                "checks": [
+                  {
+                    "validation_method": "validate.eds_point_phase",
+                    "checks_with": [
+                      "EDS_MAP"
+                    ],
+                    "n_tested": 4,
+                    "n_confirmed": 4,
+                    "level": "high",
+                    "by_kind": {
+                      "phase": {
+                        "n_tested": 4,
+                        "n_confirmed": 4,
+                        "level": "high"
+                      }
+                    }
+                  },
+                  {
+                    "validation_method": "validate.eds_map_reference",
+                    "checks_with": [
+                      "EDS_MAP"
+                    ],
+                    "n_tested": 6,
+                    "n_confirmed": 2,
+                    "level": "low",
+                    "by_kind": {
+                      "phase": {
+                        "n_tested": 6,
+                        "n_confirmed": 2,
+                        "level": "low"
+                      }
+                    }
+                  }
+                ],
+                "level": null
+              }
+            ],
+            "by_measurement_channel": [
+              {
+                "instrument_group": "EDS",
+                "n_steps": 10,
+                "n_simulated": 10,
+                "outcomes": {
+                  "confirmed": 6,
+                  "not confirmed": 4
+                },
+                "median_registration_error_um": null,
+                "median_lands_off_target_um_stage_only": null,
+                "median_lands_off_target_um_after_learning": null,
+                "full_map_registration": null
+              }
+            ]
+          },
+          "findings": [
+            "Survey path: SE (no field of the sample has a BSD image (BSD_Q / BSD_COMP / BSD_HEIGHT): detection uses the SE image). detect.se_relief: 15 features (15 se_bright_spot); detect.se_boundary_steps: 6 features (6 phase_boundary); detect.se_phases: 223 features (223 phase).",
+            "31 steps (21× AFM topography scan, 4× EDS point spectrum, 6× EDS map), 177.8 min, planned before any slow measurement.",
+            "10 of 31 steps could be simulated with the existing data (not simulable: 21× no existing data).",
+            "AFM topography scan: 21 not simulable.",
+            "EDS point spectrum: 4 confirmed.",
+            "EDS map: 4 not confirmed, 2 confirmed.",
+            "Targets from detect.se_relief: none of the 15 planned could be tested with the existing data -> confidence untested.",
+            "Targets from detect.se_boundary_steps: none of the 6 planned could be tested with the existing data -> confidence untested.",
+            "Targets from detect.se_phases checked by validate.eds_point_phase: 4 of 4 confirmed -> confidence high.",
+            "Targets from detect.se_phases checked by validate.eds_map_reference: 2 of 6 confirmed -> confidence low."
+          ],
+          "source": "report/pipeline/wire_wire11.json"
         }
       },
       "across_fields": {
@@ -5799,9 +7330,65 @@
             "n_tested": 3,
             "n_confirmed": 2,
             "level": "medium"
+          },
+          {
+            "field": "wire11",
+            "survey_pixel_um": 0.7,
+            "survey_size_um": [
+              674.4,
+              700.0
+            ],
+            "method": "detect.se_relief",
+            "n_features": 15,
+            "validation_method": null,
+            "n_tested": 0,
+            "n_confirmed": 0,
+            "level": "untested"
+          },
+          {
+            "field": "wire11",
+            "survey_pixel_um": 0.7,
+            "survey_size_um": [
+              674.4,
+              700.0
+            ],
+            "method": "detect.se_boundary_steps",
+            "n_features": 6,
+            "validation_method": null,
+            "n_tested": 0,
+            "n_confirmed": 0,
+            "level": "untested"
+          },
+          {
+            "field": "wire11",
+            "survey_pixel_um": 0.7,
+            "survey_size_um": [
+              674.4,
+              700.0
+            ],
+            "method": "detect.se_phases",
+            "n_features": 223,
+            "validation_method": "validate.eds_point_phase",
+            "n_tested": 4,
+            "n_confirmed": 4,
+            "level": "high"
+          },
+          {
+            "field": "wire11",
+            "survey_pixel_um": 0.7,
+            "survey_size_um": [
+              674.4,
+              700.0
+            ],
+            "method": "detect.se_phases",
+            "n_features": 223,
+            "validation_method": "validate.eds_map_reference",
+            "n_tested": 6,
+            "n_confirmed": 2,
+            "level": "low"
           }
         ],
-        "note": "one field in the loop for this sample: no comparison across scan scales"
+        "note": null
       }
     }
   }
