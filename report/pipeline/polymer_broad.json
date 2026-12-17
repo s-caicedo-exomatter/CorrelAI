@@ -43,7 +43,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 1853.3390507533768,
+      "priority": 1853.3393937936603,
       "scan_box_um": [
         -712.1945217156593,
         45.006135883394634,
@@ -61,7 +61,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 1795.006652878877,
+      "priority": 1795.0069855941485,
       "scan_box_um": [
         -725.3644927111327,
         42.02900330702377,
@@ -79,7 +79,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 438.5329220358349,
+      "priority": 438.5330085214614,
       "scan_box_um": [
         -715.4369052100112,
         61.577995903279884,
@@ -97,7 +97,7 @@
     },
     {
       "action": "FIRE mechanical map",
-      "priority": 233.8842250857786,
+      "priority": 233.8842712114461,
       "scan_box_um": [
         -715.4369052100112,
         61.577995903279884,
@@ -115,7 +115,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 169.7628119179055,
+      "priority": 169.76292585542188,
       "scan_box_um": [
         -701.0314390710051,
         37.60793635145643,
@@ -140,7 +140,7 @@
         6.23724579790121
       ],
       "suggested_pixel_um": 0.012,
-      "priority": 141.28375588180535,
+      "priority": 141.2838396998289,
       "members": [
         "polymer-broad-loop-T005",
         "polymer-broad-loop-T011"
@@ -152,7 +152,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 84.58638904925147,
+      "priority": 84.58645605353725,
       "scan_box_um": [
         -722.9421368645056,
         29.0634265891086,
@@ -170,7 +170,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 73.74742332222102,
+      "priority": 73.74748291812645,
       "scan_box_um": [
         -693.283314558089,
         26.923525896971533,
@@ -188,7 +188,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 19.866483411202328,
+      "priority": 19.866502619562073,
       "scan_box_um": [
         -682.7882448992428,
         44.68691919692413,
@@ -206,7 +206,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 16.548810452691388,
+      "priority": 16.54882274066531,
       "scan_box_um": [
         -686.8185493125916,
         60.46824407935142,
@@ -224,7 +224,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 15.430260856414638,
+      "priority": 15.430272061361473,
       "scan_box_um": [
         -716.5434976586951,
         47.08816132353874,

@@ -176,7 +176,7 @@
         9.737511255063055
       ],
       "suggested_pixel_um": 0.046,
-      "priority": 2.473985228303466,
+      "priority": 2.473985124754747,
       "members": [
         "polymer-fine-loop-T006",
         "polymer-fine-loop-T007",
@@ -255,7 +255,7 @@
         9.737511255063055
       ],
       "suggested_pixel_um": 0.05,
-      "priority": 1.3194587884285154,
+      "priority": 1.319458733202532,
       "members": [
         "polymer-fine-loop-T006",
         "polymer-fine-loop-T007",
@@ -290,7 +290,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.991556217425415,
+      "priority": 0.9915562768763638,
       "scan_box_um": [
         -500.0405950375417,
         -69.5245271115563,
@@ -453,7 +453,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.6646424886419005,
+      "priority": 0.6646425295073948,
       "scan_box_um": [
         -529.2650193862254,
         -64.62573572454701,
@@ -511,7 +511,7 @@
     },
     {
       "action": "FIRE mechanical map",
-      "priority": 0.5288299826268881,
+      "priority": 0.5288300143340607,
       "scan_box_um": [
         -500.0405950375417,
         -69.5245271115563,
@@ -637,7 +637,7 @@
     },
     {
       "action": "FIRE mechanical map",
-      "priority": 0.35447599394234697,
+      "priority": 0.3544760157372772,
       "scan_box_um": [
         -529.2650193862254,
         -64.62573572454701,
@@ -791,11 +791,10 @@
       ],
       "registration": {
         "status": "registered",
-        "method": "translation (masked NCC)",
-        "psr": 6.400085764118753,
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 6.4000916324668715,
         "best_kind": "intensity",
         "warnings": [
-          "MI refinement rejected (improved=False, physical=True); kept translation",
           "top candidates disagree (consensus=0.40)"
         ]
       },
@@ -838,18 +837,19 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        40,
-        85,
+        42,
+        87,
         23,
         68
       ],
       "registration": {
-        "status": "registered",
-        "method": "translation (masked NCC)",
-        "psr": 6.777788515448386,
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 8.45692179486647,
         "best_kind": "intensity",
         "warnings": [
-          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "registration not supported by the data; fell back to stage coordinates",
+          "low cross-modal correlation after registration: treat as nominal/uncertain",
           "top candidates disagree (consensus=0.40)"
         ]
       },
@@ -899,13 +899,12 @@
       "registration": {
         "status": "nominal",
         "method": "stage coordinates only (data do not support a fit)",
-        "psr": 5.931545194468327,
-        "best_kind": "intensity",
+        "psr": 6.332835879742445,
+        "best_kind": "gradient",
         "warnings": [
-          "MI refinement rejected (improved=True, physical=False); kept translation",
           "registration not supported by the data; fell back to stage coordinates",
           "low cross-modal correlation after registration: treat as nominal/uncertain",
-          "top candidates disagree (consensus=0.40)"
+          "top candidates disagree (consensus=0.20)"
         ]
       },
       "error_um": null,
@@ -946,18 +945,21 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        32,
-        64,
+        33,
+        65,
         9,
-        41
+        40
       ],
       "registration": {
-        "status": "registered",
-        "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 121.74285653612907,
-        "best_kind": "gradient",
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 62.7402126539125,
+        "best_kind": "intensity",
         "warnings": [
-          "low cross-modal correlation after registration: treat as nominal/uncertain"
+          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "registration not supported by the data; fell back to stage coordinates",
+          "low cross-modal correlation after registration: treat as nominal/uncertain",
+          "top candidates disagree (consensus=0.40)"
         ]
       },
       "error_um": null,
@@ -967,7 +969,7 @@
       "position_source": "registration",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 1.009,
+        "box_fraction_simulated": 0.977,
         "note": "no ground truth: the full EDS map is not registered",
         "measured_channels": [
           "element_map_Z07_N",
@@ -994,7 +996,7 @@
         "polymer-fine-C051"
       ],
       "simulable": false,
-      "reason": "only 30% of the box lies inside the existing EDS scan",
+      "reason": "only 24% of the box lies inside the existing EDS scan",
       "category": "outside the existing scan",
       "group": "EDS",
       "crop_px": null,
@@ -1044,20 +1046,18 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        49,
-        76,
-        60,
-        86
+        51,
+        77,
+        61,
+        87
       ],
       "registration": {
-        "status": "nominal",
-        "method": "stage coordinates only (data do not support a fit)",
-        "psr": 8.122997476688989,
-        "best_kind": "intensity",
+        "status": "registered",
+        "method": "translation (masked NCC) + similarity (Mattes MI)",
+        "psr": 8.74646525586957,
+        "best_kind": "gradient",
         "warnings": [
-          "registration not supported by the data; fell back to stage coordinates",
-          "low cross-modal correlation after registration: treat as nominal/uncertain",
-          "top candidates disagree (consensus=0.40)"
+          "top candidates disagree (consensus=0.20)"
         ]
       },
       "error_um": null,
@@ -1067,7 +1067,7 @@
       "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 0.995,
+        "box_fraction_simulated": 0.958,
         "note": "no ground truth: the full EDS map is not registered",
         "measured_channels": [
           "element_map_Z07_N",
@@ -1206,7 +1206,7 @@
         "polymer-fine-C073"
       ],
       "simulable": false,
-      "reason": "crop of 14x14 px is too small to register (< 24 px)",
+      "reason": "crop of 12x14 px is too small to register (< 24 px)",
       "category": "too few pixels to register",
       "group": "EDS",
       "crop_px": null,

@@ -168,7 +168,7 @@
         9.714031128998727
       ],
       "suggested_pixel_um": 0.025,
-      "priority": 0.12960923180623518,
+      "priority": 0.12960921316133048,
       "members": [
         "brass-main-loop-T002",
         "brass-main-loop-T005",
@@ -227,7 +227,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.05071491713049276,
+      "priority": 0.05071491625756572,
       "scan_box_um": [
         520.9772276202118,
         -261.9193790379626,
@@ -252,7 +252,7 @@
         4.465339031048643
       ],
       "suggested_pixel_um": 0.024,
-      "priority": 0.04697256210589327,
+      "priority": 0.04697255441420048,
       "members": [
         "brass-main-loop-T006",
         "brass-main-loop-T013"
@@ -264,7 +264,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.0459521050496563,
+      "priority": 0.045952101789981506,
       "scan_box_um": [
         519.2004912117852,
         -248.91743262820773,
@@ -289,7 +289,7 @@
         4.312044722359133
       ],
       "suggested_pixel_um": 0.018,
-      "priority": 0.036076999509495916,
+      "priority": 0.036076993477558134,
       "members": [
         "brass-main-loop-T010",
         "brass-main-loop-T011"
@@ -360,7 +360,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.0170939857365876,
+      "priority": 0.01709398426186809,
       "scan_box_um": [
         517.9995627242145,
         -260.262669674533,
@@ -378,7 +378,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.016241346349698975,
+      "priority": 0.016241343752833433,
       "scan_box_um": [
         534.7808263699994,
         -254.30786928918226,
@@ -411,7 +411,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.00911679239284672,
+      "priority": 0.009116791606329649,
       "position_um": [
         519.4995627242145,
         -258.762669674533
@@ -441,7 +441,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.008662051386506121,
+      "priority": 0.008662050001511164,
       "position_um": [
         536.2808263699994,
         -252.80786928918226
@@ -461,7 +461,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.008659124836356877,
+      "priority": 0.00865912325515643,
       "scan_box_um": [
         524.526189652211,
         -264.77676035200585,
@@ -688,7 +688,7 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC)",
-        "psr": 7.065206629942935,
+        "psr": 7.06520428713447,
         "best_kind": "intensity",
         "warnings": [
           "MI refinement rejected (improved=True, physical=False); kept translation",
@@ -745,7 +745,7 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC)",
-        "psr": 9.625309781766292,
+        "psr": 9.625404647313474,
         "best_kind": "intensity",
         "warnings": [
           "MI refinement rejected (improved=False, physical=False); kept translation",
@@ -1041,6 +1041,14 @@
             "confirmed": true,
             "afm_relief_nm": -16.1,
             "threshold_nm": 2.0
+          }
+        },
+        "member_results": {
+          "brass-main-loop-T004": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -7.7,
+            "threshold_nm": 2.5
           }
         },
         "outcome": "confirmed"
