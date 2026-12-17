@@ -226,3 +226,5 @@ Data/
 
 # Stashed report outputs
 report_archive/
+*/.DS_Store
+.DS_Store
