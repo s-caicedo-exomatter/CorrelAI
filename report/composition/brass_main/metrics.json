@@ -262,7 +262,7 @@
       ],
       "group": "AFM",
       "registration": "registered",
-      "ncc_gradient": 0.5441045165061951,
+      "ncc_gradient": 0.5441045761108398,
       "trace_retrace_rms_nm": 11.72008228302002,
       "objects_without_crosstalk_removal": {
         "compositional dark": {
@@ -285,7 +285,7 @@
         },
         "weak dark": {
           "n": 40,
-          "h_mean_median_nm": 0.030641257762908936,
+          "h_mean_median_nm": 0.030642569065093994,
           "h_extreme_median_nm": 0.7340250015258789,
           "significant_up": 0,
           "significant_down": 0,
@@ -327,7 +327,7 @@
         },
         "weak dark": {
           "n": 40,
-          "h_mean_median_nm": -0.14146190881729126,
+          "h_mean_median_nm": -0.1414605975151062,
           "h_extreme_median_nm": -1.431469440460205,
           "significant_up": 1,
           "significant_down": 0,
@@ -356,7 +356,7 @@
         "cu_fraction": 0.6929445006692052,
         "cu_fraction_sd": 0.021358610341464628,
         "bsd_mean": 0.7194878458976746,
-        "bsd_sem": 7.092150433688067e-05
+        "bsd_sem": 7.092149347519123e-05
       },
       "Zn-rich": {
         "n_eds_px": 1872,
@@ -367,10 +367,10 @@
       }
     },
     "delta_bsd_cu_minus_zn": -0.0030910372734069824,
-    "delta_bsd_sigma": 8.759619487382277e-05,
-    "delta_bsd_significance": 35.287346417951625,
+    "delta_bsd_sigma": 8.759618607974975e-05,
+    "delta_bsd_significance": 35.28734996056592,
     "delta_cu_fraction": 0.06470602034877715,
-    "pixel_r_registered": -0.42735203592596793,
+    "pixel_r_registered": -0.42735203752635015,
     "pixel_r_stage_position": -0.04746501445427999
   },
   "relief": {
@@ -761,41 +761,6 @@
         "AFM area": 0.9502426566802196,
         "AFM area, near relief": 0.8634126170404828,
         "AFM area, far from relief": 0.9957699079682432
-      }
-    }
-  },
-  "features": {
-    "n": 33,
-    "by_kind": {
-      "compositional_dark": 28,
-      "phase": 5
-    },
-    "recommendations": {
-      "EDS map": 6,
-      "EDS point spectrum": 6
-    },
-    "validation": {
-      "afm": {
-        "n_objects_covered": 19,
-        "afm_flat_fraction": 1.0,
-        "n_flagged_relief": 1,
-        "flagged_relief_afm_not_flat": 0.0
-      },
-      "eds_Cu_fraction_net": {
-        "objects_by_recommendation": {
-          "EDS point spectrum": {
-            "n": 4,
-            "eds_local_contrast_fraction": 0.0
-          },
-          "in EDS map group": {
-            "n": 24,
-            "eds_local_contrast_fraction": 0.0
-          }
-        },
-        "mean_per_bsd_phase": [
-          0.6871805787086487,
-          0.6357486248016357
-        ]
       }
     }
   }

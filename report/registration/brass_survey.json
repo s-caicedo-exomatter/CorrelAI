@@ -23,9 +23,9 @@
     "extra": {}
   },
   "environment": {
-    "python": "3.14.4",
-    "numpy": "2.5.5",
-    "skimage": "0.26.0",
+    "python": "3.12.2",
+    "numpy": "2.4.6",
+    "skimage": "0.25.0",
     "SimpleITK": "2.5.8"
   },
   "landmarks": {},

@@ -3,29 +3,44 @@
     "field": "wire/wire10",
     "material": "metal",
     "survey": "24 SE-phase features, 15 SE relief candidates, 3 phase-boundary step scans (183 SE objects, reference only)",
-    "plan_steps": 22,
-    "plan_time_min": 107.6,
-    "simulable_steps": 6,
-    "simulated_time_min": 28.5,
+    "plan_steps": 23,
+    "plan_time_min": 115.1,
+    "simulable_steps": 9,
+    "simulated_time_min": 47.6,
     "full_field_afm_min": 40.0,
     "not_simulable": {
-      "outside the existing scan": 16
+      "outside the existing scan": 14
     },
-    "afm_features_covered": 0,
-    "afm_features_confirmed": 0,
-    "registration_error_um_median": 0.048,
-    "stage_error_um_median": 1.79,
-    "aim_error_um_stage_only": 1.84,
-    "aim_error_um_after_learning": 0.58,
-    "n_aimed_with_correction": 4,
+    "afm_features_covered": 3,
+    "afm_features_confirmed": 2,
+    "registration_error_um_median": 0.041,
+    "stage_error_um_median": 10.74,
+    "aim_error_um_stage_only": 2.0,
+    "aim_error_um_after_learning": 0.29,
+    "n_aimed_with_correction": 6,
     "eds_maps_simulated": 3,
     "eds_maps_confirmed": 2,
     "eds_points_simulated": 3,
     "eds_points_confirmed": 3,
-    "runtime_s": 21.6,
-    "headline": "wire/wire10: 22 steps planned from SE; 6 simulable with existing data; EDS maps with both phases 2/3, EDS points in the planned phase 3/3; scans land 1.84 \u00b5m off target with stage coordinates, 0.58 \u00b5m after learning the offset; registration error 0.048 \u00b5m"
+    "runtime_s": 102.7,
+    "headline": "wire/wire10: 23 steps planned from SE; 9 simulable with existing data; AFM confirms 2/3 targeted features; EDS maps with both phases 2/3, EDS points in the planned phase 3/3; scans land 2.0 \u00b5m off target with stage coordinates, 0.29 \u00b5m after learning the offset; registration error 0.041 \u00b5m"
   },
   "plan": [
+    {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "purpose": "alignment",
+      "members": [],
+      "scan_box_um": [
+        -9.568705505084736,
+        -28.73061585447637,
+        18.0,
+        18.0
+      ],
+      "suggested_pixel_um": 0.08,
+      "est_time_min": 7.5,
+      "why": "alignment: coarse 18 \u00b5m scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans"
+    },
     {
       "action": "AFM topography scan",
       "scan_box_um": [
@@ -40,7 +55,7 @@
         "wire-wire10-SR03",
         "wire-wire10-SR07"
       ],
-      "why": "SE spot darker than its phase by 5.2 \u03c3 (0.59 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.2 \u03c3 (0.59 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief",
       "pixels": 169,
       "est_time_min": 5.6,
       "step": 1
@@ -59,7 +74,7 @@
         "wire-wire10-SR02",
         "wire-wire10-SR13"
       ],
-      "why": "SE spot darker than its phase by 5.2 \u03c3 (0.64 \u00b5m\u00b2, eccentricity 0.95), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.2 \u03c3 (0.64 \u00b5m\u00b2, eccentricity 0.95), away from phase boundaries: measure its relief",
       "pixels": 180,
       "est_time_min": 6.0,
       "step": 2
@@ -74,7 +89,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.048,
-      "why": "SE spot darker than its phase by 6.2 \u03c3 (0.54 \u00b5m\u00b2, eccentricity 0.72), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 6.2 \u03c3 (0.54 \u00b5m\u00b2, eccentricity 0.72), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR01"
       ],
@@ -92,7 +107,7 @@
         10.02
       ],
       "suggested_pixel_um": 0.05,
-      "why": "height step between SE phases 1 and 2 of 3 (the box holds 50% / 50% of them; same box as their EDS map): polishing leaves the harder phase higher",
+      "why": "height step between SE phases 1 and 2 of 3 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
       "members": [
         "wire-wire10-SB01"
       ],
@@ -125,7 +140,7 @@
         10.02
       ],
       "suggested_pixel_um": 0.05,
-      "why": "height step between SE phases 1 and 3 of 3 (the box holds 50% / 50% of them; same box as their EDS map): polishing leaves the harder phase higher",
+      "why": "height step between SE phases 1 and 3 of 3 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
       "members": [
         "wire-wire10-SB02"
       ],
@@ -143,7 +158,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.58 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.58 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR04"
       ],
@@ -161,7 +176,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot brighter than its phase by 5.0 \u03c3 (0.57 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a bump)",
+      "why": "SE spot brighter than its phase by 5.0 \u03c3 (0.57 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR05"
       ],
@@ -179,7 +194,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.49 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.49 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR06"
       ],
@@ -197,7 +212,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot darker than its phase by 5.1 \u03c3 (0.50 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.1 \u03c3 (0.50 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR08"
       ],
@@ -215,7 +230,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.041999999999999996,
-      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.42 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.42 \u00b5m\u00b2, eccentricity 0.84), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR09"
       ],
@@ -233,7 +248,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.47 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.47 \u00b5m\u00b2, eccentricity 0.97), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR10"
       ],
@@ -251,7 +266,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.036,
-      "why": "SE spot brighter than its phase by 6.1 \u03c3 (0.29 \u00b5m\u00b2, eccentricity 0.64), away from phase boundaries: measure its relief (SE suggests a bump)",
+      "why": "SE spot brighter than its phase by 6.1 \u03c3 (0.29 \u00b5m\u00b2, eccentricity 0.64), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR11"
       ],
@@ -269,7 +284,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.041999999999999996,
-      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.38 \u00b5m\u00b2, eccentricity 0.80), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.3 \u03c3 (0.38 \u00b5m\u00b2, eccentricity 0.80), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR12"
       ],
@@ -287,7 +302,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.41 \u00b5m\u00b2, eccentricity 0.96), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.0 \u03c3 (0.41 \u00b5m\u00b2, eccentricity 0.96), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR14"
       ],
@@ -305,7 +320,7 @@
         6.0
       ],
       "suggested_pixel_um": 0.05,
-      "why": "SE spot darker than its phase by 5.1 \u03c3 (0.36 \u00b5m\u00b2, eccentricity 0.91), away from phase boundaries: measure its relief (SE suggests a depression)",
+      "why": "SE spot darker than its phase by 5.1 \u03c3 (0.36 \u00b5m\u00b2, eccentricity 0.91), away from phase boundaries: measure its relief",
       "members": [
         "wire-wire10-SR15"
       ],
@@ -323,7 +338,7 @@
         10.02
       ],
       "suggested_pixel_um": 0.05,
-      "why": "height step between SE phases 2 and 3 of 3 (the box holds 41% / 41% of them; same box as their EDS map): polishing leaves the harder phase higher",
+      "why": "height step between SE phases 2 and 3 of 3 (the box holds 41% / 41% of them; same box as their EDS map): measure the height step between the two phases",
       "members": [
         "wire-wire10-SB03"
       ],
@@ -375,7 +390,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.22185457286878582,
+      "priority": 0.2218545728687858,
       "position_um": [
         -2.3276597407460216,
         -61.19881318449974
@@ -390,7 +405,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.2062620539870778,
+      "priority": 0.20626205398707778,
       "position_um": [
         -29.717659740746022,
         -27.62881318449974
@@ -411,7 +426,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.1906695351053698,
+      "priority": 0.19066953510536977,
       "position_um": [
         -30.94765974074602,
         -27.658813184499742
@@ -427,6 +442,53 @@
   ],
   "steps": [
     {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "members": [],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        25,
+        475,
+        25,
+        475
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 15.220856547067784,
+        "best_kind": "gradient",
+        "warnings": []
+      },
+      "error_um": 0.011659294243359012,
+      "error_nominal_um": 19.581752300754065,
+      "aim_error_um": 19.581752300754054,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "shared_frame": false,
+      "score": {
+        "box_fraction_simulated": 1.0,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "measured_channels": [
+          "afm_phase_retrace_20um_500px",
+          "afm_topography_retrace_20um_500px",
+          "afm_topography_retrace_60um_500px"
+        ],
+        "validation_method": "validate.afm_se",
+        "afm_key": "afm_topography_retrace_20um_500px",
+        "n_members": 0,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "n_sign_as_se": 0,
+        "per_feature": {},
+        "member_results": {},
+        "outcome": "registered"
+      }
+    },
+    {
       "step": 1,
       "action": "AFM topography scan",
       "members": [
@@ -434,7 +496,7 @@
         "wire-wire10-SR07"
       ],
       "simulable": false,
-      "reason": "only 23% of the box lies inside the existing AFM scan",
+      "reason": "only 0% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -442,8 +504,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -455,19 +518,64 @@
         "wire-wire10-SR02",
         "wire-wire10-SR13"
       ],
-      "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
-      "category": "outside the existing scan",
+      "simulable": true,
+      "reason": "",
+      "category": "",
       "group": "AFM",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": false,
-      "position_source": "",
+      "crop_px": [
+        226,
+        450,
+        195,
+        419
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 6.28797670469418,
+        "best_kind": "ws_mask",
+        "warnings": []
+      },
+      "error_um": 0.12126994953742501,
+      "error_nominal_um": 19.633387517379234,
+      "aim_error_um": 0.027471699166608386,
+      "aimed_with_correction": true,
+      "position_source": "registration",
+      "shared_frame": false,
       "score": {
-        "outcome": "not simulable"
+        "box_fraction_simulated": 0.998,
+        "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_phase_retrace_20um_500px",
+          "afm_topography_retrace_20um_500px",
+          "afm_topography_retrace_60um_500px"
+        ],
+        "validation_method": "validate.afm_se",
+        "afm_key": "afm_topography_retrace_20um_500px",
+        "n_members": 2,
+        "n_covered": 2,
+        "n_confirmed": 2,
+        "n_sign_as_se": 2,
+        "per_feature": {
+          "wire-wire10-SR02": "se_dark_spot: AFM -130.1 nm vs ring (same shape elsewhere in the scan: 95 % below 46 nm) -> confirms; sign as SE suggests",
+          "wire-wire10-SR13": "se_dark_spot: AFM -63.3 nm vs ring (same shape elsewhere in the scan: 95 % below 35 nm) -> confirms; sign as SE suggests"
+        },
+        "member_results": {
+          "wire-wire10-SR02": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -130.1,
+            "threshold_nm": 46.4,
+            "sign_as_se_suggests": true
+          },
+          "wire-wire10-SR13": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -63.3,
+            "threshold_nm": 34.6,
+            "sign_as_se_suggests": true
+          }
+        },
+        "outcome": "confirmed"
       }
     },
     {
@@ -485,8 +593,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -506,8 +615,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -526,9 +636,10 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 1.685541647604623,
+      "aim_error_um": 1.6855415574887984,
       "aimed_with_correction": false,
       "position_source": "stage coordinates",
+      "shared_frame": false,
       "score": {
         "measured_spot": {
           "inside_map": true,
@@ -555,7 +666,14 @@
           65.9
         ],
         "outcome": "confirmed",
-        "note": "lands in pure Cu like the planned spot"
+        "note": "lands in pure Cu like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire10-texture+split-P01": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
       }
     },
     {
@@ -565,7 +683,7 @@
         "wire-wire10-SB02"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 26% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -573,8 +691,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -586,7 +705,7 @@
         "wire-wire10-SR04"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 24% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -594,8 +713,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -615,8 +735,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -628,7 +749,7 @@
         "wire-wire10-SR06"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 37% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -636,8 +757,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -657,8 +779,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -678,8 +801,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -691,7 +815,7 @@
         "wire-wire10-SR10"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 3% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -699,8 +823,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -711,19 +836,58 @@
       "members": [
         "wire-wire10-SR11"
       ],
-      "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
-      "category": "outside the existing scan",
+      "simulable": true,
+      "reason": "",
+      "category": "",
       "group": "AFM",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": false,
-      "position_source": "",
+      "crop_px": [
+        14,
+        164,
+        72,
+        222
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 4.311240667538457,
+        "best_kind": "gradient",
+        "warnings": [
+          "weak search peak (PSR=4.3)"
+        ]
+      },
+      "error_um": 0.03141662447442213,
+      "error_nominal_um": 19.492595748927254,
+      "aim_error_um": 0.011160945145014733,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
-        "outcome": "not simulable"
+        "box_fraction_simulated": 1.0,
+        "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_phase_retrace_20um_500px",
+          "afm_topography_retrace_20um_500px",
+          "afm_topography_retrace_60um_500px"
+        ],
+        "validation_method": "validate.afm_se",
+        "afm_key": "afm_topography_retrace_20um_500px",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 0,
+        "n_sign_as_se": 1,
+        "per_feature": {
+          "wire-wire10-SR11": "se_bright_spot: AFM +35.4 nm vs ring (same shape elsewhere in the scan: 95 % below 91 nm) -> does not confirm; sign as SE suggests"
+        },
+        "member_results": {
+          "wire-wire10-SR11": {
+            "tested": true,
+            "confirmed": false,
+            "afm_relief_nm": 35.4,
+            "threshold_nm": 90.7,
+            "sign_as_se_suggests": true
+          }
+        },
+        "outcome": "not confirmed"
       }
     },
     {
@@ -733,7 +897,7 @@
         "wire-wire10-SR12"
       ],
       "simulable": false,
-      "reason": "only 45% of the box lies inside the existing AFM scan",
+      "reason": "only 0% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -741,8 +905,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -762,8 +927,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -783,8 +949,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -804,8 +971,9 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -829,25 +997,39 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + affine (Mattes MI)",
-        "psr": 8.321998839520687,
+        "psr": 8.32199900147399,
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.011066272934597074,
-      "error_nominal_um": 1.9829171842042694,
-      "aim_error_um": 1.9959009447267357,
+      "error_um": 0.010992125975357007,
+      "error_nominal_um": 1.9829160740206262,
+      "aim_error_um": 1.9958998383179463,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.994,
         "weak_match_error_um": null,
         "learned_stage_correction": true,
+        "measured_channels": [
+          "eds_Cu_60um_1000px",
+          "eds_Nb_60um_1000px",
+          "eds_Sn_60um_1000px",
+          "eds_Ta_60um_1000px"
+        ],
+        "validation_method": "validate.eds_map_phases",
         "eds_phases": "Nb / Cu",
         "Nb_fraction": 0.535,
         "Cu_fraction": 0.355,
         "mixed_fraction": 0.11,
         "both_phases": true,
-        "outcome": "confirmed"
+        "outcome": "confirmed",
+        "member_results": {
+          "wire-wire10-texture+split-P01": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
       }
     },
     {
@@ -869,24 +1051,38 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + affine (Mattes MI)",
-        "psr": 7.081015723575723,
+        "psr": 7.081016035284617,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.04777054188512129,
-      "error_nominal_um": 1.501597428065045,
-      "aim_error_um": 0.46985965997418716,
+      "error_um": 0.051222227108597716,
+      "error_nominal_um": 1.5015970024772702,
+      "aim_error_um": 0.4698598807711952,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.0,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "eds_Cu_60um_1000px",
+          "eds_Nb_60um_1000px",
+          "eds_Sn_60um_1000px",
+          "eds_Ta_60um_1000px"
+        ],
+        "validation_method": "validate.eds_map_phases",
         "eds_phases": "Nb / Cu",
         "Nb_fraction": 0.584,
         "Cu_fraction": 0.226,
         "mixed_fraction": 0.189,
         "both_phases": true,
-        "outcome": "confirmed"
+        "outcome": "confirmed",
+        "member_results": {
+          "wire-wire10-texture+split-P01": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
       }
     },
     {
@@ -903,15 +1099,16 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 0.6820941647475105,
+      "aim_error_um": 0.6798665745296602,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "measured_spot": {
           "inside_map": true,
           "phase": "Nb",
-          "purity": 0.943,
-          "Nb_fraction": 0.943,
+          "purity": 0.927,
+          "Nb_fraction": 0.927,
           "Cu_fraction": 0.0
         },
         "planned_spot": {
@@ -924,7 +1121,7 @@
         "landing_error_um": 0.68,
         "map_key": "eds_Nb_60um_1000px",
         "beam_px_in_map": [
-          81.5,
+          81.6,
           508.1
         ],
         "planned_px_in_map": [
@@ -932,7 +1129,14 @@
           517.5
         ],
         "outcome": "confirmed",
-        "note": "lands in pure Nb like the planned spot"
+        "note": "lands in pure Nb like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire10-texture+split-P02": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
       }
     },
     {
@@ -946,32 +1150,46 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        557,
-        724,
+        556,
+        723,
         0,
         141
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.890694380946552,
+        "psr": 5.9251514213327265,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.0960742337439592,
-      "error_nominal_um": 1.791875803036924,
-      "aim_error_um": 0.8410122171858513,
+      "error_um": 0.10131573403451562,
+      "error_nominal_um": 1.7911112529219408,
+      "aim_error_um": 0.8462506671189515,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.844,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "eds_Cu_60um_1000px",
+          "eds_Nb_60um_1000px",
+          "eds_Sn_60um_1000px",
+          "eds_Ta_60um_1000px"
+        ],
+        "validation_method": "validate.eds_map_phases",
         "eds_phases": "Nb / Cu",
-        "Nb_fraction": 0.787,
-        "Cu_fraction": 0.122,
+        "Nb_fraction": 0.785,
+        "Cu_fraction": 0.123,
         "mixed_fraction": 0.091,
         "both_phases": false,
-        "outcome": "registered"
+        "outcome": "registered",
+        "member_results": {
+          "wire-wire10-texture+split-P18": {
+            "tested": true,
+            "confirmed": false
+          }
+        }
       }
     },
     {
@@ -988,9 +1206,10 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 0.10149284382375476,
+      "aim_error_um": 0.10686159389073403,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "measured_spot": {
           "inside_map": true,
@@ -1006,19 +1225,938 @@
           "Nb_fraction": 1.0,
           "Cu_fraction": 0.0
         },
-        "landing_error_um": 0.1,
+        "landing_error_um": 0.11,
         "map_key": "eds_Nb_60um_1000px",
         "beam_px_in_map": [
-          639.1,
-          36.6
+          639.0,
+          36.7
         ],
         "planned_px_in_map": [
           640.3,
           35.5
         ],
         "outcome": "confirmed",
-        "note": "lands in pure Nb like the planned spot"
+        "note": "lands in pure Nb like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire10-texture+split-P08": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
       }
     }
-  ]
+  ],
+  "record": {
+    "sample": "wire",
+    "field": "wire10",
+    "material": "metal",
+    "survey_path": "SE",
+    "survey_path_reason": "no field of the sample has a BSD image (BSD_Q / BSD_COMP / BSD_HEIGHT): detection uses the SE image",
+    "reference_channel": "se_60um_4000px",
+    "channels": [
+      {
+        "key": "afm_phase_retrace_20um_500px",
+        "modality": "AFM_PHASE",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.04,
+        "size_um": [
+          20.0,
+          20.0
+        ]
+      },
+      {
+        "key": "afm_topography_retrace_20um_500px",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.04,
+        "size_um": [
+          20.0,
+          20.0
+        ]
+      },
+      {
+        "key": "afm_topography_retrace_60um_500px",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.04,
+        "size_um": [
+          20.0,
+          20.0
+        ]
+      },
+      {
+        "key": "eds_Cu_60um_1000px",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.06,
+        "size_um": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "key": "eds_Nb_60um_1000px",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.06,
+        "size_um": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "key": "eds_Sn_60um_1000px",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.06,
+        "size_um": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "key": "eds_Ta_60um_1000px",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.06,
+        "size_um": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "key": "se_60um_4000px",
+        "modality": "SE",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.015,
+        "size_um": [
+          60.0,
+          60.0
+        ]
+      }
+    ],
+    "ground_truth_registration": {
+      "AFM": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 15.8604,
+        "correction_vs_stage_um": [
+          -5.50549782386314,
+          -18.489105680732443
+        ],
+        "warnings": []
+      },
+      "EDS": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 10.3065,
+        "correction_vs_stage_um": [
+          1.2996596319168825,
+          0.2740485089387918
+        ],
+        "warnings": []
+      }
+    },
+    "methods": [
+      {
+        "id": "detect.se_phases",
+        "stage": "detection",
+        "inputs": [
+          "SE"
+        ],
+        "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
+        "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE area-averaged to 0.06 \u00b5m, then method 'texture+split': the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them. Result: 3 phases (separation D = 2.04). Phase regions become features.",
+        "params": {
+          "method": "texture+split",
+          "channel": "se_60um_4000px",
+          "pitch_um": 0.06,
+          "n_phases": 3,
+          "separation_D": 2.04,
+          "method_summary": "the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them."
+        }
+      },
+      {
+        "id": "detect.se_relief",
+        "stage": "detection",
+        "inputs": [
+          "SE"
+        ],
+        "code": "corrai.composition.se_relief.se_relief_candidates",
+        "description": "SE relief candidates (no BSD height exists): SE brightness smoothed at 0.15 \u00b5m minus the phase-wise local background (1.5 \u00b5m), in robust \u03c3 of each phase; spots with |z| > 4.0, \u2265 0.2 \u00b5m\u00b2 and \u2265 0.4 \u00b5m from any phase boundary; the top 15 by |z|\u00b7\u221aarea are kept. The kind only says what SE shows (se_dark_spot / se_bright_spot).",
+        "params": {
+          "smooth_um": 0.15,
+          "k": 4.0,
+          "min_area_um2": 0.2,
+          "background_um": 1.5,
+          "band_um": 0.4,
+          "top_n": 15,
+          "min_box_um": 6.0,
+          "n_features": 15
+        }
+      },
+      {
+        "id": "detect.se_boundary_steps",
+        "stage": "detection",
+        "inputs": [
+          "SE"
+        ],
+        "code": "corrai.composition.se_relief.boundary_step_scans",
+        "description": "One box per pair of touching SE phases, where both fill the most of a 10.0 \u00b5m square (each \u2265 30%), after merging phase islands smaller than a quarter of the box.",
+        "params": {
+          "box_um": 10.0,
+          "min_share": 0.3,
+          "n_features": 3
+        }
+      },
+      {
+        "id": "plan.composition",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
+        "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
+        "params": {
+          "cluster_um": 5.0,
+          "max_map_um": 20.0,
+          "cluster_min": 3,
+          "eds_resolution_um": 0.9,
+          "boundary_box_um": 10.0
+        }
+      },
+      {
+        "id": "plan.se_afm",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.composition.se_relief",
+        "description": "Each SE relief candidate \u2192 AFM topography scan (box \u2265 6.0 \u00b5m, pixel = width/20 within 0.01\u20130.05 \u00b5m). Each SE phase-boundary box \u2192 AFM topography scan (10.0 \u00b5m, 0.05 \u00b5m pixels) to measure the height step; same box as that pair's EDS map.",
+        "params": {
+          "min_box_um": 6.0,
+          "box_um": 10.0,
+          "step_pixel_um": 0.05
+        }
+      },
+      {
+        "id": "plan.combined",
+        "stage": "planning",
+        "inputs": [],
+        "code": "scripts/run_features.py: combined_plan; corrai.features.recommend.measurement_plan",
+        "description": "Recommendations of all sources in one list: each source's priorities divided by its top score; AFM requests merged into squares \u2264 10.0 \u00b5m; EDS point spectra inside a planned EDS map kept only as representatives of distinct contrast levels; sorted by priority. Times: AFM 0.5 lines/s, EDS 0.5 s/pixel.",
+        "params": {
+          "max_scan_um": 10.0,
+          "afm_line_hz": 0.5,
+          "eds_s_per_px": 0.5
+        }
+      },
+      {
+        "id": "plan.alignment_scan",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.alignment_steps",
+        "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 \u00b5m scan at 0.08 \u00b5m pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+        "params": {
+          "side_um": 20.0,
+          "pixel_um": 0.08
+        }
+      },
+      {
+        "id": "simulate.crop_register",
+        "stage": "simulation",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.simulate_step",
+        "description": "The planned box is cut out of the existing map of that instrument at the stage position (so the real stage offset is in the crop), then registered to the survey like a new measurement. The first scan of each instrument is aimed with stage coordinates; once one is registered with confidence (PSR \u2265 the weak-peak limit), its stage offset is learned and later scans are aimed with it and registered in a \u00b12 \u00b5m window. Ground truth: the registration of the full map. A step is not simulable when the box lies outside the existing scan, needs finer pixels than it has, or the crop is too small to register.",
+        "params": {
+          "local_radius_um": 2.0
+        }
+      },
+      {
+        "id": "simulate.eds_point",
+        "stage": "simulation",
+        "inputs": [
+          "EDS_MAP"
+        ],
+        "code": "corrai.workflow.eds_maps.simulate_point",
+        "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 \u00b5m of where it really lands (full-map registration; for maps recorded with the survey, exactly where it was aimed).",
+        "params": {
+          "radius_um": 0.45,
+          "elements": [
+            "Nb",
+            "Cu"
+          ]
+        }
+      },
+      {
+        "id": "validate.afm_se",
+        "stage": "validation",
+        "inputs": [
+          "AFM_HEIGHT"
+        ],
+        "code": "scripts/run_pipeline.py: score_afm_se; corrai.workflow.afm_checks",
+        "description": "The scan is read where it really landed, on the SE grid; a plane plus one height offset per SE phase is fitted. SE spot (covered \u2265 80 %): its mean minus its 0.5 \u00b5m ring must beat 95 % of the same shape placed elsewhere in the scan (unsigned; whether the sign matches 'SE-dark = lower' is reported). Boundary scan: the step between the two planned phases is measured when each fills \u2265 20 % of the scan, and counts when it exceeds 3 standard errors (texture \u03c3, independent 0.3 \u00b5m patches).",
+        "params": {}
+      },
+      {
+        "id": "validate.eds_point_phase",
+        "stage": "validation",
+        "inputs": [
+          "EDS_MAP"
+        ],
+        "code": "corrai.workflow.eds_maps.simulate_point",
+        "description": "Confirmed when the spot where the beam lands is pure (\u2265 90 % one phase within the analysis radius) and in the same phase as the planned spot.",
+        "params": {}
+      },
+      {
+        "id": "validate.eds_map_phases",
+        "stage": "validation",
+        "inputs": [
+          "EDS_MAP"
+        ],
+        "code": "corrai.workflow.eds_maps.score_map_phases",
+        "description": "The measured crop is split into the two EDS phases (Nb/Cu: smoothed difference, \u00b1margin); the map is confirmed when both phases fill \u2265 20 % of it.",
+        "params": {
+          "elements": "Nb/Cu"
+        }
+      }
+    ],
+    "features": {
+      "n_by_method_and_kind": {
+        "detect.se_relief": {
+          "se_dark_spot": 13,
+          "se_bright_spot": 2
+        },
+        "detect.se_boundary_steps": {
+          "phase_boundary": 3
+        },
+        "detect.se_phases": {
+          "phase": 24
+        }
+      },
+      "planned": [
+        {
+          "id": "wire-wire10-SR01",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7869,
+          "area_um2": 0.54,
+          "centroid_um": [
+            -17.4085,
+            -62.734
+          ],
+          "properties": {
+            "se_zscore": -6.1843,
+            "phase_index": 0,
+            "eccentricity": 0.7159,
+            "eq_diameter_um": 0.8292,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 1 around it by 6.2 \u03c3",
+              "zscore": -6.1843
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR02",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7307,
+          "area_um2": 0.6372,
+          "centroid_um": [
+            -3.0433,
+            -33.7158
+          ],
+          "properties": {
+            "se_zscore": -5.2483,
+            "phase_index": 1,
+            "eccentricity": 0.9471,
+            "eq_diameter_um": 0.9007,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.2 \u03c3",
+              "zscore": -5.2483
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR03",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7303,
+          "area_um2": 0.5868,
+          "centroid_um": [
+            9.3429,
+            -29.0624
+          ],
+          "properties": {
+            "se_zscore": -5.2413,
+            "phase_index": 1,
+            "eccentricity": 0.8434,
+            "eq_diameter_um": 0.8644,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.2 \u03c3",
+              "zscore": -5.2413
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR04",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7164,
+          "area_um2": 0.576,
+          "centroid_um": [
+            -17.2647,
+            -38.9962
+          ],
+          "properties": {
+            "se_zscore": -5.0412,
+            "phase_index": 1,
+            "eccentricity": 0.9706,
+            "eq_diameter_um": 0.8564,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.0 \u03c3",
+              "zscore": -5.0412
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR05",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7152,
+          "area_um2": 0.5724,
+          "centroid_um": [
+            13.4471,
+            -46.7792
+          ],
+          "properties": {
+            "se_zscore": 5.0237,
+            "phase_index": 0,
+            "eccentricity": 0.9682,
+            "eq_diameter_um": 0.8537,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 1 around it by 5.0 \u03c3",
+              "zscore": 5.0237
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR06",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7353,
+          "area_um2": 0.4896,
+          "centroid_um": [
+            -10.9496,
+            -49.291
+          ],
+          "properties": {
+            "se_zscore": -5.3172,
+            "phase_index": 1,
+            "eccentricity": 0.8418,
+            "eq_diameter_um": 0.7895,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.3 \u03c3",
+              "zscore": -5.3172
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR07",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7125,
+          "area_um2": 0.5256,
+          "centroid_um": [
+            8.0211,
+            -31.4713
+          ],
+          "properties": {
+            "se_zscore": -4.9865,
+            "phase_index": 1,
+            "eccentricity": 0.9578,
+            "eq_diameter_um": 0.8181,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.0 \u03c3",
+              "zscore": -4.9865
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR08",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7173,
+          "area_um2": 0.4968,
+          "centroid_um": [
+            -23.642,
+            -50.9966
+          ],
+          "properties": {
+            "se_zscore": -5.0529,
+            "phase_index": 1,
+            "eccentricity": 0.9728,
+            "eq_diameter_um": 0.7953,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.1 \u03c3",
+              "zscore": -5.0529
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR09",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7365,
+          "area_um2": 0.4212,
+          "centroid_um": [
+            -23.4328,
+            -13.125
+          ],
+          "properties": {
+            "se_zscore": -5.3353,
+            "phase_index": 1,
+            "eccentricity": 0.8411,
+            "eq_diameter_um": 0.7323,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.3 \u03c3",
+              "zscore": -5.3353
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR10",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7165,
+          "area_um2": 0.468,
+          "centroid_um": [
+            -16.8163,
+            -25.8607
+          ],
+          "properties": {
+            "se_zscore": -5.0427,
+            "phase_index": 1,
+            "eccentricity": 0.9683,
+            "eq_diameter_um": 0.7719,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.0 \u03c3",
+              "zscore": -5.0427
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR11",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7847,
+          "area_um2": 0.2916,
+          "centroid_um": [
+            -10.0625,
+            -44.9173
+          ],
+          "properties": {
+            "se_zscore": 6.1431,
+            "phase_index": 2,
+            "eccentricity": 0.6414,
+            "eq_diameter_um": 0.6093,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 3 around it by 6.1 \u03c3",
+              "zscore": 6.1431
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR12",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7332,
+          "area_um2": 0.3816,
+          "centroid_um": [
+            -9.2973,
+            -10.5367
+          ],
+          "properties": {
+            "se_zscore": -5.2845,
+            "phase_index": 1,
+            "eccentricity": 0.7975,
+            "eq_diameter_um": 0.697,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.3 \u03c3",
+              "zscore": -5.2845
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR13",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.6967,
+          "area_um2": 0.4572,
+          "centroid_um": [
+            -4.7981,
+            -36.6862
+          ],
+          "properties": {
+            "se_zscore": -4.7718,
+            "phase_index": 1,
+            "eccentricity": 0.9677,
+            "eq_diameter_um": 0.763,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 4.8 \u03c3",
+              "zscore": -4.7718
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR14",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7166,
+          "area_um2": 0.4068,
+          "centroid_um": [
+            15.3049,
+            -57.7857
+          ],
+          "properties": {
+            "se_zscore": -5.0431,
+            "phase_index": 1,
+            "eccentricity": 0.9583,
+            "eq_diameter_um": 0.7197,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.0 \u03c3",
+              "zscore": -5.0431
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SR15",
+          "kind": "se_dark_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7176,
+          "area_um2": 0.3564,
+          "centroid_um": [
+            -30.8052,
+            -32.4734
+          ],
+          "properties": {
+            "se_zscore": -5.0574,
+            "phase_index": 1,
+            "eccentricity": 0.9147,
+            "eq_diameter_um": 0.6736,
+            "height_hypothesis": "lower",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "darker than SE phase 2 around it by 5.1 \u03c3",
+              "zscore": -5.0574
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SB01",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 100.4004,
+          "centroid_um": [
+            14.3823,
+            -12.8088
+          ],
+          "properties": {
+            "phase_a": 0,
+            "phase_b": 1,
+            "share_a": 0.5,
+            "share_b": 0.5,
+            "n_phases": 3,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SB02",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 100.4004,
+          "centroid_um": [
+            -10.9977,
+            -50.9088
+          ],
+          "properties": {
+            "phase_a": 0,
+            "phase_b": 2,
+            "share_a": 0.5001,
+            "share_b": 0.4999,
+            "n_phases": 3,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-SB03",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 100.4004,
+          "centroid_um": [
+            -29.7177,
+            -27.6288
+          ],
+          "properties": {
+            "phase_a": 1,
+            "phase_b": 2,
+            "share_a": 0.4073,
+            "share_b": 0.4056,
+            "n_phases": 3,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-texture+split-P01",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6387,
+          "area_um2": 2120.8932,
+          "centroid_um": [
+            -4.2876,
+            -38.1937
+          ],
+          "properties": {
+            "phase_index": 0,
+            "n_phases": 3,
+            "brightness_rank": "1 of 3 (1 = darkest)",
+            "mean_se": 0.9355,
+            "se_rel_to_field": -0.0291,
+            "separation_D": 2.0363,
+            "eq_diameter_um": 51.9654,
+            "interior_depth_um": 5.463,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "darkest phase",
+              "phase_index": 0,
+              "mean_bsd": 0.9355
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-texture+split-P02",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6387,
+          "area_um2": 104.3892,
+          "centroid_um": [
+            12.3747,
+            -18.708
+          ],
+          "properties": {
+            "phase_index": 1,
+            "n_phases": 3,
+            "brightness_rank": "2 of 3 (1 = darkest)",
+            "mean_se": 0.9862,
+            "se_rel_to_field": 0.0235,
+            "separation_D": 2.0363,
+            "eq_diameter_um": 11.5288,
+            "interior_depth_um": 4.5821,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "intermediate phase",
+              "phase_index": 1,
+              "mean_bsd": 0.9862
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-texture+split-P08",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6387,
+          "area_um2": 77.1048,
+          "centroid_um": [
+            -17.8666,
+            -62.2177
+          ],
+          "properties": {
+            "phase_index": 2,
+            "n_phases": 3,
+            "brightness_rank": "3 of 3 (1 = darkest)",
+            "mean_se": 0.9858,
+            "se_rel_to_field": 0.0232,
+            "separation_D": 2.0363,
+            "eq_diameter_um": 9.9082,
+            "interior_depth_um": 3.6913,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "brightest phase",
+              "phase_index": 2,
+              "mean_bsd": 0.9858
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire10-texture+split-P18",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6387,
+          "area_um2": 47.1996,
+          "centroid_um": [
+            -29.0455,
+            -29.4159
+          ],
+          "properties": {
+            "phase_index": 1,
+            "n_phases": 3,
+            "brightness_rank": "2 of 3 (1 = darkest)",
+            "mean_se": 0.9819,
+            "se_rel_to_field": 0.0191,
+            "separation_D": 2.0363,
+            "eq_diameter_um": 7.7522,
+            "interior_depth_um": 2.1807,
+            "largest_region_of_phase": false
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "intermediate phase",
+              "phase_index": 1,
+              "mean_bsd": 0.9819
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        }
+      ]
+    }
+  }
 }

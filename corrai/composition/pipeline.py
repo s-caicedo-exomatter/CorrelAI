@@ -13,13 +13,13 @@ The stages, per field:
    trained on all fields of the sample; P(flat/raised/pit) and contrast-type maps.
 6. **Phases**: number of BSD brightness phases chosen automatically, with and without the relief
    mask; scored against EDS where EDS phases exist (brass).
-7. **Features**: compositional objects and phase regions as ``corrai.features`` ``Feature``
-   records (:mod:`corrai.composition.features`), with evidence and recommendations, so ranking,
-   queries and the measurement plan work on composition and topography together.
+7. (Features and EDS recommendations are not built here: see
+   :func:`corrai.composition.features.build_composition_features`, used by
+   ``scripts/run_features.py`` and ``scripts/run_pipeline.py``.)
 8. **Wire**: exported EDS maps only (no cube, no BSD quadrants).
 9. **SE only** (samples with no BSD image in any field, i.e. the wire): phases from the SE image alone
-   (:mod:`corrai.composition.se_only`, method ``cfg.se_only_method``, default ``texture+split``)
-   and the EDS plan from them, as ``Feature`` records like step 7.
+   (:mod:`corrai.composition.se_only`, method ``cfg.se_only_method``, default ``texture+split``).
+   Their EDS plan is built by ``build_composition_features``.
 
 Research comparisons (feature sets, transfer between fields and materials, the brass crop, mask
 variants for phase maps) are in ``scripts/experiments/composition_studies.py``.
@@ -37,11 +37,10 @@ from ..registration.transforms import frame_groups, load_results, warp_to_refere
 from . import bsd_classifier as K
 from .bsd_contrast import BSDContrast, analyse_bsd_contrast, bsd_contrast, classify_objects, object_heights
 from .data import CompositionField, load_composition
-from .features import grid_of, object_features, phase_features, validate_features
 from .maps import element_maps_from_cube, find_peaks, sum_spectrum
 from .phases import choose_n_phases, phase_map_by_contrast, relief_mask
 from .se_features import se_features, stack_features
-from .se_only import SE_ONLY_METHODS, se_eds_plan, se_phases
+from .se_only import SE_ONLY_METHODS, se_phases
 
 BSD_MODALITIES = ("BSD_Q", "BSD_COMP", "BSD_HEIGHT")   # any of these: the sample has BSD, no SE-only stage
 EDS_ELEMENTS = {"brass": ("Cu", "Zn"), "polymer": ("C", "O", "Si", "Sn")}
@@ -496,51 +495,14 @@ def wire_stage(cf: CompositionField) -> tuple[dict, dict]:
     return m, {"smoothed": sm}
 
 
-# ------------------------------------------------------------------ 7. features
-
-def features_stage(sample: str, fname: str, fld: Field, r: "FieldResult", rel: dict, reg_dir,
-                   cfg: CompositionConfig | None = None) -> tuple[list, dict]:
-    """Compositional objects and phase regions as ``Feature`` records (see :mod:`.features`).
-
-    Detection and recommendations use only BSD-derived inputs: object table, phase map and the
-    relief classifier's prediction (out-of-fold inside the AFM area, so no pixel is predicted by a
-    model trained on its own AFM label). AFM and EDS are attached as evidence and summarised in
-    the validation dict; they do not change any recommendation.
-    """
-    cfg = cfg or CompositionConfig()
-    reg_path = Path(reg_dir) / f"{sample}_{fname}.json"
-    reg_all = load_results(reg_path) if reg_path.exists() else {}
-    grid = grid_of(fld[fld.reference], name=f"{sample}-{fname}")
-    prefix = f"{sample}-{fname}"
-    P = rel.get("P")
-    if P is not None and "cv" in rel:
-        oof = rel["cv"].oof_proba
-        P = np.where(np.isfinite(oof).all(-1, keepdims=True), oof, P)
-    c = r.arrays["contrast"]
-    afm_area = rel["rl"].area if "rl" in rel else None
-    eds_ok = "EDS" in reg_all and reg_all["EDS"].status == "registered" and "bsd_vs_eds" in r.arrays
-    eds_maps = {"eds_Cu_fraction_net": r.arrays["bsd_vs_eds"]["cu_frac_bsd"]} if eds_ok else None
-    eds_area = r.arrays["bsd_vs_eds"]["eds_valid_bsd"] if eds_ok else None
-    feats = object_features(c["objects"], grid, prefix=prefix, p_relief=P, eds_resolution_um=cfg.eds_resolution_um,
-                            cluster_um=cfg.eds_cluster_um, cluster_min=cfg.eds_cluster_min, max_map_um=cfg.eds_max_map_um,
-                            afm_area=afm_area, afm_rows=c["afm_rows"], eds_maps=eds_maps)
-    m = r.metrics["phases"]["no mask"]
-    pm = r.arrays["phases"]["no mask"]
-    k = m["n_phases"]
-    feats += phase_features(pm.labels, pm.smoothed, grid, prefix=prefix, n_phases=k,
-                            separation_D=m["table"][k - 1]["min_D"] if k >= 2 else 0.0,
-                            map_box_um=cfg.eds_boundary_box_um, eds_maps=eds_maps, eds_area=eds_area)
-    val = validate_features(feats, afm_rows=c["afm_rows"], afm_area=afm_area, object_labels=c["objects"].labels,
-                            eds_maps=eds_maps, phase_labels=pm.labels if k >= 2 else None)
-    return feats, val
-
+# ------------------------------------------------------------------ 9. SE only
 
 def se_only_stage(sample: str, fname: str, fld: Field, cfg: CompositionConfig | None = None) -> tuple[dict, dict]:
-    """Fields without BSD quadrants: phases from the SE image alone and the EDS plan from them.
+    """Fields without BSD quadrants: phases from the SE image alone.
 
     The SE image is area-averaged to ``cfg.se_only_pitch_um`` (if finer) and analysed with
-    ``cfg.se_only_method``; recommendations follow the same rules as the BSD path (one map across
-    each phase boundary, one point per phase). AFM and EDS are not used.
+    ``cfg.se_only_method``. AFM and EDS are not used. The EDS plan from these phases is built by
+    :func:`corrai.composition.features.build_composition_features`.
     """
     from ..features.objects import downsample_to
     from ..features.schema import Grid
@@ -556,17 +518,13 @@ def se_only_stage(sample: str, fname: str, fld: Field, cfg: CompositionConfig | 
     grid = Grid(img.shape, (pw, pw), (x0, y0), f"{sample}-{fname}-se", "registered")
     valid = np.isfinite(img)
     ph = se_phases(cfg.se_only_method, img, valid, grid)
-    plan = se_eds_plan(ph, grid, prefix=f"{sample}-{fname}", eds_resolution_um=cfg.eds_resolution_um,
-                       cluster_um=cfg.eds_cluster_um, cluster_min=cfg.eds_cluster_min, max_map_um=cfg.eds_max_map_um,
-                       map_box_um=cfg.eds_boundary_box_um)
-    feats = sorted(plan["phases"] + plan["objects"], key=lambda f: -f.score)
     lab = ph.labels
     m = {"method": ph.method, "se_channel": se.key, "working_pitch_um": pw, "n_phases": ph.n_phases,
          "separation_D": ph.separation_D,
          "phase_fractions": (np.bincount(lab[lab >= 0], minlength=max(ph.n_phases, 1)) / max((lab >= 0).sum(), 1)).tolist(),
          "mean_se_by_phase": [float(np.mean(ph.brightness[lab == j])) for j in range(ph.n_phases)],
          "split_tree": ph.info.get("tree")}
-    return m, {"image": img, "grid": grid, "phases": ph, "features": feats}
+    return m, {"image": img, "grid": grid, "phases": ph}
 
 
 # ------------------------------------------------------------------ orchestration
@@ -609,11 +567,6 @@ def run_sample(data_root: str | Path, sample: str, reg_dir: str | Path = "report
         if not has_q:
             if se_only:
                 r.metrics["se_only"], r.arrays["se_only"] = se_only_stage(sample, fname, fld, cfg)
-                feats = r.arrays["features"] = r.arrays["se_only"]["features"]
-                r.metrics["features"] = {"n": len(feats),
-                                         "by_kind": {k: sum(f.kind == k for f in feats) for k in sorted({f.kind for f in feats})},
-                                         "recommendations": {a: sum(x["action"] == a for f in feats for x in f.recommendations)
-                                                             for a in ("EDS map", "EDS point spectrum")}}
             continue
         shape = fld[fld.reference].shape
         afm = afm_on_grid(fld, reg_all, shape)
@@ -649,11 +602,4 @@ def run_sample(data_root: str | Path, sample: str, reg_dir: str | Path = "report
             r.metrics["phases"], r.arrays["phases"] = phase_stage(d["bc"], d["pitch"], P, cfg, truth, afm_area, afm_relief)
             if truth is not None:
                 r.arrays["phases"]["truth"] = truth
-            r.arrays["features"], val = features_stage(sample, fname, smp.fields[fname], r, rr, reg_dir, cfg)
-            r.metrics["features"] = {"n": len(r.arrays["features"]),
-                                     "by_kind": {k: sum(f.kind == k for f in r.arrays["features"])
-                                                 for k in sorted({f.kind for f in r.arrays["features"]})},
-                                     "recommendations": {a: sum(x["action"] == a for f in r.arrays["features"] for x in f.recommendations)
-                                                         for a in ("EDS map", "EDS point spectrum")},
-                                     "validation": val}
     return res

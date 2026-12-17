@@ -559,3 +559,38 @@ def test_se_only_config():
     assert set(BSD_MODALITIES) == {"BSD_Q", "BSD_COMP", "BSD_HEIGHT"}
     with pytest.raises(ValueError):
         se_only_stage("x", "y", SimpleNamespace(), CompositionConfig(se_only_method="kmeans"))
+
+
+def test_build_composition_features_from_se_and_bsd_only():
+    """Planning version: BSD objects and phases with EDS recommendations, no classifier, no references."""
+    from corrai.composition.features import build_composition_features
+    from corrai.loaders.channel import Channel
+    fld, _ = _quadrant_field()
+    se = fld["bsd_composition"].data
+    fld.channels["se"] = Channel("se", "syn", "f", "SE", se, "a.u.", (0, 20, 0, 20), None)
+    cf = build_composition_features(fld, "syn", "f")
+    assert cf.source == "bsd" and cf.phase_labels.shape == se.shape
+    objs = [f for f in cf.feats if f.kind.startswith("compositional")]
+    assert objs and all(f.recommendations for f in objs)
+    assert cf.params["relief_classifier"] is False
+    for f in cf.feats:
+        assert "p_relief" not in f.properties
+        assert not {"afm", "relief_classifier"} & set(f.evidence)
+        assert not any(k.startswith("eds") for k in f.evidence)
+
+
+@requires_data
+def test_build_composition_features_ignores_afm_and_eds(data_root):
+    """The same features from the full field and from its SE/BSD channels only."""
+    from corrai.composition.features import build_composition_features
+    from corrai.loaders import load_sample
+    from corrai.loaders.channel import Field
+    full = load_sample(data_root, "brass").fields["main"]
+    keep = {"SE", "BSD_Q", "BSD_COMP", "BSD_HEIGHT"}
+    fast = Field(full.name, full.sample, full.reference,
+                 channels={k: c for k, c in full.channels.items() if c.modality in keep})
+    a = build_composition_features(full, "brass", "main")
+    b = build_composition_features(fast, "brass", "main")
+    assert [f.to_dict() for f in a.feats] == [f.to_dict() for f in b.feats]
+    assert a.params["phases"]["n_phases"] >= 2
+    assert sum(r["action"] == "EDS map" for f in b.feats for r in f.recommendations) >= 1

@@ -4,9 +4,13 @@
 
 Requires the registration JSON files written by ``run_registration.py``. Per field it writes
 ``metrics.json``, one PNG per stage (``eds``, ``bsd_vs_eds``, ``contrast``, ``relief``, ``phases``,
-``wire``; ``se_phases`` for fields without BSD), ``features.json`` (``Feature`` records for ``corrai.features``) and ``maps.npz`` (BSD sum, classes, P(relief) in %, phase maps on the reference grid;
-not versioned). Across fields it writes
-``summary.json`` and ``summary.md``. See ``corrai/composition/README.md`` for what each stage does.
+``wire``) and ``maps.npz`` (BSD sum, classes, P(relief) in %, phase maps, EDS on the BSD grid, on
+the reference grid; not versioned). Across fields it writes ``summary.json`` and ``summary.md``.
+See ``corrai/composition/README.md`` for what each stage does.
+
+Analysis only: the composition features and their EDS recommendations (``features.json``, the
+SE-only ``se_phases.png``) are built by ``scripts/run_features.py`` with
+``corrai.composition.features.build_composition_features``.
 """
 from __future__ import annotations
 
@@ -21,7 +25,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
 
 from corrai.composition import plots  # noqa: E402
-from corrai.composition.se_only import plot_se_only  # noqa: E402
 from corrai.composition.pipeline import (RELIEF_FEATURES_BY_MATERIAL, CompositionConfig, relief_features_for,  # noqa: E402
                                         run_sample)
 from corrai.features.recommend import MATERIALS, describe_materials  # noqa: E402
@@ -69,8 +72,6 @@ def summary_row(sample: str, fname: str, m: dict) -> dict:
         row["phases_k_no_mask/mask"] = "/".join(str(ph[k]["n_phases"]) for k in ph)
         sc = [ph[k].get("scores_vs_reference", {}).get("AFM area") for k in ph]
         row["phase_vs_eds_no_mask/mask"] = "/".join("-" if s is None else f"{s:.3f}" for s in sc) if any(sc) else None
-    if "features" in m:
-        row["composition_features"] = " ".join(f"{k}:{v}" for k, v in m["features"]["by_kind"].items()) or "0"
     so = m.get("se_only")
     if so:
         row["se_only_phases"] = f"{so['method']}: {so['n_phases']}"
@@ -129,19 +130,6 @@ def main() -> None:
             if "phases" in a:
                 plots.plot_phases(a["contrast"]["bc_raw"], a["pitch"], a["phases"], m["phases"], od / "phases.png",
                                   f"{s}/{fname}", a["phases"].get("truth"))
-            if "se_only" in a:
-                so = a["se_only"]
-                plot_se_only(so["image"], so["phases"], so["features"], so["grid"],
-                             f"{s}/{fname}: no BSD, phases from SE only ({m['se_only']['method']}); EDS plan from them",
-                             od / "se_phases.png")
-            if "features" in a:
-                g = a["se_only"]["grid"] if "se_only" in a else None
-                (od / "features.json").write_text(json.dumps(
-                    {"sample": s, "field": fname, "source": "composition:se-only" if g else "composition",
-                     "grid": {"name": g.name, "pitch_um": g.pitch_um, "origin_um": g.origin_um,
-                              "note": "SE grid area-averaged to the working pitch (bbox_px / centroid_px refer to it)"} if g else
-                             {"name": f"{s}-{fname}", "note": "reference (SE) grid of the field"},
-                     "features": [f.to_dict() for f in a["features"]]}, indent=2, default=float, ensure_ascii=False))
             if not args.no_maps and "contrast" in a:
                 bc = a["contrast"]["bc"]
                 mp = {"S": bc.total.astype(np.float32), "valid": bc.valid,
@@ -155,7 +143,9 @@ def main() -> None:
                         mp[f"relief_mask_{nm.replace(' ', '_')}"] = pm.relief
                 if "bsd_vs_eds" in a:
                     mp["eds_cu_rich_on_bsd"] = a["bsd_vs_eds"]["cu_rich_bsd"]
-                    mp["eds_cu_fraction_on_bsd"] = a["bsd_vs_eds"]["cu_frac_bsd"].astype(np.float16)
+                    mp["eds_cu_fraction_on_bsd"] = a["bsd_vs_eds"]["cu_frac_bsd"].astype(np.float32)
+                    mp["eds_valid_on_bsd"] = a["bsd_vs_eds"]["eds_valid_bsd"]
+                    mp["eds_registered"] = np.array(r.metrics["bsd_vs_eds"]["registration"] == "registered")
                 _save_npz(od / "maps.npz", mp)
             rows.append(summary_row(s, fname, m))
             print(json.dumps(rows[-1], ensure_ascii=False), flush=True)

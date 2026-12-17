@@ -341,7 +341,6 @@
         "evidence": {
           "bsd_composition": "darker (lower mean Z or density)",
           "bsd_shading": "no relief dipole",
-          "relief_classifier": "flat (contrast is compositional)",
           "afm": "flat within noise",
           "eds_Cu_fraction_net": "no local contrast"
         },
@@ -356,7 +355,6 @@
         "evidence": {
           "bsd_composition": "darker (lower mean Z or density)",
           "bsd_shading": "no relief dipole",
-          "relief_classifier": "flat (contrast is compositional)",
           "afm": "flat within noise",
           "eds_Cu_fraction_net": "no local contrast, sits below 85% of the field"
         },
@@ -371,7 +369,6 @@
         "evidence": {
           "bsd_composition": "darker (lower mean Z or density)",
           "bsd_shading": "no relief dipole",
-          "relief_classifier": "flat (contrast is compositional)",
           "afm": "flat within noise",
           "eds_Cu_fraction_net": "no local contrast, sits above 92% of the field"
         },
@@ -386,7 +383,6 @@
         "evidence": {
           "bsd_composition": "darker (lower mean Z or density)",
           "bsd_shading": "no relief dipole",
-          "relief_classifier": "flat (contrast is compositional)",
           "afm": "not covered (0% of the object)",
           "eds_Cu_fraction_net": "no local contrast"
         },
@@ -399,7 +395,6 @@
         "evidence": {
           "bsd_composition": "darker (lower mean Z or density)",
           "bsd_shading": "no relief dipole",
-          "relief_classifier": "flat (contrast is compositional)",
           "afm": "flat within noise",
           "eds_Cu_fraction_net": "no local contrast, sits above 66% of the field"
         },
@@ -411,6 +406,30 @@
   },
   "composition": {
     "n_features": 33,
+    "validation": {
+      "afm": {
+        "n_objects_covered": 19,
+        "afm_flat_fraction": 1.0,
+        "n_flagged_relief": 0,
+        "flagged_relief_afm_not_flat": null
+      },
+      "eds_Cu_fraction_net": {
+        "objects_by_recommendation": {
+          "EDS point spectrum": {
+            "n": 4,
+            "eds_local_contrast_fraction": 0.0
+          },
+          "in EDS map group": {
+            "n": 24,
+            "eds_local_contrast_fraction": 0.0
+          }
+        },
+        "mean_per_bsd_phase": [
+          0.6871805787086487,
+          0.6357486248016357
+        ]
+      }
+    },
     "evidence_maps": [
       "bsd_phase"
     ]
@@ -490,7 +509,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.13690125642186493,
+      "priority": 0.1413003820208601,
       "position_um": [
         537.0287275543213,
         -261.98933348846435
@@ -880,8 +899,8 @@
         },
         "eds_Cu_fraction": {
           "zscore_vs_ring": 0.32790279388427734,
-          "level_zscore_in_field": 0.40871983766555786,
-          "level_percentile_in_field": 0.627202,
+          "level_zscore_in_field": 0.408720999956131,
+          "level_percentile_in_field": 0.6272025,
           "verdict": "no local contrast, sits above 63% of the field"
         },
         "bsd_phase": {
@@ -964,7 +983,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.32512542605400085,
+          "zscore_vs_ring": -0.3251255750656128,
           "level_zscore_in_field": 0.5591290593147278,
           "level_percentile_in_field": 0.766406,
           "verdict": "no local contrast, sits above 77% of the field"
@@ -1033,7 +1052,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.2818581759929657,
+          "zscore_vs_ring": 0.28185799717903137,
           "level_zscore_in_field": 0.529690682888031,
           "level_percentile_in_field": 0.737567,
           "verdict": "no local contrast, sits above 74% of the field"
@@ -1180,9 +1199,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.03112603910267353,
+          "zscore_vs_ring": -0.031126027926802635,
           "level_zscore_in_field": 0.5046056509017944,
-          "level_percentile_in_field": 0.7140285,
+          "level_percentile_in_field": 0.714029,
           "verdict": "no local contrast, sits above 71% of the field"
         },
         "bsd_phase": {
@@ -1262,7 +1281,7 @@
           "verdict": "darker (lower Z)"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.047074008733034134,
+          "zscore_vs_ring": -0.04706963151693344,
           "level_zscore_in_field": -0.5163961052894592,
           "level_percentile_in_field": 0.436769,
           "verdict": "no local contrast"
@@ -1354,9 +1373,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.2610507011413574,
+          "zscore_vs_ring": 0.2610504627227783,
           "level_zscore_in_field": -0.9452974796295166,
-          "level_percentile_in_field": 0.114192,
+          "level_percentile_in_field": 0.114193,
           "verdict": "no local contrast, sits below 89% of the field"
         },
         "bsd_phase": {
@@ -1434,7 +1453,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.7982053756713867,
+          "zscore_vs_ring": 0.7981796264648438,
           "level_zscore_in_field": 0.6577700972557068,
           "level_percentile_in_field": 0.8540905,
           "verdict": "no local contrast, sits above 85% of the field"
@@ -1514,9 +1533,9 @@
           "verdict": "darker (lower Z)"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.050311554223299026,
+          "zscore_vs_ring": -0.05031146481633186,
           "level_zscore_in_field": 0.49786025285720825,
-          "level_percentile_in_field": 0.70776,
+          "level_percentile_in_field": 0.7077595,
           "verdict": "no local contrast, sits above 71% of the field"
         },
         "bsd_phase": {
@@ -1606,9 +1625,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.16478249430656433,
+          "zscore_vs_ring": 0.1647825390100479,
           "level_zscore_in_field": 0.3999028205871582,
-          "level_percentile_in_field": 0.619957,
+          "level_percentile_in_field": 0.6199564999999999,
           "verdict": "no local contrast, sits above 62% of the field"
         },
         "bsd_phase": {
@@ -1686,7 +1705,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 1.138965129852295,
+          "zscore_vs_ring": 1.138964056968689,
           "level_zscore_in_field": 0.7721278667449951,
           "level_percentile_in_field": 0.9322334999999999,
           "verdict": "no local contrast, sits above 93% of the field"
@@ -1766,9 +1785,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.3487112820148468,
-          "level_zscore_in_field": -0.8356273174285889,
-          "level_percentile_in_field": 0.2196245,
+          "zscore_vs_ring": -0.34871143102645874,
+          "level_zscore_in_field": -0.8356261849403381,
+          "level_percentile_in_field": 0.219625,
           "verdict": "no local contrast, sits below 78% of the field"
         },
         "bsd_phase": {
@@ -1846,7 +1865,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.12071218341588974,
+          "zscore_vs_ring": 0.12071210891008377,
           "level_zscore_in_field": 0.6047937273979187,
           "level_percentile_in_field": 0.810034,
           "verdict": "no local contrast, sits above 81% of the field"
@@ -1924,7 +1943,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.21387651562690735,
+          "zscore_vs_ring": -0.21387654542922974,
           "level_zscore_in_field": 0.809663712978363,
           "level_percentile_in_field": 0.951391,
           "verdict": "no local contrast, sits above 95% of the field"
@@ -1993,7 +2012,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.5889415144920349,
+          "zscore_vs_ring": -0.5889517664909363,
           "level_zscore_in_field": -0.7659198641777039,
           "level_percentile_in_field": 0.2914065,
           "verdict": "no local contrast, sits below 71% of the field"
@@ -2071,7 +2090,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.14193616807460785,
+          "zscore_vs_ring": 0.14193615317344666,
           "level_zscore_in_field": 0.7820253968238831,
           "level_percentile_in_field": 0.9376565,
           "verdict": "no local contrast, sits above 94% of the field"
@@ -2136,9 +2155,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.34672021865844727,
+          "zscore_vs_ring": 0.346720814704895,
           "level_zscore_in_field": 0.6748203635215759,
-          "level_percentile_in_field": 0.867155,
+          "level_percentile_in_field": 0.8671555,
           "verdict": "no local contrast, sits above 87% of the field"
         },
         "bsd_phase": {
@@ -2203,7 +2222,7 @@
           "verdict": "darker (lower Z)"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.4230004549026489,
+          "zscore_vs_ring": 0.42300066351890564,
           "level_zscore_in_field": 0.7865702509880066,
           "level_percentile_in_field": 0.9400244999999999,
           "verdict": "no local contrast, sits above 94% of the field"
@@ -2272,7 +2291,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.10955838114023209,
+          "zscore_vs_ring": -0.10955843329429626,
           "level_zscore_in_field": 0.6689071655273438,
           "level_percentile_in_field": 0.862768,
           "verdict": "no local contrast, sits above 86% of the field"
@@ -2340,9 +2359,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.4256046414375305,
-          "level_zscore_in_field": 0.8045873045921326,
-          "level_percentile_in_field": 0.9490635,
+          "zscore_vs_ring": 0.4255957305431366,
+          "level_zscore_in_field": 0.8045884370803833,
+          "level_percentile_in_field": 0.949064,
           "verdict": "no local contrast, sits above 95% of the field"
         },
         "bsd_phase": {
@@ -2405,9 +2424,9 @@
           "verdict": "darker (lower Z)"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.1756182461977005,
-          "level_zscore_in_field": 0.3684821128845215,
-          "level_percentile_in_field": 0.595385,
+          "zscore_vs_ring": -0.1756182312965393,
+          "level_zscore_in_field": 0.3684832751750946,
+          "level_percentile_in_field": 0.5953855,
           "verdict": "no local contrast"
         },
         "bsd_phase": {
@@ -2472,9 +2491,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.11868374794721603,
-          "level_zscore_in_field": 0.127841517329216,
-          "level_percentile_in_field": 0.5157045,
+          "zscore_vs_ring": 0.11868675798177719,
+          "level_zscore_in_field": 0.12784035503864288,
+          "level_percentile_in_field": 0.515704,
           "verdict": "no local contrast"
         },
         "bsd_phase": {
@@ -2537,9 +2556,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.3960340619087219,
+          "zscore_vs_ring": -0.3960338830947876,
           "level_zscore_in_field": 0.7235222458839417,
-          "level_percentile_in_field": 0.903209,
+          "level_percentile_in_field": 0.9032095,
           "verdict": "no local contrast, sits above 90% of the field"
         },
         "bsd_phase": {
@@ -2602,9 +2621,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -1.1206791400909424,
-          "level_zscore_in_field": 0.6358001232147217,
-          "level_percentile_in_field": 0.8368065,
+          "zscore_vs_ring": -1.1206773519515991,
+          "level_zscore_in_field": 0.6358012557029724,
+          "level_percentile_in_field": 0.8368085,
           "verdict": "no local contrast, sits above 84% of the field"
         },
         "bsd_phase": {
@@ -2667,7 +2686,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.7810966372489929,
+          "zscore_vs_ring": -0.7810980677604675,
           "level_zscore_in_field": 0.6104922294616699,
           "level_percentile_in_field": 0.815099,
           "verdict": "no local contrast, sits above 82% of the field"
@@ -2732,7 +2751,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 1.0578032732009888,
+          "zscore_vs_ring": 1.0578036308288574,
           "level_zscore_in_field": 0.5986332893371582,
           "level_percentile_in_field": 0.8043125,
           "verdict": "no local contrast, sits above 80% of the field"
@@ -2799,7 +2818,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.6004469394683838,
+          "zscore_vs_ring": 0.6004470586776733,
           "level_zscore_in_field": 0.768843412399292,
           "level_percentile_in_field": 0.9304855,
           "verdict": "no local contrast, sits above 93% of the field"
@@ -2864,7 +2883,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.2026546448469162,
+          "zscore_vs_ring": 0.2026546150445938,
           "level_zscore_in_field": 0.7240340709686279,
           "level_percentile_in_field": 0.9035245,
           "verdict": "no local contrast, sits above 90% of the field"
@@ -2931,9 +2950,9 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.5412368178367615,
+          "zscore_vs_ring": -0.5412369966506958,
           "level_zscore_in_field": -1.0431829690933228,
-          "level_percentile_in_field": 0.0483655,
+          "level_percentile_in_field": 0.048366,
           "verdict": "no local contrast, sits below 95% of the field"
         },
         "bsd_phase": {
@@ -2998,7 +3017,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.06729297339916229,
+          "zscore_vs_ring": -0.0672929659485817,
           "level_zscore_in_field": -0.36965781450271606,
           "level_percentile_in_field": 0.46133450000000004,
           "verdict": "no local contrast"
@@ -3068,7 +3087,7 @@
           "verdict": "darker (lower Z)"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.08689583837985992,
+          "zscore_vs_ring": 0.08689592778682709,
           "level_zscore_in_field": 0.7735159397125244,
           "level_percentile_in_field": 0.9329925,
           "verdict": "no local contrast, sits above 93% of the field"
@@ -3130,7 +3149,7 @@
           "snr_vs_sigma": 0.40389976898929353
         },
         "afm": {
-          "relief_nm": 8.491354942321777,
+          "relief_nm": 8.491355895996094,
           "verdict": "does not confirm"
         },
         "bsd_composition": {
@@ -3138,7 +3157,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.46959200501441956,
+          "zscore_vs_ring": 0.46959221363067627,
           "level_zscore_in_field": 0.8560514450073242,
           "level_percentile_in_field": 0.969701,
           "verdict": "no local contrast, sits above 97% of the field"
@@ -3208,7 +3227,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.1238059252500534,
+          "zscore_vs_ring": -0.12380585074424744,
           "level_zscore_in_field": -0.8905198574066162,
           "level_percentile_in_field": 0.164596,
           "verdict": "no local contrast, sits below 84% of the field"
@@ -3278,7 +3297,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": 0.10072208940982819,
+          "zscore_vs_ring": 0.10072211921215057,
           "level_zscore_in_field": 0.4854326546192169,
           "level_percentile_in_field": 0.6962995,
           "verdict": "no local contrast, sits above 70% of the field"
@@ -3348,7 +3367,7 @@
           "verdict": "no clear contrast"
         },
         "eds_Cu_fraction": {
-          "zscore_vs_ring": -0.022054506465792656,
+          "zscore_vs_ring": -0.022054489701986313,
           "level_zscore_in_field": -1.024308204650879,
           "level_percentile_in_field": 0.0576125,
           "verdict": "no local contrast, sits below 94% of the field"

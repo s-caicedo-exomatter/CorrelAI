@@ -38,6 +38,7 @@ the confidence and get a flag: their BSD contrast may be partly shading.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -378,3 +379,101 @@ def feature_from_dict(d: dict) -> Feature:
     for k in ("centroid_px", "centroid_um", "bbox_px"):
         d[k] = tuple(d[k])
     return Feature(**d)
+
+
+# ------------------------------------------------------------------ building the features of a field
+
+@dataclass
+class CompositionFeatures:
+    """Composition features of one field and the maps they were built from.
+
+    BSD fields: ``S``/``valid`` (BSD sum on the BSD grid), ``phase_labels`` ("no mask" phase map),
+    ``objects`` (BSD objects), ``afm_rows`` / ``afm_area`` (only when AFM was passed, for
+    :func:`validate_features`). SE-only fields: ``image`` (SE on the working grid), ``phases``
+    (:class:`~corrai.composition.se_only.SEPhases`), ``phase_labels`` and ``grid`` on that grid.
+    ``params``: the settings used, for records.
+    """
+    feats: list[Feature]
+    source: str                                   # "bsd" or "se"
+    grid: Grid
+    params: dict[str, Any]
+    phase_labels: np.ndarray | None = None
+    S: np.ndarray | None = None
+    valid: np.ndarray | None = None
+    objects: Any = None
+    afm_rows: list[dict] | None = None
+    afm_area: np.ndarray | None = None
+    image: np.ndarray | None = None
+    phases: Any = None
+    metrics: dict[str, Any] = field(default_factory=dict)
+
+
+def build_composition_features(fld, sample: str, fname: str, cfg=None, *, p_relief: np.ndarray | None = None,
+                               afm=None, eds_maps: dict[str, np.ndarray] | None = None,
+                               eds_area: np.ndarray | None = None) -> CompositionFeatures | None:
+    """Compositional objects and phase regions of a field, with their EDS recommendations.
+
+    Fields with 4 BSD quadrants: BSD objects (:func:`~corrai.composition.pipeline.contrast_stage`)
+    and the automatic BSD phase map without relief mask, turned into features by
+    :func:`object_features` and :func:`phase_features`. Fields without BSD: SE-only phases
+    (:func:`~corrai.composition.pipeline.se_only_stage`) and :func:`~corrai.composition.se_only.se_eds_plan`.
+
+    With the defaults only the SE/BSD channels are used: this is the planning version. The keyword
+    arguments are optional extras: ``p_relief`` ([H, W, 3] relief classifier prediction: confidence
+    × 0.7 and a flag where P(relief) > 0.7), ``afm`` (:class:`~corrai.composition.pipeline.AFMOnGrid`,
+    evidence only) and ``eds_maps`` / ``eds_area`` (EDS on the BSD grid, evidence only).
+    Returns None for a field with neither 4 BSD quadrants nor an SE reference image.
+    """
+    from .phases import phase_map_by_contrast
+    from .pipeline import CompositionConfig, bsd_pitch, contrast_stage, se_only_stage
+    cfg = cfg or CompositionConfig()
+    prefix = f"{sample}-{fname}"
+    eds_params = {"eds_resolution_um": cfg.eds_resolution_um, "cluster_um": cfg.eds_cluster_um,
+                  "cluster_min": cfg.eds_cluster_min, "max_map_um": cfg.eds_max_map_um,
+                  "boundary_box_um": cfg.eds_boundary_box_um}
+    if len(fld.by_modality("BSD_Q")) >= 4:
+        _, c = contrast_stage(fld, afm, cfg)
+        bc = c["bc_raw"]
+        pitch = bsd_pitch(fld)
+        pm = phase_map_by_contrast(bc.total, bc.valid, pitch, relief=None, smooth_um=cfg.phase_smooth_um,
+                                   n_phases="auto", k_max=cfg.k_max, seed=cfg.seed)
+        ch = pm.info["n_phases_choice"]
+        k = ch.n_phases
+        grid = grid_of(fld[fld.reference], name=prefix)
+        afm_area = None
+        if afm is not None:
+            from .bsd_classifier import afm_relief_labels
+            afm_area = afm_relief_labels(afm.trace_nm, afm.retrace_nm, afm.area & bc.valid, pitch).area
+        feats = object_features(c["objects"], grid, prefix=prefix, p_relief=p_relief,
+                                eds_resolution_um=cfg.eds_resolution_um, cluster_um=cfg.eds_cluster_um,
+                                cluster_min=cfg.eds_cluster_min, max_map_um=cfg.eds_max_map_um,
+                                afm_area=afm_area, afm_rows=c["afm_rows"], eds_maps=eds_maps)
+        sep = float(ch.table[k - 1]["min_D"]) if k >= 2 else 0.0
+        feats += phase_features(pm.labels, pm.smoothed, grid, prefix=prefix, n_phases=k, separation_D=sep,
+                                map_box_um=cfg.eds_boundary_box_um, eds_maps=eds_maps, eds_area=eds_area)
+        params = {"objects": "BSD sum |dS| > 4 sigma, d_peak rule (classify_objects)",
+                  "phases": {"relief_mask": None, "phase_smooth_um": cfg.phase_smooth_um, "k_max": cfg.k_max,
+                             "n_phases": k, "separation_D": round(sep, 2)},
+                  "relief_classifier": p_relief is not None, **eds_params}
+        return CompositionFeatures(feats, "bsd", grid, params, phase_labels=pm.labels, S=bc.total, valid=bc.valid,
+                                   objects=c["objects"], afm_rows=c["afm_rows"], afm_area=afm_area)
+    if fld.reference in fld.channels and fld[fld.reference].modality == "SE":
+        from .se_only import se_eds_plan
+        m, a = se_only_stage(sample, fname, fld, cfg)
+        ph, grid = a["phases"], a["grid"]
+        plan = se_eds_plan(ph, grid, prefix=prefix, eds_resolution_um=cfg.eds_resolution_um,
+                           cluster_um=cfg.eds_cluster_um, cluster_min=cfg.eds_cluster_min,
+                           max_map_um=cfg.eds_max_map_um, map_box_um=cfg.eds_boundary_box_um)
+        feats = sorted(plan["phases"] + plan["objects"], key=lambda f: -f.score)
+        params = {"phases": {"method": m["method"], "channel": m["se_channel"], "pitch_um": m["working_pitch_um"],
+                             "n_phases": m["n_phases"], "separation_D": round(m["separation_D"], 2)}, **eds_params}
+        return CompositionFeatures(feats, "se", grid, params, phase_labels=ph.labels, image=a["image"], phases=ph,
+                                   metrics=m)
+    return None
+
+
+def feature_counts(feats: list[Feature]) -> dict[str, Any]:
+    """Number of features by kind and of EDS recommendations by action."""
+    return {"n": len(feats), "by_kind": {k: sum(f.kind == k for f in feats) for k in sorted({f.kind for f in feats})},
+            "recommendations": {a: sum(x["action"] == a for f in feats for x in f.recommendations)
+                                for a in ("EDS map", "EDS point spectrum")}}

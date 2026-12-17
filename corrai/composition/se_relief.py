@@ -115,8 +115,7 @@ def se_relief_candidates(img: np.ndarray, labels: np.ndarray, grid: Grid, *, pre
             "scan_box_um": _box_um(f.bbox_px, f.centroid_um, grid, min_um=min_box_um),
             "suggested_pixel_um": float(np.clip(width / 20, 0.01, 0.05)),
             "why": f"SE spot {'darker' if dark else 'brighter'} than its phase by {abs(zz):.1f} σ "
-                   f"({area:.2f} µm², eccentricity {ecc:.2f}), away from phase boundaries: measure its relief "
-                   f"(SE suggests {'a depression' if dark else 'a bump'})"})
+                   f"({area:.2f} µm², eccentricity {ecc:.2f}), away from phase boundaries: measure its relief"})
         feats.append(f)
     return feats, out_lab
 
@@ -153,7 +152,7 @@ def boundary_step_scans(labels: np.ndarray, grid: Grid, *, prefix: str, box_um: 
                 "action": "AFM topography scan", "priority": f.score, "scan_box_um": [x - side / 2, y - side / 2, side, side],
                 "suggested_pixel_um": pixel_um,
                 "why": f"height step between SE phases {pa + 1} and {pb + 1} of {n} (the box holds {fa:.0%} / {fb:.0%} "
-                       f"of them; same box as their EDS map): polishing leaves the harder phase higher"})
+                       f"of them; same box as their EDS map): measure the height step between the two phases"})
             feats.append(f)
     feats.sort(key=lambda f: -f.score)
     for i, f in enumerate(feats, 1):

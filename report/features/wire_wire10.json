@@ -199,6 +199,7 @@
   },
   "composition": {
     "n_features": 24,
+    "validation": {},
     "evidence_maps": []
   },
   "measurement_plan_combined": [
@@ -515,21 +516,21 @@
           "verdict": "groove"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.11090974509716034,
-          "level_zscore_in_field": 0.7456026673316956,
-          "level_percentile_in_field": 0.6328699999999999,
+          "zscore_vs_ring": 0.09450532495975494,
+          "level_zscore_in_field": 0.7182937264442444,
+          "level_percentile_in_field": 0.626826,
           "verdict": "no local contrast, sits above 63% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.06616044789552689,
-          "level_zscore_in_field": -0.46660107374191284,
-          "level_percentile_in_field": 0.369986,
+          "zscore_vs_ring": -0.06636785715818405,
+          "level_zscore_in_field": -0.4717145562171936,
+          "level_percentile_in_field": 0.368274,
           "verdict": "no local contrast, sits below 63% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.12366270273923874,
-          "level_zscore_in_field": -0.48365458846092224,
-          "level_percentile_in_field": 0.416774,
+          "zscore_vs_ring": -0.08452332764863968,
+          "level_zscore_in_field": -0.4633953273296356,
+          "level_percentile_in_field": 0.42097,
           "verdict": "no local contrast"
         }
       },
@@ -577,21 +578,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.39949584007263184,
-          "level_zscore_in_field": 1.1852742433547974,
-          "level_percentile_in_field": 0.8839579999999999,
+          "zscore_vs_ring": 0.3764772117137909,
+          "level_zscore_in_field": 1.1836998462677002,
+          "level_percentile_in_field": 0.877802,
           "verdict": "no local contrast, sits above 88% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.3833158016204834,
-          "level_zscore_in_field": -0.7729438543319702,
-          "level_percentile_in_field": 0.05744,
+          "zscore_vs_ring": -0.3733845055103302,
+          "level_zscore_in_field": -0.7729698419570923,
+          "level_percentile_in_field": 0.057128,
           "verdict": "no local contrast, sits below 94% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.17748099565505981,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": -0.1312600076198578,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
@@ -639,21 +640,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.08748801052570343,
-          "level_zscore_in_field": 1.190895438194275,
-          "level_percentile_in_field": 0.906866,
+          "zscore_vs_ring": 0.08094233274459839,
+          "level_zscore_in_field": 1.1915918588638306,
+          "level_percentile_in_field": 0.909194,
           "verdict": "no local contrast, sits above 91% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.020127587020397186,
-          "level_zscore_in_field": -0.7729438543319702,
-          "level_percentile_in_field": 0.05744,
+          "zscore_vs_ring": -0.03233855217695236,
+          "level_zscore_in_field": -0.7729698419570923,
+          "level_percentile_in_field": 0.057128,
           "verdict": "no local contrast, sits below 94% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.12350974977016449,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": -0.0934271514415741,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
@@ -701,22 +702,22 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": -0.25383323431015015,
-          "level_zscore_in_field": -0.674490749835968,
-          "level_percentile_in_field": 0.116776,
+          "zscore_vs_ring": -0.33142855763435364,
+          "level_zscore_in_field": -0.6744908094406128,
+          "level_percentile_in_field": 0.116554,
           "verdict": "no local contrast, sits below 88% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": 0.40154513716697693,
-          "level_zscore_in_field": 0.6965081691741943,
-          "level_percentile_in_field": 0.7948459999999999,
-          "verdict": "no local contrast, sits above 79% of the field"
+          "zscore_vs_ring": 0.4543352723121643,
+          "level_zscore_in_field": 0.7112850546836853,
+          "level_percentile_in_field": 0.8045899999999999,
+          "verdict": "no local contrast, sits above 80% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.2591044008731842,
-          "level_zscore_in_field": 2.281294107437134,
-          "level_percentile_in_field": 0.69555,
-          "verdict": "no local contrast, sits above 70% of the field"
+          "zscore_vs_ring": -0.2515939772129059,
+          "level_zscore_in_field": 1.8304109573364258,
+          "level_percentile_in_field": 0.6656899999999999,
+          "verdict": "no local contrast, sits above 67% of the field"
         }
       },
       "confidence": 0.6885742545127869,
@@ -776,21 +777,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": -0.16880618035793304,
-          "level_zscore_in_field": 1.1870628595352173,
-          "level_percentile_in_field": 0.890156,
+          "zscore_vs_ring": -0.14753910899162292,
+          "level_zscore_in_field": 1.1884815692901611,
+          "level_percentile_in_field": 0.894216,
           "verdict": "no local contrast, sits above 89% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": 0.19341374933719635,
-          "level_zscore_in_field": -0.7724039554595947,
-          "level_percentile_in_field": 0.119928,
-          "verdict": "no local contrast, sits below 88% of the field"
+          "zscore_vs_ring": 0.1771513819694519,
+          "level_zscore_in_field": -0.771390974521637,
+          "level_percentile_in_field": 0.126724,
+          "verdict": "no local contrast, sits below 87% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": 0.07102110236883163,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": 0.027996815741062164,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
@@ -851,21 +852,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.25360751152038574,
-          "level_zscore_in_field": 1.182450771331787,
-          "level_percentile_in_field": 0.8752,
-          "verdict": "no local contrast, sits above 88% of the field"
+          "zscore_vs_ring": 0.2941068708896637,
+          "level_zscore_in_field": 1.1814839839935303,
+          "level_percentile_in_field": 0.87117,
+          "verdict": "no local contrast, sits above 87% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.28583386540412903,
-          "level_zscore_in_field": -0.771898627281189,
-          "level_percentile_in_field": 0.123418,
-          "verdict": "no local contrast, sits below 88% of the field"
+          "zscore_vs_ring": -0.28225553035736084,
+          "level_zscore_in_field": -0.7690364718437195,
+          "level_percentile_in_field": 0.139426,
+          "verdict": "no local contrast, sits below 86% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.03503885120153427,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": -0.12703947722911835,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
@@ -926,22 +927,22 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.20228298008441925,
-          "level_zscore_in_field": 1.1488310098648071,
-          "level_percentile_in_field": 0.8072299999999999,
-          "verdict": "no local contrast, sits above 81% of the field"
+          "zscore_vs_ring": 0.17843468487262726,
+          "level_zscore_in_field": 1.130086064338684,
+          "level_percentile_in_field": 0.784234,
+          "verdict": "no local contrast, sits above 78% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.17386357486248016,
-          "level_zscore_in_field": -0.7587191462516785,
-          "level_percentile_in_field": 0.17581,
-          "verdict": "no local contrast, sits below 82% of the field"
+          "zscore_vs_ring": -0.21546494960784912,
+          "level_zscore_in_field": -0.763124942779541,
+          "level_percentile_in_field": 0.162642,
+          "verdict": "no local contrast, sits below 84% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.13379719853401184,
-          "level_zscore_in_field": -0.6367664933204651,
-          "level_percentile_in_field": 0.375746,
-          "verdict": "no local contrast, sits below 62% of the field"
+          "zscore_vs_ring": -0.04733588546514511,
+          "level_zscore_in_field": -0.4388907253742218,
+          "level_percentile_in_field": 0.426402,
+          "verdict": "no local contrast"
         }
       },
       "confidence": 0.6798629760742188,
@@ -1001,22 +1002,22 @@
           "verdict": "protrusion"
         },
         "eds_Cu": {
-          "zscore_vs_ring": -0.4488508701324463,
-          "level_zscore_in_field": -0.674490749835968,
-          "level_percentile_in_field": 0.116776,
+          "zscore_vs_ring": -0.5057424902915955,
+          "level_zscore_in_field": -0.6744908094406128,
+          "level_percentile_in_field": 0.116554,
           "verdict": "no local contrast, sits below 88% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": 0.2556050717830658,
-          "level_zscore_in_field": 0.6319596767425537,
-          "level_percentile_in_field": 0.7538659999999999,
-          "verdict": "no local contrast, sits above 75% of the field"
+          "zscore_vs_ring": 0.36017706990242004,
+          "level_zscore_in_field": 0.6763553023338318,
+          "level_percentile_in_field": 0.7820739999999999,
+          "verdict": "no local contrast, sits above 78% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.02761511504650116,
-          "level_zscore_in_field": 4.40903377532959,
-          "level_percentile_in_field": 0.8058259999999999,
-          "verdict": "no local contrast, sits above 81% of the field"
+          "zscore_vs_ring": -0.06381431967020035,
+          "level_zscore_in_field": 3.69497013092041,
+          "level_percentile_in_field": 0.77067,
+          "verdict": "no local contrast, sits above 77% of the field"
         }
       },
       "confidence": 0.6463563442230225,
@@ -1076,22 +1077,22 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.36676156520843506,
-          "level_zscore_in_field": 1.1539711952209473,
-          "level_percentile_in_field": 0.8149099999999999,
-          "verdict": "no local contrast, sits above 81% of the field"
+          "zscore_vs_ring": 0.3735262453556061,
+          "level_zscore_in_field": 1.1612091064453125,
+          "level_percentile_in_field": 0.8267819999999999,
+          "verdict": "no local contrast, sits above 83% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.4382951259613037,
-          "level_zscore_in_field": -0.7567949891090393,
-          "level_percentile_in_field": 0.181018,
+          "zscore_vs_ring": -0.41637247800827026,
+          "level_zscore_in_field": -0.758976936340332,
+          "level_percentile_in_field": 0.17538600000000001,
           "verdict": "no local contrast, sits below 82% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.04676669090986252,
-          "level_zscore_in_field": -0.6291864514350891,
-          "level_percentile_in_field": 0.378226,
-          "verdict": "no local contrast, sits below 62% of the field"
+          "zscore_vs_ring": -0.12300867587327957,
+          "level_zscore_in_field": -0.6724962592124939,
+          "level_percentile_in_field": 0.361742,
+          "verdict": "no local contrast, sits below 64% of the field"
         }
       },
       "confidence": 0.6509002447128296,
@@ -1151,22 +1152,22 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": -0.07701912522315979,
-          "level_zscore_in_field": 0.35564908385276794,
-          "level_percentile_in_field": 0.558332,
+          "zscore_vs_ring": 0.012847878970205784,
+          "level_zscore_in_field": 0.4246409833431244,
+          "level_percentile_in_field": 0.569908,
           "verdict": "no local contrast"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.06941185146570206,
-          "level_zscore_in_field": -0.27099230885505676,
-          "level_percentile_in_field": 0.428624,
+          "zscore_vs_ring": -0.14749515056610107,
+          "level_zscore_in_field": -0.32517486810684204,
+          "level_percentile_in_field": 0.41334,
           "verdict": "no local contrast"
         },
         "eds_Sn": {
-          "zscore_vs_ring": 0.6671053171157837,
-          "level_zscore_in_field": 1.1964882612228394,
-          "level_percentile_in_field": 0.621084,
-          "verdict": "no local contrast, sits above 62% of the field"
+          "zscore_vs_ring": 0.5722458362579346,
+          "level_zscore_in_field": 0.687519907951355,
+          "level_percentile_in_field": 0.577124,
+          "verdict": "no local contrast"
         }
       },
       "confidence": 0.6628314256668091,
@@ -1226,21 +1227,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.295196533203125,
-          "level_zscore_in_field": 1.162624716758728,
-          "level_percentile_in_field": 0.8298899999999999,
+          "zscore_vs_ring": 0.2754681706428528,
+          "level_zscore_in_field": 1.1636170148849487,
+          "level_percentile_in_field": 0.8311219999999999,
           "verdict": "no local contrast, sits above 83% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.26635977625846863,
-          "level_zscore_in_field": -0.7567343711853027,
-          "level_percentile_in_field": 0.18121400000000001,
-          "verdict": "no local contrast, sits below 82% of the field"
+          "zscore_vs_ring": -0.28360846638679504,
+          "level_zscore_in_field": -0.7703641057014465,
+          "level_percentile_in_field": 0.133066,
+          "verdict": "no local contrast, sits below 87% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.20865322649478912,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": -0.13386379182338715,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
@@ -1301,21 +1302,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.07809732109308243,
-          "level_zscore_in_field": 1.0216693878173828,
-          "level_percentile_in_field": 0.714168,
-          "verdict": "no local contrast, sits above 71% of the field"
+          "zscore_vs_ring": 0.07062926888465881,
+          "level_zscore_in_field": 1.0570166110992432,
+          "level_percentile_in_field": 0.73066,
+          "verdict": "no local contrast, sits above 73% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.1552383005619049,
-          "level_zscore_in_field": -0.6582541465759277,
-          "level_percentile_in_field": 0.290464,
-          "verdict": "no local contrast, sits below 71% of the field"
+          "zscore_vs_ring": -0.15819914638996124,
+          "level_zscore_in_field": -0.6731603145599365,
+          "level_percentile_in_field": 0.281656,
+          "verdict": "no local contrast, sits below 72% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": 0.13141414523124695,
-          "level_zscore_in_field": -0.17002859711647034,
-          "level_percentile_in_field": 0.474588,
+          "zscore_vs_ring": 0.16857093572616577,
+          "level_zscore_in_field": -0.20622655749320984,
+          "level_percentile_in_field": 0.469132,
           "verdict": "no local contrast"
         }
       },
@@ -1376,21 +1377,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.4774248003959656,
-          "level_zscore_in_field": 1.1926440000534058,
-          "level_percentile_in_field": 0.9591799999999999,
+          "zscore_vs_ring": 0.399277001619339,
+          "level_zscore_in_field": 1.1929347515106201,
+          "level_percentile_in_field": 0.959522,
           "verdict": "no local contrast, sits above 96% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.3712354004383087,
-          "level_zscore_in_field": -0.7729438543319702,
-          "level_percentile_in_field": 0.05744,
+          "zscore_vs_ring": -0.24927803874015808,
+          "level_zscore_in_field": -0.7729698419570923,
+          "level_percentile_in_field": 0.057128,
           "verdict": "no local contrast, sits below 94% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.3011245131492615,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": -0.2942821681499481,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
@@ -1451,21 +1452,21 @@
           "verdict": "pit"
         },
         "eds_Cu": {
-          "zscore_vs_ring": 0.3837837278842926,
-          "level_zscore_in_field": 1.1926440000534058,
-          "level_percentile_in_field": 0.9591799999999999,
-          "verdict": "no local contrast, sits above 96% of the field"
+          "zscore_vs_ring": 0.4331120252609253,
+          "level_zscore_in_field": 1.1926555633544922,
+          "level_percentile_in_field": 0.916264,
+          "verdict": "no local contrast, sits above 92% of the field"
         },
         "eds_Nb": {
-          "zscore_vs_ring": -0.23252908885478973,
-          "level_zscore_in_field": -0.7729438543319702,
-          "level_percentile_in_field": 0.05744,
+          "zscore_vs_ring": -0.31298863887786865,
+          "level_zscore_in_field": -0.7729698419570923,
+          "level_percentile_in_field": 0.057128,
           "verdict": "no local contrast, sits below 94% of the field"
         },
         "eds_Sn": {
-          "zscore_vs_ring": -0.28175079822540283,
-          "level_zscore_in_field": -0.6744908094406128,
-          "level_percentile_in_field": 0.180346,
+          "zscore_vs_ring": -0.2755182683467865,
+          "level_zscore_in_field": -0.674490749835968,
+          "level_percentile_in_field": 0.180266,
           "verdict": "no local contrast, sits below 82% of the field"
         }
       },
