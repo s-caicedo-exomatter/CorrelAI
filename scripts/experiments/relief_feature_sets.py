@@ -34,7 +34,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from corrai.composition import bsd_classifier as K  # noqa: E402
-from corrai.composition.pipeline import RELIEF_FEATURE_SETS, CompositionConfig, run_sample  # noqa: E402
+from corrai.composition.features import build_composition_features, feature_counts, validate_features  # noqa: E402
+from corrai.composition.pipeline import RELIEF_FEATURE_SETS, CompositionConfig, afm_on_grid, run_sample  # noqa: E402
+from corrai.loaders import load_sample  # noqa: E402
+from corrai.registration.transforms import load_results  # noqa: E402
 from corrai.composition.plots import CONTRAST_CMAP  # noqa: E402
 
 LABEL = {"bsd": "BSD-only", "se": "SE-only", "bsd+se": "BSD+SE"}
@@ -59,7 +62,25 @@ def separation(bc, P_honest, rl) -> dict:
             "composition_kept": frac(comp, flat), "sign_correct": frac(sign_ok, afm_rel & rel)}
 
 
-def evaluate(res: dict, mode: str, maps: dict) -> dict:
+def composition_features(r, fld, reg_dir: str, cfg: CompositionConfig, P_honest: np.ndarray):
+    """Composition features with this run's relief classifier (out-of-fold P inside the AFM area), AFM and
+    EDS evidence, and their validation (the planning path builds them without the classifier)."""
+    rp = Path(reg_dir) / f"{r.sample}_{r.field}.json"
+    reg = load_results(rp) if rp.exists() else {}
+    afm = afm_on_grid(fld, reg, fld[fld.reference].shape)
+    eds_maps = eds_area = None
+    b = r.arrays.get("bsd_vs_eds")
+    if b is not None and "EDS" in reg and reg["EDS"].status == "registered":
+        eds_maps, eds_area = {"eds_Cu_fraction_net": b["cu_frac_bsd"]}, b["eds_valid_bsd"]
+    cf = build_composition_features(fld, r.sample, r.field, cfg, p_relief=P_honest, afm=afm, eds_maps=eds_maps,
+                                    eds_area=eds_area)
+    k = cf.params["phases"]["n_phases"]
+    val = validate_features(cf.feats, afm_rows=cf.afm_rows, afm_area=cf.afm_area, object_labels=cf.objects.labels,
+                            eds_maps=eds_maps, phase_labels=cf.phase_labels if k >= 2 else None)
+    return cf.feats, val
+
+
+def evaluate(res: dict, mode: str, maps: dict, smp, reg_dir: str, cfg: CompositionConfig) -> dict:
     out = {}
     for fname, r in res.items():
         if "relief" not in r.arrays or "rl" not in r.arrays["relief"]:
@@ -73,10 +94,10 @@ def evaluate(res: dict, mode: str, maps: dict) -> dict:
         maps[(r.sample, fname, mode)] = cm_full
         cvm = r.metrics["relief"]["cv"]
         ph = r.metrics["phases"].get("relief model", {})
-        feats = r.arrays["features"]
+        feats, val_all = composition_features(r, smp[fname], reg_dir, cfg, P_h)
         objs = [f for f in feats if f.kind.startswith("compositional")]
         flagged = sum(any("relief classifier sees relief" in fl for fl in f.flags) for f in objs)
-        val = r.metrics["features"]["validation"].get("afm", {})
+        val = val_all.get("afm", {})
         out[f"{r.sample}/{fname}"] = {
             "relief_model": {"balanced_accuracy": cvm["balanced_accuracy"], "recall_raised": cvm["recall_raised"],
                              "recall_pit": cvm["recall_pit"],
@@ -91,7 +112,7 @@ def evaluate(res: dict, mode: str, maps: dict) -> dict:
                                     "afm_covered": val.get("n_objects_covered"),
                                     "afm_flat_fraction": val.get("afm_flat_fraction"),
                                     "flagged_relief_afm_not_flat": val.get("flagged_relief_afm_not_flat")},
-            "eds_recommendations": r.metrics["features"]["recommendations"],
+            "eds_recommendations": feature_counts(feats)["recommendations"],
         }
     return out
 
@@ -182,7 +203,7 @@ def main() -> None:
             t0 = time.time()
             res = run_sample(args.data, sample, args.reg, cfg)
             res_by_mode[mode][sample] = res
-            rows[mode].update(evaluate(res, mode, maps))
+            rows[mode].update(evaluate(res, mode, maps, load_sample(args.data, sample), args.reg, cfg))
             print(f"{LABEL[mode]} {sample}: {time.time() - t0:.0f} s", flush=True)
     changes = map_changes(maps, res_by_mode)
     figure(maps, res_by_mode, out / "relief_feature_sets.png")

@@ -20,7 +20,11 @@
     "aim_error_um_stage_only": 8.63,
     "aim_error_um_after_learning": 0.67,
     "n_aimed_with_correction": 5,
-    "runtime_s": 63.6,
+    "eds_maps_simulated": 2,
+    "eds_maps_confirmed": 0,
+    "eds_points_simulated": 0,
+    "eds_points_confirmed": 0,
+    "runtime_s": 21.9,
     "headline": "brass/main: 24 steps planned from BSD; 7 simulable with existing data; AFM confirms 2/4 targeted features; scans land 8.63 \u00b5m off target with stage coordinates, 0.67 \u00b5m after learning the offset; registration error 0.616 \u00b5m"
   },
   "plan": [
@@ -120,7 +124,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.13690125642186493,
+      "priority": 0.1413003820208601,
       "position_um": [
         537.0287275543213,
         -261.98933348846435
@@ -149,7 +153,7 @@
         9.714031128998727
       ],
       "suggested_pixel_um": 0.025,
-      "priority": 0.12960923180623518,
+      "priority": 0.12960921316133048,
       "members": [
         "brass-main-loop-T002",
         "brass-main-loop-T005",
@@ -208,7 +212,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.05071491713049276,
+      "priority": 0.05071491625756572,
       "scan_box_um": [
         520.9772276202118,
         -261.9193790379626,
@@ -233,7 +237,7 @@
         4.465339031048643
       ],
       "suggested_pixel_um": 0.024,
-      "priority": 0.04697256210589327,
+      "priority": 0.04697255441420048,
       "members": [
         "brass-main-loop-T006",
         "brass-main-loop-T013"
@@ -245,7 +249,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.0459521050496563,
+      "priority": 0.045952101789981506,
       "scan_box_um": [
         519.2004912117852,
         -248.91743262820773,
@@ -270,7 +274,7 @@
         4.312044722359133
       ],
       "suggested_pixel_um": 0.018,
-      "priority": 0.036076999509495916,
+      "priority": 0.036076993477558134,
       "members": [
         "brass-main-loop-T010",
         "brass-main-loop-T011"
@@ -341,7 +345,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.0170939857365876,
+      "priority": 0.01709398426186809,
       "scan_box_um": [
         517.9995627242145,
         -260.262669674533,
@@ -359,7 +363,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.016241346349698975,
+      "priority": 0.016241343752833433,
       "scan_box_um": [
         534.7808263699994,
         -254.30786928918226,
@@ -392,7 +396,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.00911679239284672,
+      "priority": 0.009116791606329649,
       "position_um": [
         519.4995627242145,
         -258.762669674533
@@ -422,7 +426,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.008662051386506121,
+      "priority": 0.008662050001511164,
       "position_um": [
         536.2808263699994,
         -252.80786928918226
@@ -442,7 +446,7 @@
     },
     {
       "action": "AFM topography scan",
-      "priority": 0.008659124836356877,
+      "priority": 0.00865912325515643,
       "scan_box_um": [
         524.526189652211,
         -264.77676035200585,
@@ -492,6 +496,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -513,6 +518,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -534,6 +540,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -555,6 +562,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -578,25 +586,38 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC)",
-        "psr": 7.065206629942935,
+        "psr": 7.06520428713447,
         "best_kind": "intensity",
         "warnings": [
           "MI refinement rejected (improved=True, physical=False); kept translation",
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 1.1866318483653717,
-      "error_nominal_um": 4.994725600994596,
-      "aim_error_um": 5.085932268941495,
+      "error_um": 1.1866318663770061,
+      "error_nominal_um": 4.9947253440530295,
+      "aim_error_um": 5.085932010500759,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.006,
         "weak_match_error_um": null,
         "learned_stage_correction": true,
+        "measured_channels": [
+          "eds_Cu_element_map",
+          "eds_Zn_element_map"
+        ],
+        "validation_method": "validate.map_contrast",
         "map": "Cu/(Cu+Zn)",
         "zscore_vs_ring": {
           "brass-main-loop-T001": -0.84
+        },
+        "member_results": {
+          "brass-main-loop-T001": {
+            "tested": true,
+            "confirmed": false,
+            "zscore_vs_ring": -0.84
+          }
         },
         "n_with_contrast": 0,
         "n_scored": 1,
@@ -622,24 +643,37 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC)",
-        "psr": 9.625309781766292,
+        "psr": 9.625404647313474,
         "best_kind": "intensity",
         "warnings": [
           "MI refinement rejected (improved=False, physical=False); kept translation",
           "low cross-modal correlation after registration: treat as nominal/uncertain"
         ]
       },
-      "error_um": 2.6132702493809163,
-      "error_nominal_um": 4.994725600994666,
-      "aim_error_um": 1.4562399722368726,
+      "error_um": 2.613270023187057,
+      "error_nominal_um": 4.9947253440531005,
+      "aim_error_um": 1.4562396915737306,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.894,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "eds_Cu_element_map",
+          "eds_Zn_element_map"
+        ],
+        "validation_method": "validate.map_contrast",
         "map": "Cu/(Cu+Zn)",
         "zscore_vs_ring": {
           "brass-main-C008": -0.48
+        },
+        "member_results": {
+          "brass-main-C008": {
+            "tested": true,
+            "confirmed": false,
+            "zscore_vs_ring": -0.48
+          }
         },
         "n_with_contrast": 0,
         "n_scored": 1,
@@ -667,6 +701,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -688,6 +723,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -709,6 +745,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -730,6 +767,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -754,19 +792,27 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 7.278887359433385,
+        "psr": 7.278888535416051,
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.32822287640507225,
-      "error_nominal_um": 12.287636156415342,
-      "aim_error_um": 12.180168768498554,
+      "error_um": 0.328186217805613,
+      "error_nominal_um": 12.287636160259966,
+      "aim_error_um": 12.18016877234562,
       "aimed_with_correction": false,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.917,
         "weak_match_error_um": null,
         "learned_stage_correction": true,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_height_trace_processed",
         "n_members": 2,
         "n_covered": 0,
@@ -775,6 +821,16 @@
         "per_feature": {
           "brass-main-loop-T006": "not covered (0%)",
           "brass-main-loop-T013": "not covered (0%)"
+        },
+        "member_results": {
+          "brass-main-loop-T006": {
+            "tested": false,
+            "note": "not covered (0%)"
+          },
+          "brass-main-loop-T013": {
+            "tested": false,
+            "note": "not covered (0%)"
+          }
         },
         "outcome": "registered"
       }
@@ -798,7 +854,7 @@
       "registration": {
         "status": "nominal",
         "method": "stage coordinates only (data do not support a fit)",
-        "psr": 4.427299288058815,
+        "psr": 4.427269631031258,
         "best_kind": "intensity",
         "warnings": [
           "registration not supported by the data; fell back to stage coordinates",
@@ -807,21 +863,37 @@
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.668626538436324,
-      "error_nominal_um": 11.840673981723356,
-      "aim_error_um": 0.6703692489650347,
+      "error_um": 0.6676548882641357,
+      "error_nominal_um": 11.840673982506981,
+      "aim_error_um": 0.6703692513043582,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.004,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_height_trace_processed",
         "n_members": 1,
         "n_covered": 1,
         "n_confirmed": 1,
-        "noise_nm": 8.29,
+        "noise_nm": 8.31,
         "per_feature": {
           "brass-main-loop-T004": "pit: AFM -7.7 nm vs rest of scan -> confirms"
+        },
+        "member_results": {
+          "brass-main-loop-T004": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -7.7,
+            "threshold_nm": 2.5
+          }
         },
         "outcome": "confirmed"
       }
@@ -846,26 +918,46 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.379336908614387,
+        "psr": 5.379336318898535,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.3240130070796918,
-      "error_nominal_um": 12.329454206662351,
-      "aim_error_um": 0.7733141380182589,
+      "error_um": 0.32405850250017165,
+      "error_nominal_um": 12.329454210751328,
+      "aim_error_um": 0.7733141351144793,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.616,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_height_trace_processed",
         "n_members": 2,
         "n_covered": 1,
         "n_confirmed": 1,
-        "noise_nm": 7.38,
+        "noise_nm": 7.39,
         "per_feature": {
           "brass-main-loop-T010": "not covered (28%)",
           "brass-main-loop-T011": "pit: AFM -5.7 nm vs rest of scan -> confirms"
+        },
+        "member_results": {
+          "brass-main-loop-T011": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -5.7,
+            "threshold_nm": 2.9
+          },
+          "brass-main-loop-T010": {
+            "tested": false,
+            "note": "not covered (28%)"
+          }
         },
         "outcome": "confirmed"
       }
@@ -887,6 +979,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -908,6 +1001,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -929,6 +1023,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -952,25 +1047,41 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 8.624115621627986,
+        "psr": 8.626561557065774,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.37387564778838944,
-      "error_nominal_um": 12.081595751186125,
-      "aim_error_um": 0.3667644452090599,
+      "error_um": 0.37399222839214014,
+      "error_nominal_um": 12.081595753972792,
+      "aim_error_um": 0.3667644475761369,
       "aimed_with_correction": true,
       "position_source": "registration",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.004,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_height_trace_processed",
         "n_members": 1,
         "n_covered": 1,
         "n_confirmed": 0,
-        "noise_nm": 3.9,
+        "noise_nm": 3.91,
         "per_feature": {
-          "brass-main-loop-T012": "pit: AFM -2.2 nm vs rest of scan -> does not confirm"
+          "brass-main-loop-T012": "pit: AFM -2.1 nm vs rest of scan -> does not confirm"
+        },
+        "member_results": {
+          "brass-main-loop-T012": {
+            "tested": true,
+            "confirmed": false,
+            "afm_relief_nm": -2.1,
+            "threshold_nm": 2.4
+          }
         },
         "outcome": "not confirmed"
       }
@@ -994,21 +1105,29 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC)",
-        "psr": 4.955017054231943,
+        "psr": 4.955480033743784,
         "best_kind": "gradient",
         "warnings": [
           "MI refinement rejected (improved=False, physical=True); kept translation",
           "weak search peak (PSR=5.0)"
         ]
       },
-      "error_um": 0.6163610617100295,
-      "error_nominal_um": 12.144804839489966,
-      "aim_error_um": 0.6245484778346722,
+      "error_um": 0.6160171224128644,
+      "error_nominal_um": 12.144804842029748,
+      "aim_error_um": 0.6245484760959517,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
+      "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.02,
         "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_height_trace_processed",
         "n_members": 1,
         "n_covered": 1,
@@ -1016,6 +1135,14 @@
         "noise_nm": 4.96,
         "per_feature": {
           "brass-main-loop-T014": "pit: AFM -0.9 nm vs rest of scan -> does not confirm"
+        },
+        "member_results": {
+          "brass-main-loop-T014": {
+            "tested": true,
+            "confirmed": false,
+            "afm_relief_nm": -0.9,
+            "threshold_nm": 2.8
+          }
         },
         "outcome": "not confirmed"
       }
@@ -1037,6 +1164,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1058,6 +1186,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1079,6 +1208,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1100,6 +1230,7 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1121,6 +1252,7 @@
       "aim_error_um": null,
       "aimed_with_correction": true,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
@@ -1142,9 +1274,1305 @@
       "aim_error_um": null,
       "aimed_with_correction": false,
       "position_source": "",
+      "shared_frame": false,
       "score": {
         "outcome": "not simulable"
       }
     }
-  ]
+  ],
+  "record": {
+    "sample": "brass",
+    "field": "main",
+    "material": "metal",
+    "survey_path": "BSD",
+    "survey_path_reason": "the field has BSD quadrants and the BSD SfS height",
+    "reference_channel": "sem_secondary_electron",
+    "channels": [
+      {
+        "key": "afm_height_retrace_acquired",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.048,
+        "size_um": [
+          24.1,
+          24.0
+        ]
+      },
+      {
+        "key": "afm_height_retrace_processed",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.048,
+        "size_um": [
+          24.1,
+          24.0
+        ]
+      },
+      {
+        "key": "afm_height_trace_acquired",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.048,
+        "size_um": [
+          24.1,
+          24.0
+        ]
+      },
+      {
+        "key": "afm_height_trace_processed",
+        "modality": "AFM_HEIGHT",
+        "group": "AFM",
+        "role": "measurement",
+        "pixel_um": 0.048,
+        "size_um": [
+          24.1,
+          24.0
+        ]
+      },
+      {
+        "key": "bsd_NE",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "bsd_NW",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "bsd_SE",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "bsd_SW",
+        "modality": "BSD_Q",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "composition_processed",
+        "modality": "BSD_COMP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "eds_Cu_element_map",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "eds_Zn_element_map",
+        "modality": "EDS_MAP",
+        "group": "EDS",
+        "role": "measurement",
+        "pixel_um": 0.4444,
+        "size_um": [
+          40.0,
+          40.0
+        ]
+      },
+      {
+        "key": "height_shape_from_shading_processed",
+        "modality": "BSD_HEIGHT",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "sem_secondary_electron",
+        "modality": "SE",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.0279,
+        "size_um": [
+          27.9,
+          27.9
+        ]
+      },
+      {
+        "key": "eds_cube",
+        "modality": "EDS_CUBE",
+        "group": null,
+        "role": "measurement",
+        "shape": [
+          90,
+          90
+        ]
+      }
+    ],
+    "ground_truth_registration": {
+      "AFM": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 9.7991,
+        "correction_vs_stage_um": [
+          10.298009480146094,
+          -6.399101701786811
+        ],
+        "warnings": []
+      },
+      "EDS": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 5.8102,
+        "correction_vs_stage_um": [
+          4.401627755040443,
+          2.360710564339315
+        ],
+        "warnings": [
+          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "chained references tried; did not improve"
+        ]
+      }
+    },
+    "methods": [
+      {
+        "id": "detect.bsd_sfs_relief",
+        "stage": "detection",
+        "inputs": [
+          "BSD_HEIGHT",
+          "BSD_COMP"
+        ],
+        "code": "corrai.features.topography.detect_relief_features (scripts/run_pipeline.py: survey)",
+        "description": "Relief features from the instrument's BSD shape-from-shading height: plane removed, a robust 3.0 \u00b5m Gaussian background subtracted, noise \u03c3 = 1.4826\u00b7MAD (0.006 height units). Regions beyond 3.0\u03c3 and \u2265 0.02 \u00b5m\u00b2 become pits / protrusions, or grooves / ridges when elongated (\u2265 4:1, \u2265 2 \u00b5m). Confidence = 1 \u2212 exp(\u2212SNR/3.0). Each feature gets the BSD composition contrast against a ring around it, and a flag when it lies on a composition edge (BSD height least reliable there). Heights are in the SfS scale (relative).",
+        "params": {
+          "scale_um": 3.0,
+          "k": 3.0,
+          "min_area_um2": 0.02,
+          "channel": "height_shape_from_shading_processed",
+          "noise_sigma": 0.00631,
+          "n_features": 35
+        }
+      },
+      {
+        "id": "detect.bsd_composition",
+        "stage": "detection",
+        "inputs": [
+          "BSD_Q",
+          "BSD_COMP"
+        ],
+        "code": "corrai.composition.features.build_composition_features (scripts/run_pipeline.py: survey)",
+        "description": "Composition features from the BSD quadrants: their sum (composition) and opposite-detector differences (relief shading). Objects with contrast in the sum beyond 4\u03c3 and no strong shading peak (classified compositional by rule) and the regions of an automatic BSD phase map (no relief mask, smoothing 0.6 \u00b5m, up to 5 phases; 2 found, separation D = 3.76) become features. No relief classifier, no AFM or EDS.",
+        "params": {
+          "relief_mask": null,
+          "phase_smooth_um": 0.6,
+          "k_max": 5,
+          "n_phases": 2,
+          "separation_D": 3.76,
+          "n_features": 33
+        }
+      },
+      {
+        "id": "plan.composition",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
+        "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
+        "params": {
+          "cluster_um": 5.0,
+          "max_map_um": 20.0,
+          "cluster_min": 3,
+          "eds_resolution_um": 0.9,
+          "boundary_box_um": 10.0
+        }
+      },
+      {
+        "id": "plan.relief",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.features.recommend.recommend",
+        "description": "Top 15 relief features: not covered by AFM and confidence \u2265 0.3 \u2192 AFM topography scan (box around the feature, pixel = width/20 within 0.01\u20130.05 \u00b5m; priority \u00d7 1.5 on a composition edge). BSD composition contrast |z| > 2.0 \u2192 the confirming measurement for the material (EDS map when the feature is > 4 \u00b5m\u00b2, else an EDS point spectrum).",
+        "params": {
+          "top": 15,
+          "comp_z": 2.0,
+          "material": "metal",
+          "material_rule": "EDS map when the feature is > 4 \u00b5m\u00b2, else an EDS point spectrum"
+        }
+      },
+      {
+        "id": "plan.combined",
+        "stage": "planning",
+        "inputs": [],
+        "code": "scripts/run_features.py: combined_plan; corrai.features.recommend.measurement_plan",
+        "description": "Recommendations of all sources in one list: each source's priorities divided by its top score; AFM requests merged into squares \u2264 10.0 \u00b5m; EDS point spectra inside a planned EDS map kept only as representatives of distinct contrast levels; sorted by priority. Times: AFM 0.5 lines/s, EDS 0.5 s/pixel.",
+        "params": {
+          "max_scan_um": 10.0,
+          "afm_line_hz": 0.5,
+          "eds_s_per_px": 0.5
+        }
+      },
+      {
+        "id": "simulate.crop_register",
+        "stage": "simulation",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.simulate_step",
+        "description": "The planned box is cut out of the existing map of that instrument at the stage position (so the real stage offset is in the crop), then registered to the survey like a new measurement. The first scan of each instrument is aimed with stage coordinates; once one is registered with confidence (PSR \u2265 the weak-peak limit), its stage offset is learned and later scans are aimed with it and registered in a \u00b12 \u00b5m window. Ground truth: the registration of the full map. A step is not simulable when the box lies outside the existing scan, needs finer pixels than it has, or the crop is too small to register.",
+        "params": {
+          "local_radius_um": 2.0
+        }
+      },
+      {
+        "id": "validate.map_contrast",
+        "stage": "validation",
+        "inputs": [
+          "FIRE_STIFFNESS",
+          "EDS_MAP"
+        ],
+        "code": "scripts/run_pipeline.py: score_map",
+        "description": "The registered map (Cu/(Cu+Zn)) is warped onto the survey; for each member feature the contrast inside vs a ring around it is computed in noise units; a step is confirmed when at least one member has |z| > 2.",
+        "params": {
+          "map": "Cu/(Cu+Zn)"
+        }
+      },
+      {
+        "id": "validate.afm_relief_sign",
+        "stage": "validation",
+        "inputs": [
+          "AFM_HEIGHT"
+        ],
+        "code": "scripts/run_pipeline.py: score_afm",
+        "description": "The scan's plane is removed (fitted outside the survey features); a member feature covered \u2265 80 % is confirmed when its mean height minus the rest of the scan has the survey's sign (pit/groove down, protrusion/ridge up) and exceeds 2\u03c3/\u221an_eff (n_eff = pixels/25).",
+        "params": {}
+      }
+    ],
+    "features": {
+      "n_by_method_and_kind": {
+        "detect.bsd_sfs_relief": {
+          "pit": 27,
+          "protrusion": 8
+        },
+        "detect.bsd_composition": {
+          "compositional_dark": 28,
+          "phase": 5
+        }
+      },
+      "planned": [
+        {
+          "id": "brass-main-loop-T001",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.9993,
+          "area_um2": 41.6071,
+          "centroid_um": [
+            528.77,
+            -259.4725
+          ],
+          "properties": {
+            "mean_relief_nm": -137.4849,
+            "extreme_relief_nm": -539.9949,
+            "volume_um3": -5.7203,
+            "length_um": 9.4197,
+            "width_um": 5.8248,
+            "eq_diameter_um": 7.2784,
+            "orientation_deg": -48.8706,
+            "rq_inside_nm": 138.0066,
+            "rq_surroundings_nm": 7.9718,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -137.4849,
+              "detection_snr": 21.7987
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -3.891
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T002",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7387,
+          "area_um2": 3.3521,
+          "centroid_um": [
+            530.1299,
+            -265.5645
+          ],
+          "properties": {
+            "mean_relief_nm": 25.3952,
+            "extreme_relief_nm": 31.3215,
+            "volume_um3": 0.0851,
+            "length_um": 2.9399,
+            "width_um": 1.8786,
+            "eq_diameter_um": 2.0659,
+            "orientation_deg": -54.7868,
+            "rq_inside_nm": 3.3502,
+            "rq_surroundings_nm": 4.4106,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 25.3952,
+              "detection_snr": 4.0265
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": 0.3001
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-loop-T003",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7679,
+          "area_um2": 1.9929,
+          "centroid_um": [
+            523.3461,
+            -259.5505
+          ],
+          "properties": {
+            "mean_relief_nm": -27.6383,
+            "extreme_relief_nm": -48.8679,
+            "volume_um3": -0.0551,
+            "length_um": 2.1514,
+            "width_um": 1.7002,
+            "eq_diameter_um": 1.5929,
+            "orientation_deg": 19.6114,
+            "rq_inside_nm": 6.1881,
+            "rq_surroundings_nm": 9.7303,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -27.6383,
+              "detection_snr": 4.3821
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -1.0768
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T004",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.8403,
+          "area_um2": 0.8668,
+          "centroid_um": [
+            520.7005,
+            -247.4174
+          ],
+          "properties": {
+            "mean_relief_nm": -34.7046,
+            "extreme_relief_nm": -68.4817,
+            "volume_um3": -0.0301,
+            "length_um": 1.2803,
+            "width_um": 0.9551,
+            "eq_diameter_um": 1.0505,
+            "orientation_deg": 5.9042,
+            "rq_inside_nm": 13.2809,
+            "rq_surroundings_nm": 13.8008,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -34.7046,
+              "detection_snr": 5.5025
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -1.729
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T005",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7622,
+          "area_um2": 0.7611,
+          "centroid_um": [
+            527.688,
+            -265.5719
+          ],
+          "properties": {
+            "mean_relief_nm": -27.1769,
+            "extreme_relief_nm": -42.0507,
+            "volume_um3": -0.0207,
+            "length_um": 1.8394,
+            "width_um": 0.6058,
+            "eq_diameter_um": 0.9844,
+            "orientation_deg": 8.0271,
+            "rq_inside_nm": 5.2928,
+            "rq_surroundings_nm": 12.8159,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -27.1769,
+              "detection_snr": 4.309
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -1.3811
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T006",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7371,
+          "area_um2": 0.9056,
+          "centroid_um": [
+            522.5695,
+            -255.4749
+          ],
+          "properties": {
+            "mean_relief_nm": -25.2757,
+            "extreme_relief_nm": -36.9302,
+            "volume_um3": -0.0229,
+            "length_um": 1.5532,
+            "width_um": 0.8056,
+            "eq_diameter_um": 1.0738,
+            "orientation_deg": 0.1538,
+            "rq_inside_nm": 4.7095,
+            "rq_surroundings_nm": 7.8583,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -25.2757,
+              "detection_snr": 4.0075
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -0.7351
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T007",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7847,
+          "area_um2": 0.358,
+          "centroid_um": [
+            532.8737,
+            -264.0004
+          ],
+          "properties": {
+            "mean_relief_nm": -29.0605,
+            "extreme_relief_nm": -41.0662,
+            "volume_um3": -0.0104,
+            "length_um": 0.8118,
+            "width_um": 0.5964,
+            "eq_diameter_um": 0.6752,
+            "orientation_deg": 78.0597,
+            "rq_inside_nm": 6.4599,
+            "rq_surroundings_nm": 13.519,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -29.0605,
+              "detection_snr": 4.6076
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -1.6499
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T008",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7863,
+          "area_um2": 0.3503,
+          "centroid_um": [
+            526.5723,
+            -265.4136
+          ],
+          "properties": {
+            "mean_relief_nm": -29.2006,
+            "extreme_relief_nm": -47.3207,
+            "volume_um3": -0.0102,
+            "length_um": 0.9181,
+            "width_um": 0.5007,
+            "eq_diameter_um": 0.6678,
+            "orientation_deg": -43.6242,
+            "rq_inside_nm": 7.387,
+            "rq_surroundings_nm": 13.683,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -29.2006,
+              "detection_snr": 4.6299
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -2.3928
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T009",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.6789,
+          "area_um2": 0.7402,
+          "centroid_um": [
+            533.2535,
+            -265.9686
+          ],
+          "properties": {
+            "mean_relief_nm": 21.493,
+            "extreme_relief_nm": 25.5913,
+            "volume_um3": 0.0159,
+            "length_um": 1.4155,
+            "width_um": 0.737,
+            "eq_diameter_um": 0.9708,
+            "orientation_deg": 69.3462,
+            "rq_inside_nm": 1.7256,
+            "rq_surroundings_nm": 2.5822,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 21.493,
+              "detection_snr": 3.4078
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": 0.4158
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-loop-T010",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.751,
+          "area_um2": 0.3122,
+          "centroid_um": [
+            534.2318,
+            -263.2542
+          ],
+          "properties": {
+            "mean_relief_nm": -26.3058,
+            "extreme_relief_nm": -38.5054,
+            "volume_um3": -0.0082,
+            "length_um": 1.11,
+            "width_um": 0.3678,
+            "eq_diameter_um": 0.6305,
+            "orientation_deg": 39.0463,
+            "rq_inside_nm": 5.5549,
+            "rq_surroundings_nm": 10.3039,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -26.3058,
+              "detection_snr": 4.1709
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -2.1576
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T011",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.6762,
+          "area_um2": 0.5072,
+          "centroid_um": [
+            534.6031,
+            -261.9421
+          ],
+          "properties": {
+            "mean_relief_nm": -21.3374,
+            "extreme_relief_nm": -30.8732,
+            "volume_um3": -0.0108,
+            "length_um": 1.361,
+            "width_um": 0.9104,
+            "eq_diameter_um": 0.8036,
+            "orientation_deg": 31.3182,
+            "rq_inside_nm": 2.693,
+            "rq_surroundings_nm": 5.0046,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -21.3374,
+              "detection_snr": 3.3831
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -1.5985
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T012",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7836,
+          "area_um2": 0.1981,
+          "centroid_um": [
+            519.4996,
+            -258.7627
+          ],
+          "properties": {
+            "mean_relief_nm": -28.9606,
+            "extreme_relief_nm": -44.3432,
+            "volume_um3": -0.0057,
+            "length_um": 0.6462,
+            "width_um": 0.402,
+            "eq_diameter_um": 0.5022,
+            "orientation_deg": 87.5029,
+            "rq_inside_nm": 7.0059,
+            "rq_surroundings_nm": 11.3158,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -28.9606,
+              "detection_snr": 4.5918
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -2.4712
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T013",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7125,
+          "area_um2": 0.3557,
+          "centroid_um": [
+            521.3042,
+            -255.3179
+          ],
+          "properties": {
+            "mean_relief_nm": -23.5861,
+            "extreme_relief_nm": -32.4686,
+            "volume_um3": -0.0084,
+            "length_um": 0.9964,
+            "width_um": 0.4756,
+            "eq_diameter_um": 0.673,
+            "orientation_deg": 64.9855,
+            "rq_inside_nm": 3.6503,
+            "rq_surroundings_nm": 8.8132,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -23.5861,
+              "detection_snr": 3.7397
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": -1.0382
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T014",
+          "kind": "pit",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.7456,
+          "area_um2": 0.247,
+          "centroid_um": [
+            536.2808,
+            -252.8079
+          ],
+          "properties": {
+            "mean_relief_nm": -25.8971,
+            "extreme_relief_nm": -37.9913,
+            "volume_um3": -0.0064,
+            "length_um": 0.9082,
+            "width_um": 0.3481,
+            "eq_diameter_um": 0.5608,
+            "orientation_deg": -70.8414,
+            "rq_inside_nm": 5.054,
+            "rq_surroundings_nm": 9.4117,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "pit",
+              "relief_nm": -25.8971,
+              "detection_snr": 4.1061
+            },
+            "bsd_composition": {
+              "verdict": "darker (lower Z)",
+              "zscore_vs_ring": -4.04
+            }
+          },
+          "reference_evidence": {},
+          "flags": [
+            "on composition edge: BSD height least reliable here"
+          ]
+        },
+        {
+          "id": "brass-main-loop-T015",
+          "kind": "protrusion",
+          "source": "topography",
+          "method": "detect.bsd_sfs_relief",
+          "confidence": 0.6528,
+          "area_um2": 0.3448,
+          "centroid_um": [
+            526.0262,
+            -263.2768
+          ],
+          "properties": {
+            "mean_relief_nm": 20.0171,
+            "extreme_relief_nm": 21.6072,
+            "volume_um3": 0.0069,
+            "length_um": 0.9419,
+            "width_um": 0.5189,
+            "eq_diameter_um": 0.6626,
+            "orientation_deg": -33.7549,
+            "rq_inside_nm": 0.6741,
+            "rq_surroundings_nm": 2.5483,
+            "relief_scale": "relative",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "bsd_sfs_height_survey": {
+              "verdict": "protrusion",
+              "relief_nm": 20.0171,
+              "detection_snr": 3.1738
+            },
+            "bsd_composition": {
+              "verdict": "no clear contrast",
+              "zscore_vs_ring": 0.4698
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C008",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.9214,
+          "area_um2": 0.0955,
+          "centroid_um": [
+            534.5038,
+            -261.6422
+          ],
+          "properties": {
+            "S_rel": -0.0347,
+            "S_contrast_sigma": -7.3708,
+            "d_peak_sigma": 3.194,
+            "dipole_z": 0.7798,
+            "eq_diameter_um": 0.3488,
+            "width_um": 0.3488,
+            "bsd_class": "compositional",
+            "bsd_object_label": 40,
+            "eds_group": "brass-main-C008",
+            "eds_group_size": 9
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -7.3708,
+              "S_rel": -0.0347
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 3.194
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C026",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.8565,
+          "area_um2": 0.1025,
+          "centroid_um": [
+            533.5656,
+            -242.4873
+          ],
+          "properties": {
+            "S_rel": -0.0323,
+            "S_contrast_sigma": -6.8518,
+            "d_peak_sigma": 3.2502,
+            "dipole_z": 1.2979,
+            "eq_diameter_um": 0.3613,
+            "width_um": 0.3613,
+            "bsd_class": "compositional",
+            "bsd_object_label": 128
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -6.8518,
+              "S_rel": -0.0323
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 3.2502
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C007",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7052,
+          "area_um2": 0.1553,
+          "centroid_um": [
+            524.2091,
+            -261.7607
+          ],
+          "properties": {
+            "S_rel": -0.0266,
+            "S_contrast_sigma": -5.6419,
+            "d_peak_sigma": 3.1847,
+            "dipole_z": 0.1902,
+            "eq_diameter_um": 0.4447,
+            "width_um": 0.4447,
+            "bsd_class": "compositional",
+            "bsd_object_label": 38,
+            "eds_group": "brass-main-C007",
+            "eds_group_size": 5
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -5.6419,
+              "S_rel": -0.0266
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 3.1847
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C019",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.7436,
+          "area_um2": 0.0854,
+          "centroid_um": [
+            533.269,
+            -251.8172
+          ],
+          "properties": {
+            "S_rel": -0.0281,
+            "S_contrast_sigma": -5.9488,
+            "d_peak_sigma": 2.8291,
+            "dipole_z": 2.0876,
+            "eq_diameter_um": 0.3298,
+            "width_um": 0.3298,
+            "bsd_class": "compositional",
+            "bsd_object_label": 97,
+            "eds_group": "brass-main-C019",
+            "eds_group_size": 4
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -5.9488,
+              "S_rel": -0.0281
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.8291
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C028",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.5733,
+          "area_um2": 0.066,
+          "centroid_um": [
+            525.5566,
+            -239.7992
+          ],
+          "properties": {
+            "S_rel": -0.0217,
+            "S_contrast_sigma": -4.5861,
+            "d_peak_sigma": 4.3687,
+            "dipole_z": 1.0171,
+            "eq_diameter_um": 0.2899,
+            "width_um": 0.2899,
+            "bsd_class": "compositional",
+            "bsd_object_label": 135
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -4.5861,
+              "S_rel": -0.0217
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 4.3687
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C021",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.6054,
+          "area_um2": 0.0505,
+          "centroid_um": [
+            539.5969,
+            -249.9834
+          ],
+          "properties": {
+            "S_rel": -0.0229,
+            "S_contrast_sigma": -4.8432,
+            "d_peak_sigma": 3.41,
+            "dipole_z": 4.8049,
+            "eq_diameter_um": 0.2535,
+            "width_um": 0.2535,
+            "bsd_class": "compositional",
+            "bsd_object_label": 108,
+            "eds_group": "brass-main-C021",
+            "eds_group_size": 3
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -4.8432,
+              "S_rel": -0.0229
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 3.41
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C024",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.5729,
+          "area_um2": 0.0528,
+          "centroid_um": [
+            520.955,
+            -245.5111
+          ],
+          "properties": {
+            "S_rel": -0.0217,
+            "S_contrast_sigma": -4.5828,
+            "d_peak_sigma": 2.0277,
+            "dipole_z": 1.2864,
+            "eq_diameter_um": 0.2593,
+            "width_um": 0.2593,
+            "bsd_class": "compositional",
+            "bsd_object_label": 123,
+            "eds_group": "brass-main-C024",
+            "eds_group_size": 3
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -4.5828,
+              "S_rel": -0.0217
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.0277
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C022",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.5853,
+          "area_um2": 0.0419,
+          "centroid_um": [
+            543.9118,
+            -248.6742
+          ],
+          "properties": {
+            "S_rel": -0.0221,
+            "S_contrast_sigma": -4.6823,
+            "d_peak_sigma": 2.051,
+            "dipole_z": 1.8069,
+            "eq_diameter_um": 0.2311,
+            "width_um": 0.2311,
+            "bsd_class": "compositional",
+            "bsd_object_label": 111
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -4.6823,
+              "S_rel": -0.0221
+            },
+            "bsd_shading": {
+              "verdict": "no relief dipole",
+              "d_peak_sigma": 2.051
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-C027",
+          "kind": "compositional_dark",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.5277,
+          "area_um2": 0.0225,
+          "centroid_um": [
+            537.4612,
+            -240.416
+          ],
+          "properties": {
+            "S_rel": -0.0199,
+            "S_contrast_sigma": -4.2218,
+            "d_peak_sigma": 2.2531,
+            "dipole_z": 5.8205,
+            "eq_diameter_um": 0.1693,
+            "width_um": 0.1693,
+            "bsd_class": "compositional",
+            "bsd_object_label": 133
+          },
+          "survey_evidence": {
+            "bsd_composition": {
+              "verdict": "darker (lower mean Z or density)",
+              "zscore_vs_ring": -4.2218,
+              "S_rel": -0.0199
+            },
+            "bsd_shading": {
+              "verdict": "relief dipole detected",
+              "d_peak_sigma": 2.2531
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-P01",
+          "kind": "phase",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.8471,
+          "area_um2": 381.3675,
+          "centroid_um": [
+            527.3906,
+            -256.9541
+          ],
+          "properties": {
+            "phase_index": 0,
+            "n_phases": 2,
+            "brightness_rank": "1 of 2 (1 = darkest)",
+            "mean_bsd": 0.9928,
+            "bsd_rel_to_field": -0.0069,
+            "separation_D": 3.7554,
+            "eq_diameter_um": 22.0357,
+            "interior_depth_um": 4.9979,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "bsd_phase": {
+              "verdict": "darkest phase",
+              "phase_index": 0,
+              "mean_bsd": 0.9928
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "brass-main-P02",
+          "kind": "phase",
+          "source": "composition",
+          "method": "detect.bsd_composition",
+          "confidence": 0.8471,
+          "area_um2": 321.5319,
+          "centroid_um": [
+            534.8968,
+            -245.9825
+          ],
+          "properties": {
+            "phase_index": 1,
+            "n_phases": 2,
+            "brightness_rank": "2 of 2 (1 = darkest)",
+            "mean_bsd": 1.0023,
+            "bsd_rel_to_field": 0.0026,
+            "separation_D": 3.7554,
+            "eq_diameter_um": 20.2333,
+            "interior_depth_um": 6.4285,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "bsd_phase": {
+              "verdict": "brightest phase",
+              "phase_index": 1,
+              "mean_bsd": 1.0023
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        }
+      ]
+    }
+  }
 }

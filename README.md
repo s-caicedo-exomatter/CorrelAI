@@ -31,12 +31,15 @@ corrai/
   features/           feature schema, topographic detection, ranking, measurement plan, queries
   composition/        EDS maps, BSD vs EDS, compositional vs topographic contrast, phase maps (see its README)
   workflow/           measurement loop: plan steps simulated with existing data (crop at stage position, register)
+  describe/           task 4: describes loop results (methods, signals, validation, confidence) for Python / LLMs
 scripts/
   run_registration.py   all samples -> report/registration/
   run_height.py         all BSD fields -> report/height/
-  run_composition.py    all fields -> report/composition/
-  run_features.py       relief + composition features, survey mode, measurement plans -> report/features/
+  run_composition.py    composition analysis of all fields -> report/composition/ (metrics, figures, maps)
+  run_features.py       relief + composition features (writes report/composition/*/features.json), survey mode,
+                        measurement plans -> report/features/
   run_pipeline.py       the 5-step measurement loop -> report/pipeline/
+  run_descriptions.py   task-4 descriptions from report/pipeline/ -> report/descriptions/ (JSON + Markdown)
   make_colab_notebook.py  builds notebooks/CorrAI_full_pipeline_colab.ipynb (all code inlined) from the repo
   experiments/          calibration_variants.py, composition_studies.py (how defaults were chosen)
 report/               generated JSON + figures (deterministic, shareable)
@@ -255,7 +258,16 @@ AFM scans on the top-ranked features. Survey and AFM thresholds are both 3σ of 
 
 The workflow of a real session, in five steps, with the existing data standing in for new measurements:
 
-1. **Survey (SE + BSD only):** relief features (SfS), composition features (`run_composition.py`), SE objects (wire).
+1. **Survey (SE + BSD only):** relief features (SfS) and composition features, both computed in memory
+   (`corrai.composition.features.build_composition_features`: BSD objects and phases by rule, no relief classifier,
+   no AFM/EDS). The loop reads nothing from `report/composition` or `report/features`.
+   Fields: brass/main, polymer/fine, polymer/broad, wire/wire10 and wire/wire11. Wire11 (700 µm overview) has SE and
+   EDS maps only, recorded in the SE frame: its EDS maps and points are cut out of those maps without registration (no
+   stage offset to recover) and judged against reference phases from k-means (k = 3) on its 8 element maps (filament
+   core, Cu stabiliser, mount): maps must hold two of them, points must land in a pure one. The wire (no BSD in the
+   sample) uses its SE-only phases and their EDS plan from the same function, and AFM scans from the same SE phases
+   (`corrai/composition/se_relief.py`): SE spots that stand out from their phase, and one height-step scan across each
+   phase boundary, in the box of its EDS map. The SE watershed objects are counted for reference.
 2. **Suggest:** the material-aware plan, made **before any slow measurement** (no AFM/EDS/FIRE used).
    Merged AFM/FIRE scans are capped at 10 µm per side (`--max-scan-um`; 500 lines at 20 nm ≈ 17 min).
 3. **Measure + register (simulated, `corrai/workflow/simulate.py`):** each step is cut out of the raw
@@ -265,8 +277,13 @@ The workflow of a real session, in five steps, with the existing data standing i
    with it; a later weak local match keeps the predicted position, a weak first match gives no position
    (landmark request), as on the instrument.
 4. **Validate:** a simulated AFM scan confirms a feature when, after removing the scan's plane, the
-   feature's mean height has the survey's sign and exceeds 2σ/√n_eff. FIRE: stiffness contrast; brass EDS:
-   Cu/(Cu+Zn) contrast.
+   feature's mean height has the survey's sign and exceeds 2σ/√n_eff. Wire AFM (`corrai/workflow/afm_checks.py`):
+   an SE spot is confirmed when its relief beats 95 % of the same shape elsewhere in the scan (unsigned); a boundary
+   scan when the phase-height step exceeds 3 standard errors. FIRE: stiffness contrast; brass EDS:
+   Cu/(Cu+Zn) contrast. Wire EDS: a map is confirmed when the measured crop holds both Nb-rich and Cu-rich
+   phases (each ≥ 20 %); a point spectrum, simulated from the exported element maps where the beam really
+   lands (`corrai/workflow/eds_maps.py`), when it hits a pure phase (≥ 90 % within 0.45 µm), the same as at
+   the planned spot.
 5. **Display:** `report/pipeline/<field>.png` (plan on the survey image, outcome per step, position error
    with stage coordinates vs after registration) and `report/pipeline/summary.md`.
 
@@ -277,11 +294,59 @@ Results (`report/pipeline/summary.md`):
 | brass | 24 | 7 | 8.6 → 0.7 µm | 0.6 µm | 2 of 4 targeted features |
 | polymer fine | 32 | 9 | 5.0 → 0.7 µm | 0.3 µm | 1 of 1 |
 | polymer broad | 11 | 1 | 2.4 µm (one scan) | 0.7 µm | – |
+| wire10 (SE only) | 22 (13 SE-spot + 3 boundary-step AFM scans, 3 EDS maps, 3 EDS points) | 6 (the EDS steps) | 1.8 → 0.6 µm | 0.05 µm | – (no AFM step reachable); EDS: 2 of 3 maps hold both phases, 3 of 3 points in the planned phase |
 
 Most steps cannot be simulated: they lie outside the existing AFM/FIRE/EDS scans, are EDS point spectra,
 or the crop has too few pixels to register (EDS maps at 0.44 µm/pixel). The AFM confirmations are few
 because few planned scans fall inside the existing AFM; they are a check of the loop, not a statistic.
-The wire has no plan yet: suggestions for SE-only fields come with the SE featurisation (composition side).
+On the wire every EDS step is simulable (the 60 µm EDS map covers the field). No AFM step is: the existing AFM is
+one 20 µm scan whose stage coordinates are ≈ 19.5 µm off, so no planned box overlaps it. With the AFM offset taken as
+known, 2 scans fall inside it: both SE-dark spots are confirmed (−132 and −64 nm), and the SE-bright spot is not
+(+38 nm, within the texture). The full check against the registered AFM is in
+`corrai/composition/README.md` (*AFM recommendations without BSD*). The EDS map that misses the Cu phase is the
+boundary between two SE phases that are both Nb-rich (the rim and the core of the filament bundles), the known extra
+phase of the SE-only method (`corrai/composition/README.md`, *Fields without BSD*).
+
+## Descriptions for task 4 — `corrai/describe/`
+
+*"Describe which signals support each conclusion and how confidence changes across channels and scan
+scales."*
+
+The descriptions come from the measurement loop's own results, so they work for any sample the loop
+runs on.
+- **What the loop writes:** `run_pipeline.py` adds a `record` to each `report/pipeline/<sample>_<field>.json`. The record holds:
+  - the field's channels, with their frame group, pixel size and field of view;
+  - the full-map registrations used as ground truth;
+  - the survey path (BSD, or SE when the sample has no BSD image);
+  - every detection, planning, simulation and validation method used, with its parameters;
+  - the features the plan targets, keeping their survey signals apart from reference evidence (AFM/EDS/FIRE), which the plan never uses.
+- **Per-target results:** each simulated step stores its validation method, the channels it cut, and a per-target `member_results` (tested / confirmed, with values).
+- **Building the file:** `python scripts/run_descriptions.py` (after `run_pipeline.py`) turns `report/pipeline/*.json` into
+  `report/descriptions/descriptions.json`, plus `descriptions.md`, the same content rendered for reading.
+
+For each field the file has:
+
+| section | content |
+|---|---|
+| `data` | survey and measurement channels; which modalities were used to detect; full-map registration |
+| `detection` | why this survey path; each method's description (from `corrai/describe/methods.py`, filled with the run's parameters) and what it found (features by method and kind) |
+| `planning` | the planning methods and rules; every step with its reason and the survey signals of its targets |
+| `validation` | how steps were simulated and scored; per step: outcome, crop size and channels, aim and registration error, the result |
+| `confidence` | per detection method and per validation method: targets tested / confirmed → a level by a fixed rule (`methods.CONFIDENCE_RULE`: high ≥ 80 % of ≥ 3, medium 50–80 % or all of 1–2, low < 50 %, untested); per instrument: outcomes and errors |
+| `findings` | sentences built only from these numbers |
+
+Per sample, `across_fields` lists the same counts for each field with its survey pixel size and field of view (the scale comparison; e.g. polymer fine vs broad).
+
+Method descriptions are written once, in `METHODS`, and describe what the code does. A new method needs a
+`METHODS` entry and a line in `run_pipeline.py` that records it.
+
+```python
+from corrai.describe import load_descriptions, get_section, to_llm_context, TOOL_DEFINITION, run_tool
+d = load_descriptions()
+get_section(d, "wire", "wire10", "confidence")                 # dict
+context = to_llm_context(d, samples=["polymer"], max_steps=10)  # Markdown for a prompt
+# or as a tool the model calls: tools=[TOOL_DEFINITION]; answer with run_tool(d, tool_use.input)
+```
 
 ## Decisions and open questions
 

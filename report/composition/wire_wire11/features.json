@@ -14,6 +14,17 @@
     ],
     "note": "SE grid area-averaged to the working pitch (bbox_px / centroid_px refer to it)"
   },
+  "counts": {
+    "n": 223,
+    "by_kind": {
+      "phase": 223
+    },
+    "recommendations": {
+      "EDS map": 6,
+      "EDS point spectrum": 4
+    }
+  },
+  "validation": {},
   "features": [
     {
       "id": "wire-wire11-texture+split-P01",

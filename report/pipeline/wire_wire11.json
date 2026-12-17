@@ -1,0 +1,2631 @@
+{
+  "summary": {
+    "field": "wire/wire11",
+    "material": "metal",
+    "survey": "223 SE-phase features, 15 SE relief candidates, 6 phase-boundary step scans (2836 SE objects, reference only)",
+    "plan_steps": 31,
+    "plan_time_min": 177.8,
+    "simulable_steps": 10,
+    "simulated_time_min": 55.0,
+    "full_field_afm_min": 68.3,
+    "not_simulable": {
+      "no existing data": 21
+    },
+    "afm_features_covered": 0,
+    "afm_features_confirmed": 0,
+    "registration_error_um_median": null,
+    "stage_error_um_median": null,
+    "aim_error_um_stage_only": null,
+    "aim_error_um_after_learning": null,
+    "n_aimed_with_correction": 0,
+    "eds_maps_simulated": 6,
+    "eds_maps_confirmed": 2,
+    "eds_points_simulated": 4,
+    "eds_points_confirmed": 4,
+    "runtime_s": 17.8,
+    "headline": "wire/wire11: 31 steps planned from SE; 10 simulable with existing data; EDS maps with two reference phases 2/6, EDS points in the planned phase 4/4"
+  },
+  "plan": [
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        -223.2529249336984,
+        457.9360878838433,
+        11.2,
+        11.2
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 7.9 \u03c3 (4.41 \u00b5m\u00b2, eccentricity 0.99), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR01"
+      ],
+      "pixels": 224,
+      "est_time_min": 7.5,
+      "step": 1
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        19.49151951074598,
+        489.51386566162114,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 1 and 2 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+      "members": [
+        "wire-wire11-SB01"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 2
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        117.49151951074597,
+        480.4138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 1 and 4 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+      "members": [
+        "wire-wire11-SB02"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 3
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        88.79151951074599,
+        561.6138656616212,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 2 and 3 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+      "members": [
+        "wire-wire11-SB03"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 4
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        37.691519510746026,
+        479.7138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 2 and 4 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+      "members": [
+        "wire-wire11-SB04"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 5
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 1.0,
+      "scan_box_um": [
+        141.99151951074597,
+        612.7138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 3 and 4 of 4 (the box holds 50% / 50% of them; same box as their EDS map): measure the height step between the two phases",
+      "members": [
+        "wire-wire11-SB05"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 6
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 1.0,
+      "position_um": [
+        -194.708480489254,
+        1036.913865661621
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 4 of 4: the point of this phase farthest from any other (78.4 \u00b5m from the edge)",
+      "members": [
+        "wire-wire11-texture+split-P01"
+      ],
+      "est_time_min": 1.0,
+      "step": 7
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.9647465216158756,
+      "scan_box_um": [
+        -261.9529249336984,
+        470.4916434393989,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 7.6 \u03c3 (4.41 \u00b5m\u00b2, eccentricity 0.79), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR02"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 8
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.9424222610712848,
+      "scan_box_um": [
+        297.74151951074595,
+        527.3138656616211,
+        8.399999999999999,
+        8.399999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 9.1 \u03c3 (2.94 \u00b5m\u00b2, eccentricity 1.00), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR03"
+      ],
+      "pixels": 168,
+      "est_time_min": 5.6,
+      "step": 9
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.9288772145201102,
+      "scan_box_um": [
+        -271.7668138225873,
+        998.063865661621,
+        8.399999999999999,
+        8.399999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 6.3 \u03c3 (5.88 \u00b5m\u00b2, eccentricity 0.94), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR04"
+      ],
+      "pixels": 168,
+      "est_time_min": 5.6,
+      "step": 10
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.9262782494342218,
+      "position_um": [
+        146.89151951074598,
+        617.613865661621
+      ],
+      "scan_box_um": [
+        141.99151951074597,
+        612.7138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "why": "boundary between SE phases 3 and 4 of 4: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire11-texture+split-P02"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 11
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.9197410238936942,
+      "scan_box_um": [
+        -272.1392497200232,
+        853.3523272000826,
+        11.2,
+        11.2
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 6.0 \u03c3 (6.37 \u00b5m\u00b2, eccentricity 0.96), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR05"
+      ],
+      "pixels": 224,
+      "est_time_min": 7.5,
+      "step": 12
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8832258349971714,
+      "scan_box_um": [
+        375.091519510746,
+        920.9471989949544,
+        7.0,
+        7.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 6.0 \u03c3 (5.88 \u00b5m\u00b2, eccentricity 0.64), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR06"
+      ],
+      "pixels": 140,
+      "est_time_min": 4.7,
+      "step": 13
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8758624494220656,
+      "scan_box_um": [
+        376.15151951074597,
+        642.1938656616211,
+        6.0,
+        6.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 9.3 \u03c3 (2.45 \u00b5m\u00b2, eccentricity 0.82), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR07"
+      ],
+      "pixels": 120,
+      "est_time_min": 4.0,
+      "step": 14
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8651470864968472,
+      "scan_box_um": [
+        397.5453656645921,
+        875.1061733539287,
+        8.399999999999999,
+        8.399999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 5.7 \u03c3 (6.37 \u00b5m\u00b2, eccentricity 0.92), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR08"
+      ],
+      "pixels": 168,
+      "est_time_min": 5.6,
+      "step": 15
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.8643557451602937,
+      "position_um": [
+        122.39151951074598,
+        485.3138656616211
+      ],
+      "scan_box_um": [
+        117.49151951074597,
+        480.4138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "why": "boundary between SE phases 1 and 4 of 4: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire11-texture+split-P03"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 16
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8620710983998702,
+      "scan_box_um": [
+        -181.75848048925397,
+        460.81386566162115,
+        8.399999999999999,
+        8.399999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 8.3 \u03c3 (2.94 \u00b5m\u00b2, eccentricity 1.00), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR09"
+      ],
+      "pixels": 168,
+      "est_time_min": 5.6,
+      "step": 17
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8604801054024375,
+      "scan_box_um": [
+        -270.833480489254,
+        594.2513656616211,
+        7.0,
+        7.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 7.2 \u03c3 (3.92 \u00b5m\u00b2, eccentricity 0.94), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR10"
+      ],
+      "pixels": 140,
+      "est_time_min": 4.7,
+      "step": 18
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8571439926339037,
+      "scan_box_um": [
+        411.7015195107459,
+        841.3338656616211,
+        7.0,
+        7.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 6.4 \u03c3 (4.90 \u00b5m\u00b2, eccentricity 0.93), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR11"
+      ],
+      "pixels": 140,
+      "est_time_min": 4.7,
+      "step": 19
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.8525564988684436,
+      "position_um": [
+        -7.808480489254009,
+        837.4138656616211
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 3 of 4: the point of this phase farthest from any other (35.1 \u00b5m from the edge)",
+      "members": [
+        "wire-wire11-texture+split-P02"
+      ],
+      "est_time_min": 1.0,
+      "step": 20
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8474370336487261,
+      "scan_box_um": [
+        -198.55848048925398,
+        459.4138656616211,
+        11.2,
+        11.2
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 7.1 \u03c3 (3.92 \u00b5m\u00b2, eccentricity 1.00), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR12"
+      ],
+      "pixels": 224,
+      "est_time_min": 7.5,
+      "step": 21
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8348163606275121,
+      "scan_box_um": [
+        -222.00848048925397,
+        455.2138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 7.5 \u03c3 (3.43 \u00b5m\u00b2, eccentricity 1.00), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR13"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 22
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8335422179738133,
+      "scan_box_um": [
+        -268.2623266431001,
+        1033.736942584698,
+        8.399999999999999,
+        8.399999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 5.5 \u03c3 (6.37 \u00b5m\u00b2, eccentricity 0.93), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR14"
+      ],
+      "pixels": 168,
+      "est_time_min": 5.6,
+      "step": 23
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.8280862223096552,
+      "scan_box_um": [
+        -271.5529249336984,
+        590.8583101060656,
+        7.0,
+        7.0
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "SE spot brighter than its phase by 6.5 \u03c3 (4.41 \u00b5m\u00b2, eccentricity 0.83), away from phase boundaries: measure its relief",
+      "members": [
+        "wire-wire11-SR15"
+      ],
+      "pixels": 140,
+      "est_time_min": 4.7,
+      "step": 24
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.7906339945945154,
+      "position_um": [
+        44.69151951074599,
+        560.2138656616211
+      ],
+      "scan_box_um": [
+        39.79151951074599,
+        555.3138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "why": "boundary between SE phases 1 and 3 of 4: the box holds 41% / 40% of them",
+      "members": [
+        "wire-wire11-texture+split-P03"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 25
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.7287114903205874,
+      "position_um": [
+        64.29151951074601,
+        1022.2138656616211
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 1 of 4: the point of this phase farthest from any other (17.3 \u00b5m from the edge)",
+      "members": [
+        "wire-wire11-texture+split-P03"
+      ],
+      "est_time_min": 1.0,
+      "step": 26
+    },
+    {
+      "action": "AFM topography scan",
+      "priority": 0.6580591913885208,
+      "scan_box_um": [
+        39.79151951074599,
+        555.3138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "suggested_pixel_um": 0.05,
+      "why": "height step between SE phases 1 and 3 of 4 (the box holds 41% / 40% of them; same box as their EDS map): measure the height step between the two phases",
+      "members": [
+        "wire-wire11-SB06"
+      ],
+      "pixels": 196,
+      "est_time_min": 6.5,
+      "step": 27
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.6413353461183505,
+      "position_um": [
+        42.591519510746025,
+        484.6138656616211
+      ],
+      "scan_box_um": [
+        37.691519510746026,
+        479.7138656616211,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "why": "boundary between SE phases 2 and 4 of 4: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire11-texture+split-P12"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 28
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.5676135955525724,
+      "position_um": [
+        93.69151951074599,
+        566.5138656616211
+      ],
+      "scan_box_um": [
+        88.79151951074599,
+        561.6138656616212,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "why": "boundary between SE phases 2 and 3 of 4: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire11-texture+split-P05"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 29
+    },
+    {
+      "action": "EDS map",
+      "priority": 0.5056910912786442,
+      "position_um": [
+        24.39151951074598,
+        494.4138656616211
+      ],
+      "scan_box_um": [
+        19.49151951074598,
+        489.51386566162114,
+        9.799999999999999,
+        9.799999999999999
+      ],
+      "why": "boundary between SE phases 1 and 2 of 4: the box holds 50% / 50% of them",
+      "members": [
+        "wire-wire11-texture+split-P12"
+      ],
+      "pixels": 32,
+      "est_time_min": 8.5,
+      "step": 30
+    },
+    {
+      "action": "EDS point spectrum",
+      "priority": 0.28267069223670105,
+      "position_um": [
+        246.991519510746,
+        926.3138656616211
+      ],
+      "scan_box_um": null,
+      "why": "composition of SE phase 2 of 4: the point of this phase farthest from any other (11.4 \u00b5m from the edge)",
+      "members": [
+        "wire-wire11-texture+split-P04"
+      ],
+      "est_time_min": 1.0,
+      "step": 31
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR01"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 2,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SB01"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 3,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SB02"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 4,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SB03"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 5,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SB04"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 6,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SB05"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 7,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire11-texture+split-P01"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 0.0,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Si+O",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 0.0,
+            "Si+O": 1.0,
+            "Cu+Nb+Sn": 0.0
+          }
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Si+O",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 0.0,
+            "Si+O": 1.0,
+            "Cu+Nb+Sn": 0.0
+          }
+        },
+        "landing_error_um": 0.0,
+        "map_key": "eds_Nb_700um_1000px",
+        "beam_px_in_map": [
+          882.3,
+          111.0
+        ],
+        "planned_px_in_map": [
+          882.3,
+          111.0
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Si+O like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire11-texture+split-P01": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "step": 8,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR02"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 9,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR03"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 10,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR04"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 11,
+      "action": "EDS map",
+      "members": [
+        "wire-wire11-texture+split-P02"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        254,
+        268,
+        592,
+        606
+      ],
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "box_fraction_simulated": 0.963,
+        "note": "the EDS map was recorded with the survey (same frame): no stage offset, so no registration and no aim error",
+        "measured_channels": [
+          "eds_Al_700um_1000px",
+          "eds_C_700um_1000px",
+          "eds_Cu_700um_1000px",
+          "eds_N_700um_1000px",
+          "eds_Nb_700um_1000px",
+          "eds_O_700um_1000px",
+          "eds_Si_700um_1000px",
+          "eds_Sn_700um_1000px"
+        ],
+        "validation_method": "validate.eds_map_reference",
+        "outcome": "not confirmed",
+        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "phase_fractions": {
+          "Cu": 0.051,
+          "Si+O": 0.0,
+          "Cu+Nb+Sn": 0.949
+        },
+        "both_phases": false,
+        "member_results": {
+          "wire-wire11-texture+split-P02": {
+            "tested": true,
+            "confirmed": false
+          }
+        }
+      }
+    },
+    {
+      "step": 12,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR05"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 13,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR06"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 14,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR07"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 15,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR08"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 16,
+      "action": "EDS map",
+      "members": [
+        "wire-wire11-texture+split-P03"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        58,
+        72,
+        558,
+        572
+      ],
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "box_fraction_simulated": 0.963,
+        "note": "the EDS map was recorded with the survey (same frame): no stage offset, so no registration and no aim error",
+        "measured_channels": [
+          "eds_Al_700um_1000px",
+          "eds_C_700um_1000px",
+          "eds_Cu_700um_1000px",
+          "eds_N_700um_1000px",
+          "eds_Nb_700um_1000px",
+          "eds_O_700um_1000px",
+          "eds_Si_700um_1000px",
+          "eds_Sn_700um_1000px"
+        ],
+        "validation_method": "validate.eds_map_reference",
+        "outcome": "not confirmed",
+        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "phase_fractions": {
+          "Cu": 1.0,
+          "Si+O": 0.0,
+          "Cu+Nb+Sn": 0.0
+        },
+        "both_phases": false,
+        "member_results": {
+          "wire-wire11-texture+split-P03": {
+            "tested": true,
+            "confirmed": false
+          }
+        }
+      }
+    },
+    {
+      "step": 17,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR09"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 18,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR10"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 19,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR11"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 20,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire11-texture+split-P02"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 1.1368683772161603e-13,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Cu+Nb+Sn",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 0.0,
+            "Si+O": 0.0,
+            "Cu+Nb+Sn": 1.0
+          }
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Cu+Nb+Sn",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 0.0,
+            "Si+O": 0.0,
+            "Cu+Nb+Sn": 1.0
+          }
+        },
+        "landing_error_um": 0.0,
+        "map_key": "eds_Nb_700um_1000px",
+        "beam_px_in_map": [
+          586.4,
+          378.0
+        ],
+        "planned_px_in_map": [
+          586.4,
+          378.0
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Cu+Nb+Sn like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire11-texture+split-P02": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "step": 21,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR12"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 22,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR13"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 23,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR14"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 24,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SR15"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 25,
+      "action": "EDS map",
+      "members": [
+        "wire-wire11-texture+split-P03"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        169,
+        183,
+        446,
+        460
+      ],
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "box_fraction_simulated": 0.963,
+        "note": "the EDS map was recorded with the survey (same frame): no stage offset, so no registration and no aim error",
+        "measured_channels": [
+          "eds_Al_700um_1000px",
+          "eds_C_700um_1000px",
+          "eds_Cu_700um_1000px",
+          "eds_N_700um_1000px",
+          "eds_Nb_700um_1000px",
+          "eds_O_700um_1000px",
+          "eds_Si_700um_1000px",
+          "eds_Sn_700um_1000px"
+        ],
+        "validation_method": "validate.eds_map_reference",
+        "outcome": "confirmed",
+        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "phase_fractions": {
+          "Cu": 0.76,
+          "Si+O": 0.0,
+          "Cu+Nb+Sn": 0.24
+        },
+        "both_phases": true,
+        "member_results": {
+          "wire-wire11-texture+split-P03": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "step": 26,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire11-texture+split-P03"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 1.1368683772161603e-13,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Cu",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 1.0,
+            "Si+O": 0.0,
+            "Cu+Nb+Sn": 0.0
+          }
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Cu",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 1.0,
+            "Si+O": 0.0,
+            "Cu+Nb+Sn": 0.0
+          }
+        },
+        "landing_error_um": 0.0,
+        "map_key": "eds_Nb_700um_1000px",
+        "beam_px_in_map": [
+          860.5,
+          481.0
+        ],
+        "planned_px_in_map": [
+          860.5,
+          481.0
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Cu like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire11-texture+split-P03": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "step": 27,
+      "action": "AFM topography scan",
+      "members": [
+        "wire-wire11-SB06"
+      ],
+      "simulable": false,
+      "reason": "no existing data for 'AFM topography scan'",
+      "category": "no existing data",
+      "group": "",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "",
+      "shared_frame": false,
+      "score": {
+        "outcome": "not simulable"
+      }
+    },
+    {
+      "step": 28,
+      "action": "EDS map",
+      "members": [
+        "wire-wire11-texture+split-P12"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        57,
+        71,
+        444,
+        458
+      ],
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "box_fraction_simulated": 0.963,
+        "note": "the EDS map was recorded with the survey (same frame): no stage offset, so no registration and no aim error",
+        "measured_channels": [
+          "eds_Al_700um_1000px",
+          "eds_C_700um_1000px",
+          "eds_Cu_700um_1000px",
+          "eds_N_700um_1000px",
+          "eds_Nb_700um_1000px",
+          "eds_O_700um_1000px",
+          "eds_Si_700um_1000px",
+          "eds_Sn_700um_1000px"
+        ],
+        "validation_method": "validate.eds_map_reference",
+        "outcome": "not confirmed",
+        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "phase_fractions": {
+          "Cu": 1.0,
+          "Si+O": 0.0,
+          "Cu+Nb+Sn": 0.0
+        },
+        "both_phases": false,
+        "member_results": {
+          "wire-wire11-texture+split-P12": {
+            "tested": true,
+            "confirmed": false
+          }
+        }
+      }
+    },
+    {
+      "step": 29,
+      "action": "EDS map",
+      "members": [
+        "wire-wire11-texture+split-P05"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        178,
+        193,
+        516,
+        530
+      ],
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "box_fraction_simulated": 1.032,
+        "note": "the EDS map was recorded with the survey (same frame): no stage offset, so no registration and no aim error",
+        "measured_channels": [
+          "eds_Al_700um_1000px",
+          "eds_C_700um_1000px",
+          "eds_Cu_700um_1000px",
+          "eds_N_700um_1000px",
+          "eds_Nb_700um_1000px",
+          "eds_O_700um_1000px",
+          "eds_Si_700um_1000px",
+          "eds_Sn_700um_1000px"
+        ],
+        "validation_method": "validate.eds_map_reference",
+        "outcome": "confirmed",
+        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "phase_fractions": {
+          "Cu": 0.514,
+          "Si+O": 0.0,
+          "Cu+Nb+Sn": 0.486
+        },
+        "both_phases": true,
+        "member_results": {
+          "wire-wire11-texture+split-P05": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "step": 30,
+      "action": "EDS map",
+      "members": [
+        "wire-wire11-texture+split-P12"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": [
+        71,
+        86,
+        417,
+        431
+      ],
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": null,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "box_fraction_simulated": 1.032,
+        "note": "the EDS map was recorded with the survey (same frame): no stage offset, so no registration and no aim error",
+        "measured_channels": [
+          "eds_Al_700um_1000px",
+          "eds_C_700um_1000px",
+          "eds_Cu_700um_1000px",
+          "eds_N_700um_1000px",
+          "eds_Nb_700um_1000px",
+          "eds_O_700um_1000px",
+          "eds_Si_700um_1000px",
+          "eds_Sn_700um_1000px"
+        ],
+        "validation_method": "validate.eds_map_reference",
+        "outcome": "not confirmed",
+        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "phase_fractions": {
+          "Cu": 1.0,
+          "Si+O": 0.0,
+          "Cu+Nb+Sn": 0.0
+        },
+        "both_phases": false,
+        "member_results": {
+          "wire-wire11-texture+split-P12": {
+            "tested": true,
+            "confirmed": false
+          }
+        }
+      }
+    },
+    {
+      "step": 31,
+      "action": "EDS point spectrum",
+      "members": [
+        "wire-wire11-texture+split-P04"
+      ],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "EDS",
+      "crop_px": null,
+      "registration": null,
+      "error_um": null,
+      "error_nominal_um": null,
+      "aim_error_um": 1.1368683772161603e-13,
+      "aimed_with_correction": false,
+      "position_source": "recorded with the survey (shared frame)",
+      "shared_frame": true,
+      "score": {
+        "measured_spot": {
+          "inside_map": true,
+          "phase": "Cu",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 1.0,
+            "Si+O": 0.0,
+            "Cu+Nb+Sn": 0.0
+          }
+        },
+        "planned_spot": {
+          "inside_map": true,
+          "phase": "Cu",
+          "purity": 1.0,
+          "fractions": {
+            "Cu": 1.0,
+            "Si+O": 0.0,
+            "Cu+Nb+Sn": 0.0
+          }
+        },
+        "landing_error_um": 0.0,
+        "map_key": "eds_Nb_700um_1000px",
+        "beam_px_in_map": [
+          718.3,
+          742.0
+        ],
+        "planned_px_in_map": [
+          718.3,
+          742.0
+        ],
+        "outcome": "confirmed",
+        "note": "lands in pure Cu like the planned spot",
+        "validation_method": "validate.eds_point_phase",
+        "member_results": {
+          "wire-wire11-texture+split-P04": {
+            "tested": true,
+            "confirmed": true
+          }
+        }
+      }
+    }
+  ],
+  "record": {
+    "sample": "wire",
+    "field": "wire11",
+    "material": "metal",
+    "survey_path": "SE",
+    "survey_path_reason": "no field of the sample has a BSD image (BSD_Q / BSD_COMP / BSD_HEIGHT): detection uses the SE image",
+    "reference_channel": "se_700um_1000px",
+    "channels": [
+      {
+        "key": "eds_Al_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_C_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_Cu_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_N_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_Nb_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_O_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_Si_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "eds_Sn_700um_1000px",
+        "modality": "EDS_MAP",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      },
+      {
+        "key": "se_700um_1000px",
+        "modality": "SE",
+        "group": "REF",
+        "role": "survey",
+        "pixel_um": 0.7,
+        "size_um": [
+          674.4,
+          700.0
+        ]
+      }
+    ],
+    "ground_truth_registration": {},
+    "methods": [
+      {
+        "id": "detect.se_phases",
+        "stage": "detection",
+        "inputs": [
+          "SE"
+        ],
+        "code": "corrai.composition.features.build_composition_features (corrai.composition.pipeline.se_only_stage)",
+        "description": "Used because no field of the sample has a BSD image. Phases from the SE image alone: SE area-averaged to 0.7 \u00b5m, then method 'texture+split': the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them. Result: 4 phases (separation D = 2.31). Phase regions become features.",
+        "params": {
+          "method": "texture+split",
+          "channel": "se_700um_1000px",
+          "pitch_um": 0.7,
+          "n_phases": 4,
+          "separation_D": 2.31,
+          "method_summary": "the 'texture' method (Gaussian mixture on SE brightness and local standard deviation, number of phases by BIC with acceptance tests), then again inside each phase; a phase that splits into accepted sub-phases is replaced by them."
+        }
+      },
+      {
+        "id": "detect.se_relief",
+        "stage": "detection",
+        "inputs": [
+          "SE"
+        ],
+        "code": "corrai.composition.se_relief.se_relief_candidates",
+        "description": "SE relief candidates (no BSD height exists): SE brightness smoothed at 0.15 \u00b5m minus the phase-wise local background (1.5 \u00b5m), in robust \u03c3 of each phase; spots with |z| > 4.0, \u2265 0.2 \u00b5m\u00b2 and \u2265 0.4 \u00b5m from any phase boundary; the top 15 by |z|\u00b7\u221aarea are kept. The kind only says what SE shows (se_dark_spot / se_bright_spot).",
+        "params": {
+          "smooth_um": 0.15,
+          "k": 4.0,
+          "min_area_um2": 0.2,
+          "background_um": 1.5,
+          "band_um": 0.4,
+          "top_n": 15,
+          "min_box_um": 6.0,
+          "n_features": 15
+        }
+      },
+      {
+        "id": "detect.se_boundary_steps",
+        "stage": "detection",
+        "inputs": [
+          "SE"
+        ],
+        "code": "corrai.composition.se_relief.boundary_step_scans",
+        "description": "One box per pair of touching SE phases, where both fill the most of a 10.0 \u00b5m square (each \u2265 30%), after merging phase islands smaller than a quarter of the box.",
+        "params": {
+          "box_um": 10.0,
+          "min_share": 0.3,
+          "n_features": 6
+        }
+      },
+      {
+        "id": "plan.composition",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.composition.features.object_features / phase_features / se_only.se_eds_plan",
+        "description": "Composition features: objects within 5.0 \u00b5m of each other share one EDS map (\u2264 20.0 \u00b5m; groups of \u2265 3 objects or containing one \u2265 the EDS resolution 0.9 \u00b5m); isolated small objects get an EDS point spectrum; each pair of touching phases gets one EDS map across their boundary (10.0 \u00b5m box); each phase gets one EDS point spectrum at the deepest interior point of its largest region (SE phases: the point farthest from any other phase).",
+        "params": {
+          "cluster_um": 5.0,
+          "max_map_um": 20.0,
+          "cluster_min": 3,
+          "eds_resolution_um": 0.9,
+          "boundary_box_um": 10.0
+        }
+      },
+      {
+        "id": "plan.se_afm",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.composition.se_relief",
+        "description": "Each SE relief candidate \u2192 AFM topography scan (box \u2265 6.0 \u00b5m, pixel = width/20 within 0.01\u20130.05 \u00b5m). Each SE phase-boundary box \u2192 AFM topography scan (10.0 \u00b5m, 0.05 \u00b5m pixels) to measure the height step; same box as that pair's EDS map.",
+        "params": {
+          "min_box_um": 6.0,
+          "box_um": 10.0,
+          "step_pixel_um": 0.05
+        }
+      },
+      {
+        "id": "plan.combined",
+        "stage": "planning",
+        "inputs": [],
+        "code": "scripts/run_features.py: combined_plan; corrai.features.recommend.measurement_plan",
+        "description": "Recommendations of all sources in one list: each source's priorities divided by its top score; AFM requests merged into squares \u2264 10.0 \u00b5m; EDS point spectra inside a planned EDS map kept only as representatives of distinct contrast levels; sorted by priority. Times: AFM 0.5 lines/s, EDS 0.5 s/pixel.",
+        "params": {
+          "max_scan_um": 10.0,
+          "afm_line_hz": 0.5,
+          "eds_s_per_px": 0.5
+        }
+      },
+      {
+        "id": "simulate.crop_register",
+        "stage": "simulation",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.simulate_step",
+        "description": "The planned box is cut out of the existing map of that instrument at the stage position (so the real stage offset is in the crop), then registered to the survey like a new measurement. The first scan of each instrument is aimed with stage coordinates; once one is registered with confidence (PSR \u2265 the weak-peak limit), its stage offset is learned and later scans are aimed with it and registered in a \u00b12 \u00b5m window. Ground truth: the registration of the full map. A step is not simulable when the box lies outside the existing scan, needs finer pixels than it has, or the crop is too small to register.",
+        "params": {
+          "local_radius_um": 2.0
+        }
+      },
+      {
+        "id": "simulate.eds_point",
+        "stage": "simulation",
+        "inputs": [
+          "EDS_MAP"
+        ],
+        "code": "corrai.workflow.eds_maps.simulate_point",
+        "description": "EDS point spectrum simulated from the exported element maps: the beam goes to the stage position (aimed with the learned EDS offset when there is one); the composition is read within 0.45 \u00b5m of where it really lands (full-map registration; for maps recorded with the survey, exactly where it was aimed).",
+        "params": {
+          "radius_um": 0.45,
+          "elements": [
+            "Nb",
+            "Cu"
+          ],
+          "reference": "k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px"
+        }
+      },
+      {
+        "id": "validate.eds_point_phase",
+        "stage": "validation",
+        "inputs": [
+          "EDS_MAP"
+        ],
+        "code": "corrai.workflow.eds_maps.simulate_point",
+        "description": "Confirmed when the spot where the beam lands is pure (\u2265 90 % one phase within the analysis radius) and in the same phase as the planned spot.",
+        "params": {}
+      },
+      {
+        "id": "validate.eds_map_reference",
+        "stage": "validation",
+        "inputs": [
+          "EDS_MAP"
+        ],
+        "code": "corrai.workflow.eds_maps.kmeans_reference / score_map_reference",
+        "description": "Reference EDS phases: k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px (Cu / Si+O / Cu+Nb+Sn). The measured crop is confirmed when at least two reference phases each fill \u2265 20 % of it.",
+        "params": {
+          "reference": "k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px",
+          "phases": "Cu / Si+O / Cu+Nb+Sn"
+        }
+      }
+    ],
+    "features": {
+      "n_by_method_and_kind": {
+        "detect.se_relief": {
+          "se_bright_spot": 15
+        },
+        "detect.se_boundary_steps": {
+          "phase_boundary": 6
+        },
+        "detect.se_phases": {
+          "phase": 223
+        }
+      },
+      "planned": [
+        {
+          "id": "wire-wire11-SR01",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.861,
+          "area_um2": 4.41,
+          "centroid_um": [
+            -217.6529,
+            463.5361
+          ],
+          "properties": {
+            "se_zscore": 7.8922,
+            "phase_index": 3,
+            "eccentricity": 0.9917,
+            "eq_diameter_um": 2.3696,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 7.9 \u03c3",
+              "zscore": 7.8922
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR02",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.851,
+          "area_um2": 4.41,
+          "centroid_um": [
+            -258.9529,
+            473.4916
+          ],
+          "properties": {
+            "se_zscore": 7.6139,
+            "phase_index": 3,
+            "eccentricity": 0.7935,
+            "eq_diameter_um": 2.3696,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 7.6 \u03c3",
+              "zscore": 7.6139
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR03",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.8974,
+          "area_um2": 2.94,
+          "centroid_um": [
+            301.9415,
+            531.5139
+          ],
+          "properties": {
+            "se_zscore": 9.1094,
+            "phase_index": 3,
+            "eccentricity": 1.0,
+            "eq_diameter_um": 1.9348,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 9.1 \u03c3",
+              "zscore": 9.1094
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR04",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7955,
+          "area_um2": 5.88,
+          "centroid_um": [
+            -267.5668,
+            1002.2639
+          ],
+          "properties": {
+            "se_zscore": 6.3487,
+            "phase_index": 3,
+            "eccentricity": 0.9426,
+            "eq_diameter_um": 2.7362,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 6.3 \u03c3",
+              "zscore": 6.3487
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR05",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7791,
+          "area_um2": 6.37,
+          "centroid_um": [
+            -266.5392,
+            858.9523
+          ],
+          "properties": {
+            "se_zscore": 6.0396,
+            "phase_index": 3,
+            "eccentricity": 0.956,
+            "eq_diameter_um": 2.8479,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 6.0 \u03c3",
+              "zscore": 6.0396
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR06",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7789,
+          "area_um2": 5.88,
+          "centroid_um": [
+            378.5915,
+            924.4472
+          ],
+          "properties": {
+            "se_zscore": 6.0367,
+            "phase_index": 3,
+            "eccentricity": 0.6434,
+            "eq_diameter_um": 2.7362,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 6.0 \u03c3",
+              "zscore": 6.0367
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR07",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.9016,
+          "area_um2": 2.45,
+          "centroid_um": [
+            379.1515,
+            645.1939
+          ],
+          "properties": {
+            "se_zscore": 9.274,
+            "phase_index": 3,
+            "eccentricity": 0.8165,
+            "eq_diameter_um": 1.7662,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 9.3 \u03c3",
+              "zscore": 9.274
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR08",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7584,
+          "area_um2": 6.37,
+          "centroid_um": [
+            401.7454,
+            879.3062
+          ],
+          "properties": {
+            "se_zscore": 5.6811,
+            "phase_index": 3,
+            "eccentricity": 0.9215,
+            "eq_diameter_um": 2.8479,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 5.7 \u03c3",
+              "zscore": 5.6811
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR09",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.8755,
+          "area_um2": 2.94,
+          "centroid_um": [
+            -177.5585,
+            465.0139
+          ],
+          "properties": {
+            "se_zscore": 8.3327,
+            "phase_index": 3,
+            "eccentricity": 1.0,
+            "eq_diameter_um": 1.9348,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 8.3 \u03c3",
+              "zscore": 8.3327
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR10",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.8348,
+          "area_um2": 3.92,
+          "centroid_um": [
+            -267.3335,
+            597.7514
+          ],
+          "properties": {
+            "se_zscore": 7.203,
+            "phase_index": 3,
+            "eccentricity": 0.9419,
+            "eq_diameter_um": 2.2341,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 7.2 \u03c3",
+              "zscore": 7.203
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR11",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.799,
+          "area_um2": 4.9,
+          "centroid_um": [
+            415.2015,
+            844.8339
+          ],
+          "properties": {
+            "se_zscore": 6.4176,
+            "phase_index": 3,
+            "eccentricity": 0.9303,
+            "eq_diameter_um": 2.4978,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 6.4 \u03c3",
+              "zscore": 6.4176
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR12",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.8303,
+          "area_um2": 3.92,
+          "centroid_um": [
+            -192.9585,
+            465.0139
+          ],
+          "properties": {
+            "se_zscore": 7.0938,
+            "phase_index": 3,
+            "eccentricity": 1.0,
+            "eq_diameter_um": 2.2341,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 7.1 \u03c3",
+              "zscore": 7.0938
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR13",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.8455,
+          "area_um2": 3.43,
+          "centroid_um": [
+            -217.1085,
+            460.1139
+          ],
+          "properties": {
+            "se_zscore": 7.4707,
+            "phase_index": 3,
+            "eccentricity": 1.0,
+            "eq_diameter_um": 2.0898,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 7.5 \u03c3",
+              "zscore": 7.4707
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR14",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.7455,
+          "area_um2": 6.37,
+          "centroid_um": [
+            -264.0623,
+            1037.9369
+          ],
+          "properties": {
+            "se_zscore": 5.4736,
+            "phase_index": 3,
+            "eccentricity": 0.9305,
+            "eq_diameter_um": 2.8479,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 5.5 \u03c3",
+              "zscore": 5.4736
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SR15",
+          "kind": "se_bright_spot",
+          "source": "se_relief",
+          "method": "detect.se_relief",
+          "confidence": 0.8048,
+          "area_um2": 4.41,
+          "centroid_um": [
+            -268.0529,
+            594.3583
+          ],
+          "properties": {
+            "se_zscore": 6.5354,
+            "phase_index": 3,
+            "eccentricity": 0.8343,
+            "eq_diameter_um": 2.3696,
+            "height_hypothesis": "higher",
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {
+            "se_residual": {
+              "verdict": "brighter than SE phase 4 around it by 6.5 \u03c3",
+              "zscore": 6.5354
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SB01",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 96.04,
+          "centroid_um": [
+            24.3915,
+            494.4139
+          ],
+          "properties": {
+            "phase_a": 0,
+            "phase_b": 1,
+            "share_a": 0.5,
+            "share_b": 0.5,
+            "n_phases": 4,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SB02",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 96.04,
+          "centroid_um": [
+            122.3915,
+            485.3139
+          ],
+          "properties": {
+            "phase_a": 0,
+            "phase_b": 3,
+            "share_a": 0.5,
+            "share_b": 0.5,
+            "n_phases": 4,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SB03",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 96.04,
+          "centroid_um": [
+            93.6915,
+            566.5139
+          ],
+          "properties": {
+            "phase_a": 1,
+            "phase_b": 2,
+            "share_a": 0.5,
+            "share_b": 0.5,
+            "n_phases": 4,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SB04",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 96.04,
+          "centroid_um": [
+            42.5915,
+            484.6139
+          ],
+          "properties": {
+            "phase_a": 1,
+            "phase_b": 3,
+            "share_a": 0.5,
+            "share_b": 0.5,
+            "n_phases": 4,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SB05",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 96.04,
+          "centroid_um": [
+            146.8915,
+            617.6139
+          ],
+          "properties": {
+            "phase_a": 2,
+            "phase_b": 3,
+            "share_a": 0.5,
+            "share_b": 0.5,
+            "n_phases": 4,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-SB06",
+          "kind": "phase_boundary",
+          "source": "se_relief",
+          "method": "detect.se_boundary_steps",
+          "confidence": 1.0,
+          "area_um2": 96.04,
+          "centroid_um": [
+            44.6915,
+            560.2139
+          ],
+          "properties": {
+            "phase_a": 0,
+            "phase_b": 2,
+            "share_a": 0.4133,
+            "share_b": 0.4031,
+            "n_phases": 4,
+            "afm_coverage": 0.0
+          },
+          "survey_evidence": {},
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-texture+split-P01",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6847,
+          "area_um2": 185966.76,
+          "centroid_um": [
+            66.3731,
+            772.6209
+          ],
+          "properties": {
+            "phase_index": 3,
+            "n_phases": 4,
+            "brightness_rank": "4 of 4 (1 = darkest)",
+            "mean_se": 2.7169,
+            "se_rel_to_field": 1.7242,
+            "separation_D": 2.3082,
+            "eq_diameter_um": 486.6007,
+            "interior_depth_um": 78.4,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "brightest phase",
+              "phase_index": 3,
+              "mean_bsd": 2.7169
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-texture+split-P02",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6847,
+          "area_um2": 135170.42,
+          "centroid_um": [
+            82.3551,
+            780.2477
+          ],
+          "properties": {
+            "phase_index": 2,
+            "n_phases": 4,
+            "brightness_rank": "3 of 4 (1 = darkest)",
+            "mean_se": 0.9947,
+            "se_rel_to_field": -0.0026,
+            "separation_D": 2.3082,
+            "eq_diameter_um": 414.8546,
+            "interior_depth_um": 115.4576,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "intermediate phase",
+              "phase_index": 2,
+              "mean_bsd": 0.9947
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-texture+split-P03",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6847,
+          "area_um2": 98752.15,
+          "centroid_um": [
+            65.7665,
+            789.3612
+          ],
+          "properties": {
+            "phase_index": 0,
+            "n_phases": 4,
+            "brightness_rank": "1 of 4 (1 = darkest)",
+            "mean_se": 0.8723,
+            "se_rel_to_field": -0.1254,
+            "separation_D": 2.3082,
+            "eq_diameter_um": 354.5915,
+            "interior_depth_um": 28.1571,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "darkest phase",
+              "phase_index": 0,
+              "mean_bsd": 0.8723
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-texture+split-P04",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6847,
+          "area_um2": 14859.25,
+          "centroid_um": [
+            49.3479,
+            886.9961
+          ],
+          "properties": {
+            "phase_index": 1,
+            "n_phases": 4,
+            "brightness_rank": "2 of 4 (1 = darkest)",
+            "mean_se": 0.9253,
+            "se_rel_to_field": -0.0722,
+            "separation_D": 2.3082,
+            "eq_diameter_um": 137.5478,
+            "interior_depth_um": 13.8062,
+            "largest_region_of_phase": true
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "intermediate phase",
+              "phase_index": 1,
+              "mean_bsd": 0.9253
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-texture+split-P05",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6847,
+          "area_um2": 5330.22,
+          "centroid_um": [
+            212.2426,
+            632.5114
+          ],
+          "properties": {
+            "phase_index": 1,
+            "n_phases": 4,
+            "brightness_rank": "2 of 4 (1 = darkest)",
+            "mean_se": 0.9378,
+            "se_rel_to_field": -0.0596,
+            "separation_D": 2.3082,
+            "eq_diameter_um": 82.3811,
+            "interior_depth_um": 14.3628,
+            "largest_region_of_phase": false
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "intermediate phase",
+              "phase_index": 1,
+              "mean_bsd": 0.9378
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        },
+        {
+          "id": "wire-wire11-texture+split-P12",
+          "kind": "phase",
+          "source": "composition:se-texture+split",
+          "method": "detect.se_phases",
+          "confidence": 0.6847,
+          "area_um2": 965.3,
+          "centroid_um": [
+            55.0597,
+            494.4288
+          ],
+          "properties": {
+            "phase_index": 1,
+            "n_phases": 4,
+            "brightness_rank": "2 of 4 (1 = darkest)",
+            "mean_se": 0.8913,
+            "se_rel_to_field": -0.1063,
+            "separation_D": 2.3082,
+            "eq_diameter_um": 35.0579,
+            "interior_depth_um": 9.1,
+            "largest_region_of_phase": false
+          },
+          "survey_evidence": {
+            "se_phase": {
+              "verdict": "intermediate phase",
+              "phase_index": 1,
+              "mean_bsd": 0.8913
+            }
+          },
+          "reference_evidence": {},
+          "flags": []
+        }
+      ]
+    }
+  }
+}

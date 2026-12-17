@@ -26,14 +26,14 @@
     "recall": 0.4214876033057851,
     "n_ref_features": 121,
     "n_ref_found": 51,
-    "ref_noise_sigma_nm": 4.55446494743228,
+    "ref_noise_sigma_nm": 4.5546190813183784,
     "threshold_k": 3.0,
     "min_area_um2": 0.05,
     "note": "precision: survey features inside the reference field confirmed with the same sign; recall: reference relief features (same robust threshold) overlapped by a same-sign survey feature."
   },
   "afm_key": "afm_topography_trace_processed",
   "calibration_after_afm": {
-    "gain": 1.0631850985662847,
+    "gain": 1.0631807070815522,
     "transferable": false
   },
   "material": "polymer",
@@ -423,7 +423,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 75.61903202406843
+        "relief_nm_if_calibrated": 75.61871967975033
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -506,7 +506,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 52.18115497448833
+        "relief_nm_if_calibrated": 52.180939440292356
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -589,7 +589,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 37.65060848278721
+        "relief_nm_if_calibrated": 37.650452966995516
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -672,7 +672,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 42.00302653577223
+        "relief_nm_if_calibrated": 42.00285304232316
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -755,7 +755,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 46.03377253171002
+        "relief_nm_if_calibrated": 46.033582389269604
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -838,7 +838,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 55.82077860504512
+        "relief_nm_if_calibrated": 55.82054803738825
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -921,7 +921,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 49.26455837135428
+        "relief_nm_if_calibrated": 49.26435488415696
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1004,7 +1004,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 43.099273939497174
+        "relief_nm_if_calibrated": 43.09909591799956
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1087,7 +1087,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.47768595041322315,
         "validated": null,
-        "relief_nm_if_calibrated": 45.37930355217762
+        "relief_nm_if_calibrated": 45.37911611302051
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1103,8 +1103,8 @@
           "verdict": "not covered (48% of feature)"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -7.309175491333008,
-          "level_percentile_in_field": 0.008321996259562172,
+          "zscore_vs_ring": -7.31063175201416,
+          "level_percentile_in_field": 0.008312464554937457,
           "verdict": "locally lower, sits below 99% of the field"
         }
       },
@@ -1172,7 +1172,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 49.738470338698455
+        "relief_nm_if_calibrated": 49.73826489400834
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1185,12 +1185,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 48.12932759523392,
+          "relief_nm": 48.12876507639885,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.4886176586151123,
-          "level_percentile_in_field": 0.0018606607257214043,
+          "zscore_vs_ring": -2.4844682216644287,
+          "level_percentile_in_field": 0.0018606666539223746,
           "verdict": "locally lower, sits below 100% of the field"
         }
       },
@@ -1246,7 +1246,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 42.06288504433905
+        "relief_nm_if_calibrated": 42.06271130364448
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1259,12 +1259,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 39.530154317617416,
+          "relief_nm": 39.529863744974136,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -3.0377707481384277,
-          "level_percentile_in_field": 0.007507957192059057,
+          "zscore_vs_ring": -3.0335655212402344,
+          "level_percentile_in_field": 0.00749523682080888,
           "verdict": "locally lower, sits below 99% of the field"
         }
       },
@@ -1320,7 +1320,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 26.49867916329086
+        "relief_nm_if_calibrated": 26.498569710529402
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1403,7 +1403,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 27.8397506655073
+        "relief_nm_if_calibrated": 27.839635673451664
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1486,7 +1486,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 35.43029948387779
+        "relief_nm_if_calibrated": 35.43015313906966
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1569,7 +1569,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 33.31149930546193
+        "relief_nm_if_calibrated": 33.311361712355314
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1652,7 +1652,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 36.86959263799958
+        "relief_nm_if_calibrated": 36.86944034819287
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1710,7 +1710,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 38.19311094385603
+        "relief_nm_if_calibrated": 38.19295318725859
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1768,7 +1768,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 39.32647638202799
+        "relief_nm_if_calibrated": 39.326313944066015
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1781,12 +1781,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 43.3962307870388,
+          "relief_nm": 43.39787736535072,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -4.224090576171875,
-          "level_percentile_in_field": 0.007756470097206779,
+          "zscore_vs_ring": -4.214885234832764,
+          "level_percentile_in_field": 0.00775968088292456,
           "verdict": "locally lower, sits below 99% of the field"
         }
       },
@@ -1829,7 +1829,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 31.591701774434345
+        "relief_nm_if_calibrated": 31.591571284949303
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1887,7 +1887,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 33.66573278510071
+        "relief_nm_if_calibrated": 33.665593728833144
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -1945,7 +1945,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 34.1249751796089
+        "relief_nm_if_calibrated": 34.124834226441195
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2003,7 +2003,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 28.895548253174848
+        "relief_nm_if_calibrated": 28.895428900148584
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2016,12 +2016,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 38.959044963121414,
+          "relief_nm": 38.960155099630356,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -3.6171605587005615,
-          "level_percentile_in_field": 0.015293101855244419,
+          "zscore_vs_ring": -3.6215083599090576,
+          "level_percentile_in_field": 0.015302708799296514,
           "verdict": "locally lower, sits below 98% of the field"
         }
       },
@@ -2064,7 +2064,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 32.925209341528
+        "relief_nm_if_calibrated": 32.925073343991606
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2077,12 +2077,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 54.89179119467735,
+          "relief_nm": 54.89309877157211,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.696833848953247,
-          "level_percentile_in_field": 0.024355857735919993,
+          "zscore_vs_ring": -1.6939512491226196,
+          "level_percentile_in_field": 0.024384609992799473,
           "verdict": "no local contrast, sits below 98% of the field"
         }
       },
@@ -2125,7 +2125,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.5038713519952353,
         "validated": null,
-        "relief_nm_if_calibrated": 23.15188324308252
+        "relief_nm_if_calibrated": 23.151787614257465
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2141,8 +2141,8 @@
           "verdict": "not covered (50% of feature)"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.976548433303833,
-          "level_percentile_in_field": 0.03116128806150376,
+          "zscore_vs_ring": -1.9781224727630615,
+          "level_percentile_in_field": 0.031161387343643463,
           "verdict": "no local contrast, sits below 97% of the field"
         }
       },
@@ -2185,7 +2185,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 33.32989203778462
+        "relief_nm_if_calibrated": 33.329754368706844
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2243,7 +2243,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 23.526750245475796
+        "relief_nm_if_calibrated": 23.52665306826305
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2256,12 +2256,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 15.705090016126633,
+          "relief_nm": 15.706272795796394,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.7024997472763062,
-          "level_percentile_in_field": 0.05519853950877283,
+          "zscore_vs_ring": -1.6975041627883911,
+          "level_percentile_in_field": 0.05513180784156296,
           "verdict": "no local contrast, sits below 94% of the field"
         }
       },
@@ -2302,7 +2302,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 29.408541227941598
+        "relief_nm_if_calibrated": 29.408419755998487
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2360,7 +2360,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 34.67569049248663
+        "relief_nm_if_calibrated": 34.67554726459001
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2418,7 +2418,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 28.72040361172192
+        "relief_nm_if_calibrated": 28.720284982130384
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2476,7 +2476,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 29.312515753445883
+        "relief_nm_if_calibrated": 29.312394678135878
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2534,7 +2534,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 28.38274589768465
+        "relief_nm_if_calibrated": 28.38262866278788
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2592,7 +2592,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.8083462132921174,
         "validated": true,
-        "relief_nm_if_calibrated": 31.93610416627815
+        "relief_nm_if_calibrated": 31.935972254239456
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2605,12 +2605,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 53.771257400512695,
+          "relief_nm": 53.771425038576126,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -3.0427494049072266,
-          "level_percentile_in_field": 0.02098181713910669,
+          "zscore_vs_ring": -3.049384355545044,
+          "level_percentile_in_field": 0.02103286115730917,
           "verdict": "locally lower, sits below 98% of the field"
         }
       },
@@ -2653,7 +2653,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 28.46952633726756
+        "relief_nm_if_calibrated": 28.469408743924294
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2711,7 +2711,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 31.575862123698677
+        "relief_nm_if_calibrated": 31.57573169963929
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2769,7 +2769,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 31.50175989387116
+        "relief_nm_if_calibrated": 31.501629775890944
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2782,12 +2782,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 41.89435392618179,
+          "relief_nm": 41.89295321702957,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.520286798477173,
-          "level_percentile_in_field": 0.02223075379061832,
+          "zscore_vs_ring": -2.5179617404937744,
+          "level_percentile_in_field": 0.02223719676549865,
           "verdict": "locally lower, sits below 98% of the field"
         }
       },
@@ -2830,7 +2830,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 33.84107615728876
+        "relief_nm_if_calibrated": 33.84093637676562
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2843,12 +2843,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 40.88122770190239,
+          "relief_nm": 40.88124260306358,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -3.499500274658203,
-          "level_percentile_in_field": 0.00689623311784928,
+          "zscore_vs_ring": -3.504382371902466,
+          "level_percentile_in_field": 0.0068930690167141396,
           "verdict": "locally lower, sits below 99% of the field"
         }
       },
@@ -2891,7 +2891,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 32.75564132784657
+        "relief_nm_if_calibrated": 32.75550603071064
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -2949,7 +2949,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 30.241594107363454
+        "relief_nm_if_calibrated": 30.241469194496457
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3007,7 +3007,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 31.504426535878252
+        "relief_nm_if_calibrated": 31.504296406883476
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3065,7 +3065,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 29.961748786467023
+        "relief_nm_if_calibrated": 29.961625029500777
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3123,7 +3123,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 26.289867913015307
+        "relief_nm_if_calibrated": 26.289759322748463
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3181,7 +3181,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.23783615360342
+        "relief_nm_if_calibrated": 16.237769083241304
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3237,7 +3237,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 27.560702295416032
+        "relief_nm_if_calibrated": 27.56058845596934
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3295,7 +3295,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 24.744975735412634
+        "relief_nm_if_calibrated": 24.744873526321015
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3353,7 +3353,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 27.08746560699837
+        "relief_nm_if_calibrated": 27.087353722255237
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3411,7 +3411,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 27.55829319221875
+        "relief_nm_if_calibrated": 27.558179362722857
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3469,7 +3469,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 28.849669843464987
+        "relief_nm_if_calibrated": 28.849550679939437
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3482,12 +3482,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 38.35713863372803,
+          "relief_nm": 38.35642710328102,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.6701443195343018,
-          "level_percentile_in_field": 0.013542360299107584,
+          "zscore_vs_ring": -1.6691960096359253,
+          "level_percentile_in_field": 0.013542403446056596,
           "verdict": "no local contrast, sits below 99% of the field"
         }
       },
@@ -3530,7 +3530,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 24.0306523030427
+        "relief_nm_if_calibrated": 24.030553044463133
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3588,7 +3588,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 26.5347609589047
+        "relief_nm_if_calibrated": 26.534651357107432
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3646,7 +3646,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 26.202389887994798
+        "relief_nm_if_calibrated": 26.202281659055828
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3704,7 +3704,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 27.869026947375282
+        "relief_nm_if_calibrated": 27.868911834394
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3762,7 +3762,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 25.481275136931515
+        "relief_nm_if_calibrated": 25.48116988655613
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3775,12 +3775,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 28.673874214291573,
+          "relief_nm": 28.675058856606483,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.6017234325408936,
-          "level_percentile_in_field": 0.030516110326985636,
+          "zscore_vs_ring": -1.5989004373550415,
+          "level_percentile_in_field": 0.030563998649105032,
           "verdict": "no local contrast, sits below 97% of the field"
         }
       },
@@ -3823,7 +3823,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 21.081301630175904
+        "relief_nm_if_calibrated": 21.081214553885637
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3836,12 +3836,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 29.94672954082489,
+          "relief_nm": 29.945962131023407,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.8174076080322266,
-          "level_percentile_in_field": 0.025878795795671417,
+          "zscore_vs_ring": -2.817979097366333,
+          "level_percentile_in_field": 0.025933041489043095,
           "verdict": "locally lower, sits below 97% of the field"
         }
       },
@@ -3884,7 +3884,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 22.148649934856685
+        "relief_nm_if_calibrated": 22.148558449885567
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3940,7 +3940,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -18.123032408604015
+        "relief_nm_if_calibrated": -18.122957551441104
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -3998,7 +3998,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 24.295791549539558
+        "relief_nm_if_calibrated": 24.29569119580266
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4011,12 +4011,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 28.018472716212273,
+          "relief_nm": 28.017496690154076,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.393873453140259,
-          "level_percentile_in_field": 0.020860746749419342,
+          "zscore_vs_ring": -2.393465518951416,
+          "level_percentile_in_field": 0.020873557505432253,
           "verdict": "locally lower, sits below 98% of the field"
         }
       },
@@ -4059,7 +4059,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 21.623725004523596
+        "relief_nm_if_calibrated": 21.623635687754252
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4117,7 +4117,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 17.32753558239232
+        "relief_nm_if_calibrated": 17.327464011028063
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4173,7 +4173,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 24.925502329631207
+        "relief_nm_if_calibrated": 24.92539937487471
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4231,7 +4231,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 18.691836274107807
+        "relief_nm_if_calibrated": 18.691759067501234
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4287,7 +4287,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 25.22316244142673
+        "relief_nm_if_calibrated": 25.223058257185514
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4345,7 +4345,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 18.048597608974855
+        "relief_nm_if_calibrated": 18.048523059264788
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4358,12 +4358,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 37.966206669807434,
+          "relief_nm": 37.96694800257683,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.027667999267578,
-          "level_percentile_in_field": 0.06950714793208589,
+          "zscore_vs_ring": -2.027622938156128,
+          "level_percentile_in_field": 0.0695551604824989,
           "verdict": "locally lower, sits below 93% of the field"
         }
       },
@@ -4404,7 +4404,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.9476082004555809,
         "validated": true,
-        "relief_nm_if_calibrated": 20.890674242164685
+        "relief_nm_if_calibrated": 20.89058795326061
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4417,12 +4417,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 24.78259988129139,
+          "relief_nm": 24.78254772722721,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.025437355041504,
-          "level_percentile_in_field": 0.02642042648637799,
+          "zscore_vs_ring": -2.0226898193359375,
+          "level_percentile_in_field": 0.026439627102011684,
           "verdict": "locally lower, sits below 97% of the field"
         }
       },
@@ -4465,7 +4465,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 17.068625936082373
+        "relief_nm_if_calibrated": 17.06855543414409
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4478,12 +4478,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -1.9885008223354816,
+          "relief_nm": -1.9884055946022272,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -3.1570863723754883,
-          "level_percentile_in_field": 0.03829328983295472,
+          "zscore_vs_ring": -3.1569104194641113,
+          "level_percentile_in_field": 0.03825836503476006,
           "verdict": "locally lower, sits below 96% of the field"
         }
       },
@@ -4524,7 +4524,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.58407984654414
+        "relief_nm_if_calibrated": 16.584011346022876
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4580,7 +4580,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 23.891019627238602
+        "relief_nm_if_calibrated": 23.89092094541163
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4638,7 +4638,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 21.46134779887041
+        "relief_nm_if_calibrated": 21.46125915279991
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4696,7 +4696,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 17.86924312052062
+        "relief_nm_if_calibrated": 17.869169311634046
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4752,7 +4752,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 15.705539935288748
+        "relief_nm_if_calibrated": 15.705475063575502
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4765,12 +4765,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 5.286187399178743,
+          "relief_nm": 5.286321509629488,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.8118252754211426,
-          "level_percentile_in_field": 0.03487942345006005,
+          "zscore_vs_ring": -2.8107750415802,
+          "level_percentile_in_field": 0.03484448777503776,
           "verdict": "locally lower, sits below 97% of the field"
         }
       },
@@ -4811,7 +4811,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 15.942539518050683
+        "relief_nm_if_calibrated": 15.942473667410955
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4867,7 +4867,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 16.59938718281071
+        "relief_nm_if_calibrated": 16.599318619062515
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4880,12 +4880,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 7.243701722472906,
+          "relief_nm": 7.243807427585125,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.14721417427063,
-          "level_percentile_in_field": 0.07309784080518181,
+          "zscore_vs_ring": -2.147919178009033,
+          "level_percentile_in_field": 0.07310125977327904,
           "verdict": "locally lower, sits below 93% of the field"
         }
       },
@@ -4926,7 +4926,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 20.941616229891057
+        "relief_nm_if_calibrated": 20.941529730571162
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4982,7 +4982,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 15.331959613012202
+        "relief_nm_if_calibrated": 15.331896284372014
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -4995,12 +4995,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -6.726846098899841,
+          "relief_nm": -6.726836785674095,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.4516873359680176,
-          "level_percentile_in_field": 0.03374518506246276,
+          "zscore_vs_ring": -2.4512217044830322,
+          "level_percentile_in_field": 0.03376440901531227,
           "verdict": "locally lower, sits below 97% of the field"
         }
       },
@@ -5041,7 +5041,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 21.53132535201167
+        "relief_nm_if_calibrated": 21.531236416898977
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5054,12 +5054,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 26.301013305783272,
+          "relief_nm": 26.29801630973816,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.4535679817199707,
-          "level_percentile_in_field": 0.01644008449438775,
+          "zscore_vs_ring": -2.451235771179199,
+          "level_percentile_in_field": 0.01642420650851,
           "verdict": "locally lower, sits below 98% of the field"
         }
       },
@@ -5100,7 +5100,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.467976484206428
+        "relief_nm_if_calibrated": 16.46790846324996
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5156,7 +5156,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 16.25459037129361
+        "relief_nm_if_calibrated": 16.254523231728218
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5169,12 +5169,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 4.0454743430018425,
+          "relief_nm": 4.0457407012581825,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.131120204925537,
-          "level_percentile_in_field": 0.05213036094906441,
+          "zscore_vs_ring": -2.1301333904266357,
+          "level_percentile_in_field": 0.052120968821089256,
           "verdict": "locally lower, sits below 95% of the field"
         }
       },
@@ -5215,7 +5215,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 15.31252962792402
+        "relief_nm_if_calibrated": 15.312466379539362
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5228,12 +5228,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 5.57579193264246,
+          "relief_nm": 5.5757747031748295,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.971466064453125,
-          "level_percentile_in_field": 0.04762208196465382,
+          "zscore_vs_ring": -1.9715983867645264,
+          "level_percentile_in_field": 0.047603117253859926,
           "verdict": "no local contrast, sits below 95% of the field"
         }
       },
@@ -5274,7 +5274,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.379554488194053
+        "relief_nm_if_calibrated": 16.379486832464533
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5330,7 +5330,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -15.328759642603691
+        "relief_nm_if_calibrated": -15.328696327180976
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5386,7 +5386,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.863918069914313
+        "relief_nm_if_calibrated": 16.863848413521616
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5442,7 +5442,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 15.624410140536837
+        "relief_nm_if_calibrated": 15.624345603930106
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5498,7 +5498,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 18.78503693315418
+        "relief_nm_if_calibrated": 18.7849593415824
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5556,7 +5556,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.638487698846019
+        "relief_nm_if_calibrated": -14.638427234590713
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5612,7 +5612,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 21.338359836065717
+        "relief_nm_if_calibrated": 21.33827169799685
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5625,12 +5625,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 18.88166554272175,
+          "relief_nm": 18.879972398281097,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -4.287777900695801,
-          "level_percentile_in_field": 0.009693596332204405,
+          "zscore_vs_ring": -4.291300296783447,
+          "level_percentile_in_field": 0.009706371508860468,
           "verdict": "locally lower, sits below 99% of the field"
         }
       },
@@ -5673,7 +5673,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 15.58851592240258
+        "relief_nm_if_calibrated": 15.588451534056874
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5686,12 +5686,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -2.8113361913710833,
+          "relief_nm": -2.8110083658248186,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.032937526702881,
-          "level_percentile_in_field": 0.04940468414965574,
+          "zscore_vs_ring": -2.031123161315918,
+          "level_percentile_in_field": 0.049395283337475226,
           "verdict": "locally lower, sits below 95% of the field"
         }
       },
@@ -5732,7 +5732,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.563265306122449,
         "validated": null,
-        "relief_nm_if_calibrated": 16.053202119548068
+        "relief_nm_if_calibrated": 16.0531358118166
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5748,8 +5748,8 @@
           "verdict": "not covered (56% of feature)"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.5733649730682373,
-          "level_percentile_in_field": 0.059947366241114866,
+          "zscore_vs_ring": -1.5715774297714233,
+          "level_percentile_in_field": 0.0598296725354132,
           "verdict": "no local contrast, sits below 94% of the field"
         }
       },
@@ -5790,7 +5790,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 15.67141097332725
+        "relief_nm_if_calibrated": 15.671346242583638
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5846,7 +5846,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.593452880828135
+        "relief_nm_if_calibrated": -14.59339260258909
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5904,7 +5904,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.290478505833935
+        "relief_nm_if_calibrated": 16.290411218032645
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5960,7 +5960,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 16.256552330336852
+        "relief_nm_if_calibrated": 16.25648518266759
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -5973,12 +5973,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 5.7817492634058,
+          "relief_nm": 5.781867541372776,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.5115795135498047,
-          "level_percentile_in_field": 0.05993940108389859,
+          "zscore_vs_ring": -1.5110598802566528,
+          "level_percentile_in_field": 0.0599587084934335,
           "verdict": "no local contrast, sits below 94% of the field"
         }
       },
@@ -6019,7 +6019,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -16.41940101451981
+        "relief_nm_if_calibrated": -16.41933319420426
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6077,7 +6077,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 15.478977771850392
+        "relief_nm_if_calibrated": 15.478913835951882
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6133,7 +6133,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.05591397849462366,
         "validated": null,
-        "relief_nm_if_calibrated": -15.49423035577157
+        "relief_nm_if_calibrated": -15.494166356872281
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6149,8 +6149,8 @@
           "verdict": "not covered (6% of feature)"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": 0.2695716917514801,
-          "level_percentile_in_field": 0.5384382556942909,
+          "zscore_vs_ring": 0.26737338304519653,
+          "level_percentile_in_field": 0.5376004409525085,
           "verdict": "no local contrast"
         }
       },
@@ -6193,7 +6193,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 20.691973925005
+        "relief_nm_if_calibrated": 20.691888456832338
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6249,7 +6249,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 22.71157704862165
+        "relief_nm_if_calibrated": 22.711483238480785
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6262,12 +6262,12 @@
           "verdict": "darker (lower Z)"
         },
         "afm": {
-          "relief_nm": 33.624425530433655,
+          "relief_nm": 33.624038100242615,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.2652177810668945,
-          "level_percentile_in_field": 0.007257851255468081,
+          "zscore_vs_ring": -2.2622692584991455,
+          "level_percentile_in_field": 0.007261060452549814,
           "verdict": "locally lower, sits below 99% of the field"
         }
       },
@@ -6310,7 +6310,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -15.970553454177667
+        "relief_nm_if_calibrated": -15.970487487826409
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6368,7 +6368,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.258384749941477
+        "relief_nm_if_calibrated": 14.25832585570093
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6424,7 +6424,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 14.995140421005297
+        "relief_nm_if_calibrated": 14.995078483596364
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6437,12 +6437,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -5.291616544127464,
+          "relief_nm": -5.291365087032318,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.9767577648162842,
-          "level_percentile_in_field": 0.06111505828902051,
+          "zscore_vs_ring": -1.9778071641921997,
+          "level_percentile_in_field": 0.061089764421759604,
           "verdict": "no local contrast, sits below 94% of the field"
         }
       },
@@ -6483,7 +6483,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.30449737801774
+        "relief_nm_if_calibrated": 14.30443829330904
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6539,7 +6539,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.45176293634252
+        "relief_nm_if_calibrated": -14.451703243353615
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6597,7 +6597,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 21.118673147703444
+        "relief_nm_if_calibrated": 21.11858591705017
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6655,7 +6655,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 18.63613894379084
+        "relief_nm_if_calibrated": 18.63606196724202
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6711,7 +6711,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 14.320661487096475
+        "relief_nm_if_calibrated": 14.320602335621944
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6724,12 +6724,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 1.5619019977748394,
+          "relief_nm": 1.562032150104642,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.545446515083313,
-          "level_percentile_in_field": 0.04227746147253454,
+          "zscore_vs_ring": -1.545042872428894,
+          "level_percentile_in_field": 0.042204316491751256,
           "verdict": "no local contrast, sits below 96% of the field"
         }
       },
@@ -6770,7 +6770,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 18.463800867005457
+        "relief_nm_if_calibrated": 18.46372460229885
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6826,7 +6826,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.007389162561576354,
         "validated": null,
-        "relief_nm_if_calibrated": -14.406165385885878
+        "relief_nm_if_calibrated": -14.406105881237597
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6884,7 +6884,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.75278930344738
+        "relief_nm_if_calibrated": 14.752728367069437
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6940,7 +6940,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 15.291987359078506
+        "relief_nm_if_calibrated": 15.291924195543665
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -6996,7 +6996,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.26037712695438
+        "relief_nm_if_calibrated": -14.260318224484324
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7054,7 +7054,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 17.573438504874513
+        "relief_nm_if_calibrated": 17.57336591780854
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7110,7 +7110,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.30260310854147
+        "relief_nm_if_calibrated": 16.302535770659524
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7166,7 +7166,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": -13.815348035737223
+        "relief_nm_if_calibrated": -13.815290971459277
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7179,12 +7179,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -35.44124960899353,
+          "relief_nm": -35.44218838214874,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": 0.35055333375930786,
-          "level_percentile_in_field": 0.5912026431577706,
+          "zscore_vs_ring": 0.3514789044857025,
+          "level_percentile_in_field": 0.5923626643217169,
           "verdict": "no local contrast"
         }
       },
@@ -7225,7 +7225,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.7113854990242
+        "relief_nm_if_calibrated": -13.71132886416338
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7283,7 +7283,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 13.925568562742177
+        "relief_nm_if_calibrated": 13.92551104319848
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7296,12 +7296,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -6.097408477216959,
+          "relief_nm": -6.097585428506136,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.663651943206787,
-          "level_percentile_in_field": 0.040418393778256394,
+          "zscore_vs_ring": -1.663933277130127,
+          "level_percentile_in_field": 0.040434452919398726,
           "verdict": "no local contrast, sits below 96% of the field"
         }
       },
@@ -7342,7 +7342,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.835724911664931
+        "relief_nm_if_calibrated": -14.835663632721563
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7400,7 +7400,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": -13.947575963793108
+        "relief_nm_if_calibrated": -13.947518353347869
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7413,13 +7413,13 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -41.45912081003189,
+          "relief_nm": -41.45880416035652,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": 1.4588158130645752,
-          "level_percentile_in_field": 0.9245779263191096,
-          "verdict": "no local contrast, sits above 92% of the field"
+          "zscore_vs_ring": 1.4568514823913574,
+          "level_percentile_in_field": 0.9251225045082934,
+          "verdict": "no local contrast, sits above 93% of the field"
         }
       },
       "confidence": 0.746615469455719,
@@ -7459,7 +7459,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.032641965768672
+        "relief_nm_if_calibrated": -13.032588134457178
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7515,7 +7515,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.748652459573258
+        "relief_nm_if_calibrated": 14.748591540282543
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7571,7 +7571,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.612742943255869
+        "relief_nm_if_calibrated": 14.612682585339245
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7627,7 +7627,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 14.739919460483108
+        "relief_nm_if_calibrated": 14.739858577264037
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7640,12 +7640,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -3.7958144675940275,
+          "relief_nm": -3.7954961881041527,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.3069229125976562,
-          "level_percentile_in_field": 0.04403138909155789,
+          "zscore_vs_ring": -1.3076791763305664,
+          "level_percentile_in_field": 0.04400285472144164,
           "verdict": "no local contrast, sits below 96% of the field"
         }
       },
@@ -7686,7 +7686,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 14.095043294649983
+        "relief_nm_if_calibrated": 14.094985075091117
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7699,12 +7699,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -6.974290125072002,
+          "relief_nm": -6.974412128329277,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.2041454315185547,
-          "level_percentile_in_field": 0.04744047638012279,
+          "zscore_vs_ring": -2.2042157649993896,
+          "level_percentile_in_field": 0.04744062752894548,
           "verdict": "locally lower, sits below 95% of the field"
         }
       },
@@ -7745,7 +7745,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 13.163142153147719
+        "relief_nm_if_calibrated": 13.163087782805363
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7758,12 +7758,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -6.464510224759579,
+          "relief_nm": -6.464347708970308,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.9849451780319214,
-          "level_percentile_in_field": 0.038732966511293,
+          "zscore_vs_ring": -1.9847460985183716,
+          "level_percentile_in_field": 0.03872671777127819,
           "verdict": "no local contrast, sits below 96% of the field"
         }
       },
@@ -7804,7 +7804,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.611092261435509
+        "relief_nm_if_calibrated": 14.611031910337024
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7860,7 +7860,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": -14.042287381999396
+        "relief_nm_if_calibrated": -14.042229380348761
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7873,12 +7873,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -37.130504846572876,
+          "relief_nm": -37.13052719831467,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": 0.2089615911245346,
-          "level_percentile_in_field": 0.36166592856209795,
+          "zscore_vs_ring": 0.20909546315670013,
+          "level_percentile_in_field": 0.3631342674899479,
           "verdict": "no local contrast, sits below 64% of the field"
         }
       },
@@ -7919,7 +7919,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 16.24121863182991
+        "relief_nm_if_calibrated": 16.241151547496468
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -7975,7 +7975,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 13.972740750095022
+        "relief_nm_if_calibrated": 13.972683035706664
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8031,7 +8031,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.785590136016246
+        "relief_nm_if_calibrated": -13.785533194653269
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8089,7 +8089,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 14.141119421162651
+        "relief_nm_if_calibrated": 14.141061011286402
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8102,12 +8102,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -4.977640230208635,
+          "relief_nm": -4.978701006621122,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.3679909706115723,
-          "level_percentile_in_field": 0.031843105519216736,
+          "zscore_vs_ring": -1.3694912195205688,
+          "level_percentile_in_field": 0.0318463930467142,
           "verdict": "no local contrast, sits below 97% of the field"
         }
       },
@@ -8148,7 +8148,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 13.042789400448134
+        "relief_nm_if_calibrated": 13.042735527222675
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8204,7 +8204,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 16.940124209310163
+        "relief_nm_if_calibrated": 16.940054238148104
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8217,12 +8217,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 30.877113342285156,
+          "relief_nm": 30.875490978360176,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.5424916744232178,
-          "level_percentile_in_field": 0.03195780378313107,
+          "zscore_vs_ring": -1.5416325330734253,
+          "level_percentile_in_field": 0.03218411678869326,
           "verdict": "no local contrast, sits below 97% of the field"
         }
       },
@@ -8263,7 +8263,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.297718348461562
+        "relief_nm_if_calibrated": -13.297663422252397
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8319,7 +8319,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.419510763109207
+        "relief_nm_if_calibrated": -14.419451203337863
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8377,7 +8377,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": true,
-        "relief_nm_if_calibrated": 13.380857757075853
+        "relief_nm_if_calibrated": 13.380802487459464
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8390,12 +8390,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 3.259365912526846,
+          "relief_nm": 3.259612713009119,
           "verdict": "confirms"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.5132039785385132,
-          "level_percentile_in_field": 0.06022136764935466,
+          "zscore_vs_ring": -1.5135339498519897,
+          "level_percentile_in_field": 0.06016102413131719,
           "verdict": "no local contrast, sits below 94% of the field"
         }
       },
@@ -8436,7 +8436,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 13.31017957670003
+        "relief_nm_if_calibrated": 13.310124599019776
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8492,7 +8492,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.363680729607351
+        "relief_nm_if_calibrated": -13.363625530940654
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8550,7 +8550,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 13.32303623854411
+        "relief_nm_if_calibrated": 13.322981207759433
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8606,7 +8606,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 13.465381183309796
+        "relief_nm_if_calibrated": 13.465325564569499
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8619,12 +8619,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 1.1612733360379934,
+          "relief_nm": 1.1621112935245037,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.1005520820617676,
-          "level_percentile_in_field": 0.06336282565545279,
+          "zscore_vs_ring": -2.0999703407287598,
+          "level_percentile_in_field": 0.06344267935998164,
           "verdict": "locally lower, sits below 94% of the field"
         }
       },
@@ -8665,7 +8665,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -12.82058714599476
+        "relief_nm_if_calibrated": -12.820534190575435
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8721,7 +8721,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.38261388785771
+        "relief_nm_if_calibrated": -13.382558610987624
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8779,7 +8779,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -12.968098075941484
+        "relief_nm_if_calibrated": -12.968044511228447
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8835,7 +8835,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -12.981856123619904
+        "relief_nm_if_calibrated": -12.981802502079267
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8891,7 +8891,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 14.236737294864886
+        "relief_nm_if_calibrated": 14.236678490039127
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -8904,12 +8904,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -2.731539309024811,
+          "relief_nm": -2.731083193793893,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -2.007441997528076,
-          "level_percentile_in_field": 0.0674983352821418,
+          "zscore_vs_ring": -2.006950855255127,
+          "level_percentile_in_field": 0.06753359714018084,
           "verdict": "locally lower, sits below 93% of the field"
         }
       },
@@ -8950,7 +8950,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.043471654951595
+        "relief_nm_if_calibrated": 14.043413648409322
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9006,7 +9006,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 13.18631456243673
+        "relief_nm_if_calibrated": 13.186260096380765
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9062,7 +9062,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 12.894772518272687
+        "relief_nm_if_calibrated": 12.894719256430776
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9118,7 +9118,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 13.875202488574752
+        "relief_nm_if_calibrated": 13.875145177068061
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9131,12 +9131,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": -8.598947897553444,
+          "relief_nm": -8.599072694778442,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.5206704139709473,
-          "level_percentile_in_field": 0.05742400443499954,
+          "zscore_vs_ring": -1.5202558040618896,
+          "level_percentile_in_field": 0.057427373465109316,
           "verdict": "no local contrast, sits below 94% of the field"
         }
       },
@@ -9177,7 +9177,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 14.036375142629298
+        "relief_nm_if_calibrated": 14.03631716539916
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9233,7 +9233,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -13.478473077452602
+        "relief_nm_if_calibrated": -13.478417404636254
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9291,7 +9291,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": 12.916083347818343
+        "relief_nm_if_calibrated": 12.916029997952077
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9347,7 +9347,7 @@
         "relief_scale": "relative",
         "afm_coverage": 0.0,
         "validated": null,
-        "relief_nm_if_calibrated": -14.032860853200939
+        "relief_nm_if_calibrated": -14.032802890486568
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9405,7 +9405,7 @@
         "relief_scale": "relative",
         "afm_coverage": 1.0,
         "validated": false,
-        "relief_nm_if_calibrated": 13.155196979471834
+        "relief_nm_if_calibrated": 13.155142641947007
       },
       "evidence": {
         "bsd_sfs_height_survey": {
@@ -9418,12 +9418,12 @@
           "verdict": "no clear contrast"
         },
         "afm": {
-          "relief_nm": 0.07253164949361235,
+          "relief_nm": 0.0726296566426754,
           "verdict": "does not confirm"
         },
         "fire_log_stiffness": {
-          "zscore_vs_ring": -1.6452914476394653,
-          "level_percentile_in_field": 0.0458426658425384,
+          "zscore_vs_ring": -1.6450934410095215,
+          "level_percentile_in_field": 0.045865114411882776,
           "verdict": "no local contrast, sits below 95% of the field"
         }
       },

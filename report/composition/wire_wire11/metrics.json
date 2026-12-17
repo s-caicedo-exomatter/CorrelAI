@@ -92,15 +92,5 @@
         "D": 0.0
       }
     ]
-  },
-  "features": {
-    "n": 223,
-    "by_kind": {
-      "phase": 223
-    },
-    "recommendations": {
-      "EDS map": 6,
-      "EDS point spectrum": 4
-    }
   }
 }

@@ -30,8 +30,8 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 |---|---|
 | `report/composition/summary.md`, `summary.json` | One row per field with the key numbers. |
 | `<sample>_<field>/metrics.json` | All metrics of the field, per stage, plus the configuration. |
-| `<sample>_<field>/*.png` | One figure per stage: `eds`, `bsd_vs_eds`, `contrast`, `relief`, `phases` (BSD fields), or `wire` and `se_phases` (SE image, SE phase map, EDS plan; fields without BSD). |
-| `<sample>_<field>/features.json` | Compositional objects and phase regions as `Feature` objects (`corrai/features/schema.py`), for ranking, queries and the measurement plan. |
+| `<sample>_<field>/*.png` | One figure per stage: `eds`, `bsd_vs_eds`, `contrast`, `relief`, `phases` (BSD fields), or `wire` (fields without BSD). |
+| `<sample>_<field>/features.json`, `se_phases.png` | Written by `scripts/run_features.py`, not by this runner: compositional objects and phase regions as `Feature` objects (`corrai/features/schema.py`) with their EDS recommendations, AFM/EDS evidence and validation; for fields without BSD, the SE image, SE phase map and EDS plan. |
 | `<sample>_<field>/maps.npz` | Maps on the reference grid: BSD sum, object classes, P(relief) in %, contrast type, phase maps, relief masks, EDS Cu fraction on the BSD grid (reference, for checks). Not versioned (regenerate with the script). |
 | `studies.md`, `studies.json` | The comparisons behind the choices (feature sets, transfer, brass crop, mask variants, sensitivity). |
 | `se_only_eds.{md,json,png}` | SE-only phase methods for fields without BSD, scored against EDS (wire10, wire11, brass). |
@@ -45,9 +45,9 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 4. **Contrast** (fields with 4 BSD quadrants): sum and differences, crosstalk removal, object classes, AFM height per object.
 5. **Relief classifier** (per sample, fields with AFM): spatial CV per field, then one model trained on all fields of the sample; contrast-type maps.
 6. **Phases:** automatic number of phases without and with the relief mask; scored against EDS on brass.
-7. **Features:** compositional objects and phase regions as `Feature` objects from BSD only, with EDS recommendations; AFM/EDS used only for the validation (`features.py`).
+7. **Features:** not a stage of `run_sample` any more. Compositional objects and phase regions with their EDS recommendations are built by `features.build_composition_features` from SE/BSD only (see [Composition features](#composition-features-bsd-decides-afmeds-are-evidence)); `scripts/run_features.py` adds the AFM/EDS evidence and the validation, and `scripts/run_pipeline.py` calls it without them.
 8. **Wire:** exported EDS maps only (no cube, no BSD quadrants).
-9. **SE only** (only for samples with no BSD image in any field, i.e. the wire: wire10, wire11; a sample with BSD keeps the BSD path, and its SE-only fields such as the brass survey are not analysed): phases from the SE image alone with `texture+split` (`CompositionConfig.se_only_method`; SE area-averaged to `se_only_pitch_um` = 0.06 µm), then the EDS plan with the same rules as step 7, written to `features.json`. `run_features.py` merges it into the wire's combined plan like the BSD features. See [Fields without BSD](#fields-without-bsd-se-only-phases-and-eds-plan-wire).
+9. **SE only** (only for samples with no BSD image in any field, i.e. the wire: wire10, wire11; a sample with BSD keeps the BSD path, and its SE-only fields such as the brass survey are not analysed): phases from the SE image alone with `texture+split` (`CompositionConfig.se_only_method`; SE area-averaged to `se_only_pitch_um` = 0.06 µm), The EDS plan from these phases (same rules as for BSD) is built by `features.build_composition_features`; `run_features.py` writes it to `features.json` with `se_phases.png` and merges it into the wire's combined plan like the BSD features. See [Fields without BSD](#fields-without-bsd-se-only-phases-and-eds-plan-wire).
 
 ## Modules
 
@@ -59,19 +59,20 @@ The pipeline needs the registration results in `report/registration/` (from `scr
 | `bsd_contrast.py` | The four BSD quadrants combined: the sum, which is the instrument's BSD composition map, and the opposite-detector differences d1 = (NE−SW)/(NE+SW) and d2 = (NW−SE)/(NW+SE), which carry the directional shading from relief. It removes the gradient crosstalk (`remove_gradient_crosstalk`), sorts objects into compositional and topographic (`classify_objects`, `analyse_bsd_contrast`), and checks the objects against AFM height (`object_heights`). |
 | `bsd_classifier.py` | A learned classifier that labels each pixel flat, raised or pit from multi-scale BSD features. Its training labels come from AFM (`afm_relief_labels`), and it is evaluated with spatially blocked cross-validation (`spatial_cv`). `contrast_map` combines its output with the BSD contrast into four classes: no contrast, compositional, raised and pit. |
 | `se_only.py` | Phases and EDS plan from the SE image alone, for fields without BSD (the wire): `se_phases(method, …)` with `contrast`, `texture`, `watershed`, `superpixel`, `contrast+split`, `texture+split`; `se_eds_plan` applies the same EDS rules as the BSD path. The pipeline uses `texture+split` (`pipeline.se_only_stage`); the methods are compared in `scripts/experiments/se_only_eds.py`. `plot_se_only` draws the figure. |
+| `se_relief.py` | AFM recommendations for fields without BSD, from the SE phases: `se_relief_candidates` (SE spots that stand out from their phase → AFM topography scans) and `boundary_step_scans` (one scan across each SE phase boundary, in the EDS map's box, to measure the height step). Used by `scripts/run_pipeline.py`; checked with `corrai/workflow/afm_checks.py`. See [AFM recommendations without BSD](#afm-recommendations-without-bsd-wire). |
 | `se_features.py` | Multi-scale SE features for the same classifier (`se_features`): brightness, local contrast, signed gradient (slope direction to the SE detector), gradient magnitude, Hessian, local std; `stack_features` combines them with the BSD features. The pipeline picks the set with `relief_features` (`pipeline.RELIEF_FEATURE_SETS`). |
 | `phases.py` | Phase maps from BSD brightness: a relief mask (`relief_mask`), smoothing that skips masked pixels (`masked_smooth`), and brightness thresholds (`phase_map_by_contrast`). `choose_n_phases` picks the number of phases automatically. |
 | `pipeline.py` | The stages above (`run_sample`, one function per stage) and the AFM pair on the BSD grid (`afm_on_grid`). |
 | `plots.py` | The report figures, one per stage, and the EDS plan figure used by `run_features.py` (`plot_eds_plan`). |
-| `features.py` | BSD-only composition features in the shared `Feature` schema: `object_features` (compositional objects) and `phase_features` (phase regions), with EDS point/map recommendations; `validate_features` (check against AFM/EDS); `feature_from_dict` reads `features.json` back. |
+| `features.py` | BSD-only composition features in the shared `Feature` schema: `object_features` (compositional objects) and `phase_features` (phase regions), with EDS point/map recommendations; `validate_features` (check against AFM/EDS); `build_composition_features` (all features of one field from SE/BSD, optional classifier and AFM/EDS evidence); `feature_from_dict` reads `features.json` back. |
 
 ## Composition features: BSD decides, AFM/EDS are evidence
 
-**Detection and recommendations use only the electron images.** The features (position, size, kind, score, confidence) and every recommendation come from the BSD quadrants (sum = composition contrast, opposite-detector differences = relief shading) and from the relief classifier's prediction, which also uses BSD alone (AFM supplied its training labels). Where AFM or EDS exist, they are attached as **evidence** (`afm`, `eds_Cu_fraction_net`, `eds_coverage`) but never change a recommendation, so a new field with only SE/BSD gets the same plan. `validate_features` summarises how the BSD-only features compare with AFM and EDS (`metrics.json` → `features.validation`).
+**Detection and recommendations use only the electron images.** The features (position, size, kind, score, confidence) and every recommendation come from the BSD quadrants (sum = composition contrast, opposite-detector differences = relief shading) by rules (objects: contrast in the sum beyond 4σ, sorted by the shading peak; phases: automatic BSD brightness phases without relief mask). The relief classifier is not used: it is trained on the AFM of the sample it is applied to. `build_composition_features` accepts its prediction (`p_relief`) only for studies such as `scripts/experiments/relief_feature_sets.py`. Where AFM or EDS exist, `run_features.py` attaches them as **evidence** (`afm`, `eds_Cu_fraction_net`, `eds_coverage`), and they never change a recommendation, so a new field with only SE/BSD gets the same plan. `validate_features` summarises how the BSD-only features compare with AFM and EDS (`features.json` → `validation`).
 
 | Kind | What it is | BSD evidence | Reference evidence (if available) |
 |---|---|---|---|
-| `compositional_bright` / `compositional_dark` | BSD objects classed as composition (contrast in the sum, no relief dipole) | `bsd_composition` (contrast vs ring, σ), `bsd_shading` (dipole), `relief_classifier` (predicted P(flat/raised/pit)) | `afm` (coverage, mean/extreme height, verdict), `eds_Cu_fraction_net` (local contrast, level in field) |
+| `compositional_bright` / `compositional_dark` | BSD objects classed as composition (contrast in the sum, no relief dipole) | `bsd_composition` (contrast vs ring, σ), `bsd_shading` (dipole); `relief_classifier` (P(flat/raised/pit)) only in studies | `afm` (coverage, mean/extreme height, verdict), `eds_Cu_fraction_net` (local contrast, level in field) |
 | `phase` | Connected regions of the automatic BSD phase map (≥ 2 phases) | `bsd_phase` (index, mean brightness); confidence from the phase separation D | `eds_Cu_fraction_net` (mean, std), `eds_coverage` |
 
 **Recommendations** (settings in `CompositionConfig`; the EDS resolution, 0.9 µm, is an instrument setting, not EDS data):
@@ -226,6 +227,23 @@ Purity = each found phase mapped to its majority EDS phase; bF1 = boundary F1 wi
   - The superpixel size (2 µm) was chosen on wire10; with 1–3 µm it finds 1–4 phases.
   - The texture mixture can turn a boundary band into an extra phase. Fitting it on phase interiors (as `choose_n_phases` does) made this worse (3 phases on wire10, 7 on wire11), so it was not kept.
   - One field per scale.
+
+### AFM recommendations without BSD (wire)
+
+Without BSD there is no SfS height, so the relief path gives the wire no AFM plan. `se_relief.py` plans two kinds of AFM topography scan from the SE phases, and `corrai/workflow/afm_checks.py` reads the scans.
+
+| Recommendation | From SE | AFM check |
+|---|---|---|
+| **SE spot** (`se_dark_spot` / `se_bright_spot`), top 15 by \|z\|·√area, box ≥ 6 µm | brightness minus the phase's local background (phase-wise smooth, 1.5 µm) after 0.15 µm smoothing, \|z\| > 4 robust σ of that phase, area ≥ 0.2 µm², ≥ 0.4 µm from any phase boundary | plane + one offset per SE phase removed; the spot's mean minus its 0.5 µm ring beats 95 % of the same shape placed elsewhere in the scan (unsigned); the SE hypothesis dark = lower is reported |
+| **Boundary step**, one per pair of touching SE phases, 10 µm, 50 nm pixels | same box as that pair's EDS boundary map | phase-height step from the same fit; measured when each phase fills ≥ 20 % of the scan, significant above 3 standard errors (texture σ, independent 0.3 µm patches) |
+
+**Check on wire10**, using the full registered 20 µm AFM (sandbox; the loop itself cannot reach these places, see the main README):
+
+- **SE-dark spots:** 5 of 6 are confirmed, as depressions of 68–153 nm (holes and gaps between filaments). The sixth is −58 nm, against a 59 nm threshold.
+- **SE-bright spots:** all 3 are 18–36 nm bumps, within the texture. They are bright SE edges along a crack.
+- **Sign:** all 9 candidates have the sign SE suggests.
+- **Steps:** SE phase 1 (Cu matrix) is 68–135 nm below phases 2 and 3 in all 12 windows of 10 µm. Phases 2 and 3 (the rim and core of the filament bundles) differ by −11 to +44 nm.
+- **Settings:** chosen on wire10. Coarser smoothing (0.25–0.4 µm) and larger areas leave almost no candidates.
 
 ### Phase maps from BSD brightness (brass, scored against the EDS phases)
 

@@ -6,6 +6,10 @@ EDS map using that map's own stored stage coordinates (so its real stage
 offset is inside the crop), then registering the crop to the survey frame like
 a new measurement. The full-map registration gives the ground truth position.
 
+Maps stored in the survey's own frame (e.g. the wire 700 µm overview, whose EDS maps share the SE
+frame) were recorded with the survey: there is no stage offset to recover. Their steps are cut out
+at the planned box and not registered (``shared_frame``); they have no registration or aim error.
+
 Only steps the existing data covers can be simulated (a box at least half
 inside the existing scan is simulated on that part, and the fraction is
 reported); everything else is
@@ -31,6 +35,9 @@ ACTION_SOURCE = {
     "EDS map": "EDS",
 }
 MIN_CROP_PX = 24          # fewer pixels than this cannot be registered reliably
+MIN_SHARED_CROP_PX = 3    # crops from the survey frame are not registered: a few pixels suffice
+#: Measurement group → modality prefix of its channels (for maps stored in the survey frame).
+GROUP_MODALITY = {"AFM": "AFM_HEIGHT", "FIRE": "FIRE", "EDS": "EDS_MAP"}
 MIN_INSIDE = 0.5          # fraction of the box that must lie inside the existing scan (the rest is reported)
 MIN_FINITE = 0.9          # fraction of finite pixels in the crop
 
@@ -53,6 +60,7 @@ class SimulatedStep:
     aimed_with_correction: bool = False
     T_used: np.ndarray | None = field(default=None, repr=False)   # crop px -> survey px actually used
     position_source: str = ""                             # "registration" or "learned stage correction"
+    shared_frame: bool = False                            # data stored in the survey frame (no stage offset)
     crops: dict[str, Channel] = field(default_factory=dict, repr=False)
     score: dict[str, Any] = field(default_factory=dict)
 
@@ -65,12 +73,32 @@ class SimulatedStep:
                     "best_kind": r.proxies["best"]["kind"], "warnings": r.warnings},
                 "error_um": self.error_um, "error_nominal_um": self.error_nominal_um,
                 "aim_error_um": self.aim_error_um, "aimed_with_correction": self.aimed_with_correction,
-                "position_source": self.position_source,
+                "position_source": self.position_source, "shared_frame": self.shared_frame,
                 "score": self.score}
 
 
+def shared_frame_keys(fld: Field, group: str) -> list[str]:
+    """Keys of the survey (``REF``) frame group whose modality belongs to measurement ``group``
+    (e.g. EDS maps stored in the SE frame), in key order."""
+    prefix = GROUP_MODALITY.get(group)
+    ref_g = next((g for g in frame_groups(fld) if g.name == "REF"), None)
+    if prefix is None or ref_g is None:
+        return []
+    return [k for k in ref_g.keys if fld[k].modality.startswith(prefix)]
+
+
+def is_shared_frame(fld: Field, group: str) -> bool:
+    """True when ``group``'s data sit only in the survey frame (no separate frame group of that name)."""
+    return (group not in [g.name for g in frame_groups(fld) if g.name != "REF"]
+            and bool(shared_frame_keys(fld, group)))
+
+
 def source_group(fld: Field, action: str) -> str | None:
-    """Frame group holding the data a plan action needs (e.g. AFM height may sit in the FIRE group)."""
+    """Frame group holding the data a plan action needs (e.g. AFM height may sit in the FIRE group).
+
+    If no separate frame has it but the survey frame does (maps recorded with the survey), the
+    measurement group name is returned all the same; :func:`is_shared_frame` tells the cases apart.
+    """
     want = ACTION_SOURCE.get(action)
     if want is None:
         return None
@@ -82,7 +110,41 @@ def source_group(fld: Field, action: str) -> str | None:
         for g in groups:
             if "AFM_HEIGHT" in g.modalities:
                 return g.name
+    if shared_frame_keys(fld, want):
+        return want
     return None
+
+
+def _simulate_shared(fld: Field, step: dict, gname: str, out: SimulatedStep) -> SimulatedStep:
+    """A step whose data were recorded with the survey: cut the planned box out, no registration."""
+    keys = shared_frame_keys(fld, gname)
+    out.group, out.shared_frame = gname, True
+    box = step.get("scan_box_um")
+    if not box:
+        out.category, out.reason = "no scan box", "no scan box"
+        return out
+    mov = fld[keys[0]]
+    win, inside = crop_window(mov, box)
+    r0, r1, c0, c1 = win
+    if inside < MIN_INSIDE:
+        out.category = "outside the existing scan"
+        out.reason = f"only {inside:.0%} of the box lies inside the existing {gname} map"
+        return out
+    if min(r1 - r0, c1 - c0) < MIN_SHARED_CROP_PX:
+        out.category = "too few pixels"
+        out.reason = f"crop of {r1 - r0}x{c1 - c0} px is smaller than {MIN_SHARED_CROP_PX} px"
+        return out
+    crops = {k: crop_channel(fld[k], win) for k in keys}
+    if np.isfinite(crops[keys[0]].data).mean() < MIN_FINITE:
+        out.category, out.reason = "invalid pixels", "crop is mostly invalid pixels"
+        return out
+    out.simulable, out.crop_px, out.crops = True, win, crops
+    out.T_used = np.array([[1.0, 0, c0], [0, 1.0, r0], [0, 0, 1.0]])   # same frame as the survey
+    out.position_source = "recorded with the survey (shared frame)"
+    out.score["box_fraction_simulated"] = round(inside, 3)
+    out.score["note"] = (f"the {gname} map was recorded with the survey (same frame): no stage offset, so no "
+                         "registration and no aim error")
+    return out
 
 
 def crop_window(mov: Channel, box_um: list[float]) -> tuple[tuple[int, int, int, int], float]:
@@ -158,6 +220,8 @@ def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegCo
         out.reason = ("point spectrum (simulated on the composition side from the EDS cube)"
                       if point else f"no existing data for '{step['action']}'")
         return out
+    if is_shared_frame(fld, gname):
+        return _simulate_shared(fld, step, gname, out)
     out.group = gname
     g = next(x for x in frame_groups(fld) if x.name == gname)
     mov = fld[g.keys[0]]

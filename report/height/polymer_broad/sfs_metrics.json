@@ -3,89 +3,89 @@
   "afm_registration_status": "registered",
   "sfs_key": "bsd_height_broad",
   "model": "z_AFM = g * z_SfS + quadratic background",
-  "gain": 0.5085241138406348,
-  "gain_std": 0.3215984550795971,
-  "gain_std_block_bootstrap": 0.04093506088187022,
-  "gain_half_spread_cv": 0.3215984550795971,
+  "gain": 0.5088326524618318,
+  "gain_std": 0.32286554542565343,
+  "gain_std_block_bootstrap": 0.040410875406151486,
+  "gain_half_spread_cv": 0.32286554542565343,
   "gain_transferable": false,
   "background_coef": [
-    -0.24068275756878207,
-    0.03306895018635847,
-    -0.191378572361108,
-    -0.1756175761704089,
-    -0.008099661889254761,
-    0.4584389600859007
+    -0.23984550275763186,
+    0.03146657492975321,
+    -0.1932398233080227,
+    -0.1761021002232874,
+    -0.009871249345093603,
+    0.46350617078416223
   ],
   "vs_afm_raw_sfs": {
-    "rmse_um": 0.06052988022565842,
-    "mae_um": 0.040252454578876495,
-    "afm_rms_um": 0.07700044094132619,
-    "relative_rmse": 0.7860978389952569,
-    "pearson_r": 0.8478188884280631,
+    "rmse_um": 0.060617413371801376,
+    "mae_um": 0.04032853618264198,
+    "afm_rms_um": 0.076841251973201,
+    "relative_rmse": 0.7888655092832452,
+    "pearson_r": 0.8472532995243415,
     "fitted_gain": 1.0,
-    "rmse_highpass_um": 0.02514612302184105,
-    "afm_rms_highpass_um": 0.023736320278585778,
-    "n_pixels": 402781
+    "rmse_highpass_um": 0.02506176382303238,
+    "afm_rms_highpass_um": 0.0237411530801028,
+    "n_pixels": 402307
   },
   "vs_afm_in_sample": {
-    "rmse_um": 0.029485370963811874,
-    "mae_um": 0.02181578427553177,
-    "afm_rms_um": 0.05666589439197669,
-    "relative_rmse": 0.5203371671829943,
-    "pearson_r": 0.8629071352116663,
+    "rmse_um": 0.029526393860578537,
+    "mae_um": 0.02187158726155758,
+    "afm_rms_um": 0.05662352682188953,
+    "relative_rmse": 0.5214509854438142,
+    "pearson_r": 0.8624358878485028,
     "fitted_gain": 1.0,
-    "rmse_highpass_um": 0.01823393628001213,
-    "afm_rms_highpass_um": 0.02334833475792672,
-    "n_pixels": 402781
+    "rmse_highpass_um": 0.018202120438218117,
+    "afm_rms_highpass_um": 0.02335553732745511,
+    "n_pixels": 402307
   },
   "cross_validation": {
     "folds": [
       {
         "train": "left",
-        "gain": 0.4614850270550045,
-        "rmse_um": 0.024268288165330887,
-        "mae_um": 0.017375923693180084,
-        "afm_rms_um": 0.0473105132607207,
-        "relative_rmse": 0.5129576175086543,
-        "pearson_r": 0.8605116456331339,
+        "gain": 0.46281423821916545,
+        "rmse_um": 0.024244209751486778,
+        "mae_um": 0.01735878922045231,
+        "afm_rms_um": 0.047333556790899615,
+        "relative_rmse": 0.5121991964091739,
+        "pearson_r": 0.8609475511223873,
         "fitted_gain": 1.0,
-        "rmse_highpass_um": 0.015094881877303123,
-        "afm_rms_highpass_um": 0.018486805173475243,
-        "n_pixels": 202882
+        "rmse_highpass_um": 0.015096429735422134,
+        "afm_rms_highpass_um": 0.018507285987827825,
+        "n_pixels": 202629
       },
       {
         "train": "right",
-        "gain": 1.1046819372141987,
-        "rmse_um": 0.07407572120428085,
-        "mae_um": 0.054295655339956284,
-        "afm_rms_um": 0.10904406201067747,
-        "relative_rmse": 0.6793191654675103,
-        "pearson_r": 0.8702116258074829,
+        "gain": 1.1085453290704723,
+        "rmse_um": 0.0744757205247879,
+        "mae_um": 0.054658807814121246,
+        "afm_rms_um": 0.10924312470214265,
+        "relative_rmse": 0.6817428623343577,
+        "pearson_r": 0.8697200350784312,
         "fitted_gain": 1.0,
-        "rmse_highpass_um": 0.03478090092539787,
-        "afm_rms_highpass_um": 0.031484611333837065,
-        "n_pixels": 199899
+        "rmse_highpass_um": 0.03477998077869415,
+        "afm_rms_highpass_um": 0.031513086720519716,
+        "n_pixels": 199678
       }
     ],
-    "rmse_um": 0.05511879118054878
+    "rmse_um": 0.05538237379419738
   },
   "uncertainty": {
-    "sigma_noise_um": 0.0003769943432416767,
-    "rms_sigma_calib_um": 0.04970468953251839,
+    "sigma_noise_um": 0.00037722307024523616,
+    "rms_sigma_calib_um": 0.04990052431821823,
     "sigma_model_um": {
-      "edges": 0.058849409222602844,
-      "off_edges": 0.03724031150341034
+      "edges": 0.05894062668085098,
+      "off_edges": 0.037548553198575974
     },
-    "coverage_2sigma_cv": 0.9446572703280443,
+    "coverage_2sigma_cv": 0.9448654882962514,
     "note": "model term is estimated from the same CV residuals; coverage is informative mainly per class (edges vs off-edges)."
   },
   "composition_edges": {
-    "rmse_cv_on_edges_um": 0.07507046312093735,
-    "rmse_cv_off_edges_um": 0.051716048270463943
+    "rmse_cv_on_edges_um": 0.07514752447605133,
+    "rmse_cv_off_edges_um": 0.05202234908938408
   },
   "sfs_processing_note": "stored SfS passes the instrument's 'Auto Adjust' step (min = 0); absolute scale is therefore set here by AFM.",
   "notes": [
     "AFM not processed in export: rows median-aligned before use",
-    "gain not transferable across the overlap (CV-half gains 0.46 vs 1.10): absolute scale unreliable"
+    "gain not transferable across the overlap (CV-half gains 0.46 vs 1.11): absolute scale unreliable"
   ]
 }
