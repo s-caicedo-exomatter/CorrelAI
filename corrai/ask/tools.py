@@ -323,3 +323,18 @@ def call_tool(report_dir: str, name: str, args: dict) -> dict:
         return TOOLS[name][0](str(report_dir), **(args or {}))
     except (TypeError, ValueError, KeyError) as e:
         return {"error": str(e)}
+
+
+def literature(report_dir: str, query: str, limit: int = 5) -> dict:
+    """Published papers on a method or material, from Valency MCP Bond (never used for measured numbers)."""
+    from .bond import literature as bond_literature
+    return bond_literature(query, limit=limit)
+
+
+TOOLS["literature"] = (literature, "Search published papers (Valency MCP Bond, 45M+ works) on a method, instrument "
+                       "or material, e.g. 'BSD quadrant topography reconstruction' or 'Nb3Sn wire EDS'. Use it to "
+                       "cite literature that supports a method or recommendation. Never take measured values from it.",
+                       {"type": "object", "properties": {
+                           "query": {"type": "string", "description": "what to search, in plain words"},
+                           "limit": {"type": "integer", "minimum": 1, "maximum": 10}},
+                        "required": ["query"]})

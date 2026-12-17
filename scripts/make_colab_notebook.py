@@ -84,8 +84,9 @@ Google Colab. **All the code is in this notebook** (section 2): nothing is clone
 10. Survey: features from SE/BSD only, measurement plan, validation against AFM/EDS
 {"11. Composition from BSD: phases and objects (EDS as evidence)" if has_comp else ""}
 12. The measurement loop: survey → suggest → measure (simulated) → register → validate
-13. Ask in plain language (Claude with the CorrAI tools, or offline rules)
-14. Summary and download
+13. Ask in plain language (Claude with the CorrAI tools, or offline rules); 13.1 literature from Valency MCP Bond
+14. Interactive app (survey, plan, live loop, questions)
+15. Summary and download
 
 Runtime on a standard Colab CPU: about 45–55 min for everything (registration ~10 min, composition ~11 min, survey ~10 min, loop ~4 min).
 Team: Ahmed Chelbi, Sebastian Caicedo-Dávila · https://github.com/s-caicedo-exomatter/CorrAI
@@ -157,7 +158,7 @@ In Colab you can collapse this section with the arrow next to its title.
             cells.append(writefile(repo, f.relative_to(repo)))
     k = len(pkgs) + 1
     cells.append(md(f"### 2.{k} Scripts, configuration and tests"))
-    for f in sorted((repo / "scripts").glob("run_*.py")) + sorted((repo / "scripts").glob("ask.py")):
+    for f in sorted((repo / "scripts").glob("run_*.py")) + sorted((repo / "scripts").glob("ask.py")) + sorted((repo / "scripts").glob("bond_check.py")) + sorted((repo / "scripts").glob("app.py")):
         cells.append(writefile(repo, f.relative_to(repo)))
     cells.append(writefile(repo, Path("config/landmarks.json")))
     for f in sorted((repo / "tests").glob("*.py")):
@@ -449,9 +450,55 @@ ask_corrai("Which protrusions in the polymer are softer, and how should I confir
 ask_corrai("What should I measure next on the wire, and how long will it take?", figure=False)
 """))
 
-    # ---------------------------------------------------------------- 14. summary
+        if (repo / "corrai" / "ask" / "bond.py").exists():
+            cells.append(md("""
+### 13.1 Literature from Valency MCP Bond
+
+`corrai.ask.bond` calls **Valency MCP Bond** (`https://mcp.valency.io/`, the MCP server over 45M+ papers) to ground
+each method in published work. Claude can call it as the `literature` tool. Create a token at
+https://hub.valency.io/settings/access-tokens and store it in **Secrets** as `VALENCY_TOKEN`. Papers only support
+methods: measured numbers still come from CorrAI's own tools.
+"""))
+            cells.append(code("""
+!pip -q install mcp
+try:
+    from google.colab import userdata
+    os.environ["VALENCY_TOKEN"] = userdata.get("VALENCY_TOKEN")
+except Exception:
+    print("no VALENCY_TOKEN secret: the literature tool will say it is not configured")
+from corrai.ask import bond
+from corrai.ask.fallback import format_paper
+for name, query in list(bond.METHOD_QUERIES.items())[:3]:
+    r = bond.literature(query, limit=3)
+    lines = [f"- {format_paper(p)}" for p in r["papers"]] if "papers" in r else [r["error"]]
+    display(Markdown(chr(10).join([f"**{name}**", ""] + lines)))
+"""))
+            cells.append(code("""
+ask_corrai("Find Cu-rich regions with notable surface relief in brass, recommend where to measure roughness, "
+           "and cite one paper supporting BSD-based topography.", figure=False)
+"""))
+
+    # ---------------------------------------------------------------- 14. app
+    if (repo / "scripts" / "app.py").exists():
+        cells.append(md("""
+## 14. Interactive app
+
+One tab per challenge task (explain the contrast, surface geometry, find & recommend in plain language, transfer &
+confidence), an overview that maps the challenge's expected outputs to the results, and the **live loop** (each
+planned scan acquired at the stage position, registered and validated step by step, with the stage offset learned
+from the first good scan). Run the cell and open the public `gradio.live` link it prints.
+"""))
+        cells.append(code("""
+!pip -q install gradio
+import importlib, app as corrai_app
+importlib.reload(corrai_app)
+corrai_app.DATA, corrai_app.REPORT = DATA, REPORT
+corrai_app.launch(share=True)
+"""))
+
+    # ---------------------------------------------------------------- 15. summary
     cells.append(md("""
-## 14. Summary and download
+## 15. Summary and download
 
 * **Registration:** every AFM, EDS and FIRE map is placed automatically, except the noisy polymer fine EDS map,
   which gets a landmark request instead of a guess.
