@@ -3,6 +3,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from corrai.describe import (METHODS, SECTIONS, TOOL_DEFINITION, build_descriptions, describe_field, load_descriptions,
                              run_tool, to_llm_context)
 from corrai.describe.methods import confidence_level, describe_method
@@ -64,6 +66,7 @@ def test_confidence_rule():
     assert all(m["stage"] in ("detection", "planning", "simulation", "validation") for m in METHODS.values())
 
 
+@pytest.mark.skipif(not any(PIPELINE.glob("*_*.json")), reason="run scripts/run_pipeline.py first")
 def test_pipeline_results_are_described(tmp_path):
     """The committed loop results (written by run_pipeline.py with their record) describe every field."""
     d = build_descriptions(PIPELINE)

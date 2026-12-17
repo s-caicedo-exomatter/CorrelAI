@@ -3,30 +3,60 @@
     "field": "polymer/fine",
     "material": "polymer",
     "survey": "229 relief + 78 composition features",
-    "plan_steps": 32,
-    "plan_time_min": 141.0,
-    "simulable_steps": 9,
-    "simulated_time_min": 53.4,
+    "plan_steps": 34,
+    "plan_time_min": 157.4,
+    "simulable_steps": 11,
+    "simulated_time_min": 69.8,
     "full_field_afm_min": 26.7,
     "not_simulable": {
       "outside the existing scan": 22,
       "too few pixels to register": 1
     },
-    "afm_features_covered": 1,
-    "afm_features_confirmed": 1,
-    "registration_error_um_median": 0.328,
-    "stage_error_um_median": 4.96,
-    "aim_error_um_stage_only": 4.98,
-    "aim_error_um_after_learning": 0.72,
-    "n_aimed_with_correction": 2,
+    "afm_features_covered": 2,
+    "afm_features_confirmed": 2,
+    "registration_error_um_median": 0.053,
+    "stage_error_um_median": 4.87,
+    "aim_error_um_stage_only": 4.8,
+    "aim_error_um_after_learning": 0.26,
+    "n_aimed_with_correction": 4,
     "eds_maps_simulated": 5,
     "eds_maps_confirmed": 0,
     "eds_points_simulated": 0,
     "eds_points_confirmed": 0,
-    "runtime_s": 25.8,
-    "headline": "polymer/fine: 32 steps planned from BSD; 9 simulable with existing data; AFM confirms 1/1 targeted features; scans land 4.98 \u00b5m off target with stage coordinates, 0.72 \u00b5m after learning the offset; registration error 0.328 \u00b5m"
+    "runtime_s": 76.8,
+    "headline": "polymer/fine: 34 steps planned from BSD; 11 simulable with existing data; AFM confirms 2/2 targeted features; scans land 4.8 \u00b5m off target with stage coordinates, 0.26 \u00b5m after learning the offset; registration error 0.053 \u00b5m"
   },
   "plan": [
+    {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "purpose": "alignment",
+      "members": [],
+      "scan_box_um": [
+        -524.5004661560058,
+        -68.68983756303787,
+        19.789942359924318,
+        19.789942359924318
+      ],
+      "suggested_pixel_um": 0.08,
+      "est_time_min": 8.2,
+      "why": "alignment: coarse 20 \u00b5m scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans"
+    },
+    {
+      "step": "0b",
+      "action": "FIRE mechanical map",
+      "purpose": "alignment",
+      "members": [],
+      "scan_box_um": [
+        -524.5004661560058,
+        -68.67906154990196,
+        19.789942359924318,
+        19.789942359924318
+      ],
+      "suggested_pixel_um": 0.08,
+      "est_time_min": 8.2,
+      "why": "alignment: coarse 20 \u00b5m scan at the FIRE instrument's current position, only to learn its stage offset before the small planned scans"
+    },
     {
       "action": "EDS map",
       "priority": 7.395208811567087,
@@ -644,6 +674,106 @@
   ],
   "steps": [
     {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "members": [],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        25,
+        475,
+        25,
+        475
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 13.754964081904705,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.026482520452713456,
+      "error_nominal_um": 4.721025936784289,
+      "aim_error_um": 4.721025936784283,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "shared_frame": false,
+      "score": {
+        "box_fraction_simulated": 1.001,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "measured_channels": [
+          "afm_topography_retrace",
+          "afm_topography_retrace_processed",
+          "afm_topography_trace",
+          "afm_topography_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
+        "afm_key": "afm_topography_trace_processed",
+        "n_members": 0,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "noise_nm": 4.16,
+        "per_feature": {},
+        "member_results": {},
+        "outcome": "registered"
+      }
+    },
+    {
+      "step": "0b",
+      "action": "FIRE mechanical map",
+      "members": [],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "FIRE",
+      "crop_px": [
+        25,
+        475,
+        25,
+        475
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 16.3757775605917,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.043675932621743616,
+      "error_nominal_um": 4.87764596989837,
+      "aim_error_um": 4.877645969898365,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "shared_frame": false,
+      "score": {
+        "box_fraction_simulated": 1.001,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "measured_channels": [
+          "fire_adhesion_retrace",
+          "fire_adhesion_trace",
+          "fire_error_retrace",
+          "fire_error_trace",
+          "fire_stiffness_retrace",
+          "fire_stiffness_trace",
+          "fire_topography_retrace",
+          "fire_topography_retrace_processed",
+          "fire_topography_trace",
+          "fire_topography_trace_processed"
+        ],
+        "validation_method": "validate.map_contrast",
+        "map": "fire_stiffness_trace",
+        "zscore_vs_ring": {},
+        "member_results": {},
+        "n_with_contrast": 0,
+        "n_scored": 0,
+        "outcome": "registered"
+      }
+    },
+    {
       "step": 1,
       "action": "EDS map",
       "members": [
@@ -727,7 +857,7 @@
       "error_nominal_um": null,
       "aim_error_um": null,
       "aimed_with_correction": true,
-      "position_source": "learned stage correction",
+      "position_source": "registration",
       "shared_frame": false,
       "score": {
         "box_fraction_simulated": 1.0,
@@ -836,7 +966,7 @@
       "error_nominal_um": null,
       "aim_error_um": null,
       "aimed_with_correction": true,
-      "position_source": "learned stage correction",
+      "position_source": "registration",
       "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.977,
@@ -898,7 +1028,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -934,7 +1064,7 @@
       "error_nominal_um": null,
       "aim_error_um": null,
       "aimed_with_correction": true,
-      "position_source": "registration",
+      "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.958,
@@ -972,7 +1102,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -991,28 +1121,27 @@
       "category": "",
       "group": "AFM",
       "crop_px": [
-        22,
-        123,
-        316,
-        417
+        113,
+        214,
+        254,
+        355
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 6.296844284204905,
-        "best_kind": "gradient",
+        "psr": 6.354255762461764,
+        "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.5020133894784091,
-      "error_nominal_um": 4.899065602564246,
-      "aim_error_um": 4.9018539253365745,
-      "aimed_with_correction": false,
+      "error_um": 0.0748710371562254,
+      "error_nominal_um": 4.806654087128036,
+      "aim_error_um": 0.03725365098616473,
+      "aimed_with_correction": true,
       "position_source": "registration",
       "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.997,
         "weak_match_error_um": null,
-        "learned_stage_correction": true,
         "measured_channels": [
           "afm_topography_retrace",
           "afm_topography_retrace_processed",
@@ -1022,24 +1151,28 @@
         "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_topography_trace_processed",
         "n_members": 2,
-        "n_covered": 0,
-        "n_confirmed": 0,
-        "noise_nm": 6.0,
+        "n_covered": 2,
+        "n_confirmed": 2,
+        "noise_nm": 4.37,
         "per_feature": {
-          "polymer-fine-loop-T010": "not covered (0%)",
-          "polymer-fine-loop-T011": "not covered (0%)"
+          "polymer-fine-loop-T010": "protrusion: AFM +49.7 nm vs rest of scan -> confirms",
+          "polymer-fine-loop-T011": "protrusion: AFM +42.1 nm vs rest of scan -> confirms"
         },
         "member_results": {
           "polymer-fine-loop-T010": {
-            "tested": false,
-            "note": "not covered (0%)"
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": 49.7,
+            "threshold_nm": 2.0
           },
           "polymer-fine-loop-T011": {
-            "tested": false,
-            "note": "not covered (0%)"
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": 42.1,
+            "threshold_nm": 1.7
           }
         },
-        "outcome": "registered"
+        "outcome": "confirmed"
       }
     },
     {
@@ -1059,7 +1192,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -1117,7 +1250,7 @@
         "polymer-fine-loop-T003"
       ],
       "simulable": false,
-      "reason": "only 37% of the box lies inside the existing AFM scan",
+      "reason": "only 28% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -1191,7 +1324,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -1232,28 +1365,27 @@
       "category": "",
       "group": "FIRE",
       "crop_px": [
-        22,
-        123,
-        316,
-        417
+        114,
+        215,
+        251,
+        352
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 10.018500724944277,
+        "psr": 7.094988180381424,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.16699020122518737,
-      "error_nominal_um": 5.057232086524428,
-      "aim_error_um": 5.051341103751643,
-      "aimed_with_correction": false,
+      "error_um": 0.09687647612539642,
+      "error_nominal_um": 4.961732234660391,
+      "aim_error_um": 0.04201522607130499,
+      "aimed_with_correction": true,
       "position_source": "registration",
       "shared_frame": false,
       "score": {
         "box_fraction_simulated": 0.997,
         "weak_match_error_um": null,
-        "learned_stage_correction": true,
         "measured_channels": [
           "fire_adhesion_retrace",
           "fire_adhesion_trace",
@@ -1268,20 +1400,25 @@
         ],
         "validation_method": "validate.map_contrast",
         "map": "fire_stiffness_trace",
-        "zscore_vs_ring": {},
+        "zscore_vs_ring": {
+          "polymer-fine-loop-T010": -6.75,
+          "polymer-fine-loop-T011": -7.85
+        },
         "member_results": {
           "polymer-fine-loop-T010": {
-            "tested": false,
-            "note": "not covered by the registered map"
+            "tested": true,
+            "confirmed": true,
+            "zscore_vs_ring": -6.75
           },
           "polymer-fine-loop-T011": {
-            "tested": false,
-            "note": "not covered by the registered map"
+            "tested": true,
+            "confirmed": true,
+            "zscore_vs_ring": -7.85
           }
         },
-        "n_with_contrast": 0,
-        "n_scored": 0,
-        "outcome": "registered"
+        "n_with_contrast": 2,
+        "n_scored": 2,
+        "outcome": "confirmed"
       }
     },
     {
@@ -1295,28 +1432,28 @@
       "category": "",
       "group": "AFM",
       "crop_px": [
-        112,
-        181,
-        449,
+        110,
+        178,
+        459,
         500
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.386875905244101,
+        "psr": 5.9398926872023745,
         "best_kind": "intensity",
         "warnings": [
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.4882178959721581,
-      "error_nominal_um": 4.850150910771107,
-      "aim_error_um": 0.8719230996013662,
+      "error_um": 0.03275590649796681,
+      "error_nominal_um": 4.853216375629046,
+      "aim_error_um": 0.6443977920713967,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 0.757,
+        "box_fraction_simulated": 0.6,
         "weak_match_error_um": null,
         "measured_channels": [
           "afm_topography_retrace",
@@ -1327,21 +1464,19 @@
         "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_topography_trace_processed",
         "n_members": 1,
-        "n_covered": 1,
-        "n_confirmed": 1,
-        "noise_nm": 9.28,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "noise_nm": 4.25,
         "per_feature": {
-          "polymer-fine-loop-T009": "protrusion: AFM +24.5 nm vs rest of scan -> confirms"
+          "polymer-fine-loop-T009": "not covered (77%)"
         },
         "member_results": {
           "polymer-fine-loop-T009": {
-            "tested": true,
-            "confirmed": true,
-            "afm_relief_nm": 24.5,
-            "threshold_nm": 3.8
+            "tested": false,
+            "note": "not covered (77%)"
           }
         },
-        "outcome": "confirmed"
+        "outcome": "registered"
       }
     },
     {
@@ -1417,7 +1552,7 @@
         "polymer-fine-C075"
       ],
       "simulable": false,
-      "reason": "only 6% of the box lies inside the existing EDS scan",
+      "reason": "only 18% of the box lies inside the existing EDS scan",
       "category": "outside the existing scan",
       "group": "EDS",
       "crop_px": null,
@@ -1461,7 +1596,7 @@
         "polymer-fine-loop-T003"
       ],
       "simulable": false,
-      "reason": "only 34% of the box lies inside the existing FIRE scan",
+      "reason": "only 30% of the box lies inside the existing FIRE scan",
       "category": "outside the existing scan",
       "group": "FIRE",
       "crop_px": null,
@@ -1553,26 +1688,26 @@
       "category": "",
       "group": "FIRE",
       "crop_px": [
-        112,
-        180,
-        453,
+        111,
+        179,
+        457,
         500
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.924048563372059,
+        "psr": 5.864011561389582,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.11001610089502147,
-      "error_nominal_um": 5.025882182321835,
-      "aim_error_um": 0.5737797362345674,
+      "error_um": 0.06314351618857603,
+      "error_nominal_um": 5.027265083421372,
+      "aim_error_um": 0.4850843728541492,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 0.687,
+        "box_fraction_simulated": 0.629,
         "weak_match_error_um": null,
         "measured_channels": [
           "fire_adhesion_retrace",
@@ -1589,13 +1724,13 @@
         "validation_method": "validate.map_contrast",
         "map": "fire_stiffness_trace",
         "zscore_vs_ring": {
-          "polymer-fine-loop-T009": -9.22
+          "polymer-fine-loop-T009": -3.92
         },
         "member_results": {
           "polymer-fine-loop-T009": {
             "tested": true,
             "confirmed": true,
-            "zscore_vs_ring": -9.22
+            "zscore_vs_ring": -3.92
           }
         },
         "n_with_contrast": 1,
@@ -2188,6 +2323,17 @@
         }
       },
       {
+        "id": "plan.alignment_scan",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.alignment_steps",
+        "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 \u00b5m scan at 0.08 \u00b5m pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+        "params": {
+          "side_um": 20.0,
+          "pixel_um": 0.08
+        }
+      },
+      {
         "id": "simulate.crop_register",
         "stage": "simulation",
         "inputs": [],
@@ -2196,14 +2342,6 @@
         "params": {
           "local_radius_um": 2.0
         }
-      },
-      {
-        "id": "validate.registered_only",
-        "stage": "validation",
-        "inputs": [],
-        "code": "scripts/run_pipeline.py: run_field",
-        "description": "No scoring rule for this instrument and sample: the step is only registered and its position error reported.",
-        "params": {}
       },
       {
         "id": "validate.afm_relief_sign",
@@ -2227,6 +2365,14 @@
         "params": {
           "map": "fire_stiffness_trace"
         }
+      },
+      {
+        "id": "validate.registered_only",
+        "stage": "validation",
+        "inputs": [],
+        "code": "scripts/run_pipeline.py: run_field",
+        "description": "No scoring rule for this instrument and sample: the step is only registered and its position error reported.",
+        "params": {}
       }
     ],
     "features": {

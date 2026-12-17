@@ -86,6 +86,14 @@ METHODS: dict[str, dict[str, Any]] = {
                        "planned EDS map kept only as representatives of distinct contrast levels; sorted by "
                        "priority. Times: AFM {afm_line_hz} lines/s, EDS {eds_s_per_px} s/pixel.",
     },
+    "plan.alignment_scan": {
+        "stage": "planning", "inputs": [],
+        "code": "corrai.workflow.simulate.alignment_steps",
+        "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse {side_um} µm "
+                       "scan at {pixel_um} µm pixels at its current position (the centre of its last scan, in its own "
+                       "stage coordinates), only to learn its stage offset: offsets can be larger than the planned "
+                       "scans, so a small first scan can land off target with too little structure to register.",
+    },
     # ------------------------------------------------------------------ simulation (existing data as new measurements)
     "simulate.crop_register": {
         "stage": "simulation", "inputs": [],

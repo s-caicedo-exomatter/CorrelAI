@@ -26,6 +26,11 @@ import numpy as np
 from ..loaders.channel import Channel, Field
 from ..registration.pipeline import RegConfig, register_group
 from ..registration.transforms import PairResult, frame_groups, metadata_transform
+from .instrument import (MIN_CROP_PX, MIN_FINITE, MIN_INSIDE, Instrument, NotAvailable,
+                         ReplayInstrument, crop_channel, crop_window)
+
+# re-exported for older imports (``from corrai.workflow.simulate import crop_window``)
+__reexported__ = (MIN_CROP_PX, MIN_FINITE, MIN_INSIDE, crop_channel, crop_window)
 
 #: Plan action → modality that the simulated measurement needs.
 ACTION_SOURCE = {
@@ -34,12 +39,9 @@ ACTION_SOURCE = {
     "FIRE mechanical map": "FIRE",
     "EDS map": "EDS",
 }
-MIN_CROP_PX = 24          # fewer pixels than this cannot be registered reliably
 MIN_SHARED_CROP_PX = 3    # crops from the survey frame are not registered: a few pixels suffice
 #: Measurement group → modality prefix of its channels (for maps stored in the survey frame).
 GROUP_MODALITY = {"AFM": "AFM_HEIGHT", "FIRE": "FIRE", "EDS": "EDS_MAP"}
-MIN_INSIDE = 0.5          # fraction of the box that must lie inside the existing scan (the rest is reported)
-MIN_FINITE = 0.9          # fraction of finite pixels in the crop
 
 
 @dataclass
@@ -147,31 +149,6 @@ def _simulate_shared(fld: Field, step: dict, gname: str, out: SimulatedStep) -> 
     return out
 
 
-def crop_window(mov: Channel, box_um: list[float]) -> tuple[tuple[int, int, int, int], float]:
-    """Pixel window ``(r0, r1, c0, c1)`` of a stage-µm box ``[x0, y0, w, h]`` in ``mov``'s own
-    stage coordinates, clipped to the map, and the fraction of the box inside the map."""
-    x0, y0, w, h = box_um
-    cs, rs = mov.world_to_pixel(np.array([x0, x0 + w]), np.array([y0, y0 + h]))
-    c_lo, c_hi = sorted(cs + 0.5)          # pixel edges (centres are at integer + 0.5 edges)
-    r_lo, r_hi = sorted(rs + 0.5)
-    ny, nx = mov.shape
-    full = max(c_hi - c_lo, 1e-9) * max(r_hi - r_lo, 1e-9)
-    c0, c1 = int(round(max(c_lo, 0))), int(round(min(c_hi, nx)))
-    r0, r1 = int(round(max(r_lo, 0))), int(round(min(r_hi, ny)))
-    inside = max(c1 - c0, 0) * max(r1 - r0, 0) / full
-    return (r0, r1, c0, c1), float(inside)
-
-
-def crop_channel(ch: Channel, win: tuple[int, int, int, int]) -> Channel:
-    """A new Channel holding ``ch`` cut to ``win``, with the matching stage extent."""
-    r0, r1, c0, c1 = win
-    x0, _, y0, _ = ch.extent_um
-    dy, dx = ch.pixel_size_um
-    ext = (x0 + c0 * dx, x0 + c1 * dx, y0 + r0 * dy, y0 + r1 * dy)
-    return replace(ch, data=np.ascontiguousarray(ch.data[r0:r1, c0:c1]), extent_um=ext,
-                   notes=ch.notes + [f"simulated measurement: crop rows {r0}:{r1}, cols {c0}:{c1}"])
-
-
 def _centre_error_um(T_a: np.ndarray, T_b: np.ndarray, shape: tuple[int, int], ref: Channel) -> float:
     c = np.array([(shape[1] - 1) / 2, (shape[0] - 1) / 2, 1.0])
     d = (T_a @ c - T_b @ c)[:2]
@@ -203,13 +180,16 @@ def is_confident(r: PairResult, cfg: RegConfig) -> bool:
 
 
 def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegConfig,
-                  correction: np.ndarray | None = None, local_radius_um: float = 2.0) -> SimulatedStep:
+                  correction: np.ndarray | None = None, local_radius_um: float = 2.0,
+                  instrument: Instrument | None = None) -> SimulatedStep:
     """Simulate one plan step: crop at the stage position, register the crop, compare with truth.
 
     With a ``correction`` learned from an earlier measurement of the same instrument, the scan is
     aimed with it (the stage box is shifted so the scan lands on the planned box) and registered
     in a ``local_radius_um`` window around the expected position, as on a real instrument after
-    its first registered scan.
+    its first registered scan. ``instrument`` does the acquisition (default: replay of the existing
+    map, :class:`~corrai.workflow.instrument.ReplayInstrument`); with a live instrument there is no
+    ground truth and ``error_um`` stays None.
     """
     out = SimulatedStep(step=step["step"], action=step["action"], members=list(step.get("members", [])),
                         simulable=False)
@@ -223,14 +203,7 @@ def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegCo
     if is_shared_frame(fld, gname):
         return _simulate_shared(fld, step, gname, out)
     out.group = gname
-    g = next(x for x in frame_groups(fld) if x.name == gname)
-    mov = fld[g.keys[0]]
-    pitch = float(abs(mov.pixel_size_um[1]))
-    want = step.get("suggested_pixel_um")
-    if step["action"] == "high-resolution AFM" and want and want < pitch * 0.999:
-        out.category = "needs finer pixels"
-        out.reason = f"needs {want*1e3:.0f} nm pixels; the existing scan has {pitch*1e3:.0f} nm"
-        return out
+    inst = instrument if instrument is not None else ReplayInstrument(fld, gname)
     box = step.get("scan_box_um")
     if not box:
         out.category, out.reason = "no scan box", "no scan box"
@@ -239,22 +212,18 @@ def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegCo
     if correction is not None:
         box = aim_box(box, correction, ref)
         out.aimed_with_correction = True
-    win, inside = crop_window(mov, box)
-    r0, r1, c0, c1 = win
-    if inside < MIN_INSIDE:
-        out.category = "outside the existing scan"
-        out.reason = f"only {inside:.0%} of the box lies inside the existing {gname} scan"
+    want = step.get("suggested_pixel_um") if step["action"] == "high-resolution AFM" else None
+    try:
+        acq = inst.acquire(box, want)
+    except NotAvailable as e:
+        out.category, out.reason = e.category, e.reason
         return out
-    if min(r1 - r0, c1 - c0) < MIN_CROP_PX:
-        out.category = "too few pixels to register"
-        out.reason = f"crop of {r1 - r0}x{c1 - c0} px is too small to register (< {MIN_CROP_PX} px)"
-        return out
-    crops = {k: crop_channel(fld[k], win) for k in g.keys}
-    if np.isfinite(crops[g.keys[0]].data).mean() < MIN_FINITE:
-        out.category, out.reason = "invalid pixels", "crop is mostly invalid pixels"
-        return out
+    crops = acq.channels
+    win = acq.meta.get("window_px")
     out.simulable, out.crop_px, out.crops = True, win, crops
-    out.score["box_fraction_simulated"] = round(inside, 3)
+    if "box_fraction" in acq.meta:
+        out.score["box_fraction_simulated"] = round(acq.meta["box_fraction"], 3)
+    keys = list(crops)
 
     # a field with the survey frame + this crop only: register it like a new measurement
     ref_g = next(x for x in frame_groups(fld) if x.name == "REF")
@@ -262,7 +231,7 @@ def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegCo
                 channels={**{k: fld[k] for k in ref_g.keys}, **crops})
     sim_g = next(x for x in frame_groups(sim) if x.name != "REF" and set(x.keys) == set(crops))
     sim_g.name = gname
-    crop0 = crops[g.keys[0]]
+    crop0 = crops[keys[0]]
     if correction is None:
         crop_cfg = replace(cfg, search_radius_um={"default": cfg.radius(gname)}, min_overlap={"default": 0.9})
         r = register_group(sim, sim_g, crop_cfg)
@@ -278,7 +247,8 @@ def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegCo
         out.position_source = "none (weak match: landmark request)"
 
     truth = reg.get(gname)
-    if truth is not None and truth.status == "registered":
+    if truth is not None and truth.status == "registered" and win is not None:   # replay: ground truth known
+        r0, _, c0, _ = win
         T_true = truth.T @ np.array([[1.0, 0, c0], [0, 1.0, r0], [0, 0, 1.0]])
         shape = crop0.shape
         if out.T_used is not None:      # a refused (weak) match gives no position, hence no error
@@ -293,4 +263,39 @@ def simulate_step(fld: Field, step: dict, reg: dict[str, PairResult], cfg: RegCo
                                           M[1, 1] * c[1] + M[1, 2] - (by + bh / 2)))
     else:
         out.score["note"] = f"no ground truth: the full {gname} map is not registered"
+    return out
+
+
+def alignment_steps(fld: Field, plan: list[dict], side_um: float = 20.0, pixel_um: float = 0.08,
+                    line_hz: float = 0.5) -> list[dict]:
+    """One coarse alignment scan per scanning instrument the plan uses (AFM, FIRE), placed first.
+
+    On a real instrument the stage offset can be much larger than the small planned scans (about
+    19 µm on the wire AFM), so a small first scan lands off target with too little structure to
+    register. A larger, coarse scan at the instrument's **current position** (the centre of its
+    last scan, in its own stage coordinates) is registered with the wide search only to learn the
+    offset; the planned scans are then aimed with it. ``side_um`` is capped at 90 % of the
+    instrument's scan range (the existing map), ``pixel_um`` sets the time (20 µm at 80 nm = 250
+    lines ≈ 8 min at 0.5 lines/s).
+    """
+    out, seen = [], set()
+    for p in plan:
+        if p["action"] not in ("AFM topography scan", "high-resolution AFM", "FIRE mechanical map"):
+            continue
+        g = source_group(fld, p["action"])
+        if g is None or g in seen:
+            continue
+        seen.add(g)
+        grp = next(x for x in frame_groups(fld) if x.name == g)
+        mov = fld[grp.keys[0]]
+        x0, x1, y0, y1 = mov.extent_um
+        side = float(min(side_um, 0.9 * min(mov.size_um)))
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        action = "FIRE mechanical map" if g == "FIRE" and p["action"].startswith("FIRE") else "AFM topography scan"
+        out.append({"step": f"0{chr(ord('a') + len(out))}", "action": action, "purpose": "alignment",
+                    "members": [], "scan_box_um": [cx - side / 2, cy - side / 2, side, side],
+                    "suggested_pixel_um": pixel_um,
+                    "est_time_min": round(side / pixel_um / line_hz / 60, 1),
+                    "why": f"alignment: coarse {side:.0f} µm scan at the {g} instrument's current position, "
+                           "only to learn its stage offset before the small planned scans"})
     return out

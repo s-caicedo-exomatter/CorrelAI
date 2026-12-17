@@ -22,7 +22,7 @@
     "eds_maps_confirmed": 2,
     "eds_points_simulated": 4,
     "eds_points_confirmed": 4,
-    "runtime_s": 17.8,
+    "runtime_s": 25.3,
     "headline": "wire/wire11: 31 steps planned from SE; 10 simulable with existing data; EDS maps with two reference phases 2/6, EDS points in the planned phase 4/4"
   },
   "plan": [
@@ -205,7 +205,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.9262782494342218,
+      "priority": 0.9262782494342219,
       "position_um": [
         146.89151951074598,
         617.613865661621
@@ -298,7 +298,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.8643557451602937,
+      "priority": 0.8643557451602938,
       "position_um": [
         122.39151951074598,
         485.3138656616211
@@ -373,7 +373,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.8525564988684436,
+      "priority": 0.8525564988684438,
       "position_um": [
         -7.808480489254009,
         837.4138656616211
@@ -460,7 +460,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.7906339945945154,
+      "priority": 0.7906339945945157,
       "position_um": [
         44.69151951074599,
         560.2138656616211
@@ -481,7 +481,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.7287114903205874,
+      "priority": 0.7287114903205875,
       "position_um": [
         64.29151951074601,
         1022.2138656616211
@@ -556,7 +556,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.5056910912786442,
+      "priority": 0.5056910912786443,
       "position_um": [
         24.39151951074598,
         494.4138656616211
@@ -748,9 +748,9 @@
           "phase": "Si+O",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 0.0,
             "Cu": 0.0,
-            "Si+O": 1.0,
-            "Cu+Nb+Sn": 0.0
+            "Si+O": 1.0
           }
         },
         "planned_spot": {
@@ -758,9 +758,9 @@
           "phase": "Si+O",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 0.0,
             "Cu": 0.0,
-            "Si+O": 1.0,
-            "Cu+Nb+Sn": 0.0
+            "Si+O": 1.0
           }
         },
         "landing_error_um": 0.0,
@@ -888,11 +888,11 @@
         ],
         "validation_method": "validate.eds_map_reference",
         "outcome": "not confirmed",
-        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "eds_phases": "Cu+Nb+Sn / Cu / Si+O",
         "phase_fractions": {
+          "Cu+Nb+Sn": 0.949,
           "Cu": 0.051,
-          "Si+O": 0.0,
-          "Cu+Nb+Sn": 0.949
+          "Si+O": 0.0
         },
         "both_phases": false,
         "member_results": {
@@ -1029,11 +1029,11 @@
         ],
         "validation_method": "validate.eds_map_reference",
         "outcome": "not confirmed",
-        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "eds_phases": "Cu+Nb+Sn / Cu / Si+O",
         "phase_fractions": {
+          "Cu+Nb+Sn": 0.0,
           "Cu": 1.0,
-          "Si+O": 0.0,
-          "Cu+Nb+Sn": 0.0
+          "Si+O": 0.0
         },
         "both_phases": false,
         "member_results": {
@@ -1134,9 +1134,9 @@
           "phase": "Cu+Nb+Sn",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 1.0,
             "Cu": 0.0,
-            "Si+O": 0.0,
-            "Cu+Nb+Sn": 1.0
+            "Si+O": 0.0
           }
         },
         "planned_spot": {
@@ -1144,9 +1144,9 @@
           "phase": "Cu+Nb+Sn",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 1.0,
             "Cu": 0.0,
-            "Si+O": 0.0,
-            "Cu+Nb+Sn": 1.0
+            "Si+O": 0.0
           }
         },
         "landing_error_um": 0.0,
@@ -1296,11 +1296,11 @@
         ],
         "validation_method": "validate.eds_map_reference",
         "outcome": "confirmed",
-        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "eds_phases": "Cu+Nb+Sn / Cu / Si+O",
         "phase_fractions": {
+          "Cu+Nb+Sn": 0.24,
           "Cu": 0.76,
-          "Si+O": 0.0,
-          "Cu+Nb+Sn": 0.24
+          "Si+O": 0.0
         },
         "both_phases": true,
         "member_results": {
@@ -1335,9 +1335,9 @@
           "phase": "Cu",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 0.0,
             "Cu": 1.0,
-            "Si+O": 0.0,
-            "Cu+Nb+Sn": 0.0
+            "Si+O": 0.0
           }
         },
         "planned_spot": {
@@ -1345,9 +1345,9 @@
           "phase": "Cu",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 0.0,
             "Cu": 1.0,
-            "Si+O": 0.0,
-            "Cu+Nb+Sn": 0.0
+            "Si+O": 0.0
           }
         },
         "landing_error_um": 0.0,
@@ -1431,11 +1431,11 @@
         ],
         "validation_method": "validate.eds_map_reference",
         "outcome": "not confirmed",
-        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "eds_phases": "Cu+Nb+Sn / Cu / Si+O",
         "phase_fractions": {
+          "Cu+Nb+Sn": 0.0,
           "Cu": 1.0,
-          "Si+O": 0.0,
-          "Cu+Nb+Sn": 0.0
+          "Si+O": 0.0
         },
         "both_phases": false,
         "member_results": {
@@ -1484,11 +1484,11 @@
         ],
         "validation_method": "validate.eds_map_reference",
         "outcome": "confirmed",
-        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "eds_phases": "Cu+Nb+Sn / Cu / Si+O",
         "phase_fractions": {
+          "Cu+Nb+Sn": 0.486,
           "Cu": 0.514,
-          "Si+O": 0.0,
-          "Cu+Nb+Sn": 0.486
+          "Si+O": 0.0
         },
         "both_phases": true,
         "member_results": {
@@ -1537,11 +1537,11 @@
         ],
         "validation_method": "validate.eds_map_reference",
         "outcome": "not confirmed",
-        "eds_phases": "Cu / Si+O / Cu+Nb+Sn",
+        "eds_phases": "Cu+Nb+Sn / Cu / Si+O",
         "phase_fractions": {
+          "Cu+Nb+Sn": 0.0,
           "Cu": 1.0,
-          "Si+O": 0.0,
-          "Cu+Nb+Sn": 0.0
+          "Si+O": 0.0
         },
         "both_phases": false,
         "member_results": {
@@ -1576,9 +1576,9 @@
           "phase": "Cu",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 0.0,
             "Cu": 1.0,
-            "Si+O": 0.0,
-            "Cu+Nb+Sn": 0.0
+            "Si+O": 0.0
           }
         },
         "planned_spot": {
@@ -1586,9 +1586,9 @@
           "phase": "Cu",
           "purity": 1.0,
           "fractions": {
+            "Cu+Nb+Sn": 0.0,
             "Cu": 1.0,
-            "Si+O": 0.0,
-            "Cu+Nb+Sn": 0.0
+            "Si+O": 0.0
           }
         },
         "landing_error_um": 0.0,
@@ -1855,10 +1855,10 @@
           "EDS_MAP"
         ],
         "code": "corrai.workflow.eds_maps.kmeans_reference / score_map_reference",
-        "description": "Reference EDS phases: k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px (Cu / Si+O / Cu+Nb+Sn). The measured crop is confirmed when at least two reference phases each fill \u2265 20 % of it.",
+        "description": "Reference EDS phases: k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px (Cu+Nb+Sn / Cu / Si+O). The measured crop is confirmed when at least two reference phases each fill \u2265 20 % of it.",
         "params": {
           "reference": "k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px",
-          "phases": "Cu / Si+O / Cu+Nb+Sn"
+          "phases": "Cu+Nb+Sn / Cu / Si+O"
         }
       }
     ],

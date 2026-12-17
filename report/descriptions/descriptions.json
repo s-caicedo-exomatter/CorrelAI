@@ -105,6 +105,14 @@
       "description": "Recommendations of all sources in one list: each source's priorities divided by its top score; AFM requests merged into squares ≤ {max_scan_um} µm; EDS point spectra inside a planned EDS map kept only as representatives of distinct contrast levels; sorted by priority. Times: AFM {afm_line_hz} lines/s, EDS {eds_s_per_px} s/pixel.",
       "params": {}
     },
+    "plan.alignment_scan": {
+      "id": "plan.alignment_scan",
+      "stage": "planning",
+      "inputs": [],
+      "code": "corrai.workflow.simulate.alignment_steps",
+      "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse {side_um} µm scan at {pixel_um} µm pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+      "params": {}
+    },
     "simulate.crop_register": {
       "id": "simulate.crop_register",
       "stage": "simulation",
@@ -461,16 +469,40 @@
                   "afm_line_hz": 0.5,
                   "eds_s_per_px": 0.5
                 }
+              },
+              {
+                "id": "plan.alignment_scan",
+                "stage": "planning",
+                "inputs": [],
+                "code": "corrai.workflow.simulate.alignment_steps",
+                "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 µm scan at 0.08 µm pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+                "params": {
+                  "side_um": 20.0,
+                  "pixel_um": 0.08
+                }
               }
             ],
             "material": "metal",
             "n_steps_by_action": {
-              "AFM topography scan": 9,
+              "AFM topography scan": 10,
               "EDS point spectrum": 8,
               "EDS map": 7
             },
-            "total_time_min": 126.8,
+            "total_time_min": 135.1,
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "box_um": [
+                  507.01,
+                  -254.76,
+                  20.0,
+                  20.0
+                ],
+                "est_time_min": 8.3,
+                "why": "alignment: coarse 20 µm scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans",
+                "targets": []
+              },
               {
                 "step": 1,
                 "action": "AFM topography scan",
@@ -1179,7 +1211,7 @@
                 ]
               }
             ],
-            "text": "24 steps (9× AFM topography scan, 8× EDS point spectrum, 7× EDS map), 126.8 min, planned before any slow measurement."
+            "text": "25 steps (10× AFM topography scan, 8× EDS point spectrum, 7× EDS map), 135.1 min, planned before any slow measurement."
           },
           "validation": {
             "processing": [
@@ -1194,6 +1226,16 @@
                 }
               },
               {
+                "id": "validate.afm_relief_sign",
+                "stage": "validation",
+                "inputs": [
+                  "AFM_HEIGHT"
+                ],
+                "code": "scripts/run_pipeline.py: score_afm",
+                "description": "The scan's plane is removed (fitted outside the survey features); a member feature covered ≥ 80 % is confirmed when its mean height minus the rest of the scan has the survey's sign (pit/groove down, protrusion/ridge up) and exceeds 2σ/√n_eff (n_eff = pixels/25).",
+                "params": {}
+              },
+              {
                 "id": "validate.map_contrast",
                 "stage": "validation",
                 "inputs": [
@@ -1205,23 +1247,13 @@
                 "params": {
                   "map": "Cu/(Cu+Zn)"
                 }
-              },
-              {
-                "id": "validate.afm_relief_sign",
-                "stage": "validation",
-                "inputs": [
-                  "AFM_HEIGHT"
-                ],
-                "code": "scripts/run_pipeline.py: score_afm",
-                "description": "The scan's plane is removed (fitted outside the survey features); a member feature covered ≥ 80 % is confirmed when its mean height minus the rest of the scan has the survey's sign (pit/groove down, protrusion/ridge up) and exceeds 2σ/√n_eff (n_eff = pixels/25).",
-                "params": {}
               }
             ],
             "outcomes_by_action": {
               "AFM topography scan": {
-                "not simulable": 4,
                 "registered": 1,
-                "confirmed": 2,
+                "confirmed": 5,
+                "not simulable": 2,
                 "not confirmed": 2
               },
               "EDS point spectrum": {
@@ -1233,17 +1265,58 @@
               }
             },
             "not_simulable_reasons": {
-              "outside the existing scan": 4,
+              "outside the existing scan": 2,
               "point spectrum": 8,
               "too few pixels to register": 5
             },
             "steps": [
               {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "simulable": true,
+                "outcome": "registered",
+                "validation_method": "validate.afm_relief_sign",
+                "measured_channels": [
+                  "afm_height_retrace_acquired",
+                  "afm_height_retrace_processed",
+                  "afm_height_trace_acquired",
+                  "afm_height_trace_processed"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": 12.0,
+                "shared_frame": false,
+                "position_from": "registration",
+                "registration_error_um": 0.025,
+                "crop_px": [
+                  416,
+                  416
+                ],
+                "registration_psr": 10.7,
+                "result": ""
+              },
+              {
                 "step": 1,
                 "action": "AFM topography scan",
-                "simulable": false,
-                "outcome": "not simulable",
-                "reason": "only 18% of the box lies inside the existing AFM scan"
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.afm_relief_sign",
+                "measured_channels": [
+                  "afm_height_retrace_acquired",
+                  "afm_height_retrace_processed",
+                  "afm_height_trace_acquired",
+                  "afm_height_trace_processed"
+                ],
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 2.69,
+                "shared_frame": false,
+                "position_from": "learned stage correction",
+                "registration_error_um": 0.01,
+                "crop_px": [
+                  263,
+                  375
+                ],
+                "registration_psr": 3.4,
+                "result": "T001: pit: AFM -88.6 nm vs rest of scan -> confirms"
               },
               {
                 "step": 2,
@@ -1315,7 +1388,7 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "reason": "only 46% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 8,
@@ -1334,15 +1407,8 @@
               {
                 "step": 10,
                 "action": "AFM topography scan",
-                "simulable": false,
-                "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
-              },
-              {
-                "step": 11,
-                "action": "AFM topography scan",
                 "simulable": true,
-                "outcome": "registered",
+                "outcome": "confirmed",
                 "validation_method": "validate.afm_relief_sign",
                 "measured_channels": [
                   "afm_height_retrace_acquired",
@@ -1350,17 +1416,41 @@
                   "afm_height_trace_acquired",
                   "afm_height_trace_processed"
                 ],
-                "aimed_with_learned_offset": false,
-                "lands_off_target_um": 12.18,
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.01,
                 "shared_frame": false,
-                "position_from": "registration",
-                "registration_error_um": 0.328,
+                "position_from": "learned stage correction",
+                "registration_error_um": 0.01,
                 "crop_px": [
-                  85,
+                  98,
+                  99
+                ],
+                "registration_psr": 3.3,
+                "result": "T003: pit: AFM -10.3 nm vs rest of scan -> confirms"
+              },
+              {
+                "step": 11,
+                "action": "AFM topography scan",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.afm_relief_sign",
+                "measured_channels": [
+                  "afm_height_retrace_acquired",
+                  "afm_height_retrace_processed",
+                  "afm_height_trace_acquired",
+                  "afm_height_trace_processed"
+                ],
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.03,
+                "shared_frame": false,
+                "position_from": "learned stage correction",
+                "registration_error_um": 0.015,
+                "crop_px": [
+                  93,
                   93
                 ],
-                "registration_psr": 7.3,
-                "result": "T006: not covered (0%); T013: not covered (0%)"
+                "registration_psr": 4.0,
+                "result": "T006: pit: AFM -12.6 nm vs rest of scan -> confirms; T013: pit: AFM -11.9 nm vs rest of scan -> confirms"
               },
               {
                 "step": 12,
@@ -1375,22 +1465,22 @@
                   "afm_height_trace_processed"
                 ],
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.67,
+                "lands_off_target_um": 0.02,
                 "shared_frame": false,
                 "position_from": "learned stage correction",
-                "registration_error_um": 0.668,
+                "registration_error_um": 0.034,
                 "crop_px": [
-                  63,
-                  62
+                  62,
+                  63
                 ],
-                "registration_psr": 4.4,
-                "result": "T004: pit: AFM -7.7 nm vs rest of scan -> confirms"
+                "registration_psr": 4.8,
+                "result": "T004: pit: AFM -16.1 nm vs rest of scan -> confirms"
               },
               {
                 "step": 13,
                 "action": "AFM topography scan",
                 "simulable": true,
-                "outcome": "confirmed",
+                "outcome": "not confirmed",
                 "validation_method": "validate.afm_relief_sign",
                 "measured_channels": [
                   "afm_height_retrace_acquired",
@@ -1402,13 +1492,13 @@
                 "lands_off_target_um": 0.77,
                 "shared_frame": false,
                 "position_from": "learned stage correction",
-                "registration_error_um": 0.324,
+                "registration_error_um": 0.021,
                 "crop_px": [
-                  55,
+                  57,
                   90
                 ],
-                "registration_psr": 5.4,
-                "result": "T010: not covered (28%); T011: pit: AFM -5.7 nm vs rest of scan -> confirms"
+                "registration_psr": 5.2,
+                "result": "T010: not covered (44%); T011: pit: AFM -1.5 nm vs rest of scan -> does not confirm"
               },
               {
                 "step": 14,
@@ -1444,22 +1534,22 @@
                   "afm_height_trace_processed"
                 ],
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.37,
+                "lands_off_target_um": 0.02,
                 "shared_frame": false,
                 "position_from": "registration",
-                "registration_error_um": 0.374,
+                "registration_error_um": 0.396,
                 "crop_px": [
                   62,
                   63
                 ],
-                "registration_psr": 8.6,
-                "result": "T012: pit: AFM -2.1 nm vs rest of scan -> does not confirm"
+                "registration_psr": 7.2,
+                "result": "T012: pit: AFM -2.3 nm vs rest of scan -> does not confirm"
               },
               {
                 "step": 18,
                 "action": "AFM topography scan",
                 "simulable": true,
-                "outcome": "not confirmed",
+                "outcome": "confirmed",
                 "validation_method": "validate.afm_relief_sign",
                 "measured_channels": [
                   "afm_height_retrace_acquired",
@@ -1468,16 +1558,16 @@
                   "afm_height_trace_processed"
                 ],
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.62,
+                "lands_off_target_um": 0.04,
                 "shared_frame": false,
-                "position_from": "learned stage correction",
-                "registration_error_um": 0.616,
+                "position_from": "registration",
+                "registration_error_um": 0.344,
                 "crop_px": [
-                  63,
+                  62,
                   63
                 ],
-                "registration_psr": 5.0,
-                "result": "T014: pit: AFM -0.9 nm vs rest of scan -> does not confirm"
+                "registration_psr": 6.5,
+                "result": "T014: pit: AFM -9.3 nm vs rest of scan -> confirms"
               },
               {
                 "step": 19,
@@ -1512,7 +1602,7 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 42% of the box lies inside the existing AFM scan"
+                "reason": "only 48% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 24,
@@ -1541,6 +1631,22 @@
                 "n_planned_targets": 18,
                 "checks": [
                   {
+                    "validation_method": "validate.afm_relief_sign",
+                    "checks_with": [
+                      "afm_height_trace_processed"
+                    ],
+                    "n_tested": 8,
+                    "n_confirmed": 6,
+                    "level": "medium",
+                    "by_kind": {
+                      "pit": {
+                        "n_tested": 8,
+                        "n_confirmed": 6,
+                        "level": "medium"
+                      }
+                    }
+                  },
+                  {
                     "validation_method": "validate.map_contrast",
                     "checks_with": [
                       "Cu/(Cu+Zn)"
@@ -1553,22 +1659,6 @@
                         "n_tested": 1,
                         "n_confirmed": 0,
                         "level": "low"
-                      }
-                    }
-                  },
-                  {
-                    "validation_method": "validate.afm_relief_sign",
-                    "checks_with": [
-                      "afm_height_trace_processed"
-                    ],
-                    "n_tested": 4,
-                    "n_confirmed": 2,
-                    "level": "medium",
-                    "by_kind": {
-                      "pit": {
-                        "n_tested": 4,
-                        "n_confirmed": 2,
-                        "level": "medium"
                       }
                     }
                   }
@@ -1607,17 +1697,17 @@
             "by_measurement_channel": [
               {
                 "instrument_group": "AFM",
-                "n_steps": 9,
-                "n_simulated": 5,
+                "n_steps": 10,
+                "n_simulated": 8,
                 "outcomes": {
-                  "not simulable": 4,
                   "registered": 1,
-                  "confirmed": 2,
+                  "confirmed": 5,
+                  "not simulable": 2,
                   "not confirmed": 2
                 },
-                "median_registration_error_um": 0.374,
-                "median_lands_off_target_um_stage_only": 12.18,
-                "median_lands_off_target_um_after_learning": 0.65,
+                "median_registration_error_um": 0.023,
+                "median_lands_off_target_um_stage_only": 12.0,
+                "median_lands_off_target_um_after_learning": 0.03,
                 "full_map_registration": "registered"
               },
               {
@@ -1637,15 +1727,15 @@
           },
           "findings": [
             "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 35 features (27 pit, 8 protrusion); detect.bsd_composition: 33 features (28 compositional_dark, 5 phase).",
-            "24 steps (9× AFM topography scan, 8× EDS point spectrum, 7× EDS map), 126.8 min, planned before any slow measurement.",
-            "7 of 24 steps could be simulated with the existing data (not simulable: 4× outside the existing scan, 8× point spectrum, 5× too few pixels to register).",
-            "AFM topography scan: 4 not simulable, 1 registered, 2 confirmed, 2 not confirmed.",
+            "25 steps (10× AFM topography scan, 8× EDS point spectrum, 7× EDS map), 135.1 min, planned before any slow measurement.",
+            "10 of 25 steps could be simulated with the existing data (not simulable: 2× outside the existing scan, 8× point spectrum, 5× too few pixels to register).",
+            "AFM topography scan: 1 registered, 5 confirmed, 2 not simulable, 2 not confirmed.",
             "EDS point spectrum: 8 not simulable.",
             "EDS map: 5 not simulable, 2 registered.",
+            "Targets from detect.bsd_sfs_relief checked by validate.afm_relief_sign: 6 of 8 confirmed -> confidence medium.",
             "Targets from detect.bsd_sfs_relief checked by validate.map_contrast: 0 of 1 confirmed -> confidence low.",
-            "Targets from detect.bsd_sfs_relief checked by validate.afm_relief_sign: 2 of 4 confirmed -> confidence medium.",
             "Targets from detect.bsd_composition checked by validate.map_contrast: 0 of 1 confirmed -> confidence low.",
-            "Scans landed 8.63 µm (median) from their targets with stage coordinates, 0.67 µm after learning the stage offset from the first confidently registered scan; registration error 0.616 µm."
+            "Scans landed 8.54 µm (median) from their targets with stage coordinates, 0.04 µm after learning the stage offset from the first confidently registered scan; registration error 0.029 µm."
           ],
           "source": "report/pipeline/brass_main.json"
         }
@@ -1661,10 +1751,10 @@
             ],
             "method": "detect.bsd_sfs_relief",
             "n_features": 35,
-            "validation_method": "validate.map_contrast",
-            "n_tested": 1,
-            "n_confirmed": 0,
-            "level": "low"
+            "validation_method": "validate.afm_relief_sign",
+            "n_tested": 8,
+            "n_confirmed": 6,
+            "level": "medium"
           },
           {
             "field": "main",
@@ -1675,10 +1765,10 @@
             ],
             "method": "detect.bsd_sfs_relief",
             "n_features": 35,
-            "validation_method": "validate.afm_relief_sign",
-            "n_tested": 4,
-            "n_confirmed": 2,
-            "level": "medium"
+            "validation_method": "validate.map_contrast",
+            "n_tested": 1,
+            "n_confirmed": 0,
+            "level": "low"
           },
           {
             "field": "main",
@@ -1905,15 +1995,39 @@
                   "afm_line_hz": 0.5,
                   "eds_s_per_px": 0.5
                 }
+              },
+              {
+                "id": "plan.alignment_scan",
+                "stage": "planning",
+                "inputs": [],
+                "code": "corrai.workflow.simulate.alignment_steps",
+                "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 µm scan at 0.08 µm pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+                "params": {
+                  "side_um": 20.0,
+                  "pixel_um": 0.08
+                }
               }
             ],
             "material": "polymer",
             "n_steps_by_action": {
-              "AFM topography scan": 10,
+              "AFM topography scan": 11,
               "FIRE mechanical map": 1
             },
-            "total_time_min": 166.1,
+            "total_time_min": 174.3,
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "box_um": [
+                  -703.77,
+                  43.44,
+                  19.79,
+                  19.79
+                ],
+                "est_time_min": 8.2,
+                "why": "alignment: coarse 20 µm scan at the FIRE instrument's current position, only to learn its stage offset before the small planned scans",
+                "targets": []
+              },
               {
                 "step": 1,
                 "action": "AFM topography scan",
@@ -2217,7 +2331,7 @@
                 ]
               }
             ],
-            "text": "11 steps (10× AFM topography scan, 1× FIRE mechanical map), 166.1 min, planned before any slow measurement."
+            "text": "12 steps (11× AFM topography scan, 1× FIRE mechanical map), 174.3 min, planned before any slow measurement."
           },
           "validation": {
             "processing": [
@@ -2244,30 +2358,57 @@
             ],
             "outcomes_by_action": {
               "AFM topography scan": {
-                "not simulable": 9,
-                "registered": 1
+                "registered": 2,
+                "not simulable": 8,
+                "confirmed": 1
               },
               "FIRE mechanical map": {
                 "not simulable": 1
               }
             },
             "not_simulable_reasons": {
-              "outside the existing scan": 10
+              "outside the existing scan": 9
             },
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "simulable": true,
+                "outcome": "registered",
+                "validation_method": "validate.afm_relief_sign",
+                "measured_channels": [
+                  "afm_topography_retrace",
+                  "afm_topography_trace",
+                  "fire_adhesion_retrace",
+                  "fire_adhesion_trace",
+                  "fire_stiffness_retrace",
+                  "fire_stiffness_trace"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": 2.36,
+                "shared_frame": false,
+                "position_from": "registration",
+                "registration_error_um": 0.036,
+                "crop_px": [
+                  450,
+                  450
+                ],
+                "registration_psr": 12.3,
+                "result": ""
+              },
               {
                 "step": 1,
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 36% of the box lies inside the existing FIRE scan"
+                "reason": "only 35% of the box lies inside the existing FIRE scan"
               },
               {
                 "step": 2,
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 26% of the box lies inside the existing FIRE scan"
+                "reason": "only 21% of the box lies inside the existing FIRE scan"
               },
               {
                 "step": 3,
@@ -2288,7 +2429,7 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 26% of the box lies inside the existing FIRE scan"
+                "reason": "only 29% of the box lies inside the existing FIRE scan"
               },
               {
                 "step": 6,
@@ -2309,17 +2450,10 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 16% of the box lies inside the existing FIRE scan"
+                "reason": "only 21% of the box lies inside the existing FIRE scan"
               },
               {
                 "step": 9,
-                "action": "AFM topography scan",
-                "simulable": false,
-                "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing FIRE scan"
-              },
-              {
-                "step": 10,
                 "action": "AFM topography scan",
                 "simulable": true,
                 "outcome": "registered",
@@ -2332,17 +2466,43 @@
                   "fire_stiffness_retrace",
                   "fire_stiffness_trace"
                 ],
-                "aimed_with_learned_offset": false,
-                "lands_off_target_um": 2.39,
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.57,
                 "shared_frame": false,
                 "position_from": "registration",
-                "registration_error_um": 0.739,
+                "registration_error_um": 2.004,
+                "crop_px": [
+                  72,
+                  46
+                ],
+                "registration_psr": 7.3,
+                "result": "T008: not covered (0%)"
+              },
+              {
+                "step": 10,
+                "action": "AFM topography scan",
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.afm_relief_sign",
+                "measured_channels": [
+                  "afm_topography_retrace",
+                  "afm_topography_trace",
+                  "fire_adhesion_retrace",
+                  "fire_adhesion_trace",
+                  "fire_stiffness_retrace",
+                  "fire_stiffness_trace"
+                ],
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.09,
+                "shared_frame": false,
+                "position_from": "learned stage correction",
+                "registration_error_um": 0.068,
                 "crop_px": [
                   68,
-                  69
+                  68
                 ],
-                "registration_psr": 6.2,
-                "result": "T009: not covered (31%)"
+                "registration_psr": 5.3,
+                "result": "T009: protrusion: AFM +44.2 nm vs rest of scan -> confirms"
               },
               {
                 "step": 11,
@@ -2369,34 +2529,52 @@
                 ],
                 "n_features": 11,
                 "n_planned_targets": 12,
-                "checks": [],
-                "level": "untested"
+                "checks": [
+                  {
+                    "validation_method": "validate.afm_relief_sign",
+                    "checks_with": [
+                      "afm_topography_trace"
+                    ],
+                    "n_tested": 1,
+                    "n_confirmed": 1,
+                    "level": "medium",
+                    "by_kind": {
+                      "protrusion": {
+                        "n_tested": 1,
+                        "n_confirmed": 1,
+                        "level": "medium"
+                      }
+                    }
+                  }
+                ],
+                "level": null
               }
             ],
             "by_measurement_channel": [
               {
                 "instrument_group": "FIRE",
-                "n_steps": 11,
-                "n_simulated": 1,
+                "n_steps": 12,
+                "n_simulated": 3,
                 "outcomes": {
-                  "not simulable": 10,
-                  "registered": 1
+                  "registered": 2,
+                  "not simulable": 9,
+                  "confirmed": 1
                 },
-                "median_registration_error_um": 0.739,
-                "median_lands_off_target_um_stage_only": 2.39,
-                "median_lands_off_target_um_after_learning": null,
+                "median_registration_error_um": 0.068,
+                "median_lands_off_target_um_stage_only": 2.36,
+                "median_lands_off_target_um_after_learning": 0.33,
                 "full_map_registration": "registered"
               }
             ]
           },
           "findings": [
             "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 11 features (4 pit, 4 protrusion, 2 ridge, 1 groove).",
-            "11 steps (10× AFM topography scan, 1× FIRE mechanical map), 166.1 min, planned before any slow measurement.",
-            "1 of 11 steps could be simulated with the existing data (not simulable: 10× outside the existing scan).",
-            "AFM topography scan: 9 not simulable, 1 registered.",
+            "12 steps (11× AFM topography scan, 1× FIRE mechanical map), 174.3 min, planned before any slow measurement.",
+            "3 of 12 steps could be simulated with the existing data (not simulable: 9× outside the existing scan).",
+            "AFM topography scan: 2 registered, 8 not simulable, 1 confirmed.",
             "FIRE mechanical map: 1 not simulable.",
-            "Targets from detect.bsd_sfs_relief: none of the 12 planned could be tested with the existing data -> confidence untested.",
-            "Scans landed 2.39 µm (median) from their targets with stage coordinates; registration error 0.739 µm."
+            "Targets from detect.bsd_sfs_relief checked by validate.afm_relief_sign: 1 of 1 confirmed -> confidence medium.",
+            "Scans landed 2.36 µm (median) from their targets with stage coordinates, 0.33 µm after learning the stage offset from the first confidently registered scan; registration error 0.068 µm."
           ],
           "source": "report/pipeline/polymer_broad.json"
         },
@@ -2881,16 +3059,53 @@
                   "afm_line_hz": 0.5,
                   "eds_s_per_px": 0.5
                 }
+              },
+              {
+                "id": "plan.alignment_scan",
+                "stage": "planning",
+                "inputs": [],
+                "code": "corrai.workflow.simulate.alignment_steps",
+                "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 µm scan at 0.08 µm pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+                "params": {
+                  "side_um": 20.0,
+                  "pixel_um": 0.08
+                }
               }
             ],
             "material": "polymer",
             "n_steps_by_action": {
-              "EDS map": 8,
-              "AFM topography scan": 12,
-              "FIRE mechanical map": 12
+              "AFM topography scan": 13,
+              "FIRE mechanical map": 13,
+              "EDS map": 8
             },
-            "total_time_min": 141.0,
+            "total_time_min": 157.4,
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "box_um": [
+                  -524.5,
+                  -68.69,
+                  19.79,
+                  19.79
+                ],
+                "est_time_min": 8.2,
+                "why": "alignment: coarse 20 µm scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans",
+                "targets": []
+              },
+              {
+                "step": "0b",
+                "action": "FIRE mechanical map",
+                "box_um": [
+                  -524.5,
+                  -68.68,
+                  19.79,
+                  19.79
+                ],
+                "est_time_min": 8.2,
+                "why": "alignment: coarse 20 µm scan at the FIRE instrument's current position, only to learn its stage offset before the small planned scans",
+                "targets": []
+              },
               {
                 "step": 1,
                 "action": "EDS map",
@@ -3856,7 +4071,7 @@
                 ]
               }
             ],
-            "text": "32 steps (8× EDS map, 12× AFM topography scan, 12× FIRE mechanical map), 141.0 min, planned before any slow measurement."
+            "text": "34 steps (13× AFM topography scan, 13× FIRE mechanical map, 8× EDS map), 157.4 min, planned before any slow measurement."
           },
           "validation": {
             "processing": [
@@ -3869,14 +4084,6 @@
                 "params": {
                   "local_radius_um": 2.0
                 }
-              },
-              {
-                "id": "validate.registered_only",
-                "stage": "validation",
-                "inputs": [],
-                "code": "scripts/run_pipeline.py: run_field",
-                "description": "No scoring rule for this instrument and sample: the step is only registered and its position error reported.",
-                "params": {}
               },
               {
                 "id": "validate.afm_relief_sign",
@@ -3900,22 +4107,30 @@
                 "params": {
                   "map": "fire_stiffness_trace"
                 }
+              },
+              {
+                "id": "validate.registered_only",
+                "stage": "validation",
+                "inputs": [],
+                "code": "scripts/run_pipeline.py: run_field",
+                "description": "No scoring rule for this instrument and sample: the step is only registered and its position error reported.",
+                "params": {}
               }
             ],
             "outcomes_by_action": {
-              "EDS map": {
-                "no ground truth": 5,
-                "not simulable": 3
-              },
               "AFM topography scan": {
+                "registered": 2,
                 "not simulable": 10,
-                "registered": 1,
                 "confirmed": 1
               },
               "FIRE mechanical map": {
-                "not simulable": 10,
                 "registered": 1,
-                "confirmed": 1
+                "not simulable": 10,
+                "confirmed": 2
+              },
+              "EDS map": {
+                "no ground truth": 5,
+                "not simulable": 3
               }
             },
             "not_simulable_reasons": {
@@ -3923,6 +4138,60 @@
               "too few pixels to register": 1
             },
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "simulable": true,
+                "outcome": "registered",
+                "validation_method": "validate.afm_relief_sign",
+                "measured_channels": [
+                  "afm_topography_retrace",
+                  "afm_topography_retrace_processed",
+                  "afm_topography_trace",
+                  "afm_topography_trace_processed"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": 4.72,
+                "shared_frame": false,
+                "position_from": "registration",
+                "registration_error_um": 0.026,
+                "crop_px": [
+                  450,
+                  450
+                ],
+                "registration_psr": 13.8,
+                "result": ""
+              },
+              {
+                "step": "0b",
+                "action": "FIRE mechanical map",
+                "simulable": true,
+                "outcome": "registered",
+                "validation_method": "validate.map_contrast",
+                "measured_channels": [
+                  "fire_adhesion_retrace",
+                  "fire_adhesion_trace",
+                  "fire_error_retrace",
+                  "fire_error_trace",
+                  "fire_stiffness_retrace",
+                  "fire_stiffness_trace",
+                  "fire_topography_retrace",
+                  "fire_topography_retrace_processed",
+                  "fire_topography_trace",
+                  "fire_topography_trace_processed"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": 4.88,
+                "shared_frame": false,
+                "position_from": "registration",
+                "registration_error_um": 0.044,
+                "crop_px": [
+                  450,
+                  450
+                ],
+                "registration_psr": 16.4,
+                "result": "fire_stiffness_trace: no member covered by the registered map"
+              },
               {
                 "step": 1,
                 "action": "EDS map",
@@ -3978,13 +4247,13 @@
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
                 "shared_frame": false,
-                "position_from": "learned stage correction",
+                "position_from": "registration",
                 "registration_error_um": null,
                 "crop_px": [
                   45,
                   45
                 ],
-                "registration_psr": 8.5,
+                "registration_psr": 6.8,
                 "result": "no ground truth: the full EDS map is not registered"
               },
               {
@@ -4016,7 +4285,7 @@
                   42,
                   45
                 ],
-                "registration_psr": 6.3,
+                "registration_psr": 5.9,
                 "result": "no ground truth: the full EDS map is not registered"
               },
               {
@@ -4042,13 +4311,13 @@
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
                 "shared_frame": false,
-                "position_from": "learned stage correction",
+                "position_from": "registration",
                 "registration_error_um": null,
                 "crop_px": [
                   32,
-                  31
+                  32
                 ],
-                "registration_psr": 62.7,
+                "registration_psr": 121.7,
                 "result": "no ground truth: the full EDS map is not registered"
               },
               {
@@ -4056,7 +4325,7 @@
                 "action": "EDS map",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 24% of the box lies inside the existing EDS scan"
+                "reason": "only 30% of the box lies inside the existing EDS scan"
               },
               {
                 "step": 6,
@@ -4088,13 +4357,13 @@
                 "aimed_with_learned_offset": true,
                 "lands_off_target_um": null,
                 "shared_frame": false,
-                "position_from": "registration",
+                "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": [
-                  26,
+                  27,
                   26
                 ],
-                "registration_psr": 8.7,
+                "registration_psr": 8.1,
                 "result": "no ground truth: the full EDS map is not registered"
               },
               {
@@ -4108,7 +4377,7 @@
                 "step": 9,
                 "action": "AFM topography scan",
                 "simulable": true,
-                "outcome": "registered",
+                "outcome": "confirmed",
                 "validation_method": "validate.afm_relief_sign",
                 "measured_channels": [
                   "afm_topography_retrace",
@@ -4116,17 +4385,17 @@
                   "afm_topography_trace",
                   "afm_topography_trace_processed"
                 ],
-                "aimed_with_learned_offset": false,
-                "lands_off_target_um": 4.9,
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.04,
                 "shared_frame": false,
                 "position_from": "registration",
-                "registration_error_um": 0.502,
+                "registration_error_um": 0.075,
                 "crop_px": [
                   101,
                   101
                 ],
-                "registration_psr": 6.3,
-                "result": "T010: not covered (0%); T011: not covered (0%)"
+                "registration_psr": 6.4,
+                "result": "T010: protrusion: AFM +49.7 nm vs rest of scan -> confirms; T011: protrusion: AFM +42.1 nm vs rest of scan -> confirms"
               },
               {
                 "step": 10,
@@ -4140,7 +4409,7 @@
                 "action": "EDS map",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "crop of 12x14 px is too small to register (< 24 px)"
+                "reason": "crop of 14x14 px is too small to register (< 24 px)"
               },
               {
                 "step": 12,
@@ -4154,7 +4423,7 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 37% of the box lies inside the existing AFM scan"
+                "reason": "only 28% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 14,
@@ -4188,7 +4457,7 @@
                 "step": 18,
                 "action": "FIRE mechanical map",
                 "simulable": true,
-                "outcome": "registered",
+                "outcome": "confirmed",
                 "validation_method": "validate.map_contrast",
                 "measured_channels": [
                   "fire_adhesion_retrace",
@@ -4202,23 +4471,23 @@
                   "fire_topography_trace",
                   "fire_topography_trace_processed"
                 ],
-                "aimed_with_learned_offset": false,
-                "lands_off_target_um": 5.05,
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.04,
                 "shared_frame": false,
                 "position_from": "registration",
-                "registration_error_um": 0.167,
+                "registration_error_um": 0.097,
                 "crop_px": [
                   101,
                   101
                 ],
-                "registration_psr": 10.0,
-                "result": "fire_stiffness_trace: no member covered by the registered map"
+                "registration_psr": 7.1,
+                "result": "fire_stiffness_trace: contrast vs ring T010 z=-6.8, T011 z=-7.8"
               },
               {
                 "step": 19,
                 "action": "AFM topography scan",
                 "simulable": true,
-                "outcome": "confirmed",
+                "outcome": "registered",
                 "validation_method": "validate.afm_relief_sign",
                 "measured_channels": [
                   "afm_topography_retrace",
@@ -4227,16 +4496,16 @@
                   "afm_topography_trace_processed"
                 ],
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.87,
+                "lands_off_target_um": 0.64,
                 "shared_frame": false,
                 "position_from": "learned stage correction",
-                "registration_error_um": 0.488,
+                "registration_error_um": 0.033,
                 "crop_px": [
-                  69,
-                  51
+                  68,
+                  41
                 ],
-                "registration_psr": 5.4,
-                "result": "T009: protrusion: AFM +24.5 nm vs rest of scan -> confirms"
+                "registration_psr": 5.9,
+                "result": "T009: not covered (77%)"
               },
               {
                 "step": 20,
@@ -4264,7 +4533,7 @@
                 "action": "EDS map",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 6% of the box lies inside the existing EDS scan"
+                "reason": "only 18% of the box lies inside the existing EDS scan"
               },
               {
                 "step": 24,
@@ -4278,7 +4547,7 @@
                 "action": "FIRE mechanical map",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 34% of the box lies inside the existing FIRE scan"
+                "reason": "only 30% of the box lies inside the existing FIRE scan"
               },
               {
                 "step": 26,
@@ -4320,16 +4589,16 @@
                   "fire_topography_trace_processed"
                 ],
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.57,
+                "lands_off_target_um": 0.49,
                 "shared_frame": false,
                 "position_from": "learned stage correction",
-                "registration_error_um": 0.11,
+                "registration_error_um": 0.063,
                 "crop_px": [
                   68,
-                  47
+                  43
                 ],
                 "registration_psr": 5.9,
-                "result": "fire_stiffness_trace: contrast vs ring T009 z=-9.2"
+                "result": "fire_stiffness_trace: contrast vs ring T009 z=-3.9"
               },
               {
                 "step": 30,
@@ -4376,13 +4645,13 @@
                     "checks_with": [
                       "afm_topography_trace_processed"
                     ],
-                    "n_tested": 1,
-                    "n_confirmed": 1,
+                    "n_tested": 2,
+                    "n_confirmed": 2,
                     "level": "medium",
                     "by_kind": {
                       "protrusion": {
-                        "n_tested": 1,
-                        "n_confirmed": 1,
+                        "n_tested": 2,
+                        "n_confirmed": 2,
                         "level": "medium"
                       }
                     }
@@ -4392,14 +4661,14 @@
                     "checks_with": [
                       "fire_stiffness_trace"
                     ],
-                    "n_tested": 1,
-                    "n_confirmed": 1,
-                    "level": "medium",
+                    "n_tested": 3,
+                    "n_confirmed": 3,
+                    "level": "high",
                     "by_kind": {
                       "protrusion": {
-                        "n_tested": 1,
-                        "n_confirmed": 1,
-                        "level": "medium"
+                        "n_tested": 3,
+                        "n_confirmed": 3,
+                        "level": "high"
                       }
                     }
                   }
@@ -4421,16 +4690,16 @@
             "by_measurement_channel": [
               {
                 "instrument_group": "AFM",
-                "n_steps": 12,
-                "n_simulated": 2,
+                "n_steps": 13,
+                "n_simulated": 3,
                 "outcomes": {
+                  "registered": 2,
                   "not simulable": 10,
-                  "registered": 1,
                   "confirmed": 1
                 },
-                "median_registration_error_um": 0.495,
-                "median_lands_off_target_um_stage_only": 4.9,
-                "median_lands_off_target_um_after_learning": 0.87,
+                "median_registration_error_um": 0.033,
+                "median_lands_off_target_um_stage_only": 4.72,
+                "median_lands_off_target_um_after_learning": 0.34,
                 "full_map_registration": "registered"
               },
               {
@@ -4448,31 +4717,31 @@
               },
               {
                 "instrument_group": "FIRE",
-                "n_steps": 12,
-                "n_simulated": 2,
+                "n_steps": 13,
+                "n_simulated": 3,
                 "outcomes": {
-                  "not simulable": 10,
                   "registered": 1,
-                  "confirmed": 1
+                  "not simulable": 10,
+                  "confirmed": 2
                 },
-                "median_registration_error_um": 0.139,
-                "median_lands_off_target_um_stage_only": 5.05,
-                "median_lands_off_target_um_after_learning": 0.57,
+                "median_registration_error_um": 0.063,
+                "median_lands_off_target_um_stage_only": 4.88,
+                "median_lands_off_target_um_after_learning": 0.26,
                 "full_map_registration": "registered"
               }
             ]
           },
           "findings": [
             "Survey path: BSD (the field has BSD quadrants and the BSD SfS height). detect.bsd_sfs_relief: 229 features (166 protrusion, 63 pit); detect.bsd_composition: 78 features (39 compositional_bright, 39 compositional_dark).",
-            "32 steps (8× EDS map, 12× AFM topography scan, 12× FIRE mechanical map), 141.0 min, planned before any slow measurement.",
-            "9 of 32 steps could be simulated with the existing data (not simulable: 22× outside the existing scan, 1× too few pixels to register).",
+            "34 steps (13× AFM topography scan, 13× FIRE mechanical map, 8× EDS map), 157.4 min, planned before any slow measurement.",
+            "11 of 34 steps could be simulated with the existing data (not simulable: 22× outside the existing scan, 1× too few pixels to register).",
+            "AFM topography scan: 2 registered, 10 not simulable, 1 confirmed.",
+            "FIRE mechanical map: 1 registered, 10 not simulable, 2 confirmed.",
             "EDS map: 5 no ground truth, 3 not simulable.",
-            "AFM topography scan: 10 not simulable, 1 registered, 1 confirmed.",
-            "FIRE mechanical map: 10 not simulable, 1 registered, 1 confirmed.",
-            "Targets from detect.bsd_sfs_relief checked by validate.afm_relief_sign: 1 of 1 confirmed -> confidence medium.",
-            "Targets from detect.bsd_sfs_relief checked by validate.map_contrast: 1 of 1 confirmed -> confidence medium.",
+            "Targets from detect.bsd_sfs_relief checked by validate.afm_relief_sign: 2 of 2 confirmed -> confidence medium.",
+            "Targets from detect.bsd_sfs_relief checked by validate.map_contrast: 3 of 3 confirmed -> confidence high.",
             "Targets from detect.bsd_composition: none of the 8 planned could be tested with the existing data -> confidence untested.",
-            "Scans landed 4.98 µm (median) from their targets with stage coordinates, 0.72 µm after learning the stage offset from the first confidently registered scan; registration error 0.328 µm."
+            "Scans landed 4.8 µm (median) from their targets with stage coordinates, 0.26 µm after learning the stage offset from the first confidently registered scan; registration error 0.053 µm."
           ],
           "source": "report/pipeline/polymer_fine.json"
         }
@@ -4488,20 +4757,6 @@
             ],
             "method": "detect.bsd_sfs_relief",
             "n_features": 11,
-            "validation_method": null,
-            "n_tested": 0,
-            "n_confirmed": 0,
-            "level": "untested"
-          },
-          {
-            "field": "fine",
-            "survey_pixel_um": 0.04,
-            "survey_size_um": [
-              40.0,
-              40.0
-            ],
-            "method": "detect.bsd_sfs_relief",
-            "n_features": 229,
             "validation_method": "validate.afm_relief_sign",
             "n_tested": 1,
             "n_confirmed": 1,
@@ -4516,10 +4771,24 @@
             ],
             "method": "detect.bsd_sfs_relief",
             "n_features": 229,
-            "validation_method": "validate.map_contrast",
-            "n_tested": 1,
-            "n_confirmed": 1,
+            "validation_method": "validate.afm_relief_sign",
+            "n_tested": 2,
+            "n_confirmed": 2,
             "level": "medium"
+          },
+          {
+            "field": "fine",
+            "survey_pixel_um": 0.04,
+            "survey_size_um": [
+              40.0,
+              40.0
+            ],
+            "method": "detect.bsd_sfs_relief",
+            "n_features": 229,
+            "validation_method": "validate.map_contrast",
+            "n_tested": 3,
+            "n_confirmed": 3,
+            "level": "high"
           },
           {
             "field": "fine",
@@ -4761,16 +5030,40 @@
                   "afm_line_hz": 0.5,
                   "eds_s_per_px": 0.5
                 }
+              },
+              {
+                "id": "plan.alignment_scan",
+                "stage": "planning",
+                "inputs": [],
+                "code": "corrai.workflow.simulate.alignment_steps",
+                "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 µm scan at 0.08 µm pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+                "params": {
+                  "side_um": 20.0,
+                  "pixel_um": 0.08
+                }
               }
             ],
             "material": "metal",
             "n_steps_by_action": {
-              "AFM topography scan": 16,
+              "AFM topography scan": 17,
               "EDS point spectrum": 3,
               "EDS map": 3
             },
-            "total_time_min": 107.6,
+            "total_time_min": 115.1,
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "box_um": [
+                  -9.57,
+                  -28.73,
+                  18.0,
+                  18.0
+                ],
+                "est_time_min": 7.5,
+                "why": "alignment: coarse 18 µm scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans",
+                "targets": []
+              },
               {
                 "step": 1,
                 "action": "AFM topography scan",
@@ -5332,7 +5625,7 @@
                 ]
               }
             ],
-            "text": "22 steps (16× AFM topography scan, 3× EDS point spectrum, 3× EDS map), 107.6 min, planned before any slow measurement."
+            "text": "23 steps (17× AFM topography scan, 3× EDS point spectrum, 3× EDS map), 115.1 min, planned before any slow measurement."
           },
           "validation": {
             "processing": [
@@ -5363,6 +5656,16 @@
                 }
               },
               {
+                "id": "validate.afm_se",
+                "stage": "validation",
+                "inputs": [
+                  "AFM_HEIGHT"
+                ],
+                "code": "scripts/run_pipeline.py: score_afm_se; corrai.workflow.afm_checks",
+                "description": "The scan is read where it really landed, on the SE grid; a plane plus one height offset per SE phase is fitted. SE spot (covered ≥ 80 %): its mean minus its 0.5 µm ring must beat 95 % of the same shape placed elsewhere in the scan (unsigned; whether the sign matches 'SE-dark = lower' is reported). Boundary scan: the step between the two planned phases is measured when each fills ≥ 20 % of the scan, and counts when it exceeds 3 standard errors (texture σ, independent 0.3 µm patches).",
+                "params": {}
+              },
+              {
                 "id": "validate.eds_point_phase",
                 "stage": "validation",
                 "inputs": [
@@ -5387,7 +5690,10 @@
             ],
             "outcomes_by_action": {
               "AFM topography scan": {
-                "not simulable": 16
+                "registered": 1,
+                "not simulable": 14,
+                "confirmed": 1,
+                "not confirmed": 1
               },
               "EDS point spectrum": {
                 "confirmed": 3
@@ -5398,22 +5704,61 @@
               }
             },
             "not_simulable_reasons": {
-              "outside the existing scan": 16
+              "outside the existing scan": 14
             },
             "steps": [
+              {
+                "step": "0a",
+                "action": "AFM topography scan",
+                "simulable": true,
+                "outcome": "registered",
+                "validation_method": "validate.afm_se",
+                "measured_channels": [
+                  "afm_phase_retrace_20um_500px",
+                  "afm_topography_retrace_20um_500px",
+                  "afm_topography_retrace_60um_500px"
+                ],
+                "aimed_with_learned_offset": false,
+                "lands_off_target_um": 19.58,
+                "shared_frame": false,
+                "position_from": "registration",
+                "registration_error_um": 0.012,
+                "crop_px": [
+                  450,
+                  450
+                ],
+                "registration_psr": 15.2,
+                "result": ""
+              },
               {
                 "step": 1,
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 23% of the box lies inside the existing AFM scan"
+                "reason": "only 0% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 2,
                 "action": "AFM topography scan",
-                "simulable": false,
-                "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "simulable": true,
+                "outcome": "confirmed",
+                "validation_method": "validate.afm_se",
+                "measured_channels": [
+                  "afm_phase_retrace_20um_500px",
+                  "afm_topography_retrace_20um_500px",
+                  "afm_topography_retrace_60um_500px"
+                ],
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.03,
+                "shared_frame": false,
+                "position_from": "registration",
+                "registration_error_um": 0.121,
+                "crop_px": [
+                  224,
+                  224
+                ],
+                "registration_psr": 6.3,
+                "result": "SR02: se_dark_spot: AFM -130.1 nm vs ring (same shape elsewhere in the scan: 95 % below 46 nm) -> confirms; sign as SE suggests; SR13: se_dark_spot: AFM -63.3 nm vs ring (same shape elsewhere in the scan: 95 % below 35 nm) -> confirms; sign as SE suggests"
               },
               {
                 "step": 3,
@@ -5450,14 +5795,14 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "reason": "only 26% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 7,
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "reason": "only 24% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 8,
@@ -5471,7 +5816,7 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "reason": "only 37% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 10,
@@ -5492,21 +5837,37 @@
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "reason": "only 3% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 13,
                 "action": "AFM topography scan",
-                "simulable": false,
-                "outcome": "not simulable",
-                "reason": "only 0% of the box lies inside the existing AFM scan"
+                "simulable": true,
+                "outcome": "not confirmed",
+                "validation_method": "validate.afm_se",
+                "measured_channels": [
+                  "afm_phase_retrace_20um_500px",
+                  "afm_topography_retrace_20um_500px",
+                  "afm_topography_retrace_60um_500px"
+                ],
+                "aimed_with_learned_offset": true,
+                "lands_off_target_um": 0.01,
+                "shared_frame": false,
+                "position_from": "learned stage correction",
+                "registration_error_um": 0.031,
+                "crop_px": [
+                  150,
+                  150
+                ],
+                "registration_psr": 4.3,
+                "result": "SR11: se_bright_spot: AFM +35.4 nm vs ring (same shape elsewhere in the scan: 95 % below 91 nm) -> does not confirm; sign as SE suggests"
               },
               {
                 "step": 14,
                 "action": "AFM topography scan",
                 "simulable": false,
                 "outcome": "not simulable",
-                "reason": "only 45% of the box lies inside the existing AFM scan"
+                "reason": "only 0% of the box lies inside the existing AFM scan"
               },
               {
                 "step": 15,
@@ -5569,7 +5930,7 @@
                 "lands_off_target_um": 0.47,
                 "shared_frame": false,
                 "position_from": "registration",
-                "registration_error_um": 0.048,
+                "registration_error_um": 0.051,
                 "crop_px": [
                   167,
                   167
@@ -5591,7 +5952,7 @@
                 "registration_error_um": null,
                 "crop_px": null,
                 "registration_psr": null,
-                "result": "lands 0.68 µm from the planned spot; measured Nb (purity 0.94); planned spot Nb"
+                "result": "lands 0.68 µm from the planned spot; measured Nb (purity 0.93); planned spot Nb"
               },
               {
                 "step": 21,
@@ -5606,16 +5967,16 @@
                   "eds_Ta_60um_1000px"
                 ],
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.84,
+                "lands_off_target_um": 0.85,
                 "shared_frame": false,
                 "position_from": "learned stage correction",
-                "registration_error_um": 0.096,
+                "registration_error_um": 0.101,
                 "crop_px": [
                   167,
                   141
                 ],
                 "registration_psr": 5.9,
-                "result": "Nb 79%, Cu 12%, mixed 9% of the map; both phases: False"
+                "result": "Nb 78%, Cu 12%, mixed 9% of the map; both phases: False"
               },
               {
                 "step": 22,
@@ -5625,13 +5986,13 @@
                 "validation_method": "validate.eds_point_phase",
                 "measured_channels": null,
                 "aimed_with_learned_offset": true,
-                "lands_off_target_um": 0.1,
+                "lands_off_target_um": 0.11,
                 "shared_frame": false,
                 "position_from": "learned stage correction",
                 "registration_error_um": null,
                 "crop_px": null,
                 "registration_psr": null,
-                "result": "lands 0.10 µm from the planned spot; measured Nb (purity 1.00); planned spot Nb"
+                "result": "lands 0.11 µm from the planned spot; measured Nb (purity 1.00); planned spot Nb"
               }
             ]
           },
@@ -5650,8 +6011,30 @@
                 ],
                 "n_features": 15,
                 "n_planned_targets": 15,
-                "checks": [],
-                "level": "untested"
+                "checks": [
+                  {
+                    "validation_method": "validate.afm_se",
+                    "checks_with": [
+                      "afm_topography_retrace_20um_500px"
+                    ],
+                    "n_tested": 3,
+                    "n_confirmed": 2,
+                    "level": "medium",
+                    "by_kind": {
+                      "se_dark_spot": {
+                        "n_tested": 2,
+                        "n_confirmed": 2,
+                        "level": "medium"
+                      },
+                      "se_bright_spot": {
+                        "n_tested": 1,
+                        "n_confirmed": 0,
+                        "level": "low"
+                      }
+                    }
+                  }
+                ],
+                "level": null
               },
               {
                 "method": "detect.se_boundary_steps",
@@ -5710,14 +6093,17 @@
             "by_measurement_channel": [
               {
                 "instrument_group": "AFM",
-                "n_steps": 16,
-                "n_simulated": 0,
+                "n_steps": 17,
+                "n_simulated": 3,
                 "outcomes": {
-                  "not simulable": 16
+                  "registered": 1,
+                  "not simulable": 14,
+                  "confirmed": 1,
+                  "not confirmed": 1
                 },
-                "median_registration_error_um": null,
-                "median_lands_off_target_um_stage_only": null,
-                "median_lands_off_target_um_after_learning": null,
+                "median_registration_error_um": 0.031,
+                "median_lands_off_target_um_stage_only": 19.58,
+                "median_lands_off_target_um_after_learning": 0.02,
                 "full_map_registration": "registered"
               },
               {
@@ -5728,25 +6114,25 @@
                   "confirmed": 5,
                   "registered": 1
                 },
-                "median_registration_error_um": 0.048,
+                "median_registration_error_um": 0.051,
                 "median_lands_off_target_um_stage_only": 1.84,
-                "median_lands_off_target_um_after_learning": 0.58,
+                "median_lands_off_target_um_after_learning": 0.57,
                 "full_map_registration": "registered"
               }
             ]
           },
           "findings": [
             "Survey path: SE (no field of the sample has a BSD image (BSD_Q / BSD_COMP / BSD_HEIGHT): detection uses the SE image). detect.se_relief: 15 features (13 se_dark_spot, 2 se_bright_spot); detect.se_boundary_steps: 3 features (3 phase_boundary); detect.se_phases: 24 features (24 phase).",
-            "22 steps (16× AFM topography scan, 3× EDS point spectrum, 3× EDS map), 107.6 min, planned before any slow measurement.",
-            "6 of 22 steps could be simulated with the existing data (not simulable: 16× outside the existing scan).",
-            "AFM topography scan: 16 not simulable.",
+            "23 steps (17× AFM topography scan, 3× EDS point spectrum, 3× EDS map), 115.1 min, planned before any slow measurement.",
+            "9 of 23 steps could be simulated with the existing data (not simulable: 14× outside the existing scan).",
+            "AFM topography scan: 1 registered, 14 not simulable, 1 confirmed, 1 not confirmed.",
             "EDS point spectrum: 3 confirmed.",
             "EDS map: 2 confirmed, 1 registered.",
-            "Targets from detect.se_relief: none of the 15 planned could be tested with the existing data -> confidence untested.",
+            "Targets from detect.se_relief checked by validate.afm_se: 2 of 3 confirmed -> confidence medium; se_dark_spot: 2/2; se_bright_spot: 0/1.",
             "Targets from detect.se_boundary_steps: none of the 3 planned could be tested with the existing data -> confidence untested.",
             "Targets from detect.se_phases checked by validate.eds_point_phase: 3 of 3 confirmed -> confidence high.",
             "Targets from detect.se_phases checked by validate.eds_map_phases: 2 of 3 confirmed -> confidence medium.",
-            "Scans landed 1.84 µm (median) from their targets with stage coordinates, 0.58 µm after learning the stage offset from the first confidently registered scan; registration error 0.048 µm."
+            "Scans landed 2.0 µm (median) from their targets with stage coordinates, 0.29 µm after learning the stage offset from the first confidently registered scan; registration error 0.041 µm."
           ],
           "source": "report/pipeline/wire_wire10.json"
         },
@@ -6766,10 +7152,10 @@
                   "EDS_MAP"
                 ],
                 "code": "corrai.workflow.eds_maps.kmeans_reference / score_map_reference",
-                "description": "Reference EDS phases: k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px (Cu / Si+O / Cu+Nb+Sn). The measured crop is confirmed when at least two reference phases each fill ≥ 20 % of it.",
+                "description": "Reference EDS phases: k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px (Cu+Nb+Sn / Cu / Si+O). The measured crop is confirmed when at least two reference phases each fill ≥ 20 % of it.",
                 "params": {
                   "reference": "k-means (k = 3) on 8 element maps (Al, C, Cu, N, Nb, O, Si, Sn), each smoothed by 2 px",
-                  "phases": "Cu / Si+O / Cu+Nb+Sn"
+                  "phases": "Cu+Nb+Sn / Cu / Si+O"
                 }
               }
             ],
@@ -6894,7 +7280,7 @@
                   14
                 ],
                 "registration_psr": null,
-                "result": "Cu 5%, Si+O 0%, Cu+Nb+Sn 95% of the map; two reference phases: False"
+                "result": "Cu+Nb+Sn 95%, Cu 5%, Si+O 0% of the map; two reference phases: False"
               },
               {
                 "step": 12,
@@ -6950,7 +7336,7 @@
                   14
                 ],
                 "registration_psr": null,
-                "result": "Cu 100%, Si+O 0%, Cu+Nb+Sn 0% of the map; two reference phases: False"
+                "result": "Cu+Nb+Sn 0%, Cu 100%, Si+O 0% of the map; two reference phases: False"
               },
               {
                 "step": 17,
@@ -7043,7 +7429,7 @@
                   14
                 ],
                 "registration_psr": null,
-                "result": "Cu 76%, Si+O 0%, Cu+Nb+Sn 24% of the map; two reference phases: True"
+                "result": "Cu+Nb+Sn 24%, Cu 76%, Si+O 0% of the map; two reference phases: True"
               },
               {
                 "step": 26,
@@ -7094,7 +7480,7 @@
                   14
                 ],
                 "registration_psr": null,
-                "result": "Cu 100%, Si+O 0%, Cu+Nb+Sn 0% of the map; two reference phases: False"
+                "result": "Cu+Nb+Sn 0%, Cu 100%, Si+O 0% of the map; two reference phases: False"
               },
               {
                 "step": 29,
@@ -7122,7 +7508,7 @@
                   14
                 ],
                 "registration_psr": null,
-                "result": "Cu 51%, Si+O 0%, Cu+Nb+Sn 49% of the map; two reference phases: True"
+                "result": "Cu+Nb+Sn 49%, Cu 51%, Si+O 0% of the map; two reference phases: True"
               },
               {
                 "step": 30,
@@ -7150,7 +7536,7 @@
                   14
                 ],
                 "registration_psr": null,
-                "result": "Cu 100%, Si+O 0%, Cu+Nb+Sn 0% of the map; two reference phases: False"
+                "result": "Cu+Nb+Sn 0%, Cu 100%, Si+O 0% of the map; two reference phases: False"
               },
               {
                 "step": 31,
@@ -7284,10 +7670,10 @@
             ],
             "method": "detect.se_relief",
             "n_features": 15,
-            "validation_method": null,
-            "n_tested": 0,
-            "n_confirmed": 0,
-            "level": "untested"
+            "validation_method": "validate.afm_se",
+            "n_tested": 3,
+            "n_confirmed": 2,
+            "level": "medium"
           },
           {
             "field": "wire10",

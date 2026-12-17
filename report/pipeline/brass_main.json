@@ -3,31 +3,46 @@
     "field": "brass/main",
     "material": "metal",
     "survey": "35 relief + 33 composition features",
-    "plan_steps": 24,
-    "plan_time_min": 126.8,
-    "simulable_steps": 7,
-    "simulated_time_min": 44.2,
+    "plan_steps": 25,
+    "plan_time_min": 135.1,
+    "simulable_steps": 10,
+    "simulated_time_min": 67.7,
     "full_field_afm_min": 18.6,
     "not_simulable": {
-      "outside the existing scan": 4,
+      "outside the existing scan": 2,
       "point spectrum": 8,
       "too few pixels to register": 5
     },
-    "afm_features_covered": 4,
-    "afm_features_confirmed": 2,
-    "registration_error_um_median": 0.616,
-    "stage_error_um_median": 12.08,
-    "aim_error_um_stage_only": 8.63,
-    "aim_error_um_after_learning": 0.67,
-    "n_aimed_with_correction": 5,
+    "afm_features_covered": 8,
+    "afm_features_confirmed": 6,
+    "registration_error_um_median": 0.029,
+    "stage_error_um_median": 12.05,
+    "aim_error_um_stage_only": 8.54,
+    "aim_error_um_after_learning": 0.04,
+    "n_aimed_with_correction": 8,
     "eds_maps_simulated": 2,
     "eds_maps_confirmed": 0,
     "eds_points_simulated": 0,
     "eds_points_confirmed": 0,
-    "runtime_s": 21.9,
-    "headline": "brass/main: 24 steps planned from BSD; 7 simulable with existing data; AFM confirms 2/4 targeted features; scans land 8.63 \u00b5m off target with stage coordinates, 0.67 \u00b5m after learning the offset; registration error 0.616 \u00b5m"
+    "runtime_s": 75.1,
+    "headline": "brass/main: 25 steps planned from BSD; 10 simulable with existing data; AFM confirms 6/8 targeted features; scans land 8.54 \u00b5m off target with stage coordinates, 0.04 \u00b5m after learning the offset; registration error 0.029 \u00b5m"
   },
   "plan": [
+    {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "purpose": "alignment",
+      "members": [],
+      "scan_box_um": [
+        507.0063900947571,
+        -254.75953829288483,
+        20.0,
+        20.0
+      ],
+      "suggested_pixel_um": 0.08,
+      "est_time_min": 8.3,
+      "why": "alignment: coarse 20 \u00b5m scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans"
+    },
     {
       "action": "AFM topography scan",
       "priority": 1.5,
@@ -124,7 +139,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.1413003820208601,
+      "priority": 0.14130038202635245,
       "position_um": [
         537.0287275543213,
         -261.98933348846435
@@ -168,7 +183,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.07480951330214243,
+      "priority": 0.07480951330505028,
       "position_um": [
         524.0697226181031,
         -261.94753024673463
@@ -190,7 +205,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.05924743951783827,
+      "priority": 0.059247439520141235,
       "position_um": [
         530.9951263313294,
         -252.98770210266113
@@ -286,7 +301,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.030247654189400383,
+      "priority": 0.030247654190576113,
       "position_um": [
         533.5656034427412,
         -242.48727671160844
@@ -301,7 +316,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.02494256559637963,
+      "priority": 0.024942565597349153,
       "position_um": [
         521.9656261177064,
         -245.28197121047975
@@ -323,7 +338,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.02294901600417481,
+      "priority": 0.022949016005066842,
       "position_um": [
         539.5369220581056,
         -252.0122931289673
@@ -381,7 +396,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.010873797461351547,
+      "priority": 0.010873797461774214,
       "position_um": [
         525.5566065494313,
         -239.79918917263257
@@ -411,7 +426,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.009034684620093325,
+      "priority": 0.009034684620444506,
       "position_um": [
         543.9118119364139,
         -248.67422686343724
@@ -464,7 +479,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.0053823781774181055,
+      "priority": 0.00538237817762732,
       "position_um": [
         537.46117488256,
         -240.41597777373215
@@ -480,25 +495,112 @@
   ],
   "steps": [
     {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "members": [],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        42,
+        458,
+        42,
+        458
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 10.7204412403823,
+        "best_kind": "intensity",
+        "warnings": []
+      },
+      "error_um": 0.02474189434523023,
+      "error_nominal_um": 11.99636914557148,
+      "aim_error_um": 11.996369145571494,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "shared_frame": false,
+      "score": {
+        "box_fraction_simulated": 1.001,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 0,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "noise_nm": 8.22,
+        "per_feature": {},
+        "member_results": {},
+        "outcome": "registered"
+      }
+    },
+    {
       "step": 1,
       "action": "AFM topography scan",
       "members": [
         "brass-main-loop-T001"
       ],
-      "simulable": false,
-      "reason": "only 18% of the box lies inside the existing AFM scan",
-      "category": "outside the existing scan",
+      "simulable": true,
+      "reason": "",
+      "category": "",
       "group": "AFM",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": false,
-      "position_source": "",
+      "crop_px": [
+        0,
+        263,
+        91,
+        466
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 3.4122593676250004,
+        "best_kind": "intensity",
+        "warnings": [
+          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "weak search peak (PSR=3.4)"
+        ]
+      },
+      "error_um": 0.010429347481322586,
+      "error_nominal_um": 12.144180073261634,
+      "aim_error_um": 2.6902637666482887,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "outcome": "not simulable"
+        "box_fraction_simulated": 0.704,
+        "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 1,
+        "noise_nm": 10.47,
+        "per_feature": {
+          "brass-main-loop-T001": "pit: AFM -88.6 nm vs rest of scan -> confirms"
+        },
+        "member_results": {
+          "brass-main-loop-T001": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -88.6,
+            "threshold_nm": 0.5
+          }
+        },
+        "outcome": "confirmed"
       }
     },
     {
@@ -593,9 +695,9 @@
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 1.1866318663770061,
-      "error_nominal_um": 4.9947253440530295,
-      "aim_error_um": 5.085932010500759,
+      "error_um": 1.18663160079691,
+      "error_nominal_um": 4.99472534405303,
+      "aim_error_um": 5.08593201050076,
       "aimed_with_correction": false,
       "position_source": "registration",
       "shared_frame": false,
@@ -650,9 +752,9 @@
           "low cross-modal correlation after registration: treat as nominal/uncertain"
         ]
       },
-      "error_um": 2.613270023187057,
-      "error_nominal_um": 4.9947253440531005,
-      "aim_error_um": 1.4562396915737306,
+      "error_um": 2.6132700981605606,
+      "error_nominal_um": 4.9947253440531,
+      "aim_error_um": 1.4562396915737308,
       "aimed_with_correction": true,
       "position_source": "registration",
       "shared_frame": false,
@@ -691,7 +793,7 @@
         "brass-main-loop-T009"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 46% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -699,7 +801,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -756,20 +858,59 @@
       "members": [
         "brass-main-loop-T003"
       ],
-      "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
-      "category": "outside the existing scan",
+      "simulable": true,
+      "reason": "",
+      "category": "",
       "group": "AFM",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": false,
-      "position_source": "",
+      "crop_px": [
+        26,
+        124,
+        117,
+        216
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC)",
+        "psr": 3.308442120506764,
+        "best_kind": "intensity",
+        "warnings": [
+          "MI refinement rejected (improved=False, physical=False); kept translation",
+          "weak search peak (PSR=3.3)"
+        ]
+      },
+      "error_um": 0.009656683513166177,
+      "error_nominal_um": 12.140147150604726,
+      "aim_error_um": 0.011324158313948425,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "outcome": "not simulable"
+        "box_fraction_simulated": 1.0,
+        "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_height_retrace_acquired",
+          "afm_height_retrace_processed",
+          "afm_height_trace_acquired",
+          "afm_height_trace_processed"
+        ],
+        "validation_method": "validate.afm_relief_sign",
+        "afm_key": "afm_height_trace_processed",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 1,
+        "noise_nm": 6.27,
+        "per_feature": {
+          "brass-main-loop-T003": "pit: AFM -10.3 nm vs rest of scan -> confirms"
+        },
+        "member_results": {
+          "brass-main-loop-T003": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -10.3,
+            "threshold_nm": 1.2
+          }
+        },
+        "outcome": "confirmed"
       }
     },
     {
@@ -784,28 +925,32 @@
       "category": "",
       "group": "AFM",
       "crop_px": [
-        0,
-        85,
-        308,
-        401
+        123,
+        216,
+        95,
+        188
       ],
       "registration": {
-        "status": "registered",
-        "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 7.278888535416051,
-        "best_kind": "gradient",
-        "warnings": []
+        "status": "nominal",
+        "method": "stage coordinates only (data do not support a fit)",
+        "psr": 3.954912603735784,
+        "best_kind": "intensity",
+        "warnings": [
+          "MI refinement rejected (improved=True, physical=False); kept translation",
+          "registration not supported by the data; fell back to stage coordinates",
+          "weak search peak (PSR=4.0)",
+          "top candidates disagree (consensus=0.40)"
+        ]
       },
-      "error_um": 0.328186217805613,
-      "error_nominal_um": 12.287636160259966,
-      "aim_error_um": 12.18016877234562,
-      "aimed_with_correction": false,
-      "position_source": "registration",
+      "error_um": 0.01527408707250006,
+      "error_nominal_um": 12.020863256564226,
+      "aim_error_um": 0.030350275829206453,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 0.917,
+        "box_fraction_simulated": 1.003,
         "weak_match_error_um": null,
-        "learned_stage_correction": true,
         "measured_channels": [
           "afm_height_retrace_acquired",
           "afm_height_retrace_processed",
@@ -815,24 +960,28 @@
         "validation_method": "validate.afm_relief_sign",
         "afm_key": "afm_height_trace_processed",
         "n_members": 2,
-        "n_covered": 0,
-        "n_confirmed": 0,
-        "noise_nm": 16.51,
+        "n_covered": 2,
+        "n_confirmed": 2,
+        "noise_nm": 5.16,
         "per_feature": {
-          "brass-main-loop-T006": "not covered (0%)",
-          "brass-main-loop-T013": "not covered (0%)"
+          "brass-main-loop-T006": "pit: AFM -12.6 nm vs rest of scan -> confirms",
+          "brass-main-loop-T013": "pit: AFM -11.9 nm vs rest of scan -> confirms"
         },
         "member_results": {
           "brass-main-loop-T006": {
-            "tested": false,
-            "note": "not covered (0%)"
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -12.6,
+            "threshold_nm": 1.5
           },
           "brass-main-loop-T013": {
-            "tested": false,
-            "note": "not covered (0%)"
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -11.9,
+            "threshold_nm": 2.4
           }
         },
-        "outcome": "registered"
+        "outcome": "confirmed"
       }
     },
     {
@@ -846,26 +995,25 @@
       "category": "",
       "group": "AFM",
       "crop_px": [
-        282,
-        345,
-        75,
-        137
+        292,
+        354,
+        85,
+        148
       ],
       "registration": {
         "status": "nominal",
         "method": "stage coordinates only (data do not support a fit)",
-        "psr": 4.427269631031258,
+        "psr": 4.84208580780343,
         "best_kind": "intensity",
         "warnings": [
           "registration not supported by the data; fell back to stage coordinates",
-          "low cross-modal correlation after registration: treat as nominal/uncertain",
-          "weak search peak (PSR=4.4)",
+          "weak search peak (PSR=4.8)",
           "top candidates disagree (consensus=0.40)"
         ]
       },
-      "error_um": 0.6676548882641357,
-      "error_nominal_um": 11.840673982506981,
-      "aim_error_um": 0.6703692513043582,
+      "error_um": 0.03351272202846234,
+      "error_nominal_um": 11.836415483450036,
+      "aim_error_um": 0.017606394585042727,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
@@ -883,9 +1031,17 @@
         "n_members": 1,
         "n_covered": 1,
         "n_confirmed": 1,
-        "noise_nm": 8.31,
+        "noise_nm": 6.7,
         "per_feature": {
-          "brass-main-loop-T004": "pit: AFM -7.7 nm vs rest of scan -> confirms"
+          "brass-main-loop-T004": "pit: AFM -16.1 nm vs rest of scan -> confirms"
+        },
+        "member_results": {
+          "brass-main-loop-T004": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -16.1,
+            "threshold_nm": 2.0
+          }
         },
         "member_results": {
           "brass-main-loop-T004": {
@@ -911,25 +1067,25 @@
       "group": "AFM",
       "crop_px": [
         0,
-        55,
-        352,
-        442
+        57,
+        358,
+        448
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.379336318898535,
+        "psr": 5.194596558783836,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.32405850250017165,
-      "error_nominal_um": 12.329454210751328,
-      "aim_error_um": 0.7733141351144793,
+      "error_um": 0.02080275525605026,
+      "error_nominal_um": 12.331915227418202,
+      "aim_error_um": 0.7670957049200007,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 0.616,
+        "box_fraction_simulated": 0.638,
         "weak_match_error_um": null,
         "measured_channels": [
           "afm_height_retrace_acquired",
@@ -941,25 +1097,25 @@
         "afm_key": "afm_height_trace_processed",
         "n_members": 2,
         "n_covered": 1,
-        "n_confirmed": 1,
-        "noise_nm": 7.39,
+        "n_confirmed": 0,
+        "noise_nm": 7.56,
         "per_feature": {
-          "brass-main-loop-T010": "not covered (28%)",
-          "brass-main-loop-T011": "pit: AFM -5.7 nm vs rest of scan -> confirms"
+          "brass-main-loop-T010": "not covered (44%)",
+          "brass-main-loop-T011": "pit: AFM -1.5 nm vs rest of scan -> does not confirm"
         },
         "member_results": {
           "brass-main-loop-T011": {
             "tested": true,
-            "confirmed": true,
-            "afm_relief_nm": -5.7,
-            "threshold_nm": 2.9
+            "confirmed": false,
+            "afm_relief_nm": -1.5,
+            "threshold_nm": 3.0
           },
           "brass-main-loop-T010": {
             "tested": false,
-            "note": "not covered (28%)"
+            "note": "not covered (44%)"
           }
         },
-        "outcome": "confirmed"
+        "outcome": "not confirmed"
       }
     },
     {
@@ -1039,21 +1195,23 @@
       "category": "",
       "group": "AFM",
       "crop_px": [
-        53,
-        115,
-        53,
-        116
+        60,
+        122,
+        56,
+        119
       ],
       "registration": {
         "status": "registered",
-        "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 8.626561557065774,
+        "method": "translation (masked NCC)",
+        "psr": 7.24856801869793,
         "best_kind": "intensity",
-        "warnings": []
+        "warnings": [
+          "MI refinement rejected (improved=False, physical=True); kept translation"
+        ]
       },
-      "error_um": 0.37399222839214014,
-      "error_nominal_um": 12.081595753972792,
-      "aim_error_um": 0.3667644475761369,
+      "error_um": 0.39570847649976576,
+      "error_nominal_um": 12.075631946585927,
+      "aim_error_um": 0.019822399998090056,
       "aimed_with_correction": true,
       "position_source": "registration",
       "shared_frame": false,
@@ -1071,16 +1229,16 @@
         "n_members": 1,
         "n_covered": 1,
         "n_confirmed": 0,
-        "noise_nm": 3.91,
+        "noise_nm": 4.21,
         "per_feature": {
-          "brass-main-loop-T012": "pit: AFM -2.1 nm vs rest of scan -> does not confirm"
+          "brass-main-loop-T012": "pit: AFM -2.3 nm vs rest of scan -> does not confirm"
         },
         "member_results": {
           "brass-main-loop-T012": {
             "tested": true,
             "confirmed": false,
-            "afm_relief_nm": -2.1,
-            "threshold_nm": 2.4
+            "afm_relief_nm": -2.3,
+            "threshold_nm": 2.6
           }
         },
         "outcome": "not confirmed"
@@ -1097,29 +1255,28 @@
       "category": "",
       "group": "AFM",
       "crop_px": [
-        177,
-        240,
-        391,
-        454
+        182,
+        244,
+        404,
+        467
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC)",
-        "psr": 4.955480033743784,
+        "psr": 6.544187938260413,
         "best_kind": "gradient",
         "warnings": [
-          "MI refinement rejected (improved=False, physical=True); kept translation",
-          "weak search peak (PSR=5.0)"
+          "MI refinement rejected (improved=False, physical=True); kept translation"
         ]
       },
-      "error_um": 0.6160171224128644,
-      "error_nominal_um": 12.144804842029748,
-      "aim_error_um": 0.6245484760959517,
+      "error_um": 0.34380098629146244,
+      "error_nominal_um": 12.147580213180953,
+      "aim_error_um": 0.04321388785388674,
       "aimed_with_correction": true,
-      "position_source": "learned stage correction",
+      "position_source": "registration",
       "shared_frame": false,
       "score": {
-        "box_fraction_simulated": 1.02,
+        "box_fraction_simulated": 1.004,
         "weak_match_error_um": null,
         "measured_channels": [
           "afm_height_retrace_acquired",
@@ -1131,20 +1288,20 @@
         "afm_key": "afm_height_trace_processed",
         "n_members": 1,
         "n_covered": 1,
-        "n_confirmed": 0,
-        "noise_nm": 4.96,
+        "n_confirmed": 1,
+        "noise_nm": 4.21,
         "per_feature": {
-          "brass-main-loop-T014": "pit: AFM -0.9 nm vs rest of scan -> does not confirm"
+          "brass-main-loop-T014": "pit: AFM -9.3 nm vs rest of scan -> confirms"
         },
         "member_results": {
           "brass-main-loop-T014": {
             "tested": true,
-            "confirmed": false,
-            "afm_relief_nm": -0.9,
-            "threshold_nm": 2.8
+            "confirmed": true,
+            "afm_relief_nm": -9.3,
+            "threshold_nm": 2.4
           }
         },
-        "outcome": "not confirmed"
+        "outcome": "confirmed"
       }
     },
     {
@@ -1242,7 +1399,7 @@
         "brass-main-loop-T015"
       ],
       "simulable": false,
-      "reason": "only 42% of the box lies inside the existing AFM scan",
+      "reason": "only 48% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -1544,6 +1701,17 @@
         }
       },
       {
+        "id": "plan.alignment_scan",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.alignment_steps",
+        "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 \u00b5m scan at 0.08 \u00b5m pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+        "params": {
+          "side_um": 20.0,
+          "pixel_um": 0.08
+        }
+      },
+      {
         "id": "simulate.crop_register",
         "stage": "simulation",
         "inputs": [],
@@ -1552,6 +1720,16 @@
         "params": {
           "local_radius_um": 2.0
         }
+      },
+      {
+        "id": "validate.afm_relief_sign",
+        "stage": "validation",
+        "inputs": [
+          "AFM_HEIGHT"
+        ],
+        "code": "scripts/run_pipeline.py: score_afm",
+        "description": "The scan's plane is removed (fitted outside the survey features); a member feature covered \u2265 80 % is confirmed when its mean height minus the rest of the scan has the survey's sign (pit/groove down, protrusion/ridge up) and exceeds 2\u03c3/\u221an_eff (n_eff = pixels/25).",
+        "params": {}
       },
       {
         "id": "validate.map_contrast",
@@ -1565,16 +1743,6 @@
         "params": {
           "map": "Cu/(Cu+Zn)"
         }
-      },
-      {
-        "id": "validate.afm_relief_sign",
-        "stage": "validation",
-        "inputs": [
-          "AFM_HEIGHT"
-        ],
-        "code": "scripts/run_pipeline.py: score_afm",
-        "description": "The scan's plane is removed (fitted outside the survey features); a member feature covered \u2265 80 % is confirmed when its mean height minus the rest of the scan has the survey's sign (pit/groove down, protrusion/ridge up) and exceeds 2\u03c3/\u221an_eff (n_eff = pixels/25).",
-        "params": {}
       }
     ],
     "features": {
@@ -1642,7 +1810,7 @@
           ],
           "properties": {
             "mean_relief_nm": 25.3952,
-            "extreme_relief_nm": 31.3215,
+            "extreme_relief_nm": 31.3216,
             "volume_um3": 0.0851,
             "length_um": 2.9399,
             "width_um": 1.8786,
@@ -1958,7 +2126,7 @@
           ],
           "properties": {
             "mean_relief_nm": -26.3058,
-            "extreme_relief_nm": -38.5054,
+            "extreme_relief_nm": -38.5053,
             "volume_um3": -0.0082,
             "length_um": 1.11,
             "width_um": 0.3678,
@@ -2038,7 +2206,7 @@
           ],
           "properties": {
             "mean_relief_nm": -28.9606,
-            "extreme_relief_nm": -44.3432,
+            "extreme_relief_nm": -44.3431,
             "volume_um3": -0.0057,
             "length_um": 0.6462,
             "width_um": 0.402,

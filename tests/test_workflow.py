@@ -148,6 +148,64 @@ def test_afm_checks_phase_step_and_relief():
     assert not phase_step(z[:, :95], lab[:, :95], 0, 1, 0.06)["measured"]  # one phase only
 
 
+@requires_data
+def test_alignment_scan_first_per_instrument(data_root):
+    """One coarse alignment scan per scanning instrument, at its current position, within its range."""
+    from corrai.loaders.catalog import load_sample
+    from corrai.workflow import alignment_steps, source_group
+
+    fld = load_sample(data_root, "wire")["wire10"]
+    plan = [{"step": 1, "action": "AFM topography scan", "members": ["x"], "scan_box_um": [0, 0, 3, 3]},
+            {"step": 2, "action": "AFM topography scan", "members": ["y"], "scan_box_um": [5, 5, 3, 3]},
+            {"step": 3, "action": "EDS map", "members": ["z"], "scan_box_um": [0, 0, 10, 10]}]
+    al = alignment_steps(fld, plan, side_um=20.0)
+    assert len(al) == 1 and al[0]["purpose"] == "alignment" and al[0]["members"] == []
+    g = source_group(fld, "AFM topography scan")
+    mov = fld[next(k for k in fld.channels if fld[k].modality == "AFM_HEIGHT" and "20um" in k)]
+    x0, y0, w, h = al[0]["scan_box_um"]
+    assert g == "AFM" and w <= 0.9 * min(mov.size_um) + 1e-9
+    ex = mov.extent_um
+    assert abs(x0 + w / 2 - (ex[0] + ex[1]) / 2) < 1e-6 and abs(y0 + h / 2 - (ex[2] + ex[3]) / 2) < 1e-6
+
+
+@requires_data
+def test_loop_runs_with_any_instrument(data_root):
+    """A 'live' instrument (no ground truth, only the Instrument interface) goes through the same loop."""
+    import sys
+    sys.path.insert(0, str(REPO / "scripts"))
+    from run_registration import CONFIGS
+
+    from corrai.loaders.catalog import load_sample
+    from corrai.registration.transforms import load_results
+    from corrai.workflow import Acquisition, NotAvailable, ReplayInstrument, simulate_step
+
+    reg_path = REPO / "report" / "registration" / "brass_main.json"
+    if not reg_path.exists():
+        pytest.skip("run scripts/run_registration.py first")
+    fld = load_sample(data_root, "brass")["main"]
+
+    class LiveLike:                                # same members as a real adapter would have
+        name = "EDS"
+
+        def __init__(self):
+            self._replay = ReplayInstrument(fld, "EDS")
+
+        @property
+        def pixel_um(self):
+            return self._replay.pixel_um
+
+        def acquire(self, box_um, pixel_um=None):
+            return Acquisition(self._replay.acquire(box_um, pixel_um).channels)   # no window: no truth
+
+    x0, _, y0, y1 = fld[fld.reference].extent_um
+    step = {"step": 1, "action": "EDS map", "members": [], "scan_box_um": [x0 + 2, min(y0, y1) + 2, 24.0, 24.0]}
+    x = simulate_step(fld, step, load_results(reg_path), CONFIGS["brass"], instrument=LiveLike())
+    assert x.simulable and x.registration is not None and x.position_source == "registration"
+    assert x.error_um is None                      # live: nothing to compare with
+    with pytest.raises(NotAvailable):
+        ReplayInstrument(fld, "EDS").acquire([0.0, 0.0, 5.0, 5.0])
+
+
 def _shared_frame_field(separate_eds: bool = False):
     """SE reference and Nb/Cu EDS maps: Nb on the left half, Cu on the right. With ``separate_eds`` the
     EDS maps get their own (slightly larger) frame, as on wire10; otherwise they share the SE frame."""

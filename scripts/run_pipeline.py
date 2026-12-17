@@ -13,7 +13,9 @@
    reference phases come from k-means (k = 3) on all 8 element maps (``EDS_KMEANS_REFERENCE``).
 2. **Suggest**: the material-aware measurement plan, made *before* any slow measurement
    (no AFM, EDS or FIRE is used for it).
-3. **Measure + register (simulated)**: every plan step the existing AFM / FIRE / EDS data covers is
+3. **Measure + register (simulated)**: each scanning instrument (AFM, FIRE) starts with one coarse
+   alignment scan at its current position (``--alignment-scan-um``, default 20 µm), registered with the
+   wide search, to learn its stage offset; then every plan step the existing AFM / FIRE / EDS data covers is
    cut out of the raw map at the stage position and registered to the survey frame like a new
    measurement (``corrai.workflow.simulate``). The full-map registration is the ground truth.
 4. **Validate**: does each simulated AFM scan confirm its features (same relief sign)? Wire AFM
@@ -50,15 +52,14 @@ from matplotlib.patches import Rectangle  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from corrai.features.objects import detect_objects, downsample_to  # noqa: E402
+from corrai.features.objects import detect_objects  # noqa: E402
 from corrai.features.recommend import (MATERIALS, InstrumentTiming, measurement_plan,  # noqa: E402
                                        recommend)
-from corrai.features.schema import Grid  # noqa: E402
 from corrai.features.topography import contrast_zscore, detect_relief_features  # noqa: E402
 from corrai.height_from_bsd.integrate import remove_plane  # noqa: E402
 from corrai.loaders.catalog import load_sample  # noqa: E402
 from corrai.registration.transforms import load_results, warp_to_reference  # noqa: E402
-from corrai.workflow import is_confident, learned_correction, simulate_step  # noqa: E402
+from corrai.workflow import alignment_steps, is_confident, learned_correction, simulate_step  # noqa: E402
 from corrai.workflow.eds_maps import (element_keys, kmeans_reference, score_map_phases,  # noqa: E402
                                      score_map_reference, simulate_point)
 from corrai.composition.features import build_composition_features  # noqa: E402
@@ -259,7 +260,7 @@ def score_afm_se(st, fld, sv: dict) -> dict:
     res, _ = fit_phase_plane(zc, lab)
     pw = float(g.pitch_um[0])
     feats = {f.id: (i, f) for i, f in enumerate(sv["feats"], 1)}
-    per, n_cov, n_ok, n_sign, res = {}, 0, 0, 0, {}
+    per, n_cov, n_ok, n_sign, results = {}, 0, 0, 0, {}
     for fid in st.members:
         if fid not in feats:
             continue
@@ -272,7 +273,7 @@ def score_afm_se(st, fld, sv: dict) -> dict:
                 continue
             n_cov += 1
             n_ok += r["significant"]
-            res[fid] = {"tested": True, "confirmed": r["significant"], **{k: r[k] for k in
+            results[fid] = {"tested": True, "confirmed": r["significant"], **{k: r[k] for k in
                         ("step_nm", "stderr_nm", "texture_nm", "share_a", "share_b")}}
             per[fid] = (f"phases {pa + 1}/{pb + 1}: step {r['step_nm']:+.1f} ± {r['stderr_nm']:.1f} nm "
                         f"(phase {pb + 1} minus {pa + 1}) -> {'measured' if r['significant'] else 'not significant'}")
@@ -290,14 +291,14 @@ def score_afm_se(st, fld, sv: dict) -> dict:
         n_ok += r["confirmed"]
         agree = (r["relief_nm"] < 0) == (f.kind == "se_dark_spot")
         n_sign += agree
-        res[fid] = {"tested": True, "confirmed": r["confirmed"], "afm_relief_nm": r["relief_nm"],
+        results[fid] = {"tested": True, "confirmed": r["confirmed"], "afm_relief_nm": r["relief_nm"],
                     "threshold_nm": r["random_q_nm"], "sign_as_se_suggests": bool(agree)}
         per[fid] = (f"{f.kind}: AFM {r['relief_nm']:+.1f} nm vs ring (same shape elsewhere in the scan: 95 % below {r['random_q_nm']:.0f} nm) -> "
                     f"{'confirms' if r['confirmed'] else 'does not confirm'}; sign {'as' if agree else 'opposite to'} SE suggests")
     for fid in st.members:
-        res.setdefault(fid, {"tested": False, "note": per.get(fid, "")})
+        results.setdefault(fid, {"tested": False, "note": per.get(fid, "")})
     return {"afm_key": key, "n_members": len(per), "n_covered": n_cov, "n_confirmed": n_ok, "n_sign_as_se": n_sign,
-            "per_feature": per, "member_results": res}
+            "per_feature": per, "member_results": results}
 
 
 def score_map(st, fld, sv: dict, name: str, img: np.ndarray, T: np.ndarray) -> dict:
@@ -390,6 +391,8 @@ def run_field(s, fname, args, material) -> dict:
     sv = (survey_se if se_only else survey)(s, fname, fld)                            # 1
     plan = suggest(sv, material, args.max_scan_um)                                            # 2
     cfg = CONFIGS[s]
+    if args.alignment_scan_um > 0:          # coarse scan per instrument first, to learn its stage offset
+        plan = alignment_steps(fld, plan, side_um=args.alignment_scan_um) + plan
     sims, learned = [], {}                                                  # 3
     for p in plan:          # in plan order; each instrument learns its stage correction from its first good scan
         if eds_keys and p["action"] == "EDS point spectrum":     # exported maps: simulate the spot directly
@@ -513,6 +516,8 @@ def run_field(s, fname, args, material) -> dict:
         params["plan.relief"] = {**RECOMMEND_PARAMS, "material": material, "material_rule": MATERIAL_RULE[material]}
     params["plan.combined"] = {"max_scan_um": args.max_scan_um, "afm_line_hz": t.afm_line_frequency_hz,
                                "eds_s_per_px": t.eds_map_time_per_pixel_s}
+    if args.alignment_scan_um > 0 and any(str(p["step"]).startswith("0") for p in plan):
+        params["plan.alignment_scan"] = {"side_um": args.alignment_scan_um, "pixel_um": 0.08}
     params["simulate.crop_register"] = {"local_radius_um": 2.0}
     if eds_keys:
         params["simulate.eds_point"] = {"radius_um": 0.45, "elements": list(elements)}
@@ -541,6 +546,9 @@ def main() -> None:
     ap.add_argument("--out", default="report/pipeline")
     ap.add_argument("--max-scan-um", type=float, default=10.0,
                     help="largest merged AFM/FIRE scan side (10 µm at 20 nm pixels = 500 lines ≈ 17 min)")
+    ap.add_argument("--alignment-scan-um", type=float, default=20.0,
+                    help="side of the coarse alignment scan done first by each scanning instrument "
+                         "(0 = none; 20 µm at 80 nm pixels ≈ 8 min)")
     ap.add_argument("--fields", nargs="*", default=[f"{s}/{f}" for s, f in FIELDS])
     ap.add_argument("--material", action="append", default=[], metavar="SAMPLE=TYPE",
                     help="optional material per sample: " + ", ".join(MATERIALS))

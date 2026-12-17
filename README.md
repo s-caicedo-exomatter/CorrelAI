@@ -30,6 +30,7 @@ corrai/
   uncertainty/        noise model (Immerkær), delta method, Monte Carlo propagation
   features/           feature schema, topographic detection, ranking, measurement plan, queries
   composition/        EDS maps, BSD vs EDS, compositional vs topographic contrast, phase maps (see its README)
+  ask/                questions in plain language: tools over the reports + Claude tool use + offline fallback
   workflow/           measurement loop: plan steps simulated with existing data (crop at stage position, register)
   describe/           task 4: describes loop results (methods, signals, validation, confidence) for Python / LLMs
 scripts/
@@ -39,6 +40,7 @@ scripts/
   run_features.py       relief + composition features (writes report/composition/*/features.json), survey mode,
                         measurement plans -> report/features/
   run_pipeline.py       the 5-step measurement loop -> report/pipeline/
+  ask.py                questions in plain language -> answers from the reports (Claude or offline rules)
   run_descriptions.py   task-4 descriptions from report/pipeline/ -> report/descriptions/ (JSON + Markdown)
   make_colab_notebook.py  builds notebooks/CorrAI_full_pipeline_colab.ipynb (all code inlined) from the repo
   experiments/          calibration_variants.py, composition_studies.py (how defaults were chosen)
@@ -270,7 +272,11 @@ The workflow of a real session, in five steps, with the existing data standing i
    phase boundary, in the box of its EDS map. The SE watershed objects are counted for reference.
 2. **Suggest:** the material-aware plan, made **before any slow measurement** (no AFM/EDS/FIRE used).
    Merged AFM/FIRE scans are capped at 10 µm per side (`--max-scan-um`; 500 lines at 20 nm ≈ 17 min).
-3. **Measure + register (simulated, `corrai/workflow/simulate.py`):** each step is cut out of the raw
+3. **Measure + register (simulated, `corrai/workflow/simulate.py`):** each scanning instrument (AFM, FIRE)
+   starts with one **coarse alignment scan** at its current position (`--alignment-scan-um`, default 20 µm at
+   80 nm pixels ≈ 8 min), registered with the wide search, only to learn its stage offset: the offsets (up to
+   19.6 µm on the wire) are larger than the planned scans, so a small first scan lands off target with too little
+   structure to register. Then each step is cut out of the raw
    AFM / FIRE / EDS map **at the stage position** (so the real stage offset is in the crop) and registered
    to the survey frame like a new measurement. The full-map registration is the ground truth. Each
    instrument learns its stage offset from its first confidently registered scan and aims the next ones
@@ -289,23 +295,124 @@ The workflow of a real session, in five steps, with the existing data standing i
 
 Results (`report/pipeline/summary.md`):
 
-| field | plan steps | simulable | scan lands off target: stage only → after learning | registration error | AFM confirms |
+| field | plan steps (incl. alignment) | simulable | stage offset learned by the alignment scan | planned scans land off target, after learning | AFM confirms |
 |---|---|---|---|---|---|
-| brass | 24 | 7 | 8.6 → 0.7 µm | 0.6 µm | 2 of 4 targeted features |
-| polymer fine | 32 | 9 | 5.0 → 0.7 µm | 0.3 µm | 1 of 1 |
-| polymer broad | 11 | 1 | 2.4 µm (one scan) | 0.7 µm | – |
-| wire10 (SE only) | 22 (13 SE-spot + 3 boundary-step AFM scans, 3 EDS maps, 3 EDS points) | 6 (the EDS steps) | 1.8 → 0.6 µm | 0.05 µm | – (no AFM step reachable); EDS: 2 of 3 maps hold both phases, 3 of 3 points in the planned phase |
+| brass | 25 | 10 | AFM 12.0 µm | 0.04 µm | 6 of 8 targeted features |
+| polymer fine | 34 | 11 | AFM 4.7 µm, FIRE 4.9 µm | 0.26 µm | 2 of 2 |
+| polymer broad | 12 | 3 | FIRE 2.4 µm | 0.34 µm | 1 of 1 |
+| wire10 (SE only) | 23 | 9 | AFM 19.6 µm | 0.29 µm | 2 of 3 (an SE-dark spot is a −130 nm pit); EDS: 2 of 3 maps hold both phases, 3 of 3 points in the planned phase |
+| wire11 (700 µm, SE only) | 31 | 10 | – (no AFM; EDS recorded with the survey) | – | –; EDS: 2 of 6 maps hold two reference phases, 4 of 4 points in the planned phase |
 
-Most steps cannot be simulated: they lie outside the existing AFM/FIRE/EDS scans, are EDS point spectra,
-or the crop has too few pixels to register (EDS maps at 0.44 µm/pixel). The AFM confirmations are few
-because few planned scans fall inside the existing AFM; they are a check of the loop, not a statistic.
-On the wire every EDS step is simulable (the 60 µm EDS map covers the field). No AFM step is: the existing AFM is
-one 20 µm scan whose stage coordinates are ≈ 19.5 µm off, so no planned box overlaps it. With the AFM offset taken as
-known, 2 scans fall inside it: both SE-dark spots are confirmed (−132 and −64 nm), and the SE-bright spot is not
-(+38 nm, within the texture). The full check against the registered AFM is in
-`corrai/composition/README.md` (*AFM recommendations without BSD*). The EDS map that misses the Cu phase is the
-boundary between two SE phases that are both Nb-rich (the rim and the core of the filament bundles), the known extra
-phase of the SE-only method (`corrai/composition/README.md`, *Fields without BSD*).
+Without the alignment scan (`--alignment-scan-um 0`) the first small scan of each instrument has to learn the
+offset: brass and polymer still work (scans then land within ~0.7 µm), but on the wire every AFM step lands
+outside the existing scan and nothing can be checked. Most remaining steps cannot be simulated because they lie
+outside the existing AFM/FIRE/EDS scans (the wire AFM covers 20 µm of the 60 µm field), are EDS point spectra on
+a cube-based sample, or the crop has too few pixels to register (EDS maps at 0.44 µm/pixel). The AFM
+confirmations are a check of the loop, not a statistic. The EDS map that misses the Cu phase on the wire is the
+boundary between two SE phases that are both Nb-rich (the rim and the core of the filament bundles), the known
+extra phase of the SE-only method (`corrai/composition/README.md`, *Fields without BSD*).
+
+## Questions in plain language — `scripts/ask.py`
+
+```bash
+python scripts/ask.py "Cu-rich regions with notable relief in brass: where should I measure roughness?"
+python scripts/ask.py --figure answer.png "Which protrusions in the polymer are softer?"
+```
+
+`corrai/ask` exposes the results as **tools** (`list_fields`, `find_features`, `feature_details`,
+`measurement_plan`, `roughness`, `explain_contrast`, `loop_results`) that read the JSON reports. With
+`ANTHROPIC_API_KEY` set and `pip install anthropic`, **Claude** (default `claude-sonnet-5-5`, `--model` or
+`$CORRAI_MODEL` to change) picks the tools and their arguments and writes the answer; it is instructed to take
+every number, position and feature ID from the tool results. Without a key, or with `--offline`, keyword rules
+call the same tools (field, kind, relief threshold, Cu/Zn/Nb/Sn-rich, softer/stiffer, plan, loop, roughness).
+`--figure` circles the features of the answer on the survey image. With Claude, the same question also gets the
+reasoning a microscopist would add from the tool results, e.g. that the Cu enrichment of these features is only a
+field-level ranking (no local EDS contrast), and that one 7.6 µm AFM scan (6.8 min) covers both uncovered
+protrusions. Keep the key out of the code: an environment variable, or the Colab Secrets panel in the notebook.
+
+The challenge example, offline:
+
+```
+brass/main: 5 feature(s) match (|relief| ≥ 15 nm, eds_Cu_fraction upper 40 %):
+- brass-main-T001 (pit) at (528.8, -259.5) µm; relief -85 nm; AFM confirms; more Cu-rich than 63 % of the field
+- brass-main-T002 (pit) at (520.7, -247.4) µm; relief -22 nm; AFM confirms; more Cu-rich than 77 % of the field
+...
+Where to measure roughness:
+- brass-main-T001: use existing AFM, Rq = 105.91 nm from the registered AFM
+```
+
+## Beyond the hackathon: running the loop on an automated microscope
+
+The loop never reads data files directly: every acquisition goes through `corrai.workflow.Instrument`
+(`name`, `pixel_um`, `acquire(box_um, pixel_um) -> Acquisition`). In this repo `ReplayInstrument` replays the
+hackathon maps (the box is cut from the raw map at the stage position, so the real stage offset is in it). An
+automated, Python-controlled instrument (AFM/SPM, SEM-EDS or STEM) plugs in with a small adapter:
+
+```python
+from corrai.loaders.channel import Channel
+from corrai.workflow import Acquisition, NotAvailable
+
+class MyAFM:
+    name = "AFM"
+    pixel_um = 0.01                                   # finest pixel the instrument offers
+
+    def acquire(self, box_um, pixel_um=None):
+        x0, y0, w, h = box_um                         # stage µm, as planned by CorrAI
+        if w > 90:                                    # e.g. beyond the scanner range
+            raise NotAvailable("outside scan range", f"{w} µm box")
+        img = my_controller.scan(x0, y0, w, h, pixel_um or 0.05)   # your instrument API
+        ch = Channel(key="afm_height", sample="s", field="f", modality="AFM_HEIGHT", data=img, units="m",
+                     extent_um=(x0, x0 + w, y0, y0 + h), path=None)
+        return Acquisition({ch.key: ch})
+```
+
+`simulate_step(fld, step, {}, cfg, correction=..., instrument=MyAFM())` then registers the new scan on the
+survey, learns or applies the stage offset, and the validation of step 4 scores it; without ground truth,
+`error_um` is simply not reported. The natural next steps on the automated SPM/STEM platforms at UTK, ORNL and EPFL
+are (1) running the alignment scan + planned scans live, (2) re-planning after each confirmed or rejected feature
+(the plan is cheap to recompute from SE/BSD), and (3) replacing the fixed ranking by an acquisition function that
+trades information gain against instrument time, e.g. Bayesian optimisation over the candidate features.
+
+## Descriptions for task 4 — `corrai/describe/`
+
+*"Describe which signals support each conclusion and how confidence changes across channels and scan
+scales."*
+
+The descriptions come from the measurement loop's own results, so they work for any sample the loop
+runs on.
+- **What the loop writes:** `run_pipeline.py` adds a `record` to each `report/pipeline/<sample>_<field>.json`. The record holds:
+  - the field's channels, with their frame group, pixel size and field of view;
+  - the full-map registrations used as ground truth;
+  - the survey path (BSD, or SE when the sample has no BSD image);
+  - every detection, planning, simulation and validation method used, with its parameters;
+  - the features the plan targets, keeping their survey signals apart from reference evidence (AFM/EDS/FIRE), which the plan never uses.
+- **Per-target results:** each simulated step stores its validation method, the channels it cut, and a per-target `member_results` (tested / confirmed, with values).
+- **Building the file:** `python scripts/run_descriptions.py` (after `run_pipeline.py`) turns `report/pipeline/*.json` into
+  `report/descriptions/descriptions.json`, plus `descriptions.md`, the same content rendered for reading.
+
+For each field the file has:
+
+| section | content |
+|---|---|
+| `data` | survey and measurement channels; which modalities were used to detect; full-map registration |
+| `detection` | why this survey path; each method's description (from `corrai/describe/methods.py`, filled with the run's parameters) and what it found (features by method and kind) |
+| `planning` | the planning methods and rules; every step with its reason and the survey signals of its targets |
+| `validation` | how steps were simulated and scored; per step: outcome, crop size and channels, aim and registration error, the result |
+| `confidence` | per detection method and per validation method: targets tested / confirmed → a level by a fixed rule (`methods.CONFIDENCE_RULE`: high ≥ 80 % of ≥ 3, medium 50–80 % or all of 1–2, low < 50 %, untested); per instrument: outcomes and errors |
+| `findings` | sentences built only from these numbers |
+
+Per sample, `across_fields` lists the same counts for each field with its survey pixel size and field of view (the scale comparison; e.g. polymer fine vs broad).
+
+Method descriptions are written once, in `METHODS`, and describe what the code does. A new method needs a
+`METHODS` entry and a line in `run_pipeline.py` that records it.
+
+```python
+from corrai.describe import load_descriptions, get_section, to_llm_context, TOOL_DEFINITION, run_tool
+d = load_descriptions()
+get_section(d, "wire", "wire10", "confidence")                 # dict
+context = to_llm_context(d, samples=["polymer"], max_steps=10)  # Markdown for a prompt
+# or as a tool the model calls: tools=[TOOL_DEFINITION]; answer with run_tool(d, tool_use.input)
+```
 
 ## Descriptions for task 4 — `corrai/describe/`
 

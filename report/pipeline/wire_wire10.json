@@ -3,29 +3,44 @@
     "field": "wire/wire10",
     "material": "metal",
     "survey": "24 SE-phase features, 15 SE relief candidates, 3 phase-boundary step scans (183 SE objects, reference only)",
-    "plan_steps": 22,
-    "plan_time_min": 107.6,
-    "simulable_steps": 6,
-    "simulated_time_min": 28.5,
+    "plan_steps": 23,
+    "plan_time_min": 115.1,
+    "simulable_steps": 9,
+    "simulated_time_min": 47.6,
     "full_field_afm_min": 40.0,
     "not_simulable": {
-      "outside the existing scan": 16
+      "outside the existing scan": 14
     },
-    "afm_features_covered": 0,
-    "afm_features_confirmed": 0,
-    "registration_error_um_median": 0.048,
-    "stage_error_um_median": 1.79,
-    "aim_error_um_stage_only": 1.84,
-    "aim_error_um_after_learning": 0.58,
-    "n_aimed_with_correction": 4,
+    "afm_features_covered": 3,
+    "afm_features_confirmed": 2,
+    "registration_error_um_median": 0.041,
+    "stage_error_um_median": 10.74,
+    "aim_error_um_stage_only": 2.0,
+    "aim_error_um_after_learning": 0.29,
+    "n_aimed_with_correction": 6,
     "eds_maps_simulated": 3,
     "eds_maps_confirmed": 2,
     "eds_points_simulated": 3,
     "eds_points_confirmed": 3,
-    "runtime_s": 21.2,
-    "headline": "wire/wire10: 22 steps planned from SE; 6 simulable with existing data; EDS maps with both phases 2/3, EDS points in the planned phase 3/3; scans land 1.84 \u00b5m off target with stage coordinates, 0.58 \u00b5m after learning the offset; registration error 0.048 \u00b5m"
+    "runtime_s": 102.7,
+    "headline": "wire/wire10: 23 steps planned from SE; 9 simulable with existing data; AFM confirms 2/3 targeted features; EDS maps with both phases 2/3, EDS points in the planned phase 3/3; scans land 2.0 \u00b5m off target with stage coordinates, 0.29 \u00b5m after learning the offset; registration error 0.041 \u00b5m"
   },
   "plan": [
+    {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "purpose": "alignment",
+      "members": [],
+      "scan_box_um": [
+        -9.568705505084736,
+        -28.73061585447637,
+        18.0,
+        18.0
+      ],
+      "suggested_pixel_um": 0.08,
+      "est_time_min": 7.5,
+      "why": "alignment: coarse 18 \u00b5m scan at the AFM instrument's current position, only to learn its stage offset before the small planned scans"
+    },
     {
       "action": "AFM topography scan",
       "scan_box_um": [
@@ -375,7 +390,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.22185457286878582,
+      "priority": 0.2218545728687858,
       "position_um": [
         -2.3276597407460216,
         -61.19881318449974
@@ -390,7 +405,7 @@
     },
     {
       "action": "EDS map",
-      "priority": 0.2062620539870778,
+      "priority": 0.20626205398707778,
       "position_um": [
         -29.717659740746022,
         -27.62881318449974
@@ -411,7 +426,7 @@
     },
     {
       "action": "EDS point spectrum",
-      "priority": 0.1906695351053698,
+      "priority": 0.19066953510536977,
       "position_um": [
         -30.94765974074602,
         -27.658813184499742
@@ -427,6 +442,53 @@
   ],
   "steps": [
     {
+      "step": "0a",
+      "action": "AFM topography scan",
+      "members": [],
+      "simulable": true,
+      "reason": "",
+      "category": "",
+      "group": "AFM",
+      "crop_px": [
+        25,
+        475,
+        25,
+        475
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 15.220856547067784,
+        "best_kind": "gradient",
+        "warnings": []
+      },
+      "error_um": 0.011659294243359012,
+      "error_nominal_um": 19.581752300754065,
+      "aim_error_um": 19.581752300754054,
+      "aimed_with_correction": false,
+      "position_source": "registration",
+      "shared_frame": false,
+      "score": {
+        "box_fraction_simulated": 1.0,
+        "weak_match_error_um": null,
+        "learned_stage_correction": true,
+        "measured_channels": [
+          "afm_phase_retrace_20um_500px",
+          "afm_topography_retrace_20um_500px",
+          "afm_topography_retrace_60um_500px"
+        ],
+        "validation_method": "validate.afm_se",
+        "afm_key": "afm_topography_retrace_20um_500px",
+        "n_members": 0,
+        "n_covered": 0,
+        "n_confirmed": 0,
+        "n_sign_as_se": 0,
+        "per_feature": {},
+        "member_results": {},
+        "outcome": "registered"
+      }
+    },
+    {
       "step": 1,
       "action": "AFM topography scan",
       "members": [
@@ -434,7 +496,7 @@
         "wire-wire10-SR07"
       ],
       "simulable": false,
-      "reason": "only 23% of the box lies inside the existing AFM scan",
+      "reason": "only 0% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -442,7 +504,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -456,20 +518,64 @@
         "wire-wire10-SR02",
         "wire-wire10-SR13"
       ],
-      "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
-      "category": "outside the existing scan",
+      "simulable": true,
+      "reason": "",
+      "category": "",
       "group": "AFM",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": false,
-      "position_source": "",
+      "crop_px": [
+        226,
+        450,
+        195,
+        419
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 6.28797670469418,
+        "best_kind": "ws_mask",
+        "warnings": []
+      },
+      "error_um": 0.12126994953742501,
+      "error_nominal_um": 19.633387517379234,
+      "aim_error_um": 0.027471699166608386,
+      "aimed_with_correction": true,
+      "position_source": "registration",
       "shared_frame": false,
       "score": {
-        "outcome": "not simulable"
+        "box_fraction_simulated": 0.998,
+        "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_phase_retrace_20um_500px",
+          "afm_topography_retrace_20um_500px",
+          "afm_topography_retrace_60um_500px"
+        ],
+        "validation_method": "validate.afm_se",
+        "afm_key": "afm_topography_retrace_20um_500px",
+        "n_members": 2,
+        "n_covered": 2,
+        "n_confirmed": 2,
+        "n_sign_as_se": 2,
+        "per_feature": {
+          "wire-wire10-SR02": "se_dark_spot: AFM -130.1 nm vs ring (same shape elsewhere in the scan: 95 % below 46 nm) -> confirms; sign as SE suggests",
+          "wire-wire10-SR13": "se_dark_spot: AFM -63.3 nm vs ring (same shape elsewhere in the scan: 95 % below 35 nm) -> confirms; sign as SE suggests"
+        },
+        "member_results": {
+          "wire-wire10-SR02": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -130.1,
+            "threshold_nm": 46.4,
+            "sign_as_se_suggests": true
+          },
+          "wire-wire10-SR13": {
+            "tested": true,
+            "confirmed": true,
+            "afm_relief_nm": -63.3,
+            "threshold_nm": 34.6,
+            "sign_as_se_suggests": true
+          }
+        },
+        "outcome": "confirmed"
       }
     },
     {
@@ -487,7 +593,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -509,7 +615,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -530,7 +636,7 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 1.6855415574888017,
+      "aim_error_um": 1.6855415574887984,
       "aimed_with_correction": false,
       "position_source": "stage coordinates",
       "shared_frame": false,
@@ -577,7 +683,7 @@
         "wire-wire10-SB02"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 26% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -585,7 +691,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -599,7 +705,7 @@
         "wire-wire10-SR04"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 24% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -607,7 +713,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -629,7 +735,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -643,7 +749,7 @@
         "wire-wire10-SR06"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 37% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -651,7 +757,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -673,7 +779,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -695,7 +801,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -709,7 +815,7 @@
         "wire-wire10-SR10"
       ],
       "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
+      "reason": "only 3% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -717,7 +823,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -730,20 +836,58 @@
       "members": [
         "wire-wire10-SR11"
       ],
-      "simulable": false,
-      "reason": "only 0% of the box lies inside the existing AFM scan",
-      "category": "outside the existing scan",
+      "simulable": true,
+      "reason": "",
+      "category": "",
       "group": "AFM",
-      "crop_px": null,
-      "registration": null,
-      "error_um": null,
-      "error_nominal_um": null,
-      "aim_error_um": null,
-      "aimed_with_correction": false,
-      "position_source": "",
+      "crop_px": [
+        14,
+        164,
+        72,
+        222
+      ],
+      "registration": {
+        "status": "registered",
+        "method": "translation (masked NCC) + affine (Mattes MI)",
+        "psr": 4.311240667538457,
+        "best_kind": "gradient",
+        "warnings": [
+          "weak search peak (PSR=4.3)"
+        ]
+      },
+      "error_um": 0.03141662447442213,
+      "error_nominal_um": 19.492595748927254,
+      "aim_error_um": 0.011160945145014733,
+      "aimed_with_correction": true,
+      "position_source": "learned stage correction",
       "shared_frame": false,
       "score": {
-        "outcome": "not simulable"
+        "box_fraction_simulated": 1.0,
+        "weak_match_error_um": null,
+        "measured_channels": [
+          "afm_phase_retrace_20um_500px",
+          "afm_topography_retrace_20um_500px",
+          "afm_topography_retrace_60um_500px"
+        ],
+        "validation_method": "validate.afm_se",
+        "afm_key": "afm_topography_retrace_20um_500px",
+        "n_members": 1,
+        "n_covered": 1,
+        "n_confirmed": 0,
+        "n_sign_as_se": 1,
+        "per_feature": {
+          "wire-wire10-SR11": "se_bright_spot: AFM +35.4 nm vs ring (same shape elsewhere in the scan: 95 % below 91 nm) -> does not confirm; sign as SE suggests"
+        },
+        "member_results": {
+          "wire-wire10-SR11": {
+            "tested": true,
+            "confirmed": false,
+            "afm_relief_nm": 35.4,
+            "threshold_nm": 90.7,
+            "sign_as_se_suggests": true
+          }
+        },
+        "outcome": "not confirmed"
       }
     },
     {
@@ -753,7 +897,7 @@
         "wire-wire10-SR12"
       ],
       "simulable": false,
-      "reason": "only 45% of the box lies inside the existing AFM scan",
+      "reason": "only 0% of the box lies inside the existing AFM scan",
       "category": "outside the existing scan",
       "group": "AFM",
       "crop_px": null,
@@ -761,7 +905,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -783,7 +927,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -805,7 +949,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -827,7 +971,7 @@
       "error_um": null,
       "error_nominal_um": null,
       "aim_error_um": null,
-      "aimed_with_correction": false,
+      "aimed_with_correction": true,
       "position_source": "",
       "shared_frame": false,
       "score": {
@@ -853,13 +997,13 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + affine (Mattes MI)",
-        "psr": 8.321998839520687,
+        "psr": 8.32199900147399,
         "best_kind": "gradient",
         "warnings": []
       },
-      "error_um": 0.0110662398684727,
-      "error_nominal_um": 1.982916074020626,
-      "aim_error_um": 1.9958998383179465,
+      "error_um": 0.010992125975357007,
+      "error_nominal_um": 1.9829160740206262,
+      "aim_error_um": 1.9958998383179463,
       "aimed_with_correction": false,
       "position_source": "registration",
       "shared_frame": false,
@@ -907,11 +1051,11 @@
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + affine (Mattes MI)",
-        "psr": 7.081015723575723,
+        "psr": 7.081016035284617,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.047769784710820384,
+      "error_um": 0.051222227108597716,
       "error_nominal_um": 1.5015970024772702,
       "aim_error_um": 0.4698598807711952,
       "aimed_with_correction": true,
@@ -955,7 +1099,7 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 0.6820945035498452,
+      "aim_error_um": 0.6798665745296602,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
@@ -963,8 +1107,8 @@
         "measured_spot": {
           "inside_map": true,
           "phase": "Nb",
-          "purity": 0.943,
-          "Nb_fraction": 0.943,
+          "purity": 0.927,
+          "Nb_fraction": 0.927,
           "Cu_fraction": 0.0
         },
         "planned_spot": {
@@ -977,7 +1121,7 @@
         "landing_error_um": 0.68,
         "map_key": "eds_Nb_60um_1000px",
         "beam_px_in_map": [
-          81.5,
+          81.6,
           508.1
         ],
         "planned_px_in_map": [
@@ -1006,21 +1150,21 @@
       "category": "",
       "group": "EDS",
       "crop_px": [
-        557,
-        724,
+        556,
+        723,
         0,
         141
       ],
       "registration": {
         "status": "registered",
         "method": "translation (masked NCC) + similarity (Mattes MI)",
-        "psr": 5.890694380946552,
+        "psr": 5.9251514213327265,
         "best_kind": "intensity",
         "warnings": []
       },
-      "error_um": 0.09607374383250333,
-      "error_nominal_um": 1.791875720680993,
-      "aim_error_um": 0.8410119283339201,
+      "error_um": 0.10131573403451562,
+      "error_nominal_um": 1.7911112529219408,
+      "aim_error_um": 0.8462506671189515,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
@@ -1035,8 +1179,8 @@
         ],
         "validation_method": "validate.eds_map_phases",
         "eds_phases": "Nb / Cu",
-        "Nb_fraction": 0.787,
-        "Cu_fraction": 0.122,
+        "Nb_fraction": 0.785,
+        "Cu_fraction": 0.123,
         "mixed_fraction": 0.091,
         "both_phases": false,
         "outcome": "registered",
@@ -1062,7 +1206,7 @@
       "registration": null,
       "error_um": null,
       "error_nominal_um": null,
-      "aim_error_um": 0.10149236816473922,
+      "aim_error_um": 0.10686159389073403,
       "aimed_with_correction": true,
       "position_source": "learned stage correction",
       "shared_frame": false,
@@ -1081,11 +1225,11 @@
           "Nb_fraction": 1.0,
           "Cu_fraction": 0.0
         },
-        "landing_error_um": 0.1,
+        "landing_error_um": 0.11,
         "map_key": "eds_Nb_60um_1000px",
         "beam_px_in_map": [
-          639.1,
-          36.6
+          639.0,
+          36.7
         ],
         "planned_px_in_map": [
           640.3,
@@ -1312,6 +1456,17 @@
         }
       },
       {
+        "id": "plan.alignment_scan",
+        "stage": "planning",
+        "inputs": [],
+        "code": "corrai.workflow.simulate.alignment_steps",
+        "description": "Before the planned scans, each scanning instrument (AFM, FIRE) does one coarse 20.0 \u00b5m scan at 0.08 \u00b5m pixels at its current position (the centre of its last scan, in its own stage coordinates), only to learn its stage offset: offsets can be larger than the planned scans, so a small first scan can land off target with too little structure to register.",
+        "params": {
+          "side_um": 20.0,
+          "pixel_um": 0.08
+        }
+      },
+      {
         "id": "simulate.crop_register",
         "stage": "simulation",
         "inputs": [],
@@ -1336,6 +1491,16 @@
             "Cu"
           ]
         }
+      },
+      {
+        "id": "validate.afm_se",
+        "stage": "validation",
+        "inputs": [
+          "AFM_HEIGHT"
+        ],
+        "code": "scripts/run_pipeline.py: score_afm_se; corrai.workflow.afm_checks",
+        "description": "The scan is read where it really landed, on the SE grid; a plane plus one height offset per SE phase is fitted. SE spot (covered \u2265 80 %): its mean minus its 0.5 \u00b5m ring must beat 95 % of the same shape placed elsewhere in the scan (unsigned; whether the sign matches 'SE-dark = lower' is reported). Boundary scan: the step between the two planned phases is measured when each fills \u2265 20 % of the scan, and counts when it exceeds 3 standard errors (texture \u03c3, independent 0.3 \u00b5m patches).",
+        "params": {}
       },
       {
         "id": "validate.eds_point_phase",
