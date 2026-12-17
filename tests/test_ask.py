@@ -82,3 +82,20 @@ def test_describe_tool_reads_the_task4_descriptions():
     r = call_tool(str(REPORT), "describe", {"sample": "brass", "field": "main", "section": "confidence"})
     assert "text" in r and "Confidence" in r["text"]
     assert "Available" in call_tool(str(REPORT), "describe", {})["text"]
+
+
+@needs_reports
+def test_app_views_build(tmp_path):
+    """The app's survey and plan views build from the reports (the live loop is exercised by test_workflow)."""
+    import importlib
+    import sys
+    pytest.importorskip("matplotlib")
+    sys.path.insert(0, str(REPORT.parent / "scripts"))
+    data = REPORT.parent / "Data"
+    if not any(data.glob("*Brass*")):
+        pytest.skip("no data")
+    app = importlib.import_module("app")
+    fig, rows, info = app.plan_view("brass/main")
+    assert rows and "steps" in info
+    fig, rows, info = app.survey_view("brass/main")
+    assert rows and "brass/main" in info

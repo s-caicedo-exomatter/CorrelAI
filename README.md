@@ -40,6 +40,7 @@ scripts/
   run_features.py       relief + composition features (writes report/composition/*/features.json), survey mode,
                         measurement plans -> report/features/
   run_pipeline.py       the 5-step measurement loop -> report/pipeline/
+  app.py                interactive app: survey, plan, live measurement loop, questions (pip install gradio)
   ask.py                questions in plain language -> answers from the reports (Claude or offline rules)
   run_descriptions.py   task-4 descriptions from report/pipeline/ -> report/descriptions/ (JSON + Markdown)
   make_colab_notebook.py  builds notebooks/CorrAI_full_pipeline_colab.ipynb (all code inlined) from the repo
@@ -341,6 +342,21 @@ Where to measure roughness:
 - brass-main-T001: use existing AFM, Rq = 105.91 nm from the registered AFM
 ```
 
+## Interactive app — `scripts/app.py`
+
+```bash
+pip install gradio
+python scripts/app.py            # http://127.0.0.1:7860   (add --share for a public link, e.g. in Colab)
+```
+
+1. **Survey**: the survey image with the features found from SE/BSD alone.
+2. **Plan**: the measurement plan, made before any slow measurement, drawn on the survey.
+3. **Live loop**: runs the loop step by step. Each scan is acquired at the stage position (the existing map stands in
+   for the instrument), registered to the survey, and validated; the figure shows where it was planned, where it
+   really landed and where registration put it. On the wire, the first (alignment) scan lands 19.6 µm off and teaches
+   the loop the offset; the next scans land within a few tens of nm.
+4. **Ask**: questions in plain language, with the cited features circled.
+
 ## Beyond the hackathon: running the loop on an automated microscope
 
 The loop never reads data files directly: every acquisition goes through `corrai.workflow.Instrument`
@@ -372,47 +388,6 @@ survey, learns or applies the stage offset, and the validation of step 4 scores 
 are (1) running the alignment scan + planned scans live, (2) re-planning after each confirmed or rejected feature
 (the plan is cheap to recompute from SE/BSD), and (3) replacing the fixed ranking by an acquisition function that
 trades information gain against instrument time, e.g. Bayesian optimisation over the candidate features.
-
-## Descriptions for task 4 — `corrai/describe/`
-
-*"Describe which signals support each conclusion and how confidence changes across channels and scan
-scales."*
-
-The descriptions come from the measurement loop's own results, so they work for any sample the loop
-runs on.
-- **What the loop writes:** `run_pipeline.py` adds a `record` to each `report/pipeline/<sample>_<field>.json`. The record holds:
-  - the field's channels, with their frame group, pixel size and field of view;
-  - the full-map registrations used as ground truth;
-  - the survey path (BSD, or SE when the sample has no BSD image);
-  - every detection, planning, simulation and validation method used, with its parameters;
-  - the features the plan targets, keeping their survey signals apart from reference evidence (AFM/EDS/FIRE), which the plan never uses.
-- **Per-target results:** each simulated step stores its validation method, the channels it cut, and a per-target `member_results` (tested / confirmed, with values).
-- **Building the file:** `python scripts/run_descriptions.py` (after `run_pipeline.py`) turns `report/pipeline/*.json` into
-  `report/descriptions/descriptions.json`, plus `descriptions.md`, the same content rendered for reading.
-
-For each field the file has:
-
-| section | content |
-|---|---|
-| `data` | survey and measurement channels; which modalities were used to detect; full-map registration |
-| `detection` | why this survey path; each method's description (from `corrai/describe/methods.py`, filled with the run's parameters) and what it found (features by method and kind) |
-| `planning` | the planning methods and rules; every step with its reason and the survey signals of its targets |
-| `validation` | how steps were simulated and scored; per step: outcome, crop size and channels, aim and registration error, the result |
-| `confidence` | per detection method and per validation method: targets tested / confirmed → a level by a fixed rule (`methods.CONFIDENCE_RULE`: high ≥ 80 % of ≥ 3, medium 50–80 % or all of 1–2, low < 50 %, untested); per instrument: outcomes and errors |
-| `findings` | sentences built only from these numbers |
-
-Per sample, `across_fields` lists the same counts for each field with its survey pixel size and field of view (the scale comparison; e.g. polymer fine vs broad).
-
-Method descriptions are written once, in `METHODS`, and describe what the code does. A new method needs a
-`METHODS` entry and a line in `run_pipeline.py` that records it.
-
-```python
-from corrai.describe import load_descriptions, get_section, to_llm_context, TOOL_DEFINITION, run_tool
-d = load_descriptions()
-get_section(d, "wire", "wire10", "confidence")                 # dict
-context = to_llm_context(d, samples=["polymer"], max_steps=10)  # Markdown for a prompt
-# or as a tool the model calls: tools=[TOOL_DEFINITION]; answer with run_tool(d, tool_use.input)
-```
 
 ## Descriptions for task 4 — `corrai/describe/`
 
